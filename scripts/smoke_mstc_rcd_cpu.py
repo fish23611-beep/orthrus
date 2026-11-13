@@ -18,7 +18,7 @@ from torch_geometric.data import TemporalData
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from config import get_yml_cfg
-from data_utils import save_model, load_model
+from data_utils import save_model, load_training_checkpoint
 from factory import build_model
 from mstc.experiment_utils import peak_cpu_memory_mb
 from mstc.node_evaluation import get_mstc_node_predictions
@@ -138,7 +138,15 @@ def run(output):
     checkpoint = output / "checkpoint"
     save_model(model, str(checkpoint), optimizer=optimizer, epoch=1, cfg=cfg)
     restored = model_for(data, cfg)
-    load_model(restored, str(checkpoint))
+    restored_optimizer = torch.optim.Adam(restored.parameters(), lr=1e-3)
+    resumed = load_training_checkpoint(restored, str(checkpoint), optimizer=restored_optimizer,
+                                       cfg=cfg, restore_rng=False)
+    assert resumed["epoch"] == 1 and resumed["complete"]
+    original_state, restored_state = optimizer.state_dict(), restored_optimizer.state_dict()
+    assert original_state["state"] and original_state["param_groups"] == restored_state["param_groups"]
+    for param, values in original_state["state"].items():
+        for name, value in values.items():
+            assert torch.equal(value, restored_state["state"][param][name])
     assert all(torch.equal(v, restored.state_dict()[k]) for k, v in model.state_dict().items())
     restored.reset_state()
     replay(restored, data)
@@ -179,7 +187,7 @@ def run(output):
                    candidate_feature_bytes=sum(x.numel() * x.element_size()
                          for entry in model.candidate_sampler.nodes.values() for x in entry["features"].values()),
                    peak_cpu_rss_mb=peak_cpu_memory_mb(),
-                   node_modes=nodes, checkpoint_restore="PASS", gpu_started=False, formal_test_run=False)
+                   node_modes=nodes, checkpoint_restore="PASS", trained_optimizer_restore="PASS", gpu_started=False, formal_test_run=False)
     from mstc.rcd_sampler import summarize_diagnostics
     summary["candidate_diagnostics"] = summarize_diagnostics(diagnostic_batches)
     (output / "smoke_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
