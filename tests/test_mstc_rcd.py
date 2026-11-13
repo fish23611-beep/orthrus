@@ -51,7 +51,9 @@ def catalogue(data, end=24, size=4):
 def test_branch_and_immutable_baseline():
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
-    assert git('branch', '--show-current') == 'feat/p5-17-mstc-rcd-v1'
+    assert git('branch', '--show-current') in ('feat/p5-17-mstc-rcd-v1', 'perf/p5-20-rcd-fast-training')
+    # P5-20 is an authorized descendant; the original P5-19 branch is retained.
+    assert git('rev-parse', 'feat/p5-17-mstc-rcd-v1') == 'ac6c1c98e9f6a22e05afcbf690031a4221f54316'
     assert git('rev-parse', 'fix/u4090-linux-test-contracts') == BASE
     subprocess.run(['git', 'merge-base', '--is-ancestor', BASE, 'HEAD'], cwd=ROOT, check=True)
 

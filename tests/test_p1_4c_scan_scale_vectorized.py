@@ -862,12 +862,12 @@ def test_full_model_edge_index_features_masks_and_backward_match_reference() -> 
 
 
 # ---------------------------------------------------------------------------
-# CUDA validation is opt-in; this phase only records it as pending.
+# CUDA validation uses the same explicit authorization as the training runner.
 # ---------------------------------------------------------------------------
 @pytest.mark.skipif(
-    os.environ.get("ORTHRUS_ALLOW_CUDA_TESTS") != "1"
+    os.environ.get("GPU_EXECUTION_AUTHORIZATION") != "1"
     or not torch.cuda.is_available(),
-    reason="CUDA scan tests require ORTHRUS_ALLOW_CUDA_TESTS=1 and a GPU",
+    reason="CUDA scan tests require GPU_EXECUTION_AUTHORIZATION=1 and a GPU",
 )
 def test_cuda_scan_records_match_cpu_reference() -> None:
     encoder, _, _ = _make_encoder()

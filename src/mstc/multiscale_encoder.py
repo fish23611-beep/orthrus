@@ -332,16 +332,21 @@ class MultiScaleOrthrusEncoder(nn.Module):
         dst_indices = sampled["dst_query_index"].to(device).long()
         src_query_nodes = query_nodes[src_indices]
         dst_query_nodes = query_nodes[dst_indices]
+        # Integer graph bookkeeping stays on CPU.  In particular, avoid one
+        # CUDA equality kernel per historical record and scalar D2H reads per
+        # node.  Record order and every floating point operation stay intact.
+        query_nodes_cpu = sampled['query_nodes'].detach().cpu()
+        src_queries_cpu = query_nodes_cpu[sampled['src_query_index'].cpu()]
+        dst_queries_cpu = query_nodes_cpu[sampled['dst_query_index'].cpu()]
         batch_size = current_src_hidden.size(0)
         src_has_history = torch.zeros(batch_size, dtype=torch.bool, device=device)
         dst_has_history = torch.zeros_like(src_has_history)
 
         with profiler.record_function(f"MSTC::encoder.{scale}.history_mask_loop"):
-            for _, query, neighbor, direction in records:
-                if direction == 0:
-                    src_has_history |= src_query_nodes == query
-                else:
-                    dst_has_history |= dst_query_nodes == query
+            src_history_queries = torch.tensor([r[1] for r in records if r[3] == 0], dtype=torch.long)
+            dst_history_queries = torch.tensor([r[1] for r in records if r[3] == 1], dtype=torch.long)
+            src_has_history = torch.isin(src_queries_cpu, src_history_queries).to(device)
+            dst_has_history = torch.isin(dst_queries_cpu, dst_history_queries).to(device)
 
         if not records:
             profiler.record_batch_stat(f"{scale}_graph_nodes", 0)
@@ -360,10 +365,14 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 dtype=torch.long,
                 device=device,
             )
-            node_ids = torch.cat([query_nodes, edge_src_global, edge_dst_global]).unique(sorted=True)
-            node_to_local = {int(node): index for index, node in enumerate(node_ids.cpu().tolist())}
-            local_src = torch.tensor([node_to_local[int(node)] for node in edge_src_global.cpu()], dtype=torch.long, device=device)
-            local_dst = torch.tensor([node_to_local[int(node)] for node in edge_dst_global.cpu()], dtype=torch.long, device=device)
+            edge_src_cpu = edge_src_global.cpu()
+            edge_dst_cpu = edge_dst_global.cpu()
+            node_ids_cpu = torch.cat([query_nodes_cpu, edge_src_cpu, edge_dst_cpu]).unique(sorted=True)
+            node_ids = node_ids_cpu.to(device)
+            local_src_cpu = torch.searchsorted(node_ids_cpu, edge_src_cpu)
+            local_dst_cpu = torch.searchsorted(node_ids_cpu, edge_dst_cpu)
+            local_src = local_src_cpu.to(device)
+            local_dst = local_dst_cpu.to(device)
             edge_index = torch.stack([local_src, local_dst])
 
             node_src_hidden = torch.zeros((node_ids.numel(), self.temporal_dim), dtype=current_src_hidden.dtype, device=device)
@@ -383,9 +392,9 @@ class MultiScaleOrthrusEncoder(nn.Module):
         ), profiler.record_function(f"MSTC::encoder.{scale}.node_feature_gather"):
             historical_src, historical_dst = self._historical_node_features(full_data, event_ids, device)
         with profiler.record_function(f"MSTC::encoder.{scale}.history_linear_loop"):
-            for row, (edge_src, edge_dst) in enumerate(zip(edge_src_global.tolist(), edge_dst_global.tolist())):
-                node_src_hidden[node_to_local[edge_src]] = self.src_linear(historical_src[row])
-                node_dst_hidden[node_to_local[edge_dst]] = self.dst_linear(historical_dst[row])
+            for row, (src_local, dst_local) in enumerate(zip(local_src_cpu.tolist(), local_dst_cpu.tolist())):
+                node_src_hidden[src_local] = self.src_linear(historical_src[row])
+                node_dst_hidden[dst_local] = self.dst_linear(historical_dst[row])
 
         with profiler.record_function(f"MSTC::encoder.{scale}.current_assign_loop"):
             self._assign_current_hidden_last_write(
@@ -420,8 +429,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 edge_feats=gathered_edge_features,
             )
         result_started = perf_counter() if profiler.detail_active else None
-        src_local = torch.tensor([node_to_local[int(node)] for node in src_query_nodes], dtype=torch.long, device=device)
-        dst_local = torch.tensor([node_to_local[int(node)] for node in dst_query_nodes], dtype=torch.long, device=device)
+        src_local = torch.searchsorted(node_ids_cpu, src_queries_cpu).to(device)
+        dst_local = torch.searchsorted(node_ids_cpu, dst_queries_cpu).to(device)
         encoded_src = encoded[src_local]
         encoded_dst = encoded[dst_local]
         encoded_src = torch.where(src_has_history.unsqueeze(-1), encoded_src, current_src_out)

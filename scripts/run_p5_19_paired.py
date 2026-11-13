@@ -68,6 +68,8 @@ def run(args):
                      cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'))
     def status(**values):
         status_data.update(values,updated_at=now());write_json(output/'status.json',status_data)
+        with (output/'progress.jsonl').open('a', encoding='utf-8') as handle:
+            handle.write(json.dumps(status_data, ensure_ascii=False, allow_nan=False)+'\n')
         print(json.dumps(values,ensure_ascii=False),flush=True)
     status()
     try:
@@ -81,6 +83,9 @@ def run(args):
         if device.type=='cuda':
             if not torch.cuda.is_available():
                 raise RuntimeError('CUDA unavailable')
+            torch.cuda.set_device(device)
+            _cuda_warmup = torch.empty((1,), device=device)
+            del _cuda_warmup
             torch.cuda.reset_peak_memory_stats(device)
             status(gpu_executed=True)
         if args.mode=='prepare':

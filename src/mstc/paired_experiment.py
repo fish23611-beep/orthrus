@@ -228,7 +228,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
     # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
     for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
         started = perf_counter(); model.reset_state(); model.train()
-        status(stage='TRAIN', model=model_name, epoch=epoch)
+        status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
         batches = events = 0; total = 0.
         for batch in source.batches('train', cfg):
             optimizer.zero_grad(set_to_none=True)

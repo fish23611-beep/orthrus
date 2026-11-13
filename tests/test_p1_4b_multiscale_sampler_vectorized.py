@@ -796,9 +796,9 @@ def test_profiling_metric_names_and_outputs_preserved():
 # CUDA validation is intentionally opt-in; do not consume a GPU by default.
 # ---------------------------------------------------------------------------
 @pytest.mark.skipif(
-    os.environ.get("ORTHRUS_ALLOW_CUDA_TESTS") != "1"
+    os.environ.get("GPU_EXECUTION_AUTHORIZATION") != "1"
     or not torch.cuda.is_available(),
-    reason="CUDA sampler tests require ORTHRUS_ALLOW_CUDA_TESTS=1 and a GPU",
+    reason="CUDA sampler tests require GPU_EXECUTION_AUTHORIZATION=1 and a GPU",
 )
 def test_cuda_device_equivalence():
     device = torch.device("cuda")

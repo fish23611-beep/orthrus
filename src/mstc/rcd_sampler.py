@@ -4,7 +4,9 @@ from __future__ import annotations
 from collections import ChainMap, Counter, defaultdict
 from copy import copy
 from dataclasses import dataclass
+from functools import lru_cache
 import hashlib
+import heapq
 import math
 from time import perf_counter
 
@@ -51,6 +53,7 @@ class RelationCandidateSampler:
         self.positives = set()
 
     @staticmethod
+    @lru_cache(maxsize=4096)
     def activity_bucket(count):
         return int(math.log2(max(1, count)))
 
@@ -134,6 +137,22 @@ class RelationCandidateSampler:
         out_src = torch.zeros(n, k, dim, dtype=xs.dtype)
         out_dst = torch.zeros_like(out_src)
         reasons, matched, cold, collisions = [], 0, 0, 0
+        # Batch-local derived indices. They contain only the visible catalogue,
+        # are built lazily per role, and are discarded with this call. Moving a
+        # node between activity buckets below follows real-event observation.
+        # No new persistent/checkpoint state or transaction writes are needed.
+        bucket_pools = {}
+        indexed_roles = defaultdict(set)
+
+        def buckets_for(pool_key):
+            if pool_key not in bucket_pools:
+                buckets = defaultdict(set)
+                for node in self.pools.get(pool_key, ()):
+                    buckets[self.activity_bucket(self.nodes[node]['count'])].add(node)
+                    indexed_roles[node].add(pool_key)
+                bucket_pools[pool_key] = buckets
+            return bucket_pools[pool_key]
+
         for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(zip(edges, relations, times, ids, types)):
             event_started = perf_counter() if observer is not None else 0.
             prior_collisions = collisions
@@ -144,22 +163,31 @@ class RelationCandidateSampler:
             target_count = self.nodes.get(target, {}).get("count", 0)
             cold += int(target_count == 0)
             target_bucket = self.activity_bucket(target_count)
-            eligible = []
             # 精确类型 + 历史已见的同关系端点角色。
             # 冷正例与有历史的负例容易构成历史存在性捷径；首见目标跳过关系比较。
             pool = self.pools.get((node_types[end], rel, end), ()) if target_count else ()
-            for node in pool:
-                pair = (node, dst) if end == 0 else (src, node)
-                if node == target or pair[0] == pair[1] or (pair[0], rel, pair[1]) in self.positives:
-                    collisions += int(node != target and (pair[0], rel, pair[1]) in self.positives)
-                    continue
-                entry = self.nodes[node]
-                # 同时间新节点不进入候选；属性只在真实历史已见时登记。
-                if entry["first_t"] >= timestamp:
-                    continue
-                distance = abs(self.activity_bucket(entry["count"]) - target_bucket)
-                eligible.append((distance, self._rank(eid, node), node))
-            selected = sorted(eligible)[:k]
+            # The original collision count counts known positives in the whole
+            # role pool, including farther buckets and invisible first_t rows.
+            # Enumerating the timestamp's positives preserves that count exactly.
+            excluded = {a if end == 0 else b for a,r,b in self.positives
+                        if r == rel and (b == dst if end == 0 else a == src)}
+            collisions += sum(node != target and node in pool for node in excluded)
+            selected = []
+            if target_count:
+                buckets = buckets_for((node_types[end], rel, end))
+                distances = sorted({abs(bucket-target_bucket) for bucket in buckets})
+                for distance in distances:
+                    eligible = []
+                    for bucket in sorted({target_bucket-distance, target_bucket+distance}):
+                        for node in buckets.get(bucket, ()):
+                            if node == target or node == (dst if end == 0 else src) or node in excluded:
+                                continue
+                            if self.nodes[node]['first_t'] >= timestamp:
+                                continue
+                            eligible.append((distance, self._rank(eid, node), node))
+                    selected.extend(heapq.nsmallest(k-len(selected), eligible))
+                    if len(selected) == k:
+                        break
             reasons.append("cold_start_target" if not target_count else
                            "ok" if len(selected) == k else "insufficient_type_role_history" if selected else "no_visible_type_role_candidate")
             for j, (distance, _, node) in enumerate(selected):
@@ -185,7 +213,20 @@ class RelationCandidateSampler:
                               positive_collisions=sum((node, dst) == (src, dst) if end == 0 else (src, node) == (src, dst)
                                                       for _, _, node in selected)))
             # 仅真实事件进入目录，不把负例写入历史；未来统计永远不可见。
+            previous_buckets = {node:self.activity_bucket(self.nodes.get(node, {}).get('count', 0))
+                                for node in (src,dst)}
             self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
+            for node, previous in previous_buckets.items():
+                current = self.activity_bucket(self.nodes[node]['count'])
+                if current != previous:
+                    for role in indexed_roles[node]:
+                        bucket_pools[role][previous].remove(node)
+                        bucket_pools[role][current].add(node)
+            for side,node in enumerate((src,dst)):
+                role = (node_types[side],rel,side)
+                if role in bucket_pools and role not in indexed_roles[node]:
+                    bucket_pools[role][self.activity_bucket(self.nodes[node]['count'])].add(node)
+                    indexed_roles[node].add(role)
             self.last_key = key
         valid_count = int(mask.sum())
         diagnostics = {

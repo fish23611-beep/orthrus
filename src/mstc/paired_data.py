@@ -142,20 +142,32 @@ class MappedHistory:
             setattr(self, name, True)  # capability markers consumed by encoder
         self.headers = sorted(source.active, key=lambda h: h['global_offset'])
         self.starts = torch.tensor([h['global_offset'] for h in self.headers], dtype=torch.long)
+        # Static source rows only: no graph state, sampling result or encoded
+        # representation is cached. Four bounded requests cover consecutive
+        # src/dst/t/features lookups without reparsing each event five times.
+        self._row_cache = OrderedDict()
+        self._row_cache_bytes = 0
+        self._row_cache_limit = 32 * 1024 * 1024
 
     def get_event_values(self, field, event_ids):
         ids = event_ids.detach().cpu().contiguous()
-        wi = torch.searchsorted(self.starts, ids, right=True)-1
-        if (wi < 0).any():
-            raise ValueError('unavailable historical event')
+        key = (ids.dtype, tuple(ids.shape), ids.numpy().tobytes())
+        cached = self._row_cache.pop(key, None)
+        if cached is not None:
+            self._row_cache[key] = cached
+            groups = cached[0]
+        else:
+            groups = self._select_rows(ids)
+            size = sum(v.numel()*v.element_size() for _, data, inverse in groups
+                       for v in [inverse, *[v for _, v in data.items() if isinstance(v, torch.Tensor)]])
+            if size <= self._row_cache_limit:
+                while self._row_cache and (len(self._row_cache) >= 4 or self._row_cache_bytes+size > self._row_cache_limit):
+                    _, (_, old_size) = self._row_cache.popitem(last=False)
+                    self._row_cache_bytes -= old_size
+                self._row_cache[key] = (groups, size)
+                self._row_cache_bytes += size
         result = None
-        for index in wi.unique().tolist():
-            positions = (wi == index).nonzero().flatten()
-            h = self.headers[index]; local = ids[positions]-h['global_offset']
-            if (local >= h['selected_events']).any():
-                raise ValueError('historical event outside selected source')
-            unique, inverse = torch.unique(local, sorted=True, return_inverse=True)
-            data = self.source.rows(h, unique, self.cfg)
+        for positions, data, inverse in groups:
             values = getattr(data, field)[inverse]
             if result is None:
                 result = torch.empty((ids.numel(), *values.shape[1:]), dtype=values.dtype)
@@ -163,3 +175,18 @@ class MappedHistory:
         if result is None:
             raise ValueError('empty historical lookup')
         return result
+
+    def _select_rows(self, ids):
+        wi = torch.searchsorted(self.starts, ids, right=True)-1
+        if (wi < 0).any():
+            raise ValueError('unavailable historical event')
+        groups = []
+        for index in wi.unique().tolist():
+            positions = (wi == index).nonzero().flatten()
+            h = self.headers[index]; local = ids[positions]-h['global_offset']
+            if (local >= h['selected_events']).any():
+                raise ValueError('historical event outside selected source')
+            unique, inverse = torch.unique(local, sorted=True, return_inverse=True)
+            data = self.source.rows(h, unique, self.cfg)
+            groups.append((positions, data, inverse))
+        return groups
