@@ -106,14 +106,18 @@ CPU 发布回归：313 passed、51 skipped；51 个跳过项均为明确隐藏 G
 
 原分支 `feat/p5-17-mstc-rcd-v1` 仍指向 ac6c1c98e9f6a22e05afcbf690031a4221f54316；优化分支为 `perf/p5-20-rcd-fast-training`。CUDA 初始化未提交修复已安全纳入。未 reset/clean/改写历史，未 push。
 
-正式训练源码 Commit：`将在启动前由本地源码提交固定，写入 source_commit.txt`。每个运行的 status、launcher/preflight.log、experiment_contract.json 记录相同身份/源码及配置 SHA。报告补录仅修改文档，训练源码 SHA 继续核验一致。
+正式训练源码 Commit：`ff1181ad9b51b55fb329d75edf80225f4c9d00bb`。每个运行的 status、launcher/preflight.log、experiment_contract.json 记录相同身份/源码及配置 SHA。报告补录仅修改文档，训练源码 SHA 继续核验一致。
 
 正式参数：Seed 0；每个数据集 A 6 Epoch 后 B 6 Epoch；Adam lr=1e-5、weight_decay=1e-5；Batch=512；GNN=64、hidden=128、temporal=100、dropout=.5；三尺度 [8,8,8]、gated fusion、scale embedding；K_train=K_eval=4、beta=.1、temperature=.2。B/C/D 共用 B checkpoint，完成训练和正常 VAL 冻结后停在 FROZEN_WAITING_EVALUATION，不运行 TEST、Seed 1/2。
 
 | 数据集 / 物理 GPU | Python PID / wrapper PID | 启动后实查状态 | 输出 |
 |---|---|---|---|
-| THEIA_E3 / GPU0 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E3` |
-| THEIA_E5 / GPU1 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E5` |
+| THEIA_E3 / GPU0 | 2149724 / 2149722 | RUNNING/TRAIN，gpu_executed=True，model=A，Epoch=1，Batch=600，events=305446，test_read=False | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E3` |
+| THEIA_E5 / GPU1 | 2150006 / 2150004 | RUNNING/TRAIN，gpu_executed=True，model=A，Epoch=1，Batch=600，events=306296，test_read=False | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E5` |
+
+E3 状态观测时间：`2026-11-13T14:25:46.755046+08:00`。真实退出码文件：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E3/launcher/exit_code`，当前值：`尚未产生（运行中）`；运行中尚无退出码。日志：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E3/launcher/training.log`。实际缓存根：`/mnt/datadisk/yby/mstc/artifacts/u4090_e3/edge_featurization/THEIA_E3/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds`；源文件逐一记录于 `seed_0/source_identity.json`，与基准正常来源一致。
+
+E5 状态观测时间：`2026-11-13T14:25:53.382208+08:00`。真实退出码文件：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E5/launcher/exit_code`，当前值：`尚未产生（运行中）`；运行中尚无退出码。日志：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E5/launcher/training.log`。实际缓存根：`/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds`；源文件逐一记录于 `seed_0/source_identity.json`，与基准正常来源一致。
 
 启动前检查工作区干净、已验证源文件 SHA 未变、GPU 无其他计算 PID、输出目录为新目录、数据来源不变；数据盘空闲约 2.6 TiB，内存可用超过 100 GiB（以 launcher/preflight.log 实际值为准）。沿用已有 launcher 的 nohup 与后台 wrapper，SSH/VS Code 窗口无需保持。Python 自身异常由 wrapper 记录真实退出码；launcher 返回 0 不视为已进入训练。
 
