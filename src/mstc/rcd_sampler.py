@@ -73,7 +73,47 @@ class RelationCandidateSampler:
         self.last_key, self.positive_time = pending.last_key, pending.positive_time
         self.positives = pending.positives
 
-    def sample_batch(self, batch, k):
+    def observe_batch(self, batch):
+        """只预热真实目录，不生成无用负例；顺序和登记规则与 sample_batch 完全一致。"""
+        edges = batch.edge_index.detach().cpu().t().tolist()
+        xs, xd = batch.x_src.detach().cpu(), batch.x_dst.detach().cpu()
+        if xs.size(0) != len(edges):
+            xs, xd = xs[batch.edge_index[0].cpu()], xd[batch.edge_index[1].cpu()]
+        types = zip(batch.src_type.cpu().tolist(), batch.dst_type.cpu().tolist())
+        rows = zip(edges, batch.edge_type.cpu().argmax(-1).tolist(), batch.t.cpu().tolist(),
+                   batch.global_event_index.cpu().tolist(), types)
+        for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(rows):
+            self._begin_event(src, dst, rel, timestamp, eid)
+            self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
+            self.last_key = (timestamp, eid)
+
+    def _begin_event(self, src, dst, rel, timestamp, eid):
+        if self.last_key is not None and (timestamp, eid) <= self.last_key:
+            raise ValueError("候选目录必须按严格递增 (timestamp,event ID) 消费；新 replay 前请 reset_state")
+        if timestamp != self.positive_time:
+            self.positives.clear()
+            self.positive_time = timestamp
+        self.positives.add((src, rel, dst))
+
+    def _observe_true(self, src, dst, rel, timestamp, node_types, xs, xd):
+        for side, node in enumerate((src, dst)):
+            feature = (xs, xd)[side]
+            if node not in self.nodes:
+                self.nodes[node] = dict(type=node_types[side], count=0, first_t=timestamp, features={})
+            entry = dict(self.nodes[node])
+            if entry["type"] != node_types[side]:
+                raise ValueError("同一节点出现不一致的实体类型")
+            entry["count"] += 1
+            if side not in entry["features"]:
+                entry["features"] = dict(entry["features"])
+                entry["features"][side] = feature.clone()
+            self.nodes[node] = entry
+            key = (node_types[side], rel, side)
+            pool = self.pools.get(key, set())
+            if node not in pool:
+                self.pools[key] = pool | {node}
+
+    def sample_batch(self, batch, k, observer=None):
         if k < 1:
             raise ValueError("K 必须为正数")
         required = ("src_type", "dst_type", "global_event_index")
@@ -95,13 +135,10 @@ class RelationCandidateSampler:
         out_dst = torch.zeros_like(out_src)
         reasons, matched, cold, collisions = [], 0, 0, 0
         for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(zip(edges, relations, times, ids, types)):
+            event_started = perf_counter() if observer is not None else 0.
+            prior_collisions = collisions
             key = (timestamp, eid)
-            if self.last_key is not None and key <= self.last_key:
-                raise ValueError("候选目录必须按严格递增 (timestamp,event ID) 消费；新 replay 前请 reset_state")
-            if timestamp != self.positive_time:
-                self.positives.clear()
-                self.positive_time = timestamp
-            self.positives.add((src, rel, dst))
+            self._begin_event(src, dst, rel, timestamp, eid)
             end = replacement_endpoint(rel)
             target = (src, dst)[end]
             target_count = self.nodes.get(target, {}).get("count", 0)
@@ -134,23 +171,21 @@ class RelationCandidateSampler:
                     out_dst[i, j] = self.nodes[node]["features"][1]
                 mask[i, j] = True
                 matched += int(distance == 0)
+            if observer is not None:
+                observer(dict(src=src, dst=dst, relation=rel, timestamp=timestamp, event_id=eid,
+                              event_candidate_seconds=perf_counter()-event_started,
+                              excluded_known_positive_count=collisions-prior_collisions,
+                              src_history=self.nodes.get(src, {}).get("count", 0),
+                              dst_history=self.nodes.get(dst, {}).get("count", 0),
+                              target_cold=target_count == 0, reason=reasons[-1],
+                              candidate_count=len(selected), activity_matches=sum(d == 0 for d, _, _ in selected),
+                              candidates=[node for _, _, node in selected],
+                              type_matches=sum(self.nodes[node]["type"] == node_types[end] for _, _, node in selected),
+                              role_matches=sum(node in self.pools.get((node_types[end], rel, end), ()) for _, _, node in selected),
+                              positive_collisions=sum((node, dst) == (src, dst) if end == 0 else (src, node) == (src, dst)
+                                                      for _, _, node in selected)))
             # 仅真实事件进入目录，不把负例写入历史；未来统计永远不可见。
-            for side, node in enumerate((src, dst)):
-                feature = (xs[i], xd[i])[side]
-                if node not in self.nodes:
-                    self.nodes[node] = dict(type=node_types[side], count=0, first_t=timestamp, features={})
-                entry = dict(self.nodes[node])
-                if entry["type"] != node_types[side]:
-                    raise ValueError("同一节点出现不一致的实体类型")
-                entry["count"] += 1
-                if side not in entry["features"]:
-                    entry["features"] = dict(entry["features"])
-                    entry["features"][side] = feature.clone()
-                self.nodes[node] = entry
-                pool_key = (node_types[side], rel, side)
-                pool = self.pools.get(pool_key, set())
-                if node not in pool:
-                    self.pools[pool_key] = pool | {node}
+            self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
             self.last_key = key
         valid_count = int(mask.sum())
         diagnostics = {

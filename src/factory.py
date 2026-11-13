@@ -16,7 +16,7 @@ from data_utils import *
 from temporal import LastAggregator, LastNeighborLoader
 
 
-def build_model(data_sample, device, cfg, max_node_num, time_gap_statistics=None):
+def build_model(data_sample, device, cfg, max_node_num, time_gap_statistics=None, history_node_ids=None):
     """Build the selected baseline or C4 MSTC model."""
     msg_dim, edge_dim, in_dim = get_dimensions_from_data_sample(data_sample)
 
@@ -24,7 +24,7 @@ def build_model(data_sample, device, cfg, max_node_num, time_gap_statistics=None
     encoder = encoder_factory(
         cfg, msg_dim=msg_dim, in_dim=in_dim, edge_dim=edge_dim,
         graph_reindexer=graph_reindexer, device=device, max_node_num=max_node_num,
-        time_gap_statistics=time_gap_statistics,
+        time_gap_statistics=time_gap_statistics, history_node_ids=history_node_ids,
     )
     decoders = decoder_factory(cfg, in_dim=in_dim, device=device, max_node_num=max_node_num)
     return model_factory(
@@ -130,7 +130,7 @@ def _resolve_backbone(cfg):
     )
 
 
-def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max_node_num, time_gap_statistics=None):
+def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max_node_num, time_gap_statistics=None, history_node_ids=None):
     node_hid_dim = cfg.detection.gnn_training.node_hid_dim
     node_out_dim = cfg.detection.gnn_training.node_out_dim
     temporal_dim = cfg.detection.gnn_training.encoder.temporal_dim
@@ -221,10 +221,14 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
         tau_extreme_ns = round(scale_bounds[2] * 1_000_000_000) if len(scale_bounds) > 2 else None
 
         history_store = HistoryStore(
-            num_nodes=max_node_num,
+            num_nodes=1 if history_node_ids is not None else max_node_num,
             candidate_capacity=int(ms_cfg.candidate_capacity),
             device=str(ms_cfg.history_device),
         )
+        if history_node_ids is not None:
+            from mstc.rcd_realdata import IndexedHistoryStore
+            history_store = IndexedHistoryStore(history_node_ids, int(ms_cfg.candidate_capacity),
+                                               device=str(ms_cfg.history_device))
         neighbor_loader = MultiScaleNeighborLoader(
             history_store=history_store,
             tau_short_ns=tau_short_ns,

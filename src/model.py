@@ -288,6 +288,7 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                 msg=None, full_data=full_data, inference=inference,
                 global_event_index=batch.global_event_index,
             )
+            positive_encoder_seconds = perf_counter() - started
             # 候选去重后只调用一次共享三尺度 GNN；不提交任何候选边。
             neg_src = h_src.new_zeros((n, k, h_src.size(-1)))
             neg_dst = h_dst.new_zeros((n, k, h_dst.size(-1)))
@@ -312,7 +313,10 @@ class MSTCRCDOrthrus(MSTCOrthrus):
             started = perf_counter()
             positive = self.rcd_head(h_src, rel, h_dst)
             negative = self.rcd_head(neg_src, rel[:, None].expand(-1, k), neg_dst, mask=mask)
+            compatibility_head_seconds = perf_counter() - started
+            loss_started = perf_counter()
             loss_rcd, rel_score, valid = contrastive_loss(positive, negative, mask, cfg.temperature)
+            info_nce_seconds = perf_counter() - loss_started
             head_seconds = perf_counter() - started
             loss_type = self.edge_decoder.loss(h_src, h_dst, batch.edge_type, inference=True)
             # 导出逐事件 joint；checkpoint 选择器在全 VAL 有效样本上求 RCD 均值。
@@ -323,7 +327,11 @@ class MSTCRCDOrthrus(MSTCOrthrus):
         self.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
         self.candidate_sampler.commit_prepared(pending_catalogue)
         self.last_rcd_diagnostics = dict(candidates.diagnostics, encoder_seconds=encoder_seconds,
-                                         head_seconds=head_seconds)
+                                         head_seconds=head_seconds,
+                                         positive_encoder_seconds=positive_encoder_seconds,
+                                         candidate_encoder_seconds=encoder_seconds-positive_encoder_seconds,
+                                         compatibility_head_seconds=compatibility_head_seconds,
+                                         info_nce_seconds=info_nce_seconds)
         result = dict(loss=joint, loss_type=loss_type.mean(), loss_rcd=loss_rcd,
                       loss_joint=joint, rcd_valid_ratio=valid.float().mean(),
                       loss_time=joint * 0., loss_time_src=joint * 0., loss_time_dst=joint * 0.,
