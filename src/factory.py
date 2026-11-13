@@ -46,6 +46,19 @@ def model_factory(encoder, decoders, cfg, in_dim, graph_reindexer, device, max_n
             graph_reindexer=graph_reindexer,
         ).to(device)
     if variant == "mstc":
+        rcd = getattr(cfg, "rcd", None)
+        if rcd is not None and rcd.enabled:
+            if cfg.dataset.name not in ("THEIA_E3", "THEIA_E5"):
+                raise ValueError("RCD v1 仅允许 THEIA_E3/E5")
+            if cfg.detection.gnn_training.decoder.time_gap.enabled:
+                raise ValueError("RCD v1 禁用独立 TimeGap 目标")
+            if not cfg.detection.gnn_training.decoder.predict_edge_type.enabled:
+                raise ValueError("RCD v1 必须启用 Type CE")
+            if cfg.experiment_identity.semantics_version != "rcd_v1":
+                raise ValueError("RCD 必须使用独立 rcd_v1 实验语义")
+            if cfg.detection.gnn_training.train_loss_weighting != "event_mean":
+                raise ValueError("RCD v1 固定 Type 事件均值 + 有效样本 RCD 均值")
+            return MSTCRCDOrthrus(encoder, decoders[0], rcd, graph_reindexer).to(device)
         return MSTCOrthrus(
             encoder=encoder,
             edge_decoder=decoders[0] if decoders else None,

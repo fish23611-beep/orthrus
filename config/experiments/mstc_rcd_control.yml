@@ -1,0 +1,73 @@
+# P5-17 成对 A 控制：编码器与 B 一致，只有 Type CE；旧 ablation_no_time.yml 保持原样。
+pipeline:
+  mode: detection_only
+  run_tracing: false
+model:
+  variant: mstc
+experiment_identity:
+  semantics_version: temporal_v2
+model_selection:
+  method: min_val_objective
+logging:
+  wandb_mode: disabled
+detection:
+  gnn_training:
+    encoder:
+      backbone: graph_transformer
+      neighbor_size: 24
+      batch_size: 512
+      context:
+        mode: multiscale
+        multiscale:
+          enabled: true
+          candidate_capacity: 64
+          history_device: cpu
+          scale_quantiles:
+          - 0.5
+          - 0.9
+          - 0.99
+          neighbor_budgets:
+          - 8
+          - 8
+          - 8
+          share_encoder: true
+          fusion: gated
+          use_scale_embedding: true
+          gate_hidden_dim: 64
+    decoder:
+      predict_edge_type:
+        enabled: true
+      time_gap:
+        enabled: false
+        lambda_time: 0.3
+        hidden_dim: 128
+        num_classes: 6
+  evaluation:
+    checkpoint_policy: val_select_then_test_best
+    deterministic_inference: true
+calibration:
+  method: hierarchical_relation
+node_aggregation:
+  method: topk_mean
+  topk: 5
+  include_dst: true
+  score_field: score_calibrated
+node_threshold:
+  method: validation_quantile
+  quantile: 0.999
+dataset_view:
+  mode: host_network_full
+rcd:
+  enabled: false
+  beta: 0.1
+  temperature: 0.2
+  k_train: 4
+  k_eval: 4
+  sampler_strategy: type_role_activity
+  sampler_version: rcd_sampler_v1
+  seed: 0
+  score_mode: type
+  fusion_alpha: 0.5
+  min_relation_reference: 2
+  checkpoint_group: rcd_v1_control
+  inference_only: false

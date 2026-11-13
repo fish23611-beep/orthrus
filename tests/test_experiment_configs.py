@@ -112,7 +112,9 @@ def test_every_formal_experiment_declares_the_frozen_semantics_version():
     }
     for path in sorted(EXPERIMENTS.glob("*.yml")):
         cfg = resolve_experiment_config(path.name)
-        expected = "baseline_v1" if path.name in baseline_v1 else "temporal_v2"
+        rcd_v1 = {"mstc_rcd_aux.yml", "mstc_rcd_relation.yml", "mstc_rcd_fusion.yml"}
+        expected = ("rcd_v1" if path.name in rcd_v1 else
+                    "baseline_v1" if path.name in baseline_v1 else "temporal_v2")
         assert cfg.experiment_identity.semantics_version == expected, path.name
 
 

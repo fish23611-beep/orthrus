@@ -43,16 +43,43 @@ def run_mstc_epoch(
         raise ValueError("validation records cannot be empty")
     output_dir = Path(cfg.detection.evaluation._evaluation_results_dir) / "calibration" / model_epoch_dir
     with get_profiler().timer("evaluation.T_calibration"):
-        calibration_module.run_calibration(
-            validation_records, test_records, output_dir,
-            min_triplet_samples=cfg.calibration.min_triplet_samples,
-            min_type_pair_samples=cfg.calibration.min_type_pair_samples,
-            epsilon=cfg.calibration.epsilon,
-            method=cfg.calibration.method,
-        )
+        kwargs = dict(min_triplet_samples=cfg.calibration.min_triplet_samples,
+                      min_type_pair_samples=cfg.calibration.min_type_pair_samples,
+                      epsilon=cfg.calibration.epsilon, method=cfg.calibration.method)
+        if bool(getattr(getattr(cfg, "rcd", None), "enabled", False)):
+            from mstc.rcd_scoring import run_dual_calibration
+            run_dual_calibration(validation_records, test_records, output_dir,
+                                 score_mode=cfg.rcd.score_mode, alpha=cfg.rcd.fusion_alpha,
+                                 min_relation_reference=cfg.rcd.min_relation_reference, **kwargs)
+        else:
+            calibration_module.run_calibration(validation_records, test_records, output_dir, **kwargs)
     validation_calibrated = calibration_module.load_event_records_from_csv(output_dir / "validation_calibrated.csv")
     test_calibrated = calibration_module.load_event_records_from_csv(output_dir / "test_calibrated.csv")
-    predictions = node_prediction_fn(validation_calibrated, test_calibrated, cfg)
+    if bool(getattr(getattr(cfg, "rcd", None), "enabled", False)):
+        import json
+        from mstc.rcd_scoring import SCORE_MODES
+        modes = {}
+        for mode in SCORE_MODES:
+            mode_dir = output_dir / mode
+            val = calibration_module.load_event_records_from_csv(mode_dir / "validation_calibrated.csv")
+            query = calibration_module.load_event_records_from_csv(mode_dir / "test_calibrated.csv")
+            result = node_prediction_fn(val, query, cfg)
+            modes[mode] = result
+            # 每个模式独立正常 VAL 阈值；复用分数，不重复 replay 或 GNN。
+            (mode_dir / "node_threshold.json").write_text(
+                json.dumps({"score_mode": mode, "threshold": result["threshold"],
+                            "method": cfg.node_threshold.method, "quantile": cfg.node_threshold.quantile}, indent=2),
+                encoding="utf-8")
+            with (mode_dir / "node_scores.csv").open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=["split", "node_id", "score", "y_hat"])
+                writer.writeheader()
+                for split in ("validation", "test"):
+                    for node, value in result[f"{split}_node_scores"].items():
+                        writer.writerow({"split": split, "node_id": node, "score": value,
+                                         "y_hat": result["test_node_predictions"].get(node) if split == "test" else None})
+        predictions = modes[cfg.rcd.score_mode]
+    else:
+        predictions = node_prediction_fn(validation_calibrated, test_calibrated, cfg)
     return predictions, output_dir, float(np.mean([float(r["score_raw"]) for r in validation_records]))
 
 

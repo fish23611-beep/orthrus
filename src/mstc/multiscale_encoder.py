@@ -519,11 +519,21 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 "training.encoder.fusion", perf_counter() - fusion_started,
                 parent="training.T_encoder",
             )
-        with profiler.timer("training.T_history_insert", detail=True,
-                            parent="training.T_encoder"), \
-                profiler.record_function("MSTC::history_update"):
-            self.neighbor_loader.insert(src, dst, timestamp_ns=t, global_event_index=global_event_index)
+        if kwargs.get("update_history", True):
+            self.commit_history(edge_index, t, global_event_index)
         return h_src, h_dst
+
+    def encode_readonly(self, **kwargs):
+        """只读同一微批历史；当前关系/msg 不作为当前节点编码输入。"""
+        return self.forward(**kwargs, update_history=False)
+
+    def commit_history(self, edge_index, t, global_event_index):
+        """只提交真实事件；RCD 正负评分完成后调用一次。"""
+        profiler = get_profiler()
+        with profiler.timer("training.T_history_insert", detail=True,
+                            parent="training.T_encoder"), profiler.record_function("MSTC::history_update"):
+            self.neighbor_loader.insert(edge_index[0], edge_index[1], timestamp_ns=t,
+                                        global_event_index=global_event_index)
 
     def reset_state(self) -> None:
         self.neighbor_loader.reset_state()

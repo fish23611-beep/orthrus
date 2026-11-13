@@ -231,6 +231,14 @@ TASK_ARGS = {
 # task-path hashing. They are nevertheless included in defaults, YAML validation,
 # and automatic CLI argument registration.
 C6_CONFIG_ARGS = {
+     "rcd": {
+          "enabled": bool, "beta": float, "temperature": float,
+          "k_train": int, "k_eval": int, "seed": int,
+          "sampler_strategy": str, "sampler_version": str,
+          "score_mode": str, "fusion_alpha": float,
+          "min_relation_reference": int, "checkpoint_group": str,
+          "inference_only": bool,
+     },
      "semantic_features": {
           "corpus_scope": str,
      },
@@ -462,6 +470,22 @@ def get_default_cfg(args):
      cfg.experiment_identity = CN()
      cfg.experiment_identity.semantics_version = None
 
+     # P5-17：关闭时不构建 Head/采样器、不消耗模型 RNG。
+     cfg.rcd = CN()
+     cfg.rcd.enabled = False
+     cfg.rcd.beta = 0.1
+     cfg.rcd.temperature = 0.2
+     cfg.rcd.k_train = 4
+     cfg.rcd.k_eval = 4
+     cfg.rcd.sampler_strategy = "type_role_activity"
+     cfg.rcd.sampler_version = "rcd_sampler_v1"
+     cfg.rcd.seed = 0
+     cfg.rcd.score_mode = "type"
+     cfg.rcd.fusion_alpha = 0.5
+     cfg.rcd.min_relation_reference = 2
+     cfg.rcd.checkpoint_group = "rcd_v1_aux"
+     cfg.rcd.inference_only = False
+
      # Epoch / model selection
      cfg.model_selection = CN()
      cfg.model_selection.method = "min_val_objective"  # formal: validation objective; "last_epoch" also supported
@@ -662,6 +686,14 @@ def set_task_paths(cfg, *, create_dirs=None):
                          f"{cfg.semantic_features.corpus_scope}"
                     )
 
+               if bool(getattr(getattr(cfg, "rcd", None), "enabled", False)):
+                    if subtask_name == "gnn_training":
+                         # B/C/D 同一训练 identity；评分模式只进入推理/评估产物。
+                         rcd_train = {k: v for k, v in cfg.rcd.items()
+                                      if k not in ("score_mode", "fusion_alpha", "min_relation_reference", "inference_only")}
+                         restart_values.append("rcd_v1=" + repr(sorted(rcd_train.items())))
+                    elif subtask_name in ("gnn_testing", "evaluation"):
+                         restart_values.append("rcd_score_mode=" + cfg.rcd.score_mode)
                clean_hash_args = ["".join([c for c in str(restart_value) if c not in set(" []\"\'")]) for restart_value in restart_values]
                final_hash_string = ",".join(clean_hash_args)
                final_hash_string = hashlib.sha256(final_hash_string.encode("utf-8")).hexdigest()

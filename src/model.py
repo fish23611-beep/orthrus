@@ -233,3 +233,111 @@ class MSTCOrthrus(nn.Module):
             "src_time_target": src_target if src_target is not None else torch.empty(0, dtype=torch.long, device=h_src.device),
             "dst_time_target": dst_target if dst_target is not None else torch.empty(0, dtype=torch.long, device=h_src.device),
         }
+
+
+class MSTCRCDOrthrus(MSTCOrthrus):
+    """RCD v1：Type CE + beta*InfoNCE；B/C/D 共享全部参数。"""
+
+    def __init__(self, encoder, edge_decoder, rcd, graph_reindexer=None):
+        from mstc.rcd_sampler import RelationCandidateSampler
+        from mstc.rcd_head import RelationCompatibilityHead
+        import math
+
+        super().__init__(encoder, edge_decoder, None, None, 0., graph_reindexer)
+        if not hasattr(encoder, "encode_readonly"):
+            raise ValueError("RCD 必须使用支持只读快照的多尺度编码器")
+        if not math.isfinite(rcd.beta) or rcd.beta < 0:
+            raise ValueError("beta 必须有限且非负")
+        if not math.isfinite(rcd.temperature) or rcd.temperature <= 0:
+            raise ValueError("temperature 必须有限且为正数")
+        if min(rcd.k_train, rcd.k_eval) < 1:
+            raise ValueError("候选数量必须为正数")
+        self.rcd_config = rcd
+        self.candidate_sampler = RelationCandidateSampler(rcd.seed, rcd.sampler_version, rcd.sampler_strategy)
+        # 独立 CPU RNG；不改变原有共享编码器/Type Head 初始化随机流。
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(rcd.seed)
+            self.rcd_head = RelationCompatibilityHead(encoder.node_out_dim)
+        self.last_rcd_diagnostics = {}
+
+    def reset_state(self):
+        super().reset_state()
+        self.candidate_sampler.reset_state()
+
+    def checkpoint_identity(self):
+        fields = ("beta", "temperature", "k_train", "k_eval", "seed", "sampler_strategy",
+                  "sampler_version", "checkpoint_group")
+        return dict(semantics_version="rcd_v1", **{k: getattr(self.rcd_config, k) for k in fields})
+
+    def forward(self, batch, full_data, inference=False, return_event_losses=False):
+        from mstc.rcd_loss import contrastive_loss
+        from time import perf_counter
+
+        if return_event_losses and not inference:
+            raise ValueError("RCD v1 不支持加权事件损失；必须使用 event_mean")
+        cfg = self.rcd_config
+        candidates, pending_catalogue = self.candidate_sampler.prepare_batch(
+            batch, cfg.k_eval if inference else cfg.k_train)
+        device = next(self.parameters()).device
+        mask = candidates.mask.to(device)
+        n, k = mask.shape
+        with torch.set_grad_enabled(not inference):
+            started = perf_counter()
+            h_src, h_dst = self.encoder.encode_readonly(
+                edge_index=batch.edge_index, t=batch.t, x=(batch.x_src, batch.x_dst),
+                msg=None, full_data=full_data, inference=inference,
+                global_event_index=batch.global_event_index,
+            )
+            # 候选去重后只调用一次共享三尺度 GNN；不提交任何候选边。
+            neg_src = h_src.new_zeros((n, k, h_src.size(-1)))
+            neg_dst = h_dst.new_zeros((n, k, h_dst.size(-1)))
+            rows, slots = candidates.mask.nonzero(as_tuple=True)
+            if rows.numel():
+                pairs = candidates.edge_index[rows, slots]
+                query = torch.cat((batch.t.detach().cpu()[rows, None], pairs), dim=1)
+                unique, inverse = torch.unique(query, dim=0, return_inverse=True)
+                first = torch.full((unique.size(0),), rows.numel(), dtype=torch.long)
+                first.scatter_reduce_(0, inverse, torch.arange(rows.numel()), reduce="amin")
+                hs, hd = self.encoder.encode_readonly(
+                    edge_index=unique[:, 1:].t().to(device), t=unique[:, 0].to(device),
+                    x=(candidates.x_src[rows[first], slots[first]].to(device),
+                       candidates.x_dst[rows[first], slots[first]].to(device)),
+                    msg=None, full_data=full_data, inference=inference,
+                    global_event_index=batch.global_event_index[rows[first].to(batch.global_event_index.device)],
+                )
+                neg_src[rows.to(device), slots.to(device)] = hs[inverse.to(device)]
+                neg_dst[rows.to(device), slots.to(device)] = hd[inverse.to(device)]
+            encoder_seconds = perf_counter() - started
+            rel = batch.edge_type.argmax(-1).to(device)
+            started = perf_counter()
+            positive = self.rcd_head(h_src, rel, h_dst)
+            negative = self.rcd_head(neg_src, rel[:, None].expand(-1, k), neg_dst, mask=mask)
+            loss_rcd, rel_score, valid = contrastive_loss(positive, negative, mask, cfg.temperature)
+            head_seconds = perf_counter() - started
+            loss_type = self.edge_decoder.loss(h_src, h_dst, batch.edge_type, inference=True)
+            # 导出逐事件 joint；checkpoint 选择器在全 VAL 有效样本上求 RCD 均值。
+            joint_event = loss_type + cfg.beta * rel_score
+            joint = loss_type.mean() + cfg.beta * loss_rcd
+            edge_logits = self.edge_decoder.logits(h_src, h_dst) if inference else None
+        # 统一历史提交在所有正负评分和损失计算之后；无过期表示缓存。
+        self.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
+        self.candidate_sampler.commit_prepared(pending_catalogue)
+        self.last_rcd_diagnostics = dict(candidates.diagnostics, encoder_seconds=encoder_seconds,
+                                         head_seconds=head_seconds)
+        result = dict(loss=joint, loss_type=loss_type.mean(), loss_rcd=loss_rcd,
+                      loss_joint=joint, rcd_valid_ratio=valid.float().mean(),
+                      loss_time=joint * 0., loss_time_src=joint * 0., loss_time_dst=joint * 0.,
+                      rcd_diagnostics=self.last_rcd_diagnostics)
+        if inference:
+            empty = h_src.new_empty((n, 0))
+            # 缺失关系证据为 NaN + false，不能充当零异常；score_raw 保留 Type 原值，后处理再选模式。
+            result.update(score_raw=loss_type, loss_type=loss_type, loss_joint=joint_event,
+                          loss_rcd=rel_score, score_relation=rel_score.masked_fill(~valid, torch.nan),
+                          relation_valid=valid, candidate_count=mask.sum(-1),
+                          candidate_ids=candidates.edge_index, candidate_reasons=candidates.reasons,
+                          loss_time=torch.zeros_like(loss_type), loss_time_src=torch.zeros_like(loss_type),
+                          loss_time_dst=torch.zeros_like(loss_type), edge_logits=edge_logits,
+                          src_time_logits=empty, dst_time_logits=empty,
+                          src_time_target=torch.empty(0, dtype=torch.long, device=device),
+                          dst_time_target=torch.empty(0, dtype=torch.long, device=device))
+        return result

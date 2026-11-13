@@ -75,6 +75,17 @@ def train(data,
                 profiler.cuda_timer("training.T_backward_cuda_interval", detail=True, parent="training.T_total_batch"), \
                 profiler.record_function("MSTC::backward"):
             loss.backward()
+        if isinstance(outputs, dict) and "loss_rcd" in outputs:
+            def grad_norm(module):
+                norms = [p.grad.detach().norm() for p in module.parameters() if p.grad is not None]
+                return torch.stack(norms).norm().item() if norms else 0.
+            diagnostics = dict(outputs["rcd_diagnostics"],
+                               type_ce=outputs["loss_type"].item(), rcd_loss=outputs["loss_rcd"].item(),
+                               joint_loss=loss.item(), valid_ratio=outputs["rcd_valid_ratio"].item(),
+                               shared_encoder_grad_norm=grad_norm(model.encoder.shared_graph_encoder),
+                               rcd_head_grad_norm=grad_norm(model.rcd_head))
+            model.last_rcd_diagnostics = diagnostics
+            log(f"RCD 批次诊断: {diagnostics}")
         with profiler.timer("training.T_optimizer", detail=True, parent="training.T_total_batch"), \
                 profiler.cuda_timer("training.T_optimizer_cuda_interval", detail=True, parent="training.T_total_batch"), \
                 profiler.record_function("MSTC::optimizer_step"):
@@ -162,6 +173,8 @@ def _fit_and_save_time_gap_statistics(train_data, cfg):
 
 
 def main(cfg):
+    if bool(getattr(getattr(cfg, "rcd", None), "enabled", False)) and cfg.rcd.inference_only:
+        raise ValueError("C/D 仅允许复用 B checkpoint 推理；请使用独立推理入口并指定 --inference-checkpoint")
     gnn_models_dir = cfg.detection.gnn_training._trained_models_dir
     os.makedirs(gnn_models_dir, exist_ok=True)
     runtime_dir = _runtime_dir(cfg, gnn_models_dir)

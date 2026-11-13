@@ -2442,6 +2442,8 @@ def save_training_checkpoint(model, optimizer, epoch: int, path: str, *, cfg=Non
         "config_hash": stable_config_hash(cfg) if cfg is not None else None,
         **capture_rng_state(),
     }
+    if hasattr(model, "checkpoint_identity"):
+        checkpoint["model_identity"] = model.checkpoint_identity()
     if scheduler is not None:
         checkpoint["scheduler_state_dict"] = scheduler.state_dict()
     torch.save(checkpoint, os.path.join(path, "checkpoint.pt"), pickle_protocol=pickle.HIGHEST_PROTOCOL)
@@ -2473,6 +2475,9 @@ def load_training_checkpoint(model, path: str, *, optimizer=None, scheduler=None
         )
         return {"epoch": None, "complete": False, "config_hash": None}
 
+    if hasattr(model, "checkpoint_identity"):
+        if checkpoint.get("model_identity") != model.checkpoint_identity():
+            raise ValueError("RCD checkpoint 训练/候选合同 identity 不一致；B/C/D 只允许改变评分模式")
     model.load_state_dict(checkpoint["model_state_dict"])
     required = {
         "optimizer_state_dict", "epoch", "python_random_state", "numpy_random_state",

@@ -49,6 +49,11 @@ def _to_plain(value: Any, *, redact: bool = True, for_hash: bool = False) -> Any
             # old checkpoint identity, but keep treatment mode in the hash.
             if for_hash and key_text == "train_loss_weighting" and item == "event_mean":
                 continue
+            # RCD 关闭时默认块不改变旧 no_time checkpoint 的配置 identity。
+            if for_hash and key_text == "rcd":
+                enabled = item.get("enabled") if isinstance(item, Mapping) else getattr(item, "enabled", None)
+                if enabled is False:
+                    continue
             result[key_text] = "[REDACTED]" if redact and _is_sensitive_key(key_text) else _to_plain(
                 item, redact=redact, for_hash=for_hash
             )

@@ -98,6 +98,7 @@ def test(
 
     time_with_loss = {}  # key: time锛? value锛?the losses
     edge_list = []
+    rcd_batch_diagnostics = []
     unique_nodes = torch.tensor([]).to(device=device)
     start_time = data.t[0]
     event_count = 0
@@ -115,6 +116,8 @@ def test(
 
         outputs = model(batch, full_data, inference=True)
         is_mstc = isinstance(outputs, dict)
+        if is_mstc and "rcd_diagnostics" in outputs:
+            rcd_batch_diagnostics.append((int(batch.edge_index.size(1)), outputs["rcd_diagnostics"]))
         each_edge_loss = outputs["score_raw"] if is_mstc else outputs
         tot_loss += each_edge_loss.sum().item()
 
@@ -186,6 +189,21 @@ def test(
                 'src_time_prediction': src_time_prediction,
                 'dst_time_prediction': dst_time_prediction,
             }
+            if is_mstc and "score_relation" in outputs:
+                import json
+                temp_dic.update(
+                    score_relation=float(outputs["score_relation"][i]),
+                    relation_valid=bool(outputs["relation_valid"][i]),
+                    loss_rcd=float(outputs["loss_rcd"][i]),
+                    loss_joint=float(outputs["loss_joint"][i]),
+                    candidate_count=int(outputs["candidate_count"][i]),
+                    candidate_ids=json.dumps(outputs["candidate_ids"][i].tolist()),
+                    candidate_missing_reason=outputs["candidate_reasons"][i],
+                    sampler_version=model.rcd_config.sampler_version,
+                    sampler_seed=model.rcd_config.seed,
+                    temperature=model.rcd_config.temperature,
+                    score_mode=model.rcd_config.score_mode,
+                )
             edge_list.append(temp_dic)
 
         event_count += num_events
@@ -205,6 +223,12 @@ def test(
 
     # log(
     #     f'Time: {time_interval}, Loss: {tot_loss:.4f}, Nodes_count: {len(unique_nodes)}, Edges_count: {event_count}, Cost Time: {(end - start):.2f}s')
+    if hasattr(model, "last_rcd_diagnostics"):
+        import json
+        diagnostics_path = os.path.splitext(csv_file)[0] + ".rcd.json"
+        with open(diagnostics_path, "w", encoding="utf-8") as handle:
+            from mstc.rcd_sampler import summarize_diagnostics
+            json.dump(summarize_diagnostics(rcd_batch_diagnostics), handle, ensure_ascii=False, indent=2)
     return {"processed_event_count": event_count, "test_seconds": end - start}
 
 

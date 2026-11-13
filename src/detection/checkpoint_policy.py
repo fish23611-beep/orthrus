@@ -22,6 +22,9 @@ def validation_objective_field(cfg):
     if variant == "orthrus_baseline":
         return "loss_type"
 
+    if bool(getattr(getattr(cfg, "rcd", None), "enabled", False)):
+        return "loss_joint"
+
     decoder = cfg.detection.gnn_training.decoder
     type_enabled = bool(decoder.predict_edge_type.enabled)
     time_enabled = bool(decoder.time_gap.enabled)
@@ -40,6 +43,7 @@ def compute_validation_objective(val_tw_path, cfg):
     """Return the arithmetic mean of the formal validation event-score field."""
     field = validation_objective_field(cfg)
     values = []
+    rcd_types, rcd_valid_losses = [], []
     if not os.path.isdir(val_tw_path):
         raise FileNotFoundError(
             f"Validation edge-score directory not found: {val_tw_path}"
@@ -66,11 +70,26 @@ def compute_validation_objective(val_tw_path, cfg):
                 f"values in {path}"
             )
         values.extend(arr.tolist())
+        if field == "loss_joint":
+            required = ("loss_type", "loss_rcd", "relation_valid")
+            if any(key not in df for key in required):
+                raise ValueError("RCD 联合选择缺少 Type/RCD/mask 字段")
+            type_values = pd.to_numeric(df["loss_type"], errors="coerce").to_numpy(float)
+            valid = df["relation_valid"].astype(str).str.lower().isin(["true", "1"])
+            contrast_values = pd.to_numeric(df.loc[valid, "loss_rcd"], errors="coerce").to_numpy(float)
+            if not np.isfinite(type_values).all() or not np.isfinite(contrast_values).all():
+                raise ValueError("RCD VAL 目标包含非有限值")
+            rcd_types.extend(type_values.tolist())
+            rcd_valid_losses.extend(contrast_values.tolist())
 
     if not values:
         raise ValueError(
             f"Validation objective field {field!r} contains no values"
         )
+    if field == "loss_joint":
+        # 全 VAL 有效样本均值，避免候选缺失率和微批划分改变平均权重。
+        return float(np.mean(rcd_types) + cfg.rcd.beta *
+                     (np.mean(rcd_valid_losses) if rcd_valid_losses else 0.)), field
     return float(np.mean(values)), field
 
 
