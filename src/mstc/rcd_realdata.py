@@ -22,10 +22,12 @@ def default_root(dataset):
     return Path(f"/mnt/datadisk/yby/mstc/artifacts/u4090_e{dataset[-1]}")
 
 
-def configuration(dataset, output, seed=0):
+def configuration(dataset, output, seed=0, experiment="aux"):
+    if experiment not in ("control", "aux", "relation", "fusion"):
+        raise ValueError("unknown RCD experiment")
     from config import get_yml_cfg
     root = Path(__file__).resolve().parents[2]
-    args = SimpleNamespace(dataset=dataset, model="orthrus", config=str(root / "config/experiments/mstc_rcd_aux.yml"),
+    args = SimpleNamespace(dataset=dataset, model="orthrus", config=str(root / f"config/experiments/mstc_rcd_{experiment}.yml"),
                            cpu=True, from_weights=False, seed=seed, skip_tracing=True, artifact_root=str(output),
                            shared_artifact_readonly=True, resume_checkpoint=None, inference_checkpoint=None)
     with redirect_stdout(io.StringIO()):

@@ -1,0 +1,165 @@
+"""P5-19 full-window, read-only source. TEST discovery is explicit and deferred."""
+from collections import OrderedDict
+import hashlib
+import json
+from pathlib import Path
+
+import torch
+from torch_geometric.data import TemporalData
+
+from .rcd_realdata import NormalWindowSource
+
+TEST_FILES = {'THEIA_E3': ['graph_10', 'graph_12', 'graph_13'],
+              'THEIA_E5': ['graph_14', 'graph_15']}
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+class PairedWindowSource(NormalWindowSource):
+    def __init__(self, dataset, root=None, *, max_events=None):
+        super().__init__(dataset, root)
+        manifest = json.loads(self.manifest_path.read_text())
+        if manifest.get('test_files') != TEST_FILES[dataset]:
+            raise ValueError('TEST split contract mismatch (manifest only)')
+        self.max_events = max_events  # CPU dry-run only; never a formal budget.
+        self.test_opened = False
+        self.raw_cache = OrderedDict()
+        self._cap_headers()
+        self.validate_sequence()
+
+    def validate_sequence(self):
+        previous = None
+        for h in self.active:
+            raw = self._raw(h["path"])
+            first, last = int(raw.t[0]), int(raw.t[h["selected_events"]-1])
+            if last < first or (previous is not None and first < previous):
+                raise ValueError("nonchronological TRAIN/VAL/TEST boundary")
+            previous = last
+
+    def _cap_headers(self):
+        left = {}
+        self.active = []
+        for h in self.headers:
+            n = h['events']
+            if self.max_events is not None:
+                left.setdefault(h['split'], self.max_events)
+                n = min(n, left[h['split']]); left[h['split']] -= n
+            if n:
+                self.active.append(dict(h, selected_events=n))
+
+    def inventory(self, batch_size=512):
+        return {s: dict(events=sum(h['events'] for h in self.headers if h['split'] == s),
+                        windows=len(self.paths[s]),
+                        nonempty_windows=sum(h['events'] > 0 for h in self.headers if h['split'] == s),
+                        batches=sum((h['events'] + batch_size - 1)//batch_size for h in self.headers if h['split'] == s),
+                        bytes=sum(p.stat().st_size for p in self.paths[s]))
+                for s in self.paths}
+
+    def identity(self):
+        # No TEST file discovery, labels, or event tensors here.
+        return dict(dataset=self.dataset, cache=str(self.cache.resolve()), provenance=self.provenance,
+                    manifest_sha256=sha256(self.manifest_path), statistics_sha256=sha256(self.statistics_path),
+                    files=[dict(h, bytes=Path(h['path']).stat().st_size,
+                                mtime_ns=Path(h['path']).stat().st_mtime_ns) for h in self.headers],
+                    dry_run_max_events=self.max_events)
+
+    def open_test(self, frozen):
+        if not frozen or frozen.get('stage') != 'FROZEN_EVALUATION' or not frozen.get('profiles'):
+            raise ValueError('TEST requires frozen checkpoints, calibrators and thresholds')
+        if frozen['source_identity'] != self.identity():
+            raise ValueError('data changed after freeze')
+        if self.test_opened:
+            return
+        self.paths['test'] = sorted(p for p in (self.cache/'test').iterdir() if p.is_file())
+        offset = sum(h['events'] for h in self.headers)
+        for i, path in enumerate(self.paths['test']):
+            raw = self._open(path); n = raw.src.numel()
+            self.headers.append(dict(path=str(path), split='test', index=i, events=n, global_offset=offset))
+            offset += n
+        self.test_opened = True
+        self._cap_headers()
+        self.validate_sequence()
+
+    def _raw(self, path):
+        value = self.raw_cache.pop(path, None)
+        if value is None:
+            value = self._open(path)
+        self.raw_cache[path] = value
+        while len(self.raw_cache) > 4:
+            self.raw_cache.popitem(last=False)
+        return value
+
+    def rows(self, header, indices, cfg):
+        raw = self._raw(header['path'])
+        data = TemporalData(**{k: getattr(raw, k)[indices].clone() for k in ('src', 'dst', 't', 'msg')})
+        if data.src.dtype != torch.long or data.dst.dtype != torch.long:
+            raise ValueError('node identity must be int64')
+        if (data.src < 0).any() or (data.dst < 0).any():
+            raise ValueError('negative node identity')
+        local = torch.arange(indices.start, indices.stop) if isinstance(indices, slice) else indices
+        data.global_event_index = local.clone() + header['global_offset']
+        return self.adapt(data, cfg)
+
+    def batches(self, split, cfg):
+        if split == 'test' and not self.test_opened:
+            raise ValueError('TEST is not frozen')
+        previous = None
+        size = cfg.detection.gnn_training.encoder.batch_size
+        for h in self.active:
+            if h['split'] != split:
+                continue
+            for left in range(0, h['selected_events'], size):
+                b = self.rows(h, slice(left, min(left+size, h['selected_events'])), cfg)
+                if (b.t[1:] < b.t[:-1]).any() or (previous is not None and int(b.t[0]) < previous):
+                    raise ValueError('nonchronological split/window sequence')
+                previous = int(b.t[-1])
+                b.edge_index = torch.stack((b.src, b.dst))
+                yield b
+
+    def nodes(self):
+        ids = torch.empty(0, dtype=torch.long)
+        for h in self.active:
+            raw = self._raw(h['path']); n = h['selected_events']
+            ids = torch.unique(torch.cat((ids, raw.src[:n], raw.dst[:n])), sorted=True)
+        return ids
+
+    def order_hash(self, split='train'):
+        payload = [(h['path'], h['global_offset'], h['selected_events']) for h in self.active if h['split'] == split]
+        return hashlib.sha256(json.dumps(payload).encode()).hexdigest()
+
+
+class MappedHistory:
+    """Sparse event lookup: mmap up to four windows; materialize selected rows only."""
+    def __init__(self, source, cfg):
+        self.source, self.cfg = source, cfg
+        for name in ('src', 'dst', 't', 'msg', 'edge_type', 'x_src', 'x_dst'):
+            setattr(self, name, True)  # capability markers consumed by encoder
+        self.headers = sorted(source.active, key=lambda h: h['global_offset'])
+        self.starts = torch.tensor([h['global_offset'] for h in self.headers], dtype=torch.long)
+
+    def get_event_values(self, field, event_ids):
+        ids = event_ids.detach().cpu().contiguous()
+        wi = torch.searchsorted(self.starts, ids, right=True)-1
+        if (wi < 0).any():
+            raise ValueError('unavailable historical event')
+        result = None
+        for index in wi.unique().tolist():
+            positions = (wi == index).nonzero().flatten()
+            h = self.headers[index]; local = ids[positions]-h['global_offset']
+            if (local >= h['selected_events']).any():
+                raise ValueError('historical event outside selected source')
+            unique, inverse = torch.unique(local, sorted=True, return_inverse=True)
+            data = self.source.rows(h, unique, self.cfg)
+            values = getattr(data, field)[inverse]
+            if result is None:
+                result = torch.empty((ids.numel(), *values.shape[1:]), dtype=values.dtype)
+            result[positions] = values
+        if result is None:
+            raise ValueError('empty historical lookup')
+        return result

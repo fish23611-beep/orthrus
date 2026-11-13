@@ -54,6 +54,44 @@ class DualViewCalibrator:
                 self.relation_calibrators[count] = calibrator
         return self
 
+    def iter_combined(self, records, *, validation=False):
+        """Memory-bounded equivalent of all three transforms, with exact LOO identity.
+
+        Callers must exhaust this iterator: count/order validation is completed at EOF.
+        Existing P5-17 transform and scoring rules remain unchanged.
+        """
+        position = 0
+        for position, record in enumerate(records, 1):
+            event = self.type_calibrator._normalise_event(dict(record, score_raw=record["loss_type"]))
+            if validation:
+                if position > len(self.reference):
+                    raise ValueError("LOO reference length mismatch")
+                original = self.reference[position-1]
+                if event != self.type_calibrator._fit_events[position-1] or any(
+                    record.get(k) != original.get(k) for k in ("event_index", "candidate_count", "relation_valid", "score_relation")
+                ):
+                    raise ValueError("LOO reference identity/order mismatch")
+            p, level = self.type_calibrator._transform_event(event, leave_one_out=validation)
+            t_score = float(-math.log(max(p, self.type_calibrator.epsilon)))
+            count = int(record.get("candidate_count", 0))
+            rc = self.relation_calibrators.get(count)
+            valid = self.relation_present(record) and rc is not None
+            if validation and len(self.groups.get(count, []))-1 < self.minimum:
+                valid = False
+            r_score, r_level = None, "missing_reference_or_candidate"
+            if valid:
+                re = rc._normalise_event(dict(record, score_raw=record["score_relation"]))
+                rp, r_level = rc._transform_event(re, leave_one_out=validation)
+                r_score = float(-math.log(max(rp, rc.epsilon)))
+            yield dict(record, score_type_calibrated=t_score, score_relation_calibrated=r_score,
+                       relation_calibration_valid=valid, calibration_level=level,
+                       relation_calibration_level=r_level,
+                       score_relation_imputed=r_score if valid else math.log(len(self.reference)+1.),
+                       score_fusion=self.alpha*t_score+(1-self.alpha)*r_score if valid else t_score,
+                       relation_imputed=not valid, fusion_fallback=not valid)
+        if validation and position != len(self.reference):
+            raise ValueError("LOO reference length mismatch")
+
     def transform(self, records, *, validation=False):
         records = [dict(r) for r in records]
         type_view = self.view(records, "loss_type")

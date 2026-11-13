@@ -1,0 +1,269 @@
+"""P5-19 paired contract, epoch training, VAL selection and immutable references."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import random
+import subprocess
+from datetime import datetime, timezone
+from time import perf_counter
+
+import numpy as np
+import torch
+
+from .rcd_realdata import configuration
+from .paired_data import MappedHistory, sha256
+from .experiment_utils import sanitized_config, stable_config_hash
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPERIMENTS = {'A': 'control', 'B': 'aux', 'C': 'relation', 'D': 'fusion'}
+SELECTION = {'A': 'val_type_ce', 'B': 'val_joint_loss'}
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+    os.replace(temporary, path)
+
+
+def git_commit():
+    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+
+
+def config_for(dataset, output, model, epochs, seed=0):
+    if seed != 0:
+        raise ValueError('P5-19 first round permits seed 0 only')
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+    cfg.detection.gnn_training.num_epochs = epochs
+    return cfg
+
+
+def require_training(model):
+    if model not in ('A', 'B'):
+        raise ValueError('C/D refuse independent training; reuse frozen B checkpoint')
+
+
+def seed_all(seed, device):
+    random.seed(seed); np.random.seed(seed); torch.random.default_generator.manual_seed(seed)
+    if device.type == 'cuda':
+        torch.cuda.manual_seed_all(seed)
+    torch.use_deterministic_algorithms(True)
+
+
+def parameter_digests(model, shared_only=False):
+    return {k: hashlib.sha256(v.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
+            for k, v in model.state_dict().items()
+            if not shared_only or k.startswith(('encoder.', 'edge_decoder.'))}
+
+
+def build(source, cfg, device, nodes):
+    from factory import build_model
+    from .time_gap import TimeGapStatistics
+    sample = next(source.batches('train', cfg))
+    seed_all(cfg.rcd.seed, device)
+    return build_model(sample, device, cfg, int(nodes.max())+1,
+                       TimeGapStatistics.load(source.statistics_path), history_node_ids=nodes)
+
+
+def validate_config(cfg, name):
+    expected = dict(beta=.1, temperature=.2, k_train=4, k_eval=4, fusion_alpha=.5,
+                    min_relation_reference=2, score_mode={'C':'relation','D':'fusion'}.get(name,'type'),
+                    enabled=name != 'A', inference_only=name in ('C','D'))
+    if any(getattr(cfg.rcd,k) != v for k,v in expected.items()):
+        raise ValueError('P5-19 frozen RCD hyperparameters changed')
+    if (cfg.node_aggregation.method, cfg.node_aggregation.topk, cfg.node_aggregation.include_dst,
+        cfg.node_aggregation.score_field, cfg.node_threshold.method, cfg.node_threshold.quantile) != (
+            'topk_mean',5,True,'score_calibrated','validation_quantile',.999):
+        raise ValueError('P5-19 frozen node scoring contract changed')
+    if cfg.detection.gnn_training.encoder.batch_size != 512:
+        raise ValueError('P5-19 paired batch budget must remain 512')
+
+
+def paired_contract(source, output, epochs, seed, device, nodes):
+    a, b = (config_for(source.dataset, output/x, x, epochs, seed) for x in ('A', 'B'))
+    validate_config(a,'A'); validate_config(b,'B')
+    ca, cb = (sanitized_config(c) for c in (a, b))
+    resolved = {'A':ca,'B':cb}
+    for name in ('C','D'):
+        cfg = config_for(source.dataset,output/name,name,epochs,seed)
+        validate_config(cfg,name)
+        plain = sanitized_config(cfg)
+        if plain['detection']['gnn_training'] != cb['detection']['gnn_training'] or any(
+            value != cb['rcd'][key] for key,value in plain['rcd'].items() if key not in ('score_mode','inference_only')
+        ):
+            raise ValueError('B/C/D shared training/checkpoint identity changed')
+        resolved[name] = plain
+    if ca['detection']['gnn_training'] != cb['detection']['gnn_training']:
+        raise ValueError('A/B training architecture/budget differs')
+    ma = build(source, a, device, nodes); da = parameter_digests(ma, True)
+    del ma
+    mb = build(source, b, device, nodes); db = parameter_digests(mb, True)
+    del mb
+    if da != db:
+        raise ValueError('A/B initial shared parameters differ')
+    return dict(version='p5_19_v1', dataset=source.dataset, seed=seed, epochs=epochs,
+                batch_size=a.detection.gnn_training.encoder.batch_size,
+                optimizer='Adam', lr=a.detection.gnn_training.lr,
+                weight_decay=a.detection.gnn_training.weight_decay, scheduler=None,
+                beta=.1, temperature=.2, k_train=4, k_eval=4, fusion_alpha=.5,
+                node_aggregation='topk_mean', topk=5, include_dst=True,
+                threshold='normal_VAL_quantile', quantile=.999,
+                primary_selection=SELECTION, sensitivity='B val_type_ce (Type-only)',
+                bcd_checkpoint='B minimum VAL joint loss, earliest epoch on ties',
+                test_status='EXPLORATORY_CONDITIONAL',
+                history='reset each epoch; no skipped warmup targets; reset + full TRAIN replay before VAL; TRAIN+VAL replay before TEST; same source-window batch boundaries',
+                node_universe='all src/dst observed in fixed TEST events, include both endpoints; never filter missing relation evidence',
+                train_order_sha256=source.order_hash(), initial_shared_parameters=da,
+                initial_shared_parameters_match=True, source_identity=source.identity(),
+                resolved=resolved,
+                code_sha256={str(p.relative_to(ROOT)):sha256(p) for p in sorted((ROOT/'src/mstc').glob('*.py'))} |
+                            {str(ROOT.joinpath(p).relative_to(ROOT)):sha256(ROOT/p) for p in ('src/model.py','src/factory.py','src/data_utils.py','src/detection/checkpoint_policy.py',
+                                'scripts/run_p5_19_paired.py','scripts/launch_p5_19_paired_training.sh')})
+
+
+def replay(model, source, cfg, splits=('train',)):
+    """Rebuild graph and candidate directory; no unused GNN computation."""
+    started = perf_counter(); events = 0
+    model.eval(); model.reset_state()
+    for split in splits:
+        for batch in source.batches(split, cfg):
+            if hasattr(model, 'candidate_sampler'):
+                model.candidate_sampler.observe_batch(batch)
+            model.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
+            events += batch.num_events
+    return dict(events=events, seconds=perf_counter()-started)
+
+
+def score_batches(model, source, cfg, split, full, device, tracker=None):
+    model.eval()
+    with torch.no_grad():
+        for batch in source.batches(split, cfg):
+            out = model(batch.to(device), full, inference=True)
+            out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
+            batch = batch.cpu()
+            n = batch.num_events
+            records = []
+            for i in range(n):
+                valid = bool(out['relation_valid'][i]) if 'relation_valid' in out else False
+                r = dict(event_index=int(batch.global_event_index[i]), time=int(batch.t[i]),
+                         srcnode=int(batch.src[i]), dstnode=int(batch.dst[i]),
+                         src_type=int(batch.src_type[i]), dst_type=int(batch.dst_type[i]),
+                         edge_type_index=int(batch.edge_type_index[i]),
+                         score_raw=float(out['score_raw'][i]), loss_type=float(out['loss_type'][i]),
+                         score_relation=float(out['score_relation'][i]) if valid else None,
+                         loss_rcd=float(out['loss_rcd'][i]) if valid else None,
+                         relation_valid=valid, candidate_count=int(out['candidate_count'][i]) if valid else 0)
+                r['loss_joint']=r['loss_type']+.1*r['loss_rcd'] if valid else r['loss_type']
+                if not math.isfinite(r['loss_type']) or (valid and not math.isfinite(r['score_relation'])):
+                    raise ValueError('nonfinite scores')
+                if tracker is not None:
+                    r.update(tracker.observe(r['srcnode'], r['edge_type_index'], r['dstnode']))
+                records.append(r)
+            yield records
+
+
+def val_objective(chunks):
+    types = relations = 0.; events = valid = 0
+    for records in chunks:
+        types += math.fsum(r['loss_type'] for r in records); events += len(records)
+        rr = [r['loss_rcd'] for r in records if r['relation_valid']]
+        relations += math.fsum(rr); valid += len(rr)
+    if not events:
+        raise ValueError('empty VAL')
+    return dict(val_type_ce=types/events,
+                val_joint_loss=types/events+.1*relations/valid if valid else types/events,
+                val_rcd=relations/valid if valid else None, val_events=events, val_rcd_valid=valid)
+
+
+def select_references(rows, model):
+    require_training(model)
+    if not rows or any(not math.isfinite(r[k]) for r in rows for k in ('val_type_ce','val_joint_loss')):
+        raise ValueError('invalid VAL selection input')
+    # Stable chronological order: earliest epoch wins ties, independent of filesystem ordering.
+    ordered = sorted(rows, key=lambda r:r['epoch'])
+    refs = {k:min(ordered, key=lambda r:r[k])['checkpoint'] for k in ('val_type_ce','val_joint_loss')}
+    return dict(primary=refs[SELECTION[model]], **refs)
+
+
+def check_ref(ref):
+    if sha256(ref['path']) != ref['sha256']:
+        raise ValueError('checkpoint hash mismatch')
+
+
+def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None):
+    from data_utils import save_training_checkpoint, load_training_checkpoint
+    require_training(model_name)
+    dest = output/model_name; dest.mkdir()
+    write_json(dest/'config_resolved.json', sanitized_config(cfg))
+    model = build(source, cfg, device, nodes)
+    actual = parameter_digests(model, True)
+    if actual != contract['initial_shared_parameters']:
+        raise ValueError('initial parameters no longer match contract')
+    optimizer = torch.optim.Adam(model.parameters(), lr=cfg.detection.gnn_training.lr,
+                                 weight_decay=cfg.detection.gnn_training.weight_decay)
+    full = MappedHistory(source, cfg)
+    rows = []
+    if resume:
+        manifest_path = Path(resume)/model_name/'training_manifest.json'
+        if manifest_path.exists():
+            rows = json.loads(manifest_path.read_text())['epochs']
+        # No completed epoch receipt (including an unstarted B): restart this model
+        # in the new destination; never consume orphan/partial checkpoint files.
+        if [r['epoch'] for r in rows] != list(range(1,len(rows)+1)) or len(rows) > cfg.detection.gnn_training.num_epochs:
+            raise ValueError('resume receipt has an invalid epoch sequence/budget')
+        for row in rows:
+            check_ref(row['checkpoint'])
+        if rows:
+            load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
+                                     cfg=cfg, map_location='cpu', restore_rng=True)
+    # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
+    for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
+        started = perf_counter(); model.reset_state(); model.train()
+        status(stage='TRAIN', model=model_name, epoch=epoch)
+        batches = events = 0; total = 0.
+        for batch in source.batches('train', cfg):
+            optimizer.zero_grad(set_to_none=True)
+            result = model(batch.to(device), full)
+            loss = result['loss']
+            if not torch.isfinite(loss):
+                raise ValueError('nonfinite training loss')
+            loss.backward(); optimizer.step()
+            events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
+            if batches % 100 == 0:
+                status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
+        train_seconds = perf_counter()-started
+        status(stage='VAL', model=model_name, epoch=epoch)
+        replay_receipt = replay(model, source, cfg)
+        metrics = val_objective(score_batches(model, source, cfg, 'val', full, device))
+        if model_name == 'A':
+            metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
+        metrics['val_joint_applicable'] = model_name == 'B'
+        checkpoint_dir = dest/f'epoch_{epoch:03d}'; checkpoint_dir.mkdir()
+        save_training_checkpoint(model, optimizer, epoch, str(checkpoint_dir), cfg=cfg)
+        checkpoint = checkpoint_dir/'checkpoint.pt'
+        row = dict(epoch=epoch, **metrics, train_events=events, train_batches=batches,
+                   train_mean_objective=total/events, train_seconds=train_seconds,
+                   replay=replay_receipt, epoch_seconds=perf_counter()-started,
+                   checkpoint=dict(path=str(checkpoint.resolve()),sha256=sha256(checkpoint),epoch=epoch,
+                                   model=model_name,config_hash=stable_config_hash(cfg)))
+        rows.append(row)
+        receipt = dict(model=model_name, epochs=rows, selection=select_references(rows, model_name),
+                       complete=epoch == cfg.detection.gnn_training.num_epochs,
+                       train_order_sha256=source.order_hash())
+        write_json(dest/'training_manifest.json', receipt)
+        print(json.dumps(dict(model=model_name, **row), ensure_ascii=False), flush=True)
+        status(stage='SELECT_CHECKPOINT', model=model_name, epoch=epoch, checkpoint=row['checkpoint'])
+    receipt = dict(model=model_name, epochs=rows, selection=select_references(rows, model_name),
+                   complete=len(rows) == cfg.detection.gnn_training.num_epochs,
+                   train_order_sha256=source.order_hash())
+    write_json(dest/'training_manifest.json', receipt)
+    return receipt
