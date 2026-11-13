@@ -102,7 +102,7 @@ CPU 发布回归：313 passed、51 skipped；51 个跳过项均为明确隐藏 G
 
 ## F. 新正式实验启动
 
-首次启动目录 `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354` 完整保留，未产生 TRAIN/status，不能算正式启动成功。仅 nohup 的 wrapper/Python 随执行器进程组结束而消失，无 exit_code，因此退出码未知；根目录 startup_failure.json 和验证目录 first_startup_failure.json 保存证据。8 秒对照探针证实仅 nohup 的子进程无法存活，nohup+setsid 可跨命令独立完成。修复托管及退出回执竞态后重新执行 43 项成对/launcher 回归，再固定提交并从下述新目录重新启动，不复用首次目录。
+首次启动目录 `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354` 完整保留，未产生 TRAIN/status，不能算正式启动成功。仅 nohup 的 wrapper/Python 随执行器进程组结束而消失，无 exit_code，因此退出码未知；根目录 startup_failure.json 和验证目录 first_startup_failure.json 保存证据。8 秒对照探针证实仅 nohup 的子进程无法存活，nohup+setsid 可跨命令独立完成。修复托管及退出回执竞态后重新执行 45 项成对/launcher 回归，再固定提交并从下述新目录重新启动，不复用首次目录。
 
 原分支 `feat/p5-17-mstc-rcd-v1` 仍指向 ac6c1c98e9f6a22e05afcbf690031a4221f54316；优化分支为 `perf/p5-20-rcd-fast-training`。CUDA 初始化未提交修复已安全纳入。未 reset/clean/改写历史，未 push。
 

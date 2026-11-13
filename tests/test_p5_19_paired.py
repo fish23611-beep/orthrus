@@ -315,6 +315,29 @@ def test_gpu_launcher_busy_refusal_never_invokes_interpreter(tmp_path):
     assert not (tmp_path/'busy').exists()
 
 
+@pytest.mark.parametrize('physical',[0,1])
+def test_gpu_launcher_exports_environment_to_detached_child_without_cuda(tmp_path,physical):
+    fake=tmp_path/'bin';fake.mkdir()
+    smi=fake/'nvidia-smi'
+    smi.write_text('#!/usr/bin/env bash\ncase "$*" in\n*query-compute-apps*) ;;\n*memory.free*) printf "24564\\n" ;;\n*) printf "fake GPU metadata\\n" ;;\nesac\n')
+    smi.chmod(0o755)
+    interpreter=tmp_path/'fake_python'
+    interpreter.write_text('#!/usr/bin/env bash\nprintf "VISIBLE=%s AUTH=%s OMP=%s CUBLAS=%s\\n" "$CUDA_VISIBLE_DEVICES" "$GPU_EXECUTION_AUTHORIZATION" "$OMP_NUM_THREADS" "$CUBLAS_WORKSPACE_CONFIG"\n')
+    interpreter.chmod(0o755)
+    out=tmp_path/'out'
+    subprocess.run(['bash',str(ROOT/'scripts/launch_p5_19_paired_training.sh'),'--dataset','THEIA_E3',
+                    '--physical-gpu-id',str(physical),'--output-root',str(out)],
+        env=dict(os.environ,GPU_EXECUTION_AUTHORIZATION='1',PATH=str(fake)+':'+os.environ['PATH'],
+                 P519_PYTHON=str(interpreter)),check=True,capture_output=True)
+    target=out/'THEIA_E3/launcher'
+    for _ in range(100):
+        if (target/'exit_code').exists():break
+        sleep(.02)
+    assert (target/'exit_code').read_text().strip()=='0'
+    assert (target/'finished_at').exists()
+    assert (target/'training.log').read_text().strip()==f'VISIBLE={physical} AUTH=1 OMP=1 CUBLAS=:4096:8'
+
+
 @pytest.mark.parametrize('key,value',[('beta',.2),('temperature',.3),('k_train',2),('k_eval',1)])
 def test_frozen_hyperparameter_drift_rejected(tmp_path,key,value):
     from mstc.paired_experiment import validate_config
