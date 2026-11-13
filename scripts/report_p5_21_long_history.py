@@ -95,6 +95,31 @@ def main():
             selected=sum(x['effective_negative_count'] for x in value['graph_diagnostic'] if x['kind']=='candidates')
             add(f'| E{d}-{stage}/{variant} | {rank["calls"]} | {selected} | {rank["calls"]-selected} | {lookup["calls"]} | {value["diagnostic_components"].get("candidate_sampling",0):.3f} | {value["gc_diagnostic"]["seconds"]:.3f} | {value["diagnostic_components"].get("mmap_cache_lookup",0):.3f} |')
     add('\n仍须区分：所选CPU长历史片段证明候选路径是真实热点，不证明在线GPU每阶段占比相同。A/B共同路径保留逐历史边GEMV、当前节点最后写入、GNN和CopySlices反向图；HistoryStore每节点保留64槽，查询/insert通常远小于候选与编码/反向成本。对这些共同路径未使用批量GEMM或改变归约顺序来制造加速。')
+    add('\n直接事实、推断与未证实假设分别记录在p521_runtime_diagnosis.json。CPU匹配实验支持候选目录维护/查询是真实热点；正式GPU份额、全Epoch收益及最初未插桩尾延迟的唯一原因仍未证实。E3中期约1304万摘要/3批属于枚举密集状态，E5晚期仅约2.1万摘要/3批属于较稀疏状态，说明总节点量不能单独决定每批成本。')
+    add('\n### 阶段占比与共享路径审计')
+    add('\n下表为独立CPU剖析中各项占采样墙钟百分比，前→后；包含项有重叠，不能相加。中期E3/晚期E5为同3批轨迹预热的匹配剖析，其他为1批热身诊断；不据它们计算发布加速比。A不执行RCD。')
+    add('\n| 实验/阶段 | 加载 | 历史query+insert | 子图/投影(含GNN/特征) | GNN | 候选采样 | 候选编码 | Forward/Backward/Adam |\n|---|---:|---:|---:|---:|---:|---:|---|')
+    component_rows=[]
+    for d in (3,5):
+        for model in ('A','B'):
+            for stage in ('Early','Middle','Late'):
+                folder='matched_profile_E3_middle' if d==3 and stage=='Middle' else 'matched_profile_E5_late' if d==5 and stage=='Late' else f'release_profile_E{d}'
+                profile=read(root/folder/'report.json');pair=[]
+                for var in ('baseline','optimized'):
+                    value=profile['results'][f'{model}_{stage}_{var}'][0];total=value['seconds'];c=value['diagnostic_components']
+                    sums={k:sum(row[k] for row in value['phase_seconds']) for k in ('load','forward','backward','optimizer')}
+                    pc=lambda seconds:100*seconds/total
+                    one=dict(dataset=f'E{d}',model=model,stage=stage,variant=var,profile_folder=folder,
+                        load=pc(sums['load']),history=pc(c.get('history_query',0)+c.get('history_update',0)),
+                        subgraph=pc(c.get('subgraph_and_projection',0)),gnn=pc(c.get('gnn',0)),candidate=pc(c.get('candidate_sampling',0)),
+                        candidate_encoding=pc(c.get('candidate_encoding',0)),forward=pc(sums['forward']),backward=pc(sums['backward']),optimizer=pc(sums['optimizer']))
+                    component_rows.append(one);pair.append(one)
+                display=lambda key:f'{pair[0][key]:.1f}→{pair[1][key]:.1f}%'
+                fb=lambda v:f'{v["forward"]:.1f}/{v["backward"]:.1f}/{v["optimizer"]:.1f}%'
+                add(f'| E{d}-{model}/{stage} | '+ ' | '.join(display(k) for k in ('load','history','subgraph','gnn','candidate','candidate_encoding'))+' | '+fb(pair[0])+'→'+fb(pair[1])+' |')
+    with (root/'p521_component_profile.csv').open('w',newline='') as handle:
+        writer=csv.DictWriter(handle,fieldnames=list(component_rows[0]));writer.writeheader();writer.writerows(component_rows)
+    add('\n所有已执行B剖析均核对为3批/6次只读编码，因此正负编码分类有效；入口另外按批重置分类计数，以兼容全冷启动无负例分支。静态查询、传输、去重和逐边投影仍未改造；不使用会改变浮点归约或RNG的批量GEMM。')
     add('\n## C. 实际优化、等价性与复杂度')
     add('\n唯一生产算法实现差异是 src/mstc/rcd_sampler.py：\n\n- 跨Batch维护(type,relation,side,bucket)成员、节点已见角色和活动桶；只在真实事件观察后移动桶，未提交事务对父目录和三个索引均不可见。set在每个事务首次触及时复制一次，避免逐新节点复制完整角色池。\n- 节点目录事务浅拷贝引用表，使大量候选读取走原生dict，固定属性/条目仍COW；只提交本批写集。不复制Tensor特征，不缓存可训练表示。\n- BLAKE2b用相同字节串的事件前缀状态copy/update，完整digest逐字节相同；纯函数缓存仅1个前缀，原活动桶缓存仍有界。\n- reset清空全部索引；权重checkpoint依旧不含历史/目录。恢复按原协议reset/replay；独立快照仅从权威可见前缀rebuild索引。')
     add('\n没有改src/model.py、共享encoder/sampler/HistoryStore/数据加载与正式配置，没有合并GEMM、AMP/FP16/BF16、TF32、compile或近似候选。A代码路径完全不变，新逻辑仅B实例化。C/D继续复用B，VAL选择/校准/阈值和TEST隔离不变。')
@@ -137,7 +162,7 @@ def main():
     add('\n开发中保留的失败/中止：初次回归1项旧分支名断言失败，随后仅扩展允许的隔离分支并加强ff1181ad祖先检查，未改数值断言；验证入口曾有1处引号SyntaxError，已修复并保存日志，未执行训练；两个自建任务为减负主动停止；繁忙GPU拒绝是预期保护行为。旧试测/剖析不混入最终加速统计。最后仅校正prepare_batch文档字符串，benchmark代码与最终核心可执行AST完全一致，见documentation_only_source_delta.json。')
     add('\n## F. Git与可复现命令')
     commit=(root/'code_commit.txt').read_text().strip() if (root/'code_commit.txt').exists() else '待本地提交，最终SHA写入验证目录code_commit.txt'
-    add(f'\nBase：`{BASE}`；独立分支：`perf/p5-21-rcd-long-history-v1`；工作树：`{REPO}`；代码Commit：`{commit}`。原分支/正式工作树保留；仅本地提交，不push。完整提交与工作区状态另记录release_identity.json，报告提交仅补文档。')
+    add(f'\nBase：`{BASE}`；独立分支：`perf/p5-21-rcd-long-history-v1`；工作树：`{REPO}`；代码Commit：`{commit}`。原分支/正式工作树保留；仅本地提交，不push。完整提交与工作区状态另记录release_identity.json，报告提交仅补文档/汇总表与剖析元数据，不改候选或训练实现。')
     add(f'\nCPU复测（全局验证互斥，输出必须全新）：\n\n```bash\ncd {REPO}\nCUDA_VISIBLE_DEVICES=\'\' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \\\n nice -n 19 ionice -c 3 /home/yby/mstc/envs/mstc-pids/bin/python scripts/benchmark_p5_21_long_history.py \\\n --repo {REPO} --dataset THEIA_E3 --device cpu \\\n --snapshots {root}/compact_E3 --output /全新验证目录 \\\n --compare-reference --warmup 3 --batches 3 --repeats 3\n# E5改dataset为THEIA_E5、快照为compact_E5。\n```')
     add(f'\n仅独占空闲GPU时使用以下入口；忙卡自动拒绝，不停止其他任务：\n\n```bash\nGPU_EXECUTION_AUTHORIZATION=1 CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \\\n PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \\\n /home/yby/mstc/envs/mstc-pids/bin/python scripts/benchmark_p5_21_long_history.py \\\n --repo {REPO} --dataset THEIA_E3 --device cuda --physical-gpu-id 0 \\\n --snapshots {root}/compact_E3 --output /全新GPU吞吐目录 \\\n --compare-reference --warmup 3 --batches 3 --repeats 3\n# 另用--trace写全新取证目录，并运行compare_p5_21_traces.py；\n# --profile另写全新目录，不能混入吞吐；E5对应GPU1/compact_E5。\n```')
     add('\n快照可用冻结Git源码重建：benchmark入口--prepare-snapshots --compare-reference --fast-catalogue-replay；完整前缀逐事件登记，禁止用晚期片段+空历史替代。compact_p5_21_snapshots.py完成紧凑化；compare_p5_21_traces.py执行零容差比较。所有入口只写新验证目录，不是正式训练launcher。')

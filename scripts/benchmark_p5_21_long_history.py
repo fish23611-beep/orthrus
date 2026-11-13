@@ -194,7 +194,7 @@ def main():
                 for spec in specs[start_index:start_index+args.warmup+args.batches]:batch_at(source,cfg,spec)
                 source.raw_cache.clear()  # identical application-cache start; OS cache is not flushed
                 components=defaultdict(float);discrete=[];traces=[];restores=[]
-                graph_stats=[];encoding_context=[None]
+                graph_stats=[];encoding_context=[None];encoding_calls=[0]
                 profile=cProfile.Profile() if args.profile else None
                 gc_timing=dict(seconds=0.,collections=0,start=0.)
                 def gc_event(phase,details):
@@ -207,11 +207,13 @@ def main():
                     calls=[0]
                     def call(*a,**kw):
                         if gpu_time:synchronize()
-                        if label=='readonly_encoding':encoding_context[0]='positive' if calls[0]%2==0 else 'candidate'
+                        if label=='readonly_encoding':encoding_context[0]='positive' if encoding_calls[0]==0 else 'candidate'
                         started=perf_counter();out=original(*a,**kw)
                         if gpu_time:synchronize()
                         elapsed=perf_counter()-started;components[label]+=elapsed
-                        if label=='readonly_encoding':components['positive_encoding' if calls[0]%2==0 else 'candidate_encoding']+=elapsed
+                        if label=='readonly_encoding':
+                            components['positive_encoding' if encoding_calls[0]==0 else 'candidate_encoding']+=elapsed
+                            encoding_calls[0]+=1
                         if args.profile and label=='candidate_sampling':graph_stats.append(dict(kind='candidates',effective_negative_count=out[0].diagnostics['effective_negative_count'],coverage=out[0].diagnostics['negative_coverage']))
                         if args.profile and label=='gnn':graph_stats.append(dict(kind=encoding_context[0] or 'shared',nodes=a[0].shape[0],edges=a[1].shape[1]))
                         if args.profile and label=='subgraph_scan':graph_stats.append(dict(kind=encoding_context[0] or 'shared',scale=a[0],historical_records=len(out)))
@@ -272,6 +274,7 @@ def main():
                         model.encoder.commit_history(batch.edge_index,batch.t,batch.global_event_index)
                         out={};forwarded=backwarded=perf_counter()
                     else:
+                        if args.profile:encoding_calls[0]=0
                         out=model(batch,full)
                         if not torch.isfinite(out['loss']):raise ValueError('非有限loss')
                         if args.profile:synchronize()
