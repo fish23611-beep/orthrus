@@ -305,10 +305,23 @@ def test_physical_gpu_maps_once_without_initializing_cuda(tmp_path,physical):
         assert str(execution_device(args))=='cuda:0'
 
 
-def test_gpu_launcher_busy_refusal_never_invokes_interpreter(tmp_path):
+@pytest.fixture
+def isolated_gpu_launcher(tmp_path):
+    # Formal jobs own the real per-GPU locks. CPU fake-interpreter tests must
+    # exercise the same lock/refusal logic using private lock files instead.
+    import shlex
+    source=(ROOT/'scripts/launch_p5_19_paired_training.sh').read_text()
+    root_line=next(line for line in source.splitlines() if line.startswith('p519_repo='))
+    source=source.replace(root_line,'p519_repo='+shlex.quote(str(ROOT)))
+    source=source.replace('/tmp/p5_19_gpu_',str(tmp_path/'p5_19_gpu_'))
+    target=tmp_path/'isolated_launcher.sh';target.write_text(source)
+    return target
+
+
+def test_gpu_launcher_busy_refusal_never_invokes_interpreter(tmp_path,isolated_gpu_launcher):
     fake=tmp_path/'bin';fake.mkdir()
     smi=fake/'nvidia-smi';smi.write_text('#!/usr/bin/env bash\nprintf "123456\\n"\n');smi.chmod(0o755)
-    launcher=ROOT/'scripts/launch_p5_19_paired_training.sh'
+    launcher=isolated_gpu_launcher
     result=subprocess.run(['bash',str(launcher),'--dataset','THEIA_E3','--physical-gpu-id','0','--output-root',str(tmp_path/'busy')],
         env=dict(os.environ,GPU_EXECUTION_AUTHORIZATION='1',PATH=str(fake)+':'+os.environ['PATH'],P519_PYTHON='/bin/true'),capture_output=True,text=True)
     assert result.returncode!=0 and 'GPU busy' in result.stderr
@@ -316,7 +329,7 @@ def test_gpu_launcher_busy_refusal_never_invokes_interpreter(tmp_path):
 
 
 @pytest.mark.parametrize('physical',[0,1])
-def test_gpu_launcher_exports_environment_to_detached_child_without_cuda(tmp_path,physical):
+def test_gpu_launcher_exports_environment_to_detached_child_without_cuda(tmp_path,physical,isolated_gpu_launcher):
     fake=tmp_path/'bin';fake.mkdir()
     smi=fake/'nvidia-smi'
     smi.write_text('#!/usr/bin/env bash\ncase "$*" in\n*query-compute-apps*) ;;\n*memory.free*) printf "24564\\n" ;;\n*) printf "fake GPU metadata\\n" ;;\nesac\n')
@@ -325,7 +338,7 @@ def test_gpu_launcher_exports_environment_to_detached_child_without_cuda(tmp_pat
     interpreter.write_text('#!/usr/bin/env bash\nprintf "VISIBLE=%s AUTH=%s OMP=%s CUBLAS=%s\\n" "$CUDA_VISIBLE_DEVICES" "$GPU_EXECUTION_AUTHORIZATION" "$OMP_NUM_THREADS" "$CUBLAS_WORKSPACE_CONFIG"\n')
     interpreter.chmod(0o755)
     out=tmp_path/'out'
-    subprocess.run(['bash',str(ROOT/'scripts/launch_p5_19_paired_training.sh'),'--dataset','THEIA_E3',
+    subprocess.run(['bash',str(isolated_gpu_launcher),'--dataset','THEIA_E3',
                     '--physical-gpu-id',str(physical),'--output-root',str(out)],
         env=dict(os.environ,GPU_EXECUTION_AUTHORIZATION='1',PATH=str(fake)+':'+os.environ['PATH'],
                  P519_PYTHON=str(interpreter)),check=True,capture_output=True)

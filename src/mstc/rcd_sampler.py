@@ -13,6 +13,12 @@ from time import perf_counter
 import torch
 
 SAMPLER_VERSION = "rcd_sampler_v1"
+
+
+@lru_cache(maxsize=1)
+def _event_rank_prefix(version, seed, eid):
+    # Pure, bounded hash state; not part of catalogue/checkpoint/deepcopy state.
+    return hashlib.blake2b(f'{version}|{seed}|{eid}|'.encode(), digest_size=16)
 # 与 config.rel2id 的零基索引一致；这些行为的主体->对象记录在 THEIA 入库时改为对象->主体。
 REVERSED_RELATIONS = frozenset({1, 2, 3, 4, 5})
 
@@ -51,6 +57,10 @@ class RelationCandidateSampler:
         self.last_key = None
         self.positive_time = None
         self.positives = set()
+        self._activity_pools = {}
+        self._active_buckets = {}
+        self._roles_by_node = {}
+        self._node_updates = None
 
     @staticmethod
     @lru_cache(maxsize=4096)
@@ -58,21 +68,34 @@ class RelationCandidateSampler:
         return int(math.log2(max(1, count)))
 
     def _rank(self, eid, node):
-        value = f"{self.version}|{self.seed}|{eid}|{node}".encode()
-        return hashlib.blake2b(value, digest_size=16).digest()
+        # BLAKE2b streaming is byte-for-byte identical to hashing the full
+        # concatenation. The event prefix is shared only within this event.
+        state = _event_rank_prefix(self.version, self.seed, eid).copy()
+        state.update(str(node).encode())
+        return state.digest()
 
     def prepare_batch(self, batch, k):
-        """写时复制的目录事务；仅在真实边评分成功后提交，不复制整个目录。"""
+        """事务内浅拷贝节点引用表；固定属性保持写时复制，评分后只提交写集。"""
         pending = copy(self)
-        pending.nodes = ChainMap({}, self.nodes)
+        # Native dict lookup avoids a Python ChainMap call for every eligible
+        # candidate. Only references are copied; entries/features stay COW.
+        # The bounded transient table is released when this batch finishes.
+        pending.nodes = self.nodes.copy()
+        pending._node_updates = {}
         pending.pools = ChainMap({}, self.pools)
+        pending._activity_pools = ChainMap({}, self._activity_pools)
+        pending._active_buckets = ChainMap({}, self._active_buckets)
+        pending._roles_by_node = ChainMap({}, self._roles_by_node)
         pending.positives = set(self.positives)
         candidates = pending.sample_batch(batch, k)
         return candidates, pending
 
     def commit_prepared(self, pending):
-        self.nodes.update(pending.nodes.maps[0])
+        self.nodes.update(pending._node_updates)
         self.pools.update(pending.pools.maps[0])
+        self._activity_pools.update(pending._activity_pools.maps[0])
+        self._active_buckets.update(pending._active_buckets.maps[0])
+        self._roles_by_node.update(pending._roles_by_node.maps[0])
         self.last_key, self.positive_time = pending.last_key, pending.positive_time
         self.positives = pending.positives
 
@@ -98,23 +121,60 @@ class RelationCandidateSampler:
             self.positive_time = timestamp
         self.positives.add((src, rel, dst))
 
+    @staticmethod
+    def _owned_set(mapping, key):
+        """Copy a touched set once per transaction; never mutate its parent."""
+        if isinstance(mapping, ChainMap):
+            own = mapping.maps[0]
+            if key not in own:
+                own[key] = set(mapping.get(key, ()))
+            return own[key]
+        if key not in mapping:
+            mapping[key] = set()
+        return mapping[key]
+
+    def rebuild_activity_index(self):
+        """Rebuild only from the authoritative visible catalogue (e.g. snapshot).
+
+        Real training checkpoints exclude history and catalogue. Epoch/reset and
+        normal replay use reset_state/observe_batch, so no old index survives.
+        """
+        self._activity_pools, self._active_buckets, self._roles_by_node = {}, {}, {}
+        for role, pool in self.pools.items():
+            for node in pool:
+                bucket = self.activity_bucket(self.nodes[node]['count'])
+                self._owned_set(self._activity_pools, (role, bucket)).add(node)
+                self._owned_set(self._active_buckets, role).add(bucket)
+                self._owned_set(self._roles_by_node, node).add(role)
+
     def _observe_true(self, src, dst, rel, timestamp, node_types, xs, xd):
         for side, node in enumerate((src, dst)):
             feature = (xs, xd)[side]
             if node not in self.nodes:
                 self.nodes[node] = dict(type=node_types[side], count=0, first_t=timestamp, features={})
             entry = dict(self.nodes[node])
-            if entry["type"] != node_types[side]:
-                raise ValueError("同一节点出现不一致的实体类型")
-            entry["count"] += 1
-            if side not in entry["features"]:
-                entry["features"] = dict(entry["features"])
-                entry["features"][side] = feature.clone()
+            if entry['type'] != node_types[side]:
+                raise ValueError('同一节点出现不一致的实体类型')
+            previous = self.activity_bucket(entry['count'])
+            entry['count'] += 1
+            current = self.activity_bucket(entry['count'])
+            if side not in entry['features']:
+                entry['features'] = dict(entry['features'])
+                entry['features'][side] = feature.clone()
             self.nodes[node] = entry
-            key = (node_types[side], rel, side)
-            pool = self.pools.get(key, set())
-            if node not in pool:
-                self.pools[key] = pool | {node}
+            if self._node_updates is not None:
+                self._node_updates[node] = entry
+            if current != previous:
+                for role in self._roles_by_node.get(node, ()):
+                    self._owned_set(self._activity_pools, (role, previous)).remove(node)
+                    self._owned_set(self._activity_pools, (role, current)).add(node)
+                    self._owned_set(self._active_buckets, role).add(current)
+            role = (node_types[side], rel, side)
+            if node not in self.pools.get(role, ()):
+                self._owned_set(self.pools, role).add(node)
+                self._owned_set(self._roles_by_node, node).add(role)
+                self._owned_set(self._activity_pools, (role, current)).add(node)
+                self._owned_set(self._active_buckets, role).add(current)
 
     def sample_batch(self, batch, k, observer=None):
         if k < 1:
@@ -137,22 +197,6 @@ class RelationCandidateSampler:
         out_src = torch.zeros(n, k, dim, dtype=xs.dtype)
         out_dst = torch.zeros_like(out_src)
         reasons, matched, cold, collisions = [], 0, 0, 0
-        # Batch-local derived indices. They contain only the visible catalogue,
-        # are built lazily per role, and are discarded with this call. Moving a
-        # node between activity buckets below follows real-event observation.
-        # No new persistent/checkpoint state or transaction writes are needed.
-        bucket_pools = {}
-        indexed_roles = defaultdict(set)
-
-        def buckets_for(pool_key):
-            if pool_key not in bucket_pools:
-                buckets = defaultdict(set)
-                for node in self.pools.get(pool_key, ()):
-                    buckets[self.activity_bucket(self.nodes[node]['count'])].add(node)
-                    indexed_roles[node].add(pool_key)
-                bucket_pools[pool_key] = buckets
-            return bucket_pools[pool_key]
-
         for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(zip(edges, relations, times, ids, types)):
             event_started = perf_counter() if observer is not None else 0.
             prior_collisions = collisions
@@ -174,12 +218,14 @@ class RelationCandidateSampler:
             collisions += sum(node != target and node in pool for node in excluded)
             selected = []
             if target_count:
-                buckets = buckets_for((node_types[end], rel, end))
-                distances = sorted({abs(bucket-target_bucket) for bucket in buckets})
+                pool_key = (node_types[end], rel, end)
+                distances = sorted({abs(bucket-target_bucket)
+                    for bucket in self._active_buckets.get(pool_key, ())
+                    if self._activity_pools.get((pool_key, bucket))})
                 for distance in distances:
                     eligible = []
                     for bucket in sorted({target_bucket-distance, target_bucket+distance}):
-                        for node in buckets.get(bucket, ()):
+                        for node in self._activity_pools.get((pool_key, bucket), ()):
                             if node == target or node == (dst if end == 0 else src) or node in excluded:
                                 continue
                             if self.nodes[node]['first_t'] >= timestamp:
@@ -213,20 +259,7 @@ class RelationCandidateSampler:
                               positive_collisions=sum((node, dst) == (src, dst) if end == 0 else (src, node) == (src, dst)
                                                       for _, _, node in selected)))
             # 仅真实事件进入目录，不把负例写入历史；未来统计永远不可见。
-            previous_buckets = {node:self.activity_bucket(self.nodes.get(node, {}).get('count', 0))
-                                for node in (src,dst)}
             self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
-            for node, previous in previous_buckets.items():
-                current = self.activity_bucket(self.nodes[node]['count'])
-                if current != previous:
-                    for role in indexed_roles[node]:
-                        bucket_pools[role][previous].remove(node)
-                        bucket_pools[role][current].add(node)
-            for side,node in enumerate((src,dst)):
-                role = (node_types[side],rel,side)
-                if role in bucket_pools and role not in indexed_roles[node]:
-                    bucket_pools[role][self.activity_bucket(self.nodes[node]['count'])].add(node)
-                    indexed_roles[node].add(role)
             self.last_key = key
         valid_count = int(mask.sum())
         diagnostics = {
