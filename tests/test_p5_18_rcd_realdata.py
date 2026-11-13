@@ -200,11 +200,14 @@ def test_abstention_keeps_all_nodes_and_is_not_zero_imputation():
 
 
 @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
-def test_gpu_entry_cpu_mode_full_normal_only(cache,tmp_path,dataset):
+@pytest.mark.parametrize('with_val',[False,True])
+def test_gpu_entry_cpu_mode_full_normal_only(cache,tmp_path,dataset,with_val):
     root=cache(dataset)
-    args=parser().parse_args(['--dataset',dataset,'--source-root',str(root),'--device','cpu',
-             '--max-windows','2','--max-batches','2','--batch-size','8','--warmup-events','24',
-             '--score-val','--output',str(tmp_path/f'{dataset}_smoke')])
+    argv=['--dataset',dataset,'--source-root',str(root),'--device','cpu',
+          '--max-windows','2','--max-batches','2','--batch-size','8','--warmup-events','24',
+          '--output',str(tmp_path/f'{dataset}_smoke')]
+    if with_val:argv.append('--score-val')
+    args=parser().parse_args(argv)
     with patch('torch.cuda.init',side_effect=AssertionError('CPU 不得初始化 CUDA')):
         result=run(args)
     assert result['status']=='PASS' and not result['gpu_executed'] and not result['test_read']
@@ -212,8 +215,12 @@ def test_gpu_entry_cpu_mode_full_normal_only(cache,tmp_path,dataset):
     assert result['checkpoint_restore']=='PASS'
     assert result['checkpoint_epoch']==0 and result['is_smoke'] and not result['full_epoch_executed']
     assert result['warmup_timing']['events']==24
-    assert result['scoring']['node_count']>0
-    assert (args.output/'scores/relation_abstention_diagnostic.json').is_file()
+    if with_val:
+        assert result['scoring']['node_count']>0
+        assert (args.output/'scores/relation_abstention_diagnostic.json').is_file()
+    else:
+        assert 'scoring' not in result and result['loaded_val_events']==0
+        assert all(row['split']=='train' for row in result['source']['reads'])
     with pytest.raises(FileExistsError):run(args)
 
 
