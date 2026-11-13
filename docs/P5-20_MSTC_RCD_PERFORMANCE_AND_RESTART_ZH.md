@@ -2,7 +2,7 @@
 
 全部时间按北京时间（UTC+8）。这是有界性能验收及正式训练启动报告，不是训练完成或 TEST 结果。
 
-证据目录：`/mnt/datadisk/yby/mstc/artifacts/p5_20_validation_20261113_141354`。正式运行目录：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354`。
+证据目录：`/mnt/datadisk/yby/mstc/artifacts/p5_20_validation_20261113_141354`。正式运行目录：`/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944`。
 
 ## A. 旧训练停止记录
 
@@ -59,7 +59,7 @@
 - `src/mstc/paired_data.py`：MappedHistory 将相同事件 ID 请求的只读原始选行/适配结果缓存，多个字段共用；最多 4 个请求，缓存 Tensor 计费上限 32 MiB，键/位置和对象另有少量开销。不缓存历史可见性、采样结果、可训练表示；返回字段仍独立构造，调用者改动不会污染缓存。原始 mmap、dtype/one-hot/有限值验证保留。
 - `src/mstc/rcd_sampler.py`：每 Batch 按类型/关系/端点角色惰性建立活动桶，按真实事件观察同步维护已建桶；依次处理最近距离，只有可能进入原 Top-K 的桶计算相同摘要，以 nsmallest 保持 `(distance,digest,node)` 精确排序。冲突计数从同时间已知真实正例集合计算，覆盖全池排除语义，冷启动、first_t、mask/reason 均保持不变。桶为调用局部派生数据，不扩充 checkpoint 或污染外层 prepare/commit 事务。最坏仍需扫描整个近桶，构建成本随可见角色池增长；没有改变采样分布。活动桶整数函数有有界 LRU。
 - `scripts/run_p5_19_paired.py` 保留已验证 CUDA 初始化修复；状态增量写 progress.jsonl，支持最近两个进度点吞吐。`paired_experiment.py` 新 Epoch 的展示计数归零，避免监控误用上个 Epoch 的 Batch/events。训练计算和选择逻辑不变。
-- 新增有界基准、逐批精确比较及只读监控脚本；新增直接装载固定基线源码的回归。相关 CUDA 测试统一使用唯一 `GPU_EXECUTION_AUTHORIZATION` 授权变量，无额外授权开关。未改 launcher 托管逻辑。
+- 新增有界基准、逐批精确比较及只读监控脚本；新增直接装载固定基线源码的回归。相关 CUDA 测试统一使用唯一 `GPU_EXECUTION_AUTHORIZATION` 授权变量，无额外授权开关。launcher 最小追加 setsid 隔离进程组，保留 nohup 和 GPU 锁 FD 9；结束时间先写、最后原子发布真实 exit_code，消除完成回执竞态。
 
 ## D. 真实 GPU 加速结果
 
@@ -102,6 +102,8 @@ CPU 发布回归：313 passed、51 skipped；51 个跳过项均为明确隐藏 G
 
 ## F. 新正式实验启动
 
+首次启动目录 `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354` 完整保留，未产生 TRAIN/status，不能算正式启动成功。仅 nohup 的 wrapper/Python 随执行器进程组结束而消失，无 exit_code，因此退出码未知；根目录 startup_failure.json 和验证目录 first_startup_failure.json 保存证据。8 秒对照探针证实仅 nohup 的子进程无法存活，nohup+setsid 可跨命令独立完成。修复托管及退出回执竞态后重新执行 43 项成对/launcher 回归，再固定提交并从下述新目录重新启动，不复用首次目录。
+
 原分支 `feat/p5-17-mstc-rcd-v1` 仍指向 ac6c1c98e9f6a22e05afcbf690031a4221f54316；优化分支为 `perf/p5-20-rcd-fast-training`。CUDA 初始化未提交修复已安全纳入。未 reset/clean/改写历史，未 push。
 
 正式训练源码 Commit：`将在启动前由本地源码提交固定，写入 source_commit.txt`。每个运行的 status、launcher/preflight.log、experiment_contract.json 记录相同身份/源码及配置 SHA。报告补录仅修改文档，训练源码 SHA 继续核验一致。
@@ -110,15 +112,15 @@ CPU 发布回归：313 passed、51 skipped；51 个跳过项均为明确隐藏 G
 
 | 数据集 / 物理 GPU | Python PID / wrapper PID | 启动后实查状态 | 输出 |
 |---|---|---|---|
-| THEIA_E3 / GPU0 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354/THEIA_E3` |
-| THEIA_E5 / GPU1 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354/THEIA_E5` |
+| THEIA_E3 / GPU0 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E3` |
+| THEIA_E5 / GPU1 | 启动后记录 / 启动后记录 | 已验收，待本地固定源码后直接启动 | `/mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944/THEIA_E5` |
 
 启动前检查工作区干净、已验证源文件 SHA 未变、GPU 无其他计算 PID、输出目录为新目录、数据来源不变；数据盘空闲约 2.6 TiB，内存可用超过 100 GiB（以 launcher/preflight.log 实际值为准）。沿用已有 launcher 的 nohup 与后台 wrapper，SSH/VS Code 窗口无需保持。Python 自身异常由 wrapper 记录真实退出码；launcher 返回 0 不视为已进入训练。
 
 只读监控命令：
 
 ```bash
-bash scripts/monitor_p5_20_training.sh /mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141354
+bash scripts/monitor_p5_20_training.sh /mnt/datadisk/yby/mstc/artifacts/p5_20_optimized_20261113_141944
 ```
 
 监控显示 A/B、Epoch、Batch、TRAIN/VAL、PID、实际运行时间、CPU RSS、最后日志、两卡显存/利用率、checkpoint 数量与真实退出码；有两个同 Epoch TRAIN 进度点时计算该最近区间 events/s，并注明区间和末点年龄。没有完整 Epoch 前不输出剩余时间估计。

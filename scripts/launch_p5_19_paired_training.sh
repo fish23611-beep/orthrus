@@ -65,7 +65,9 @@ printf '%q ' "${p519_cmd[@]}" > "$p519_launcher/command.sh"
 printf '\n' >> "$p519_launcher/command.sh"
 CUDA_VISIBLE_DEVICES="$p519_visible" CUBLAS_WORKSPACE_CONFIG=:4096:8 WANDB_MODE=disabled \
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONUNBUFFERED=1 \
-nohup bash -c '
+# A separate session also survives executors which clean the command's process
+# group on return; nohup alone only protects against SIGHUP. FD 9 stays inherited.
+nohup setsid bash -c '
   p519_background() {
   p519_receipt=$1
   shift
@@ -76,8 +78,9 @@ nohup bash -c '
   wait "$p519_child"
   p519_rc=$?
   printf "%s\n" "$p519_rc" > "$p519_receipt/exit_code.tmp"
-  mv -- "$p519_receipt/exit_code.tmp" "$p519_receipt/exit_code"
   date -u +%FT%TZ > "$p519_receipt/finished_at"
+  # Publish the completion receipt only after all other exit metadata exists.
+  mv -- "$p519_receipt/exit_code.tmp" "$p519_receipt/exit_code"
   return "$p519_rc"
   }
   p519_background "$@"
