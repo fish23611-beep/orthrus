@@ -7,6 +7,10 @@ if [[ "${1:-}" == "--wrapper" ]]; then
   shift
   validation_root=$1
   shift
+  if [[ -e "$validation_root" ]]; then
+    printf '%s\n' '输出必须是全新路径，拒绝覆盖退出回执' >&2
+    exit 73
+  fi
   cd "$repo_dir" || exit 90
   PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     nice -n 19 ionice -c 3 /home/yby/mstc/envs/mstc-pids/bin/python -u \

@@ -44,9 +44,31 @@ def main():
     if rows:
         keys=list(dict.fromkeys(k for r in rows for k in r))
         with (root/'gpu_performance_comparison.csv').open('w',newline='') as h:w=csv.DictWriter(h,fieldnames=keys);w.writeheader();w.writerows(rows)
+    extended_rows=[]
+    for folder in ('extended_A16','extended_B6'):
+        for ds in ('THEIA_E3','THEIA_E5'):
+            path=root/folder/(ds+'_throughput/report.json')
+            if not path.exists():continue
+            data=read(path)
+            for key,old in data['results'].items():
+                if not key.endswith('_baseline'):continue
+                new=data['results'].get(key.removesuffix('_baseline')+'_optimized',[])
+                wanted=data['arguments']['repeats']
+                if len(old)!=wanted or len(new)!=wanted:continue
+                ratio=statistics.median(t['events_s'] for t in new)/statistics.median(t['events_s'] for t in old)
+                extended_rows.append(dict(protocol=folder,dataset=ds,case=key.removesuffix('_baseline'),batches=data['arguments']['batches'],repeats=wanted,latency_samples=wanted*data['arguments']['batches'],speedup_median=ratio,speedup_aggregate=(sum(t['events'] for t in new)/sum(t['seconds'] for t in new))/(sum(t['events'] for t in old)/sum(t['seconds'] for t in old)),before=statistics.median(t['events_s'] for t in old),after=statistics.median(t['events_s'] for t in new)))
+    (root/'extended_performance.json').write_text(json.dumps(extended_rows,ensure_ascii=False,indent=2)+'\n')
     exact=len(eq.get('THEIA_E3',{}))==6 and len(eq.get('THEIA_E5',{}))==6
     failure=controller['status']=='FAIL' or (reg is not None and reg['exit_code']!=0)
-    status='FAIL' if failure else 'BLOCKED_GPU_BUSY' if controller['status']=='BLOCKED_GPU_BUSY' else 'PARTIAL' if not allcomplete or not exact or reg is None else 'PASS'
+    extra=root/'extended_sequence_exit_code'
+    memory_ok=all((root/'extended_B6'/(ds+'_memory/evidence.json')).exists() and read(root/'extended_B6'/(ds+'_memory/evidence.json'))['all_checks_exact'] for ds in ('THEIA_E3','THEIA_E5'))
+    allcomplete=allcomplete and extra.exists() and extra.read_text().strip()=='0' and len(extended_rows)==10 and memory_ok
+    a_extended=[r for r in extended_rows if r['case'].startswith('A_')]
+    b_extended=[r for r in extended_rows if r['case'].startswith('B_')]
+    targets=[r for r in b_extended if (r['dataset']=='THEIA_E3' and r['case'] in ('B_Middle','B_Late')) or (r['dataset']=='THEIA_E5' and r['case']=='B_Late')]
+    benefit=len(targets)==3 and all(r['speedup_median']>1.03 and r['speedup_aggregate']>1.03 for r in targets) and all(r['speedup_median']>=.95 and r['speedup_aggregate']>=.95 for r in b_extended)
+    a_ok=len(a_extended)==6 and all(r['speedup_median']>=.95 and r['speedup_aggregate']>=.95 for r in a_extended)
+    status='FAIL' if failure else 'BLOCKED_GPU_BUSY' if controller['status']=='BLOCKED_GPU_BUSY' else 'PARTIAL' if not allcomplete or not exact or reg is None else 'PASS' if benefit and a_ok else 'NO_GAIN'
     out=[];add=out.append
     add('# P5-21：MSTC-RCD 长历史 GPU 验收\n')
     add(f'**验收状态：{status}。** 数值等价和加速收益分别判断；CPU结果不作为GPU结果。\n\n生成时间：{datetime.now(ZoneInfo("Asia/Shanghai")).isoformat()}。原始产物：`{root}`。')
@@ -74,6 +96,12 @@ def main():
         new=next((r for r in rows if all(r[k]==old[k] for k in ('dataset','model','stage')) and r['variant']=='optimized'),None)
         if new:add(f'| {old["dataset"]}/{old["model"]}/{old["stage"]} | {old["events_s_median"]:.2f} | {new["events_s_median"]:.2f} | {new["speedup_median"]:.3f}× | {new["speedup_aggregate"]:.3f}× | {old["p50_seconds"]*1000:.2f}→{new["p50_seconds"]*1000:.2f} | {old["p95_seconds"]*1000:.2f}→{new["p95_seconds"]*1000:.2f} |')
     add('\n每组仅9个Batch延迟，p95为描述性样本分位数；p99明确标记样本不足，不发布估计。CPU报告的加速比没有混入本表；也不将窗口样本外推为完整Epoch收益。短批/窗口边界保留原样。')
+    add('\n### 延长连续样本')
+    add('\nA另以同一历史/模型起点测16个连续Batch、4轮AB/BA/AB/BA；B Middle/Late以6个连续Batch、3轮交错，均热身3批后完整恢复。扩展样本不替代或筛掉原3批结果；额外采样未改变512预算、邻居、K、模型或优化器。不同输入范围的加速比不得直接相除。')
+    add('\n| 协议/数据集/组合 | 连续批数×轮次 | 旧→新 events/s | 中位加速 | 汇总加速 |\n|---|---:|---:|---:|---:|')
+    for r in extended_rows:add(f'| {r["protocol"]}/{r["dataset"]}/{r["case"]} | {r["batches"]}×{r["repeats"]} | {r["before"]:.2f}→{r["after"]:.2f} | {r["speedup_median"]:.3f}× | {r["speedup_aggregate"]:.3f}× |')
+    if not extended_rows:add('\n扩展采样尚未完成。')
+    add('\n所有扩展组延迟样本仍少于100，p99继续标记样本不足。A使用相同算法与源码路径；若更长组仍有超过5%的稳定负向结果，须单独调查后才接受性能结论。')
     add('\n## 内存、恢复成本与独立剖析')
     add('\n| 数据集/模型/阶段 | RSS前→后(MiB) | GPU allocated峰值前→后(MiB) | reserved峰值前→后(MiB) | 增量索引(MiB) | 目录恢复前→后(s) |\n|---|---:|---:|---:|---:|---:|')
     for old in [r for r in rows if r['variant']=='baseline']:
@@ -81,14 +109,45 @@ def main():
         if new:add(f'| {old["dataset"]}/{old["model"]}/{old["stage"]} | {old["cpu_rss_mib"]:.1f}→{new["cpu_rss_mib"]:.1f} | {old["gpu_allocated_peak_mib"]:.1f}→{new["gpu_allocated_peak_mib"]:.1f} | {old["gpu_reserved_peak_mib"]:.1f}→{new["gpu_reserved_peak_mib"]:.1f} | {new["index_mib"]:.1f} | {old["index_restore_seconds"]:.3f}→{new["index_restore_seconds"]:.3f} |')
     add('\nRSS是轮次末快照，不是纯采样增量；ru_maxrss是该子进程至该轮的累计高水位，原CSV保留，不能冒充独立阶段峰值。CUDA allocated/reserved在采样起点重置峰值计数。gpu_samples.jsonl每秒记录物理显存与利用率，采样最大值可能漏掉亚秒峰值；进程级PyTorch峰值更精确。索引重建计时不含快照读取/解包和完整HistStore恢复，且不计入吞吐；这些成本不能忽略。')
     add('\n独立--profile的3批Forward/Backward/Adam及候选采样/编码/缓存查询秒数见gpu_performance_comparison.csv。剖析会逐模块强制同步并启用cProfile，显著扰动性能；不使用profile events/s计算加速。无剖析分段forward/backward是主机提交区间，不能解释成精确GPU核时间。一次窗口后的GPU利用率快照只作辅助，时间序列覆盖初始化/恢复/空档，不能当纯训练平均。')
+    add('\n### 独立GPU剖析的组件时间（3批，秒）')
+    add('\n| 数据集/模型/阶段 | Forward前→后 | Backward前→后 | Adam前→后 | 候选采样前→后 | 候选编码前→后 |\n|---|---:|---:|---:|---:|---:|')
+    for old in [r for r in rows if r['variant']=='baseline']:
+        new=next((r for r in rows if all(r[k]==old[k] for k in ('dataset','model','stage')) and r['variant']=='optimized'),None)
+        if new:
+            def display(key):
+                x,y=old[key],new[key]
+                return 'N/A' if x is None or y is None else f'{x:.4f}→{y:.4f}'
+            add('| '+old['dataset']+'/'+old['model']+'/'+old['stage']+' | '+' | '.join(display(k) for k in ('profile_forward_seconds','profile_backward_seconds','profile_optimizer_seconds','profile_candidate_seconds','profile_candidate_encoding_seconds'))+' |')
+    add('\n候选采样/编码包含在Forward中，不能与Forward相加。原始入口每轮仍保留旧的插值p99字段，只是小样本算术量；本报告与正式汇总CSV将p99置为缺失，不将该字段当可靠尾分位数。')
+    add('\n### 目录、缓存和Epoch重置专项')
+    for ds in ('THEIA_E3','THEIA_E5'):
+        path=root/'extended_B6'/(ds+'_memory/evidence.json')
+        if path.exists():
+            audit=read(path);rr=audit['records']
+            add(f'\n{ds}：三阶段各2次独立restore→3批真实CUDA更新→reset，合计{len(rr)}步。目录节点集合逐步精确等于前缀节点并上本批真实src/dst；活动桶总成员等于权威角色池成员；所有节点/角色/活动桶reset清空={audit["reset_exact"]}。raw缓存≤4、行缓存≤4且≤32MiB、摘要前缀≤1、活动桶LRU≤4096，全部断言通过={audit["all_checks_exact"]}。')
+            for stage in ('Early','Middle','Late'):
+                last=[x for x in rr if x['stage']==stage and x['step']==2]
+                if last and 'cache_build' in last[0]:
+                    add('\n- '+stage+'：两次冷行缓存的3批构建累计耗时 '+', '.join(f'{x["cache_build"]["row_cache_build_seconds"]:.4f}s/{x["cache_build"]["row_cache_build_calls"]}次' for x in last)+'；mmap miss累计 '+', '.join(f'{x["cache_build"]["mmap_miss_seconds"]:.4f}s/{x["cache_build"]["mmap_miss_calls"]}次' for x in last)+'。两者包含关系，不相加；整段热身的算子时间不在此缓存成本内。')
+            add(f' 当前审计进程RSS范围{min(x["cpu_rss_kib"] for x in rr)/1024:.1f}～{max(x["cpu_rss_kib"] for x in rr)/1024:.1f}MiB；raw记录保留各阶段/cycle的RSS和CUDA峰值。不同阶段基础状态不同，不能把该范围当内存泄漏斜率。')
+        else:add(f'\n{ds}内存专项尚未完成。')
+    add('\n有限窗口未发现异常目录增长，不证明无限流无泄漏或完整6 Epoch峰值安全。空活动桶键会保留少量已见桶槽位；节点活动count的log2桶数受真实事件总量约束，reset清空。')
     add('\n## 提交、复现与停止条件')
     add(f'\n冻结base：`{BASE}`；受测生产代码：`{CODE}`；初始验收脚本：`{controller["source_commit"]}`。分支perf/p5-21-rcd-long-history-v1；生产源码保持346118b不变。报告最终提交和新旧工作区状态记录release_identity.json；仅本地提交，未push。')
     add('\n一键新目录后台复测：\n\n```bash\ncd /home/yby/mstc/code/orthrus-p5-21\nGPU_EXECUTION_AUTHORIZATION=1 bash scripts/launch_p5_21_gpu_acceptance.sh /全新验收目录\n# 忙卡默认安全返回BLOCKED_GPU_BUSY；可加--wait-for-free进行一次性候检。\n/home/yby/mstc/envs/mstc-pids/bin/python scripts/monitor_p5_21_gpu_acceptance.py /全新验收目录\n/home/yby/mstc/envs/mstc-pids/bin/python scripts/run_p5_21_gpu_acceptance.py --output /全新验收目录 --cancel\n```')
     add('\n取消入口核对控制器PID/cmdline/启动时钟，只向本轮控制器发TERM；控制器仅终止自己创建的当前子进程。wrapper原子保存真实退出码。launcher启动成功不代表验收成功，必须同时核对controller步骤、exit_code和wrapper_exit_code。后台所有实际参数/UUID/日志/轨迹保留在新目录。原正式任务状态仍用monitor_p5_20_training.sh只读检查，不能因旧status.json为RUNNING而重启或覆盖。')
+    add('\n后台忙卡分支另以纯CPU模拟验证：返回75/BLOCKED_GPU_BUSY、未导入torch、未创建子进程。额外真实候检取消演练被自动审批拒绝，原因是等待后可能启动第二轮CUDA并与扩展队列竞争；未启动该演练，使用上述无CUDA替代检查。取消逻辑已静态检查，未对本轮实际计算任务演练发送信号。')
     add('\n## 结论与未完成项')
-    add('\n最终结论需结合全12组吞吐、A回退和扩展样本；等价PASS不等于加速PASS。仍不能证明完整Epoch/多Epoch最大RSS、正式中途权重或Seed1/2指标收益；不自动启动新Seed或真实TEST。增量索引、O(N)引用表、触及桶COW与近桶精确枚举仍随真实目录增长，不是常数内存/复杂度。')
+    add(f'\n数值等价完整={exact}；用户指定重点(E3中晚期/E5晚期)真实GPU端到端收益成立={benefit}；延长A组未超过5%退化审查线={a_ok}。')
+    for ds in ('THEIA_E3','THEIA_E5'):
+        bb=[r for r in rows if r['dataset']==ds and r['model']=='B' and r['variant']=='optimized']
+        add('\n'+ds+'-B初始3批协议：'+', '.join(f'{r["stage"]} {r["speedup_median"]:.3f}×' for r in bb)+'；扩展结果以上表为准。')
+    if status=='PASS':
+        add('\n结论：P5-21已在本次RTX 4090真实长历史片段证明严格等价和端到端加速，收益主要在B中晚期，A没有被证明加速。建议后续经用户另行启动的Seed1/2采用冻结P5-21候选代码，完整保存配置/代码/原始日志；本轮不启动它们。可以停止当前性能工程开发，转向论文实验；论文仍应保留单Seed/有限窗口/额外索引内存与原实验提前退出的限制。')
+    else:add('\n验收或收益尚有缺口，暂不建议据此启动Seed1/2；按原始结果判断，不把等价PASS当作加速PASS。')
+    add('\n仍不能证明完整Epoch/多Epoch最大RSS、正式中途权重或Seed1/2指标收益；不自动启动新Seed或真实TEST。增量索引、O(N)引用表、触及桶COW与近桶精确枚举仍随真实目录增长，不是常数内存/复杂度。原P5-20退出143的恢复和后续科研运行须另行处理，不能由本次验收静默替换。')
     a.output.write_text('\n'.join(out)+'\n');(root/a.output.name).write_text(a.output.read_text())
-    write=dict(status=status,cuda_regression=reg['counts'] if reg else None,cuda_cases=reg['cuda_executed'] if reg else 0,equivalence=eq,performance=rows,controller_status=controller['status'])
+    write=dict(status=status,cuda_regression=reg['counts'] if reg else None,cuda_cases=reg['cuda_executed'] if reg else 0,equivalence=eq,performance=rows,extended_performance=extended_rows,benefit=benefit,a_regression_acceptable=a_ok,controller_status=controller['status'])
     (root/'gpu_acceptance_summary.json').write_text(json.dumps(write,ensure_ascii=False,indent=2)+'\n')
     print('报告已生成：',a.output,'状态：',status)
 if __name__=='__main__':main()
