@@ -27,14 +27,24 @@ def main():
         for cycle in range(2):
             snap=load_snapshot(a.snapshots/f'{stage}.pt');model=build(source,cfg,device,nodes);model.encoder.load_history_state_dict(snap['history']);started=perf_counter();restore_catalogue(model.candidate_sampler,snap['catalogue']);restore_seconds=perf_counter()-started
             sampler=model.candidate_sampler;expected=set(sampler.nodes);start=snap['next_batch_index'];del snap;gc.collect();full=MappedHistory(source,cfg);optimizer=torch.optim.Adam(model.parameters(),lr=1e-5,weight_decay=1e-5);model.train();torch.cuda.reset_peak_memory_stats()
+            cache_times=dict(row_cache_build_seconds=0.,row_cache_build_calls=0,mmap_miss_seconds=0.,mmap_miss_calls=0)
+            original_select=full._select_rows;original_raw=source._raw
+            def select_rows(ids):
+                began=perf_counter();value=original_select(ids);cache_times['row_cache_build_seconds']+=perf_counter()-began;cache_times['row_cache_build_calls']+=1;return value
+            def raw(path):
+                miss=path not in source.raw_cache;began=perf_counter();value=original_raw(path)
+                if miss:cache_times['mmap_miss_seconds']+=perf_counter()-began;cache_times['mmap_miss_calls']+=1
+                return value
+            full._select_rows=select_rows;source._raw=raw
             for step,spec in enumerate(specs[start:start+3]):
                 b=batch_at(source,cfg,spec);expected.update(b.src.tolist());expected.update(b.dst.tolist());b=b.to(device)
                 optimizer.zero_grad(set_to_none=True);out=model(b,full);assert torch.isfinite(out['loss']);out['loss'].backward();optimizer.step();torch.cuda.synchronize()
                 assert set(sampler.nodes)==expected
                 assert len(source.raw_cache)<=4 and len(full._row_cache)<=4 and full._row_cache_bytes<=full._row_cache_limit
                 assert _event_rank_prefix.cache_info().currsize<=1 and sampler.activity_bucket.cache_info().currsize<=4096
-                records.append(dict(stage=stage,cycle=cycle,step=step,nodes=len(sampler.nodes),expected_nodes=len(expected),role_pool_members=sum(map(len,sampler.pools.values())),activity_members=sum(map(len,sampler._activity_pools.values())),index_mib=index_bytes(sampler)/2**20,raw_cache_entries=len(source.raw_cache),row_cache_entries=len(full._row_cache),row_cache_bytes=full._row_cache_bytes,rank_cache=_event_rank_prefix.cache_info()._asdict(),bucket_cache=sampler.activity_bucket.cache_info()._asdict(),cpu_rss_kib=int(next(x for x in Path('/proc/self/status').read_text().splitlines() if x.startswith('VmRSS:')).split()[1]),gpu_allocated_peak=torch.cuda.max_memory_allocated(),gpu_reserved_peak=torch.cuda.max_memory_reserved(),restore_seconds=restore_seconds))
+                records.append(dict(stage=stage,cycle=cycle,step=step,nodes=len(sampler.nodes),expected_nodes=len(expected),role_pool_members=sum(map(len,sampler.pools.values())),activity_members=sum(map(len,sampler._activity_pools.values())),index_mib=index_bytes(sampler)/2**20,raw_cache_entries=len(source.raw_cache),row_cache_entries=len(full._row_cache),row_cache_bytes=full._row_cache_bytes,rank_cache=_event_rank_prefix.cache_info()._asdict(),bucket_cache=sampler.activity_bucket.cache_info()._asdict(),cpu_rss_kib=int(next(x for x in Path('/proc/self/status').read_text().splitlines() if x.startswith('VmRSS:')).split()[1]),gpu_allocated_peak=torch.cuda.max_memory_allocated(),gpu_reserved_peak=torch.cuda.max_memory_reserved(),restore_seconds=restore_seconds,cache_build=dict(cache_times)))
                 assert records[-1]['activity_members']==records[-1]['role_pool_members']
+            source._raw=original_raw
             model.reset_state();assert not sampler.nodes and not sampler.pools and not sampler._activity_pools and not sampler._active_buckets and not sampler._roles_by_node
             del model,sampler,optimizer,full,b,out;gc.collect();torch.cuda.empty_cache()
             (a.output/'evidence.json').write_text(json.dumps(dict(dataset=a.dataset,pid=os.getpid(),device=str(device),records=records,all_checks_exact=True,reset_exact=True),ensure_ascii=False,indent=2)+'\n')
