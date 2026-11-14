@@ -7,8 +7,25 @@ from runtime.runtime_profiler import get_profiler
 import torch
 from torch import Tensor, nn
 
+from mstc.exact_row_linear import sheet_projection, last_write_rows
+
 
 _SCALE_NAMES = ("short", "medium", "long")
+
+
+class RecordList(list):
+    """List of frozen ``(event, query, neighbor, direction)`` tuples.
+
+    ``values`` keeps the canonical CPU tensor so ``_encode_scale`` does not
+    rebuild it with one Python comprehension per column.  Equality, iteration
+    and ``len`` keep the exact list semantics consumed by the trace tests.
+    """
+
+    __slots__ = ("values",)
+
+    def __init__(self, values: Tensor):
+        super().__init__(tuple(row) for row in values.tolist())
+        self.values = values
 
 
 def _masked_softmax_with_fallback(logits: Tensor, mask: Tensor) -> Tensor:
@@ -267,7 +284,7 @@ class MultiScaleOrthrusEncoder(nn.Module):
             perf_counter() - lookup_started if lookup_started is not None else 0.0
         )
 
-        records = [tuple(row) for row in candidate_values[:, :4].tolist()]
+        records = RecordList(candidate_values[:, :4])
         if loop_started is not None:
             loop_seconds = perf_counter() - loop_started
             profiler.record(
@@ -308,17 +325,14 @@ class MultiScaleOrthrusEncoder(nn.Module):
         last_row.scatter_reduce_(0, inverse, rows, reduce="amax")
         node_hidden[unique_index] = current_hidden.index_select(0, last_row)
 
-    def _encode_scale(
+    def _prepare_scale(
         self,
         scale_index: int,
         sampled: Dict[str, Tensor],
-        current_src_hidden: Tensor,
-        current_dst_hidden: Tensor,
-        current_src_out: Tensor,
-        current_dst_out: Tensor,
         full_data: Any,
         device: torch.device,
-    ) -> tuple[Tensor, Tensor, Tensor]:
+    ) -> Dict[str, Any]:
+        """Scan, index and gather one scale without projecting row features."""
         scale = _SCALE_NAMES[scale_index]
         profiler = get_profiler()
         with profiler.timer(
@@ -338,33 +352,48 @@ class MultiScaleOrthrusEncoder(nn.Module):
         query_nodes_cpu = sampled['query_nodes'].detach().cpu()
         src_queries_cpu = query_nodes_cpu[sampled['src_query_index'].cpu()]
         dst_queries_cpu = query_nodes_cpu[sampled['dst_query_index'].cpu()]
-        batch_size = current_src_hidden.size(0)
+        batch_size = src_queries_cpu.numel()
         src_has_history = torch.zeros(batch_size, dtype=torch.bool, device=device)
         dst_has_history = torch.zeros_like(src_has_history)
 
         with profiler.record_function(f"MSTC::encoder.{scale}.history_mask_loop"):
-            src_history_queries = torch.tensor([r[1] for r in records if r[3] == 0], dtype=torch.long)
-            dst_history_queries = torch.tensor([r[1] for r in records if r[3] == 1], dtype=torch.long)
+            values = getattr(records, "values", None)
+            if values is None:
+                values = (
+                    torch.tensor([tuple(row) for row in records], dtype=torch.long)
+                    if records else torch.empty((0, 4), dtype=torch.long)
+                )
+            direction = values[:, 3]
+            src_history_queries = values[direction == 0][:, 1]
+            dst_history_queries = values[direction == 1][:, 1]
             src_has_history = torch.isin(src_queries_cpu, src_history_queries).to(device)
             dst_has_history = torch.isin(dst_queries_cpu, dst_history_queries).to(device)
 
+        prepared = dict(
+            scale=scale, records=records, empty=not records,
+            query_nodes=query_nodes, src_query_nodes=src_query_nodes,
+            dst_query_nodes=dst_query_nodes, query_nodes_cpu=query_nodes_cpu,
+            src_queries_cpu=src_queries_cpu, dst_queries_cpu=dst_queries_cpu,
+            src_has_history=src_has_history, dst_has_history=dst_has_history,
+            mask=src_has_history | dst_has_history,
+        )
         if not records:
             profiler.record_batch_stat(f"{scale}_graph_nodes", 0)
             profiler.record_batch_stat(f"{scale}_graph_edges", 0)
-            return current_src_out, current_dst_out, src_has_history | dst_has_history
+            prepared.update(node_count=0, historical_src=torch.empty(
+                (0, self.in_dim), dtype=torch.float32, device=device))
+            prepared['historical_dst'] = prepared['historical_src']
+            return prepared
 
         with profiler.record_function(f"MSTC::encoder.{scale}.graph_tensor_build"):
-            event_ids = torch.tensor([record[0] for record in records], dtype=torch.long, device=device)
-            edge_src_global = torch.tensor(
-                [query if direction == 0 else neighbor for _, query, neighbor, direction in records],
-                dtype=torch.long,
-                device=device,
-            )
-            edge_dst_global = torch.tensor(
-                [neighbor if direction == 0 else query for _, query, neighbor, direction in records],
-                dtype=torch.long,
-                device=device,
-            )
+            event_ids = values[:, 0].to(device)
+            forward_direction = direction == 0
+            edge_src_global = torch.where(
+                forward_direction, values[:, 1], values[:, 2]
+            ).to(device)
+            edge_dst_global = torch.where(
+                forward_direction, values[:, 2], values[:, 1]
+            ).to(device)
             edge_src_cpu = edge_src_global.cpu()
             edge_dst_cpu = edge_dst_global.cpu()
             node_ids_cpu = torch.cat([query_nodes_cpu, edge_src_cpu, edge_dst_cpu]).unique(sorted=True)
@@ -374,9 +403,6 @@ class MultiScaleOrthrusEncoder(nn.Module):
             local_src = local_src_cpu.to(device)
             local_dst = local_dst_cpu.to(device)
             edge_index = torch.stack([local_src, local_dst])
-
-            node_src_hidden = torch.zeros((node_ids.numel(), self.temporal_dim), dtype=current_src_hidden.dtype, device=device)
-            node_dst_hidden = torch.zeros_like(node_src_hidden)
         if construct_started is not None:
             profiler.record(
                 f"training.encode_scale.{scale}.python_tensor_organize",
@@ -391,23 +417,6 @@ class MultiScaleOrthrusEncoder(nn.Module):
             parent=f"training.feature_gather.{scale}.node",
         ), profiler.record_function(f"MSTC::encoder.{scale}.node_feature_gather"):
             historical_src, historical_dst = self._historical_node_features(full_data, event_ids, device)
-        with profiler.record_function(f"MSTC::encoder.{scale}.history_linear_loop"):
-            for row, (src_local, dst_local) in enumerate(zip(local_src_cpu.tolist(), local_dst_cpu.tolist())):
-                node_src_hidden[src_local] = self.src_linear(historical_src[row])
-                node_dst_hidden[dst_local] = self.dst_linear(historical_dst[row])
-
-        with profiler.record_function(f"MSTC::encoder.{scale}.current_assign_loop"):
-            self._assign_current_hidden_last_write(
-                node_src_hidden, node_ids, src_query_nodes, current_src_hidden
-            )
-            self._assign_current_hidden_last_write(
-                node_dst_hidden, node_ids, dst_query_nodes, current_dst_hidden
-            )
-        node_features = node_src_hidden + node_dst_hidden
-        if self.use_scale_embedding:
-            scale_ids = torch.full((node_ids.numel(),), scale_index, dtype=torch.long, device=device)
-            node_features = node_features + self.scale_embedding(scale_ids)
-
         with profiler.timer(
             f"training.feature_gather.{scale}.edge", detail=True,
             parent=f"training.encode_scale.{scale}.total",
@@ -416,6 +425,50 @@ class MultiScaleOrthrusEncoder(nn.Module):
             parent=f"training.feature_gather.{scale}.edge",
         ), profiler.record_function(f"MSTC::encoder.{scale}.edge_feature_gather"):
             gathered_edge_features = self._edge_features(full_data, event_ids, device)
+        prepared.update(
+            node_ids=node_ids, node_ids_cpu=node_ids_cpu,
+            edge_index=edge_index, node_count=node_ids.numel(),
+            local_src_cpu=local_src_cpu, local_dst_cpu=local_dst_cpu,
+            historical_src=historical_src, historical_dst=historical_dst,
+            gathered_edge_features=gathered_edge_features,
+            event_count=len(records),
+        )
+        return prepared
+
+    def _encode_scale(
+        self,
+        scale_index: int,
+        prepared: Dict[str, Any],
+        node_src_hidden: Tensor,
+        node_dst_hidden: Tensor,
+        current_src_hidden: Tensor,
+        current_dst_hidden: Tensor,
+        current_src_out: Tensor,
+        current_dst_out: Tensor,
+        device: torch.device,
+    ) -> tuple[Tensor, Tensor, Tensor]:
+        scale = prepared['scale']
+        profiler = get_profiler()
+        if prepared['empty']:
+            return current_src_out, current_dst_out, prepared['mask']
+
+        node_ids = prepared['node_ids']
+        node_ids_cpu = prepared['node_ids_cpu']
+        edge_index = prepared['edge_index']
+        with profiler.record_function(f"MSTC::encoder.{scale}.current_assign_loop"):
+            self._assign_current_hidden_last_write(
+                node_src_hidden, node_ids, prepared['src_query_nodes'],
+                current_src_hidden,
+            )
+            self._assign_current_hidden_last_write(
+                node_dst_hidden, node_ids, prepared['dst_query_nodes'],
+                current_dst_hidden,
+            )
+        node_features = node_src_hidden + node_dst_hidden
+        if self.use_scale_embedding:
+            scale_ids = torch.full((node_ids.numel(),), scale_index, dtype=torch.long, device=device)
+            node_features = node_features + self.scale_embedding(scale_ids)
+
         with profiler.timer(
             f"training.graph_encoder.{scale}", detail=True,
             parent=f"training.encode_scale.{scale}.total",
@@ -426,15 +479,15 @@ class MultiScaleOrthrusEncoder(nn.Module):
             encoded = self.shared_graph_encoder(
                 node_features,
                 edge_index,
-                edge_feats=gathered_edge_features,
+                edge_feats=prepared['gathered_edge_features'],
             )
         result_started = perf_counter() if profiler.detail_active else None
-        src_local = torch.searchsorted(node_ids_cpu, src_queries_cpu).to(device)
-        dst_local = torch.searchsorted(node_ids_cpu, dst_queries_cpu).to(device)
+        src_local = torch.searchsorted(node_ids_cpu, prepared['src_queries_cpu']).to(device)
+        dst_local = torch.searchsorted(node_ids_cpu, prepared['dst_queries_cpu']).to(device)
         encoded_src = encoded[src_local]
         encoded_dst = encoded[dst_local]
-        encoded_src = torch.where(src_has_history.unsqueeze(-1), encoded_src, current_src_out)
-        encoded_dst = torch.where(dst_has_history.unsqueeze(-1), encoded_dst, current_dst_out)
+        encoded_src = torch.where(prepared['src_has_history'].unsqueeze(-1), encoded_src, current_src_out)
+        encoded_dst = torch.where(prepared['dst_has_history'].unsqueeze(-1), encoded_dst, current_dst_out)
         if result_started is not None:
             profiler.record(
                 f"training.encode_scale.{scale}.result_index",
@@ -442,8 +495,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 parent=f"training.encode_scale.{scale}.total",
             )
         profiler.record_batch_stat(f"{scale}_graph_nodes", int(node_ids.numel()))
-        profiler.record_batch_stat(f"{scale}_graph_edges", len(records))
-        return encoded_src, encoded_dst, src_has_history | dst_has_history
+        profiler.record_batch_stat(f"{scale}_graph_edges", prepared['event_count'])
+        return encoded_src, encoded_dst, prepared['mask']
 
     def forward(self, edge_index, t, msg, x, full_data, inference=False, **kwargs) -> tuple[Tensor, Tensor]:
         del msg, inference
@@ -469,8 +522,43 @@ class MultiScaleOrthrusEncoder(nn.Module):
         x_src, x_dst = x_src.to(device), x_dst.to(device)
         profiler = get_profiler()
         projection_started = perf_counter() if profiler.detail_active else None
-        current_src_hidden = self.src_linear(x_src) if self.use_node_feats_in_gnn else self.src_linear(torch.zeros_like(x_src))
-        current_dst_hidden = self.dst_linear(x_dst) if self.use_node_feats_in_gnn else self.dst_linear(torch.zeros_like(x_dst))
+        current_src_input = x_src if self.use_node_feats_in_gnn else torch.zeros_like(x_src)
+        current_dst_input = x_dst if self.use_node_feats_in_gnn else torch.zeros_like(x_dst)
+
+        with profiler.timer("training.T_neighbor_sample", detail=True,
+                            parent="training.T_encoder"), \
+                profiler.record_function("MSTC::multiscale_sampling"):
+            sampled = self.neighbor_loader(src, dst, timestamp_ns=t)
+        with profiler.timer("training.T_scale_prepare", detail=True,
+                            parent="training.T_encoder"), \
+                profiler.record_function("MSTC::prepare_scales"):
+            prepared = [
+                self._prepare_scale(scale_index, sampled, full_data, device)
+                for scale_index in range(3)
+            ]
+
+        src_specs, dst_specs = [], []
+        for item in prepared:
+            if item['empty']:
+                empty_kept = torch.empty(0, dtype=torch.long, device=device)
+                for target in (src_specs, dst_specs):
+                    target.append((item['historical_src'], empty_kept, 0))
+            else:
+                kept_src, rows_src = last_write_rows(item['local_src_cpu'])
+                src_specs.append((item['historical_src'].index_select(0, rows_src.to(device)),
+                                  kept_src.to(device), int(item['node_count'])))
+                kept_dst, rows_dst = last_write_rows(item['local_dst_cpu'])
+                dst_specs.append((item['historical_dst'].index_select(0, rows_dst.to(device)),
+                                  kept_dst.to(device), int(item['node_count'])))
+        with profiler.record_function("MSTC::encoder.sheet_projection"):
+            current_src_hidden, *node_src_list = sheet_projection(
+                current_src_input, self.src_linear.weight, self.src_linear.bias,
+                tuple(src_specs),
+            )
+            current_dst_hidden, *node_dst_list = sheet_projection(
+                current_dst_input, self.dst_linear.weight, self.dst_linear.bias,
+                tuple(dst_specs),
+            )
         current_src_out = self.current_src_out_proj(current_src_hidden)
         current_dst_out = self.current_dst_out_proj(current_dst_hidden)
         if projection_started is not None:
@@ -479,11 +567,6 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 perf_counter() - projection_started,
                 parent="training.T_encoder",
             )
-
-        with profiler.timer("training.T_neighbor_sample", detail=True,
-                            parent="training.T_encoder"), \
-                profiler.record_function("MSTC::multiscale_sampling"):
-            sampled = self.neighbor_loader(src, dst, timestamp_ns=t)
         scale_src, scale_dst, scale_masks = [], [], []
         for scale_index in range(3):
             scale_name = _SCALE_NAMES[scale_index]
@@ -492,8 +575,10 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 parent="training.T_encoder",
             ), profiler.record_function(f"MSTC::encode_scale.{scale_name}"):
                 encoded_src, encoded_dst, scale_mask = self._encode_scale(
-                    scale_index, sampled, current_src_hidden, current_dst_hidden,
-                    current_src_out, current_dst_out, full_data, device,
+                    scale_index, prepared[scale_index],
+                    node_src_list[scale_index], node_dst_list[scale_index],
+                    current_src_hidden, current_dst_hidden,
+                    current_src_out, current_dst_out, device,
                 )
             scale_src.append(encoded_src)
             scale_dst.append(encoded_dst)
