@@ -50,7 +50,9 @@ def main():
         env=os.environ.copy();env.update(GPU_EXECUTION_AUTHORIZATION='1',CUDA_VISIBLE_DEVICES=str(gpu),CUBLAS_WORKSPACE_CONFIG=':4096:8',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONPATH=str(REPO/'src')+':'+str(REPO))
         step=dict(name=name,started_at=now(),physical_gpu=gpu,command=command,status='RUNNING');state['steps'].append(step);state.update(status='RUNNING',active_step=name);write(root/'controller.json',state)
         with (root/(name+'.log')).open('w') as log:
-            child=subprocess.Popen(command,cwd=REPO,env=env,stdout=log,stderr=subprocess.STDOUT);step['pid']=child.pid;write(root/'controller.json',state);code=child.wait()
+            child=subprocess.Popen(command,cwd=REPO,env=env,stdout=log,stderr=subprocess.STDOUT);step['pid']=child.pid;write(root/'controller.json',state)
+            if cancelled and child.poll() is None:child.terminate()
+            code=child.wait()
         child=None;step.update(exit_code=code,finished_at=now(),status='PASS' if code==0 else 'FAIL');write(root/'controller.json',state)
         if code:raise RuntimeError(f'{name} returned {code}')
     try:
