@@ -19,7 +19,7 @@ def now():return datetime.now().astimezone().isoformat()
 def write(path,value):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--datasets',nargs='+',choices=['THEIA_E3','THEIA_E5'],default=['THEIA_E3','THEIA_E5']);p.add_argument('--wait-for-free',action='store_true');p.add_argument('--cancel',action='store_true');a=p.parse_args();root=a.output.resolve()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--datasets',nargs='+',choices=['THEIA_E3','THEIA_E5'],default=['THEIA_E3','THEIA_E5']);p.add_argument('--wait-for-free',action='store_true');p.add_argument('--throughput-only',action='store_true');p.add_argument('--batches',type=int,default=3);p.add_argument('--memory-audit',action='store_true');p.add_argument('--memory-only',action='store_true');p.add_argument('--models',nargs='+',choices=['A','B'],default=['A','B']);p.add_argument('--stages',nargs='+',choices=['Early','Middle','Late'],default=['Early','Middle','Late']);p.add_argument('--repeats',type=int,default=3);p.add_argument('--cancel',action='store_true');a=p.parse_args();root=a.output.resolve()
     if a.cancel:
         state=json.loads((root/'controller.json').read_text());pid=state['pid'];proc=Path(f'/proc/{pid}')
         if not proc.exists():print('验收控制器已退出');return 0
@@ -28,7 +28,7 @@ def main():
         os.kill(pid,signal.SIGTERM);print('已请求取消本轮验收控制器；不会向正式PID发信号。');return 0
     if os.environ.get('GPU_EXECUTION_AUTHORIZATION')!='1':raise PermissionError('GPU_EXECUTION_AUTHORIZATION required')
     root.mkdir(parents=True,exist_ok=False)
-    state=dict(pid=os.getpid(),wrapper_pid=os.getppid(),proc_start_ticks=Path('/proc/self/stat').read_text().split()[21],started_at=now(),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip(),datasets=a.datasets,status='STARTING',steps=[])
+    state=dict(pid=os.getpid(),wrapper_pid=os.getppid(),proc_start_ticks=Path('/proc/self/stat').read_text().split()[21],started_at=now(),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip(),datasets=a.datasets,arguments={k:str(v) if isinstance(v,Path) else v for k,v in vars(a).items()},status='STARTING',steps=[])
     write(root/'controller.json',state);child=None;cancelled=False;done=threading.Event()
     def cancel(sig,frame):
         nonlocal cancelled
@@ -63,14 +63,15 @@ def main():
                 if not a.wait_for_free:rc=75;return rc
                 if cancelled:raise InterruptedError('CANCELLED')
                 time.sleep(10)
-            if dataset==a.datasets[0]:execute('cuda_regression',[PYTHON,'-u','scripts/p521_gpu_regression.py','--physical-gpu-id',str(gpu),'--output',str(root/'cuda_regression')],gpu)
-            common=[PYTHON,'-u','scripts/benchmark_p5_21_long_history.py','--repo',str(REPO),'--dataset',dataset,'--device','cuda','--physical-gpu-id',str(gpu),'--snapshots',str(SNAPSHOTS/('compact_E3' if gpu==0 else 'compact_E5')),'--compare-reference','--warmup','3','--batches','3','--repeats','3']
-            for mode in ('trace','throughput','profile'):
+            if dataset==a.datasets[0] and not a.throughput_only and not a.memory_only:execute('cuda_regression',[PYTHON,'-u','scripts/p521_gpu_regression.py','--physical-gpu-id',str(gpu),'--output',str(root/'cuda_regression')],gpu)
+            common=[PYTHON,'-u','scripts/benchmark_p5_21_long_history.py','--repo',str(REPO),'--dataset',dataset,'--device','cuda','--physical-gpu-id',str(gpu),'--snapshots',str(SNAPSHOTS/('compact_E3' if gpu==0 else 'compact_E5')),'--compare-reference','--warmup','3','--batches',str(a.batches),'--repeats',str(a.repeats),'--models',*a.models,'--stages',*a.stages]
+            for mode in (() if a.memory_only else ('throughput',) if a.throughput_only else ('trace','throughput','profile')):
                 folder=root/(dataset+'_'+mode);command=common+['--output',str(folder)]
                 if mode!='throughput':command+=['--'+mode]
                 if mode=='trace':command+=['--batches','2']
                 execute(dataset+'_'+mode,command,gpu)
                 if mode=='trace':execute(dataset+'_compare',[PYTHON,'scripts/compare_p5_21_traces.py',str(folder),'--output',str(root/(dataset+'_equivalence.json'))],gpu)
+            if a.memory_audit or a.memory_only:execute(dataset+'_memory',[PYTHON,'-u','scripts/p521_gpu_memory_audit.py','--dataset',dataset,'--physical-gpu-id',str(gpu),'--snapshots',str(SNAPSHOTS/('compact_E3' if gpu==0 else 'compact_E5')),'--output',str(root/(dataset+'_memory'))],gpu)
         state['status']='COMPLETE'
     except BaseException as error:
         rc=143 if cancelled else 1;state.update(status='CANCELLED' if cancelled else 'FAIL',error=repr(error));print(repr(error),flush=True)
