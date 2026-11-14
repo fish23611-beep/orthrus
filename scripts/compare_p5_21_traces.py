@@ -26,6 +26,8 @@ def compare(folder,output):
                 result=tree_errors(old[key],new[key],case+'/'+key)
                 for field in ('max_absolute_error','max_relative_error'):errors[key][field]=max(errors[key][field],result[field])
                 errors[key]['tensors']+=result['tensors']
+        if 'checkpoint_continuation' in a or 'checkpoint_continuation' in b:
+            errors['checkpoint_continuation']=tree_errors(a['checkpoint_continuation'],b['checkpoint_continuation'],case+'/continuation')
         errors['normal_val_probe']=tree_errors(a['val'],b['val'],case+'/val')
         report[case]=dict(steps=len(a['steps']),discrete_exact=True,checkpoint_exact=True,
             rcd_nonzero_gradient_steps=sum(any(k.startswith('rcd_head.') and bool(torch.count_nonzero(v)) for k,v in step['gradients'].items()) for step in a['steps']),

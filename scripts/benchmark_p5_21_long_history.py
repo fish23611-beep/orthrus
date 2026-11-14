@@ -59,12 +59,13 @@ def main():
     args=parser().parse_args();device_guard(args)
     from p521_resource_guard import acquire_validation_lock
     resource_lock=acquire_validation_lock(args.device,args.physical_gpu_id)
+    device_guard(args)  # recheck after acquiring the cooperating launcher mutex
     if args.repeats<1 or not 1<=args.batches<=32 or not 0<=args.warmup<=8:raise ValueError('无效有界预算')
     args.output.mkdir(parents=True,exist_ok=False)
     sys.path[:0]=[str(args.repo/'src'),str(args.repo)]
     import torch
     from p521_support import (BASE_COMMIT,digest,rng_state,restore_rng,catalogue_state,restore_catalogue,
-                              specs_for,batch_at,canonical_candidates,index_bytes,tree_errors,load_snapshot)
+                              specs_for,batch_at,canonical_candidates,index_bytes,tree_errors,load_snapshot,pack_catalogue,unpack_catalogue)
     from mstc.paired_data import PairedWindowSource,MappedHistory
     from mstc.paired_experiment import build,config_for
     from mstc.experiment_utils import sanitized_config
@@ -177,6 +178,10 @@ def main():
                 case=f'{name}_{stage}_{variant}' if args.compare_reference else f'{name}_{stage}'
                 snap=load_snapshot(args.snapshots/f'{stage}.pt')
                 if snap['base_commit']!=BASE_COMMIT or snap['source_identity']!=source.identity():raise ValueError('快照来源身份不匹配')
+                if stage not in info['snapshots']:
+                    hd=digest(snap['history']);cd=digest(snap['catalogue'])
+                    assert hd==snap['history_digest'] and cd==snap.get('compact_catalogue_sha256',snap['catalogue_digest'])
+                    info['snapshots'][stage]=dict(history_digest=hd,catalogue_digest=cd,prefix_events=snap['prefix_events'],prefix_batches=snap['prefix_batches'],catalogue_nodes=len(snap['catalogue']['nodes']),integrity_exact=True)
                 model=build(source,cfg,device,nodes)
                 if name=='B' and variant=='baseline':model.candidate_sampler=reference_sampler(cfg.rcd.seed,cfg.rcd.sampler_version,cfg.rcd.sampler_strategy)
                 model.encoder.load_history_state_dict(snap['history'])
@@ -260,6 +265,7 @@ def main():
                             restore_rng(initial_state['rng']);del reset;gc.collect()
                         assert digest(dict(parameters=model.state_dict(),optimizer=optimizer.state_dict(),rng=rng_state(device)))==initial
                         discrete.clear();traces.clear()
+                        if device.type=='cuda':torch.cuda.reset_peak_memory_stats(device)
                         if args.profile:
                             gc_timing.update(seconds=0.,collections=0,start=0.);graph_stats.clear()
                     if args.profile and step==args.warmup:components.clear();profile.enable()
@@ -306,15 +312,33 @@ def main():
                     load_training_checkpoint(model,str(checkpoint/'checkpoint.pt'),optimizer=optimizer,cfg=cfg,map_location='cpu',restore_rng=True)
                     tree_errors(before,dict(parameters=model.state_dict(),optimizer=optimizer.state_dict(),rng=rng_state(device)))
                     checkpoint_equal=True
+                    # Compare an uninterrupted next update with a checkpoint-restored
+                    # next update. History is replay-owned, never put into weights.
+                    resume_history=model.encoder.history_state_dict()
+                    resume_catalogue=pack_catalogue(catalogue_state(model.candidate_sampler)) if name=='B' else None
+                    def continue_once():
+                        model.train();optimizer.zero_grad(set_to_none=True)
+                        follow=batch_at(source,cfg,specs[start_index+args.batches]).to(device)
+                        result=model(follow,full);result['loss'].backward();optimizer.step();synchronize()
+                        return dict(event_hash=digest(dict(follow.items())),loss={k:v.detach().cpu().clone() for k,v in result.items() if k in ('loss','loss_type','loss_rcd')},
+                            gradients={k:p.grad.detach().cpu().clone() for k,p in model.named_parameters() if p.grad is not None},
+                            parameters={k:v.detach().cpu().clone() for k,v in model.state_dict().items()},optimizer=deepcopy(optimizer.state_dict()),rng=rng_state(device),
+                            history=digest(model.encoder.history_state_dict()),catalogue=digest(catalogue_state(model.candidate_sampler)) if name=='B' else None)
+                    uninterrupted=continue_once()
+                    load_training_checkpoint(model,str(checkpoint/'checkpoint.pt'),optimizer=optimizer,cfg=cfg,map_location='cpu',restore_rng=True)
+                    model.encoder.load_history_state_dict(resume_history)
+                    if name=='B':restore_catalogue(model.candidate_sampler,unpack_catalogue(resume_catalogue))
+                    continuation=continue_once();tree_errors(uninterrupted,continuation,case+'/checkpoint_continuation')
+                    del resume_history,resume_catalogue,uninterrupted
                     # VAL normal input with unchanged long historical snapshot;
                     # full official TRAIN replay protocol is covered by regressions.
                     model.eval();val_batch=next(source.batches('val',cfg));model.last_rcd_diagnostics={}
                     with torch.no_grad():val_out=model(val_batch.to(device),full,inference=True)
                     val_keys=('loss_type','loss_joint','loss_rcd','relation_valid','candidate_ids','candidate_count','candidate_reasons')
                     val={k:v.detach().cpu() if isinstance(v,torch.Tensor) else v for k,v in val_out.items() if k in val_keys}
-                    torch.save(dict(initial=initial,steps=traces,val=val,checkpoint_exact=checkpoint_equal),args.output/f'{case}_trace.pt')
+                    torch.save(dict(initial=initial,steps=traces,val=val,checkpoint_exact=checkpoint_equal,checkpoint_continuation=continuation),args.output/f'{case}_trace.pt')
                 latency=torch.tensor(wall,dtype=torch.float64)
-                result=dict(rep=rep,profile=args.profile,trace=args.trace,initial_identity=initial,
+                result=dict(rep=rep,profile=args.profile,trace=args.trace,initial_identity=initial,actual_parameter_device=str(next(model.parameters()).device),actual_batch_device=str(batch.src.device),
                     warmup_mode='独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始',
                     start_batch_index=start_index,events=sum(counts),batches=len(wall),seconds=sum(wall),events_s=sum(counts)/sum(wall),batches_s=len(wall)/sum(wall),batch_seconds=wall,
                     latency_seconds={f'p{p}':float(torch.quantile(latency,p/100)) for p in (50,90,95,99)},phase_seconds=phase,
