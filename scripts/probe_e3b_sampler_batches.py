@@ -70,7 +70,8 @@ def main():
                     results.append(next(r for r in report['results'][key] if r['rep']==rep))
     if len(results)!=len(builds):raise AssertionError('model/result count mismatch')
     for r,times in zip(results,builds):
-        measured=times[args.warmup:]
+        # Trace mode also runs an untimed normal-VAL probe after TRAIN.
+        measured=times[args.warmup:args.warmup+args.batches]
         if measured:
             if len(measured)!=r['batches']:raise AssertionError('prepare count mismatch')
             r['complete_prepare_seconds']=sum(measured)
