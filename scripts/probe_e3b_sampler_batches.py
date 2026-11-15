@@ -53,7 +53,17 @@ def main():
          patch.object(experiment,'build',build):
         benchmark()
     report=json.loads((args.output/'report.json').read_text())
-    results=[r for group in report['results'].values() for r in group]
+    # The report groups variants, while model construction interleaves them.
+    # Reconstruct the benchmark's execution order before attaching timings.
+    results=[]
+    rounds=1 if args.trace or args.profile else args.repeats
+    for name in args.models:
+        for stage in args.stages:
+            for rep in range(rounds):
+                variants=(('baseline','optimized') if rep%2==0 else ('optimized','baseline')) if args.compare_reference else ('implementation',)
+                for variant in variants:
+                    key=f'{name}_{stage}_{variant}' if args.compare_reference else f'{name}_{stage}'
+                    results.append(next(r for r in report['results'][key] if r['rep']==rep))
     if len(results)!=len(builds):raise AssertionError('model/result count mismatch')
     for r,times in zip(results,builds):
         measured=times[args.warmup:]

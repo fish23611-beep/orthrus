@@ -42,6 +42,7 @@ def parser():
     p.add_argument('--profile',action='store_true')
     p.add_argument('--sampler-only',action='store_true')
     p.add_argument('--compare-reference',action='store_true',help='同进程交错冻结基线与优化候选实现')
+    p.add_argument('--reference-commit',default=None,help='显式冻结候选源码提交；默认保持 P5-20 基线')
     return p
 
 
@@ -78,12 +79,12 @@ def main():
     if args.compare_reference:
         import types
         module=types.ModuleType('mstc._p521_benchmark_reference');sys.modules[module.__name__]=module
-        code=subprocess.check_output(['git','show',BASE_COMMIT+':src/mstc/rcd_sampler.py'],cwd=SCRIPT_ROOT.parent,text=True)
+        code=subprocess.check_output(['git','show',(args.reference_commit or BASE_COMMIT)+':src/mstc/rcd_sampler.py'],cwd=SCRIPT_ROOT.parent,text=True)
         import linecache
         linecache.cache['p520_frozen_rcd_sampler.py']=(len(code),None,code.splitlines(True),'p520_frozen_rcd_sampler.py')
         exec(compile(code,'p520_frozen_rcd_sampler.py','exec'),module.__dict__)
         reference_sampler=module.RelationCandidateSampler
-    info=dict(arguments={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},base_commit=BASE_COMMIT,repo=str(args.repo),dataset=args.dataset,device=str(device),pid=os.getpid(),
+    info=dict(arguments={k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},base_commit=BASE_COMMIT,reference_commit=(args.reference_commit or BASE_COMMIT) if args.compare_reference else None,repo=str(args.repo),dataset=args.dataset,device=str(device),pid=os.getpid(),
               source_identity=source.identity(),configuration=sanitized_config(cfg),node_count=nodes.numel(),
               train_batches=len(specs),threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),
               torch_version=torch.__version__,results={},snapshots={},
@@ -320,7 +321,7 @@ def main():
                     major_faults=usage_after.ru_majflt-usage_before.ru_majflt,minor_faults=usage_after.ru_minflt-usage_before.ru_minflt,
                     diagnostic_components=dict(components),cpu_user_seconds=usage_after.ru_utime-usage_before.ru_utime,cpu_system_seconds=usage_after.ru_stime-usage_before.ru_stime,
                     cpu_peak_rss_kib=usage_after.ru_maxrss,cpu_rss_kib=int(next(x for x in Path('/proc/self/status').read_text().splitlines() if x.startswith('VmRSS:')).split()[1]),
-                    node_reference_table_bytes=sys.getsizeof(model.candidate_sampler.nodes) if name=='B' and variant!='baseline' else 0,
+                    node_reference_table_bytes=sys.getsizeof(model.candidate_sampler.nodes) if name=='B' and isinstance(model.candidate_sampler.nodes,dict) else 0,
                     index_bytes=state_bytes,index_restore_seconds=index_restore_seconds,gpu_allocated=torch.cuda.max_memory_allocated() if device.type=='cuda' else None,
                     gpu_reserved=torch.cuda.max_memory_reserved() if device.type=='cuda' else None,physical_gpu_utilization=None if device.type=='cpu' else subprocess.check_output(['nvidia-smi','-i',str(args.physical_gpu_id),'--query-gpu=utilization.gpu,memory.used','--format=csv,noheader'],text=True).strip(),
                     cpu_gpu_synchronization='不适用（CPU）' if device.type=='cpu' else '吞吐样本仅外层边界同步；模块同步仅剖析',checkpoint_restore_exact=checkpoint_equal)
