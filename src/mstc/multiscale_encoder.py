@@ -386,16 +386,16 @@ class MultiScaleOrthrusEncoder(nn.Module):
             return prepared
 
         with profiler.record_function(f"MSTC::encoder.{scale}.graph_tensor_build"):
-            event_ids = values[:, 0].to(device)
+            event_ids = values[:, 0]  # Keep lookup IDs on CPU; only feature values need H2D.
             forward_direction = direction == 0
             edge_src_global = torch.where(
                 forward_direction, values[:, 1], values[:, 2]
-            ).to(device)
+            )
             edge_dst_global = torch.where(
                 forward_direction, values[:, 2], values[:, 1]
-            ).to(device)
-            edge_src_cpu = edge_src_global.cpu()
-            edge_dst_cpu = edge_dst_global.cpu()
+            )
+            edge_src_cpu = edge_src_global
+            edge_dst_cpu = edge_dst_global
             node_ids_cpu = torch.cat([query_nodes_cpu, edge_src_cpu, edge_dst_cpu]).unique(sorted=True)
             node_ids = node_ids_cpu.to(device)
             local_src_cpu = torch.searchsorted(node_ids_cpu, edge_src_cpu)

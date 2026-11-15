@@ -30,6 +30,11 @@ class PairedWindowSource(NormalWindowSource):
         self.max_events = max_events  # CPU dry-run only; never a formal budget.
         self.test_opened = False
         self.raw_cache = OrderedDict()
+        # Keep one read-only mmap descriptor per declared TRAIN/VAL window.
+        # Tensor payloads stay file backed; rows() always returns owned clones.
+        # A four-window LRU thrashes when one scale spans many older windows.
+        # open_test() explicitly extends the same finite source manifest.
+        self.raw_cache_limit = max(4, len(self.headers))
         self._cap_headers()
         self.validate_sequence()
 
@@ -82,6 +87,7 @@ class PairedWindowSource(NormalWindowSource):
             raw = self._open(path); n = raw.src.numel()
             self.headers.append(dict(path=str(path), split='test', index=i, events=n, global_offset=offset))
             offset += n
+        self.raw_cache_limit = max(4, len(self.headers))
         self.test_opened = True
         self._cap_headers()
         self.validate_sequence()
@@ -91,7 +97,7 @@ class PairedWindowSource(NormalWindowSource):
         if value is None:
             value = self._open(path)
         self.raw_cache[path] = value
-        while len(self.raw_cache) > 4:
+        while len(self.raw_cache) > self.raw_cache_limit:
             self.raw_cache.popitem(last=False)
         return value
 
