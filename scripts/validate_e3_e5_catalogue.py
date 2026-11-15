@@ -228,6 +228,8 @@ def main():
         reference_candidates=len(reference_stream), candidate_candidates=len(candidate_stream),
         reference_universe_sha256=hashlib.sha256(repr(reference_stream).encode()).hexdigest(),
         candidate_universe_sha256=hashlib.sha256(repr(candidate_stream).encode()).hexdigest(),
+        reference_multiset_sha256=hashlib.sha256(repr(sorted(reference_stream)).encode()).hexdigest(),
+        candidate_multiset_sha256=hashlib.sha256(repr(sorted(candidate_stream)).encode()).hexdigest(),
         catalogue_digest_reference=catalogue_digest(reference),
         catalogue_digest_candidate=catalogue_digest(candidate),
         native_mirror='PASS', per_batch=per_batch,

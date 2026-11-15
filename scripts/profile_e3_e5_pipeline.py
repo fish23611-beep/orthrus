@@ -46,6 +46,7 @@ def parser():
     p.add_argument('--cprofile-prepare', action='store_true',
                    help='cProfile the candidate prepare of every measured batch')
     p.add_argument('--cprofile-top', type=int, default=25)
+    p.add_argument('--profile-first', action='store_true', help='cProfile and torch CPU/CUDA trace of first measured batch; do not use its timing for benchmarks')
     p.add_argument('--scan-epoch', action='store_true',
                    help='stream the whole TRAIN epoch and measure --batches batches every --sample-every batches')
     p.add_argument('--sample-every', type=int, default=1000)
@@ -227,6 +228,13 @@ def main():
                     stats.print_stats(args.cprofile_top)
                     profile_payload = buffer.getvalue()
                     print(profile_payload, flush=True)
+            trace = cpu_profile = None
+            if args.profile_first and not batch_rows:
+                import cProfile
+                cpu_profile = cProfile.Profile()
+                trace = torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU] + ([torch.profiler.ProfilerActivity.CUDA] if device.type == 'cuda' else []), record_shapes=True, profile_memory=True)
+                trace.__enter__()
+                cpu_profile.enable()
             try:
                 forward_started = perf_counter()
                 optimizer.zero_grad(set_to_none=True)
@@ -247,6 +255,15 @@ def main():
                 adam_seconds = perf_counter() - adam_started
             finally:
                 model.candidate_sampler.prepare_batch = prepare
+            if trace is not None:
+                cpu_profile.disable()
+                trace.__exit__(None, None, None)
+                trace.export_chrome_trace(str(args.output / 'trace.json'))
+                import pstats, io
+                buffer = io.StringIO()
+                pstats.Stats(cpu_profile, stream=buffer).sort_stats('cumtime').print_stats(70)
+                (args.output / 'cprofile.txt').write_text(buffer.getvalue())
+                (args.output / 'torch_profile.txt').write_text(trace.key_averages().table(sort_by='self_cpu_time_total', row_limit=60) + '\n' + trace.key_averages().table(sort_by='self_cuda_time_total', row_limit=60))
             loss_value = float(loss.detach().cpu())
             total_seconds = perf_counter() - batch_started
             process_cpu = __import__('time').process_time() - process_cpu_started

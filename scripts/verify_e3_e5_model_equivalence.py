@@ -7,8 +7,8 @@ causal prefix, same RNG stream) consume the same real TRAIN batches:
 * reference: frozen Python ranking path (``MSTC_RCD_SAMPLER_BACKEND=python``);
 * candidate: native catalogue + parallel exact Top-K.
 
-Every step compares, with ``torch.equal`` (zero absolute and relative
-tolerance): joint/type/RCD losses, all gradients (including absent ones),
+Every step compares, with byte-level tensor equality (including signed zeros; zero absolute
+and relative tolerance): joint/type/RCD losses, all gradients (including absent ones),
 all parameters after Adam, every Adam step/exp_avg/exp_avg_sq tensor, the
 Python/NumPy/Torch/CUDA RNG state, the graph history store and the candidate
 catalogue. A second phase saves a real checkpoint with the reference, reloads
@@ -102,7 +102,13 @@ def compare(left, right, path, problems, tensors):
             problems.append(path + ' metadata')
             return
         tensors[0] += 1
-        if not torch.equal(left.detach().cpu(), right.detach().cpu()):
+        left_cpu = left.detach().cpu().contiguous()
+        right_cpu = right.detach().cpu().contiguous()
+        # Equal numeric zeros can have different sign bits. Enforce byte-level
+        # identity for deterministic tensor paths, including signed zeros.
+        equal = torch.equal(left_cpu.reshape(-1).view(torch.uint8),
+                            right_cpu.reshape(-1).view(torch.uint8))
+        if not equal:
             delta = (left.detach().cpu().double() - right.detach().cpu().double()).abs().max()
             problems.append(f'{path} values differ (max abs {float(delta)})')
         return
