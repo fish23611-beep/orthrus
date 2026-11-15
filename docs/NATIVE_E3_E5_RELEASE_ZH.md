@@ -31,6 +31,7 @@ VAL joint loss 选择 B，平局取最早 Epoch。旧 checkpoint 的推理加载
 checkpoint、原始合同和 manifest，逐一校验源/副本 SHA，并将副本设为只读。
 另写可溯源的迁移 manifest，其 checkpoint 路径映射到受保护副本。
 E5 保留原退出 143 的目录，独立准备从 Epoch 1 开始的六轮运行。
+保护目录放在支持 chmod 的本地文件系统；`--formal-root` 可独立指定数据盘正式输出。
 
 `run_native_release.py --plan PLAN` 默认只读预检。正式操作分别为
 `--action stop-old` 和 `--action launch`，必须在用户最终确认后执行；两者都要求

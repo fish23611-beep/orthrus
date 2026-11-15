@@ -18,8 +18,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dataset',choices=['THEIA_E3','THEIA_E5'],required=True)
     p.add_argument('--destination',type=Path,required=True)
+    p.add_argument('--formal-root',type=Path,help='独立正式输出根；默认 destination/formal')
     p.add_argument('--old-run',type=Path,required=True)
     a=p.parse_args()
+    formal=(a.formal_root or a.destination/'formal').resolve()
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':raise ValueError('preparation requires hidden GPUs')
     from p521_resource_guard import acquire_validation_lock
     lease=acquire_validation_lock()
@@ -35,14 +37,14 @@ def main():
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     source=PairedWindowSource(a.dataset)
     with patch('config._resolve_ground_truth_dir',return_value=str(a.destination/'unused_labels')+'/'):
-        target=paired_contract(source,a.destination/'formal'/a.dataset/'seed_0',6,0,torch.device('cpu'),source.nodes())
+        target=paired_contract(source,formal/a.dataset/'seed_0',6,0,torch.device('cpu'),source.nodes())
     previous=json.loads((a.old_run/'experiment_contract.json').read_text())
     if previous['dataset']!=a.dataset:raise ValueError('old run dataset mismatch')
     changed=check_compatibility(previous,target)
     a.destination.mkdir(parents=True,exist_ok=False)
     plan=dict(version='native_release_v1',dataset=a.dataset,repo=str(ROOT),target_git=head,
               native_artifacts=runtime_identity(),old_run=str(a.old_run.resolve()),
-              formal_root=str((a.destination/'formal').resolve()),physical_gpu=0 if a.dataset=='THEIA_E3' else 1,
+              formal_root=str(formal),physical_gpu=0 if a.dataset=='THEIA_E3' else 1,
               target_contract_sha256=object_hash(target),total_epochs=6,seed=0,backend='native',
               authorization='本文件仅准备；正式停止/启动仍需用户最终确认',
               launch_script_sha256=file_hash(ROOT/'scripts/launch_p5_19_paired_training.sh'))
