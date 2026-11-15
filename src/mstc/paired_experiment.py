@@ -1,6 +1,8 @@
 """P5-19 paired contract, epoch training, VAL selection and immutable references."""
 from __future__ import annotations
 
+from contextlib import nullcontext
+
 import hashlib
 import json
 import math
@@ -275,16 +277,27 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         started = perf_counter(); model.reset_state(); model.train()
         status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
         batches = events = 0; total = 0.
-        for batch in source.batches('train', cfg):
-            optimizer.zero_grad(set_to_none=True)
-            result = model(batch.to(device), full)
-            loss = result['loss']
-            if not torch.isfinite(loss):
-                raise ValueError('nonfinite training loss')
-            loss.backward(); optimizer.step()
-            events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
-            if batches % 100 == 0:
-                status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
+        pipeline = None
+        setting = os.environ.get('MSTC_TRAIN_PIPELINE', '0')
+        if setting not in ('0', '1'):
+            raise ValueError('MSTC_TRAIN_PIPELINE must be 0 or 1')
+        batch_iterator = source.batches('train', cfg)
+        if model_name == 'B' and setting == '1':
+            from .train_pipeline import CandidatePrefetcher
+            pipeline = CandidatePrefetcher(model, batch_iterator, cfg.rcd.k_train)
+        with pipeline if pipeline is not None else nullcontext(batch_iterator) as epoch_batches:
+            for batch in epoch_batches:
+                optimizer.zero_grad(set_to_none=True)
+                result = model(batch.to(device), full)
+                loss = result['loss']
+                if not torch.isfinite(loss):
+                    raise ValueError('nonfinite training loss')
+                if pipeline is not None:
+                    pipeline.prefetch_after_forward()
+                loss.backward(); optimizer.step()
+                events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
+                if batches % 100 == 0:
+                    status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
         train_seconds = perf_counter()-started
         status(stage='VAL', model=model_name, epoch=epoch)
         replay_receipt = replay(model, source, cfg)
