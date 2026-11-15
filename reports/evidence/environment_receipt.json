@@ -1,0 +1,22 @@
+{
+  "captured_at": "2026-11-15T11:14:35.767764+00:00",
+  "host": "u4090",
+  "gpu": [
+    "0, NVIDIA GeForce RTX 4090, 40 MiB, 24564 MiB, 0 %",
+    "1, NVIDIA GeForce RTX 4090, 15 MiB, 24564 MiB, 0 %"
+  ],
+  "compute_pids": [],
+  "formal_runs": {
+    "E3": {
+      "exit_code": 143,
+      "finished_at": "2026-11-15T10:09:47Z",
+      "stage": "TRAIN epoch 3 batch 1100"
+    },
+    "E5": {
+      "exit_code": 143,
+      "finished_at": "2026-11-15T10:09:47Z",
+      "stage": "TRAIN epoch 1 batch 800"
+    }
+  },
+  "note": "Both GPUs are simultaneously occupied by another user's compute processes (~99% utilisation). All GPU timings in this work are therefore shared-resource measurements; the other user's processes were never signalled, paused or modified."
+}

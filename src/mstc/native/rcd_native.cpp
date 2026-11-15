@@ -1,14 +1,41 @@
 // Exact RCD candidate filtering, BLAKE2b-128 and bounded Top-K.
 // CPython public API only; no Torch/CUDA/OpenSSL/pybind11 dependency.
+//
+// Two exact entry points exist:
+//   * ``select``: stateless filtering over caller-provided Python buckets. The
+//     original reference-compatible path, unchanged.
+//   * ``catalogue_*``: stateful mirror of the Python candidate catalogue whose
+//     only purpose is to remove Python object traffic from the per-candidate
+//     loop. It stores, per (pool, activity bucket), nodes with their
+//     first-visible timestamps so filtering and ranking run on native
+//     sequential memory. Mutations inside an open transaction can be rolled
+//     back exactly; the transaction boundary matches ``prepare_batch``.
+//
+// Parallel ranking is a deterministic reduction: fixed shards, one bounded
+// heap per shard under the exact ``(digest, node)`` total order, then the same
+// comparator merges the shards. The selected set and its order therefore do
+// not depend on thread count or scheduling; only the unobservable enumeration
+// order of rejected candidates differs.
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <charconv>
+#include <condition_variable>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
+#include <functional>
+#include <memory>
+#include <mutex>
 #include <new>
+#include <thread>
+#include <unordered_map>
 #include <vector>
+#ifdef __linux__
+#include <sched.h>
+#endif
 
 namespace {
 constexpr uint64_t IV[8] = {
@@ -198,6 +225,444 @@ PyObject* topk_impl(PyObject*, PyObject* args) {
     }
     return result(heap);
 }
+
+// ---------------------------------------------------------------------------
+// Worker threads for the released-GIL parallel reduction.
+// OpenMP is used when the compiler supports it (a well-tested thread pool with
+// per-region teams); otherwise the reduction runs serially.  Determinism does
+// not depend on the schedule: each thread keeps its own bounded heap under the
+// exact comparator and the heaps are merged with the same comparator.
+// ---------------------------------------------------------------------------
+#ifdef _OPENMP
+#include <omp.h>
+#endif
+
+// Default worker count: explicit environment override, else affinity-bounded.
+size_t default_threads() {
+    static size_t cached = 0;
+    if (cached) return cached;
+    size_t available = std::thread::hardware_concurrency();
+#ifdef __linux__
+    cpu_set_t set;
+    CPU_ZERO(&set);
+    if (sched_getaffinity(0, sizeof(set), &set) == 0) {
+        size_t count = static_cast<size_t>(CPU_COUNT(&set));
+        if (count) available = count;
+    }
+#endif
+    if (available == 0) available = 1;
+    size_t value = std::min<size_t>(available, 16);
+    const char* env = std::getenv("MSTC_RCD_SAMPLER_THREADS");
+    if (env && *env) {
+        char* end = nullptr;
+        long parsed = std::strtol(env, &end, 10);
+        if (end && *end == '\0' && parsed >= 1 && parsed <= 64) {
+            value = static_cast<size_t>(parsed);
+        }
+    }
+    if (value < 1) value = 1;
+    cached = value;
+    return cached;
+}
+
+// ---------------------------------------------------------------------------
+// Stateful exact catalogue mirror.
+// ---------------------------------------------------------------------------
+constexpr int32_t CAT_BUCKETS = 64;
+struct CatItem {
+    int64_t node;
+    int64_t first_t;
+};
+struct CatBucket {
+    std::vector<CatItem> items;
+    std::unordered_map<int64_t, uint32_t> position;
+};
+struct CatUndo {
+    int8_t operation;  // 0 = added, 1 = removed
+    int32_t pool;
+    int32_t bucket;
+    int64_t node;
+    int64_t first_t;
+};
+struct Catalogue {
+    std::unordered_map<int32_t, std::array<std::unique_ptr<CatBucket>, CAT_BUCKETS>> pools;
+    bool transaction = false;
+    std::vector<CatUndo> undo;
+
+    CatBucket* find(int32_t pool, int32_t bucket) const {
+        auto pool_it = pools.find(pool);
+        if (pool_it == pools.end()) return nullptr;
+        if (bucket < 0 || bucket >= CAT_BUCKETS) return nullptr;
+        return pool_it->second[static_cast<size_t>(bucket)].get();
+    }
+    void add(int32_t pool, int32_t bucket, int64_t node, int64_t first_t) {
+        auto& slot = pools[pool][static_cast<size_t>(bucket)];
+        if (!slot) slot = std::make_unique<CatBucket>();
+        if (slot->position.find(node) != slot->position.end()) return;  // idempotent
+        slot->position.emplace(node, static_cast<uint32_t>(slot->items.size()));
+        slot->items.push_back(CatItem{node, first_t});
+        if (transaction) undo.push_back(CatUndo{0, pool, bucket, node, first_t});
+    }
+    void remove(int32_t pool, int32_t bucket, int64_t node) {
+        CatBucket* target = find(pool, bucket);
+        if (!target) return;
+        auto it = target->position.find(node);
+        if (it == target->position.end()) return;
+        const uint32_t index = it->second;
+        const int64_t first_t = target->items[index].first_t;
+        const uint32_t last = static_cast<uint32_t>(target->items.size() - 1);
+        if (index != last) {
+            target->items[index] = target->items[last];
+            target->position[target->items[index].node] = index;
+        }
+        target->items.pop_back();
+        target->position.erase(it);
+        if (transaction) undo.push_back(CatUndo{1, pool, bucket, node, first_t});
+    }
+    void rollback() {
+        const bool saved = transaction;
+        transaction = false;
+        for (auto it = undo.rbegin(); it != undo.rend(); ++it) {
+            if (it->operation == 0) remove(it->pool, it->bucket, it->node);
+            else add(it->pool, it->bucket, it->node, it->first_t);
+        }
+        undo.clear();
+        transaction = saved;
+    }
+    void commit() { undo.clear(); transaction = false; }
+    void reset() { pools.clear(); undo.clear(); transaction = false; }
+};
+
+void catalogue_destructor(PyObject* capsule) {
+    void* pointer = PyCapsule_GetPointer(capsule, "mstc.rcd_catalogue");
+    delete static_cast<Catalogue*>(pointer);
+}
+Catalogue* catalogue_of(PyObject* capsule) {
+    if (!PyCapsule_CheckExact(capsule)) {
+        PyErr_SetString(PyExc_TypeError, "catalogue capsule required");
+        return nullptr;
+    }
+    return static_cast<Catalogue*>(PyCapsule_GetPointer(capsule, "mstc.rcd_catalogue"));
+}
+PyObject* catalogue_new_impl(PyObject*, PyObject*) {
+    auto* catalogue = new Catalogue();
+    PyObject* capsule = PyCapsule_New(catalogue, "mstc.rcd_catalogue", catalogue_destructor);
+    if (!capsule) { delete catalogue; return nullptr; }
+    return capsule;
+}
+PyObject* catalogue_reset_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    catalogue->reset();
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_add_impl(PyObject*, PyObject* args) {
+    PyObject* capsule; int pool; int bucket; long long node; long long first_t;
+    if (!PyArg_ParseTuple(args, "OiiLL", &capsule, &pool, &bucket, &node, &first_t)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    if (bucket < 0 || bucket >= CAT_BUCKETS) {
+        PyErr_SetString(PyExc_ValueError, "activity bucket out of range");
+        return nullptr;
+    }
+    try { catalogue->add(pool, bucket, node, first_t); }
+    catch (const std::bad_alloc&) { return PyErr_NoMemory(); }
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_remove_impl(PyObject*, PyObject* args) {
+    PyObject* capsule; int pool; int bucket; long long node;
+    if (!PyArg_ParseTuple(args, "OiiL", &capsule, &pool, &bucket, &node)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    try { catalogue->remove(pool, bucket, node); }
+    catch (const std::bad_alloc&) { return PyErr_NoMemory(); }
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_txn_begin_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    catalogue->transaction = true;
+    catalogue->undo.clear();
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_txn_commit_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    catalogue->commit();
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_txn_rollback_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    try { catalogue->rollback(); }
+    catch (const std::bad_alloc&) { return PyErr_NoMemory(); }
+    Py_RETURN_NONE;
+}
+PyObject* catalogue_txn_open_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    return PyBool_FromLong(catalogue->transaction ? 1 : 0);
+}
+PyObject* catalogue_nodes_impl(PyObject*, PyObject* args) {
+    PyObject* capsule; int pool; int bucket;
+    if (!PyArg_ParseTuple(args, "Oii", &capsule, &pool, &bucket)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    CatBucket* target = catalogue->find(pool, bucket);
+    const size_t count = target ? target->items.size() : 0;
+    PyObject* list = PyList_New(static_cast<Py_ssize_t>(count));
+    if (!list) return nullptr;
+    for (size_t i = 0; i < count; ++i) {
+        PyObject* item = PyLong_FromLongLong(static_cast<long long>(target->items[i].node));
+        if (!item) { Py_DECREF(list); return nullptr; }
+        PyList_SET_ITEM(list, static_cast<Py_ssize_t>(i), item);
+    }
+    return list;
+}
+PyObject* catalogue_stats_impl(PyObject*, PyObject* args) {
+    PyObject* capsule;
+    if (!PyArg_ParseTuple(args, "O", &capsule)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    long long entries = 0, buckets = 0;
+    for (const auto& pool : catalogue->pools) {
+        for (const auto& slot : pool.second) {
+            if (slot && !slot->items.empty()) {
+                ++buckets;
+                entries += static_cast<long long>(slot->items.size());
+            }
+        }
+    }
+    return Py_BuildValue("{s:l,s:l,s:l}", "pools",
+                         static_cast<long>(catalogue->pools.size()), "nonempty_buckets",
+                         static_cast<long>(buckets), "entries", entries);
+}
+
+struct RankedItem {
+    std::array<unsigned char,16> digest;
+    int64_t node;
+    int32_t distance;
+    bool operator<(const RankedItem& other) const {
+        return digest < other.digest || (digest == other.digest && node < other.node);
+    }
+};
+inline void offer(std::vector<RankedItem>& heap, const RankedItem& item, size_t k) {
+    if (heap.size() < k) {
+        heap.push_back(item);
+        std::push_heap(heap.begin(), heap.end());
+    } else if (item < heap.front()) {
+        std::pop_heap(heap.begin(), heap.end());
+        heap.back() = item;
+        std::push_heap(heap.begin(), heap.end());
+    }
+}
+
+// catalogue_select(cat, prefix, pool, target_bucket, k, timestamp, target,
+//                  opposite, excluded, threads=0)
+// Returns [(digest, node, distance)] sorted by (digest, node): the exact
+// per-distance-layer Top-K of the frozen algorithm, including its early stop.
+PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
+    PyObject* capsule; const char* prefix; Py_ssize_t prefix_length;
+    int pool; int target_bucket; Py_ssize_t k;
+    long long timestamp, target, opposite;
+    PyObject* excluded; int threads = 0; PyObject* audit = Py_None;
+    if (!PyArg_ParseTuple(args, "Oy#iinLLLO|iO", &capsule, &prefix, &prefix_length,
+                          &pool, &target_bucket, &k, &timestamp, &target,
+                          &opposite, &excluded, &threads, &audit)) return nullptr;
+    Catalogue* catalogue = catalogue_of(capsule);
+    if (!catalogue) return nullptr;
+    if (audit != Py_None && !PyCallable_Check(audit)) {
+        PyErr_SetString(PyExc_ValueError, "audit must be callable");
+        return nullptr;
+    }
+    if (k < 1) {
+        PyErr_SetString(PyExc_ValueError, "positive K required");
+        return nullptr;
+    }
+    if (target_bucket < 0 || target_bucket >= CAT_BUCKETS) {
+        PyErr_SetString(PyExc_ValueError, "target bucket out of range");
+        return nullptr;
+    }
+    Ref excluded_seq(PySequence_Fast(excluded, "excluded sequence required"));
+    if (!excluded_seq.p) return nullptr;
+    std::vector<int64_t> excluded_nodes;
+    const Py_ssize_t excluded_count = PySequence_Fast_GET_SIZE(excluded_seq.p);
+    excluded_nodes.reserve(static_cast<size_t>(excluded_count));
+    for (Py_ssize_t i = 0; i < excluded_count; ++i) {
+        long long value = PyLong_AsLongLong(PySequence_Fast_GET_ITEM(excluded_seq.p, i));
+        if (value == -1 && PyErr_Occurred()) return nullptr;
+        excluded_nodes.push_back(value);
+    }
+    std::sort(excluded_nodes.begin(), excluded_nodes.end());
+    excluded_nodes.erase(std::unique(excluded_nodes.begin(), excluded_nodes.end()),
+                         excluded_nodes.end());
+
+    auto pool_it = catalogue->pools.find(pool);
+    if (pool_it == catalogue->pools.end()) {
+        return PyList_New(0);
+    }
+    // Non-empty activity buckets of this pool and their exact distance layers.
+    std::array<const CatBucket*, CAT_BUCKETS> present{};
+    std::vector<int32_t> distances;
+    for (int32_t bucket = 0; bucket < CAT_BUCKETS; ++bucket) {
+        const CatBucket* slot = pool_it->second[static_cast<size_t>(bucket)].get();
+        if (slot && !slot->items.empty()) {
+            present[static_cast<size_t>(bucket)] = slot;
+            distances.push_back(std::abs(bucket - target_bucket));
+        }
+    }
+    if (distances.empty()) return PyList_New(0);
+    std::sort(distances.begin(), distances.end());
+    distances.erase(std::unique(distances.begin(), distances.end()), distances.end());
+
+    size_t requested = threads > 0 ? static_cast<size_t>(threads) : default_threads();
+    if (requested < 1) requested = 1;
+    if (requested > 64) requested = 64;
+
+    Blake2b base;
+    base.update(prefix, prefix_length);
+    const size_t limit = static_cast<size_t>(k);
+    // ``collected`` keeps the frozen algorithm's ordering: distance layers in
+    // ascending order, and inside one layer the exact (digest, node) Top-K.
+    // The bound applies per layer, so a farther layer can never displace a
+    // nearer candidate (that is what the frozen reference does).
+    std::vector<RankedItem> collected;
+    collected.reserve(limit);
+    const int64_t target_node = target;
+    const int64_t opposite_node = opposite;
+    const size_t excluded_size = excluded_nodes.size();
+    const int64_t* excluded_data = excluded_nodes.data();
+
+    for (int32_t distance : distances) {
+        if (collected.size() >= limit) break;
+        const size_t remaining = limit - collected.size();
+        int32_t bucket_ids[2];
+        size_t bucket_count = 0;
+        const int32_t low = target_bucket - distance;
+        const int32_t high = target_bucket + distance;
+        if (low >= 0 && low < CAT_BUCKETS) bucket_ids[bucket_count++] = low;
+        if (high >= 0 && high < CAT_BUCKETS && high != low) bucket_ids[bucket_count++] = high;
+        std::sort(bucket_ids, bucket_ids + bucket_count);
+        const CatBucket* spans[2];
+        size_t span_count = 0;
+        size_t total = 0;
+        for (size_t i = 0; i < bucket_count; ++i) {
+            const CatBucket* slot = present[static_cast<size_t>(bucket_ids[i])];
+            if (!slot) continue;
+            spans[span_count++] = slot;
+            total += slot->items.size();
+        }
+        if (total == 0) continue;
+
+        // Per-candidate work is pure C++ over sequential memory, so the shards
+        // run with the GIL released.  An audit callback forces a single shard
+        // so the observed enumeration stream stays ordered and GIL-safe.
+        const bool auditing = audit != Py_None;
+        size_t worker_count = std::min<size_t>(
+            requested, std::max<size_t>(1, (total + (1u << 13) - 1) >> 13));
+        if (auditing) worker_count = 1;
+        std::vector<std::vector<RankedItem>> shard_heaps(worker_count);
+        std::atomic<bool> audit_failed{false};
+        auto shard_work = [&](size_t shard, size_t shards) {
+            std::vector<RankedItem>& local = shard_heaps[shard];
+            local.reserve(remaining + 1);
+            size_t index = total * shard / shards;
+            const size_t end = total * (shard + 1) / shards;
+            size_t offset = 0;
+            size_t span_index = 0;
+            while (span_index < span_count && offset + spans[span_index]->items.size() <= index) {
+                offset += spans[span_index]->items.size();
+                ++span_index;
+            }
+            while (index < end && span_index < span_count && !audit_failed) {
+                const CatBucket* span = spans[span_index];
+                const size_t span_end = offset + span->items.size();
+                const size_t stop = std::min(end, span_end);
+                for (; index < stop && !audit_failed; ++index) {
+                    const CatItem& item = span->items[index - offset];
+                    const int64_t node = item.node;
+                    if (node == target_node || node == opposite_node) continue;
+                    if (excluded_size) {
+                        if (excluded_size <= 8) {
+                            bool blocked = false;
+                            for (size_t e = 0; e < excluded_size; ++e) {
+                                if (excluded_data[e] == node) { blocked = true; break; }
+                            }
+                            if (blocked) continue;
+                        } else if (std::binary_search(excluded_data, excluded_data + excluded_size, node)) {
+                            continue;
+                        }
+                    }
+                    if (item.first_t >= timestamp) continue;
+                    RankedItem ranked{base.rank(node), node, distance};
+                    if (auditing) {
+                        PyObject* digest = PyBytes_FromStringAndSize(
+                            reinterpret_cast<const char*>(ranked.digest.data()), 16);
+                        if (!digest) { audit_failed = true; break; }
+                        PyObject* node_object = PyLong_FromLongLong(static_cast<long long>(node));
+                        if (!node_object) { Py_DECREF(digest); audit_failed = true; break; }
+                        PyObject* outcome = PyObject_CallFunctionObjArgs(audit, node_object, digest, nullptr);
+                        Py_DECREF(node_object);
+                        Py_DECREF(digest);
+                        if (!outcome) { audit_failed = true; break; }
+                        Py_DECREF(outcome);
+                    }
+                    offer(local, ranked, remaining);
+                }
+                offset = span_end;
+                ++span_index;
+            }
+        };
+        if (worker_count <= 1) {
+            shard_work(0, 1);
+        } else {
+#ifdef _OPENMP
+            Py_BEGIN_ALLOW_THREADS
+#pragma omp parallel num_threads(static_cast<int>(worker_count))
+            {
+                const int team = omp_get_num_threads();
+                const int thread = omp_get_thread_num();
+                shard_work(static_cast<size_t>(thread), static_cast<size_t>(team));
+            }
+            Py_END_ALLOW_THREADS
+#else
+            shard_work(0, 1);
+#endif
+        }
+        if (audit_failed.load()) return nullptr;
+        std::vector<RankedItem> layer_heap;
+        layer_heap.reserve(remaining);
+        for (const auto& local : shard_heaps) {
+            for (const auto& item : local) offer(layer_heap, item, remaining);
+        }
+        std::sort(layer_heap.begin(), layer_heap.end());
+        for (const auto& item : layer_heap) collected.push_back(item);
+    }
+    PyObject* list = PyList_New(static_cast<Py_ssize_t>(collected.size()));
+    if (!list) return nullptr;
+    for (size_t i = 0; i < collected.size(); ++i) {
+        PyObject* item = Py_BuildValue("(y#Li)", collected[i].digest.data(), Py_ssize_t(16),
+                                       static_cast<long long>(collected[i].node),
+                                       static_cast<int>(collected[i].distance));
+        if (!item) { Py_DECREF(list); return nullptr; }
+        PyList_SET_ITEM(list, static_cast<Py_ssize_t>(i), item);
+    }
+    return list;
+}
+
+PyObject* sampler_threads_impl(PyObject*, PyObject*) {
+    return PyLong_FromSize_t(default_threads());
+}
 // Translate C++ allocation failures at every public boundary.
 template<PyObject* (*Fn)(PyObject*,PyObject*)>
 PyObject* checked(PyObject* self, PyObject* args) {
@@ -209,6 +674,18 @@ PyMethodDef methods[] = {
     {"select",checked<select_impl>,METH_VARARGS,"Exact filtering and BLAKE2b Top-K over ordered activity buckets."},
     {"rank_many",checked<rank_many_impl>,METH_VARARGS,"Audit BLAKE2b payloads for signed 64-bit IDs."},
     {"topk",checked<topk_impl>,METH_VARARGS,"Audit exact digest/node comparator."},
+    {"catalogue_new",checked<catalogue_new_impl>,METH_NOARGS,"Create an empty exact candidate catalogue."},
+    {"catalogue_reset",checked<catalogue_reset_impl>,METH_VARARGS,"Clear a candidate catalogue."},
+    {"catalogue_add",checked<catalogue_add_impl>,METH_VARARGS,"Register a node in a (pool, bucket) list."},
+    {"catalogue_remove",checked<catalogue_remove_impl>,METH_VARARGS,"Unregister a node from a (pool, bucket) list."},
+    {"catalogue_txn_begin",checked<catalogue_txn_begin_impl>,METH_VARARGS,"Begin a reversible catalogue transaction."},
+    {"catalogue_txn_commit",checked<catalogue_txn_commit_impl>,METH_VARARGS,"Commit the open catalogue transaction."},
+    {"catalogue_txn_rollback",checked<catalogue_txn_rollback_impl>,METH_VARARGS,"Undo every mutation of the open transaction."},
+    {"catalogue_txn_open",checked<catalogue_txn_open_impl>,METH_VARARGS,"Whether a catalogue transaction is open."},
+    {"catalogue_nodes",checked<catalogue_nodes_impl>,METH_VARARGS,"Node IDs of one (pool, bucket) for verification."},
+    {"catalogue_stats",checked<catalogue_stats_impl>,METH_VARARGS,"Catalogue size counters for verification."},
+    {"catalogue_select",checked<catalogue_select_impl>,METH_VARARGS,"Exact distance-layered Top-K over the native catalogue."},
+    {"sampler_threads",checked<sampler_threads_impl>,METH_NOARGS,"Default worker count for parallel ranking."},
     {nullptr,nullptr,0,nullptr}};
 PyModuleDef module = {PyModuleDef_HEAD_INIT,"_rcd_native",nullptr,-1,methods};
 }

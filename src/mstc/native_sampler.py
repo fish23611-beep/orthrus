@@ -19,3 +19,14 @@ def backend():
     if name not in ('python', 'native'):
         raise ValueError('MSTC_RCD_SAMPLER_BACKEND must be python or native')
     return _extension() if name == 'native' else None
+
+
+def catalogue_backend():
+    """Whether the stateful native catalogue mirror feeds candidate ranking.
+
+    Opt-in and independent from ``MSTC_RCD_SAMPLER_BACKEND``: the legacy
+    ``select`` path must keep producing the byte-identical enumeration stream
+    used by the frozen release evidence, while the mirror path may enumerate
+    the same candidate multiset in a different (unobservable) order.
+    """
+    return os.environ.get('MSTC_RCD_CATALOGUE', '0').strip().lower() in ('1', 'true', 'yes', 'on')

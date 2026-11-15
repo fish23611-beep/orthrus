@@ -1,0 +1,52 @@
+{
+  "dataset": "THEIA_E3",
+  "device": "cpu",
+  "start_batch": 20,
+  "batches": 3,
+  "continuation_batches": 2,
+  "threads": 16,
+  "shared_gpu_pids": "",
+  "tensors_compared": 11217,
+  "steps": [
+    {
+      "index": 0,
+      "batch_index": 20,
+      "events": 512,
+      "loss": 2.422689005794783,
+      "problems": []
+    },
+    {
+      "index": 1,
+      "batch_index": 21,
+      "events": 512,
+      "loss": 2.4319711562929944,
+      "problems": []
+    },
+    {
+      "index": 2,
+      "batch_index": 22,
+      "events": 512,
+      "loss": 2.4631750801332353,
+      "problems": []
+    }
+  ],
+  "continuation": [
+    {
+      "index": 0,
+      "events": 512,
+      "loss": 2.475485493067962,
+      "problems": []
+    },
+    {
+      "index": 1,
+      "events": 512,
+      "loss": 2.4702923513536517,
+      "problems": []
+    }
+  ],
+  "status": "PASS",
+  "problems": [],
+  "problem_count": 0,
+  "frozen_reference_commit": "2195f9e",
+  "checkpoint_sha256": "40122097a7bfc95fc1b47102a2dce71cd5bcb27f798330141b70360c27de75cb"
+}

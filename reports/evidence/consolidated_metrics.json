@@ -1,0 +1,491 @@
+{
+  "bench_e3": {
+    "dataset": "THEIA_E3",
+    "device": "cpu",
+    "stages": {
+      "Early": {
+        "start_batch": 30,
+        "python": {
+          "seconds_per_batch": 0.24958003498613834,
+          "events_per_second": 2051.446142430569,
+          "prepare_per_batch": 0.06092309020459652,
+          "forward_without_prepare_per_batch": 0.0858183242380619,
+          "backward_per_batch": 0.09921714710071683,
+          "adam_per_batch": 0.002567867049947381,
+          "load_per_batch": 0.001007002778351307,
+          "h2d_per_batch": 2.920837141573429e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.20931787858717144,
+          "events_per_second": 2446.040459877751,
+          "prepare_per_batch": 0.02308047655969858,
+          "forward_without_prepare_per_batch": 0.08541882317513227,
+          "backward_per_batch": 0.09744646423496306,
+          "adam_per_batch": 0.0023581343702971935,
+          "load_per_batch": 0.0009674613829702139,
+          "h2d_per_batch": 2.9043061658740044e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 1.1923493428785135,
+          "prepare": 2.6395941196021884,
+          "forward_without_prepare": 1.0046769675357214
+        }
+      },
+      "Middle": {
+        "start_batch": 4000,
+        "python": {
+          "seconds_per_batch": 1.891488762339577,
+          "events_per_second": 270.6862500027273,
+          "prepare_per_batch": 1.1925474614836276,
+          "forward_without_prepare_per_batch": 0.3719313384499401,
+          "backward_per_batch": 0.322769463295117,
+          "adam_per_batch": 0.00280394172295928,
+          "load_per_batch": 0.0013842158950865269,
+          "h2d_per_batch": 3.272085450589657e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.87668771087192,
+          "events_per_second": 584.0163990559242,
+          "prepare_per_batch": 0.16237881453707814,
+          "forward_without_prepare_per_batch": 0.3868763109203428,
+          "backward_per_batch": 0.3236304360907525,
+          "adam_per_batch": 0.0026864141691476107,
+          "load_per_batch": 0.001049974700435996,
+          "h2d_per_batch": 4.615308716893196e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 2.1575399528052865,
+          "prepare": 7.344230618282517,
+          "forward_without_prepare": 0.9613701535903038
+        }
+      },
+      "Late": {
+        "start_batch": 7000,
+        "python": {
+          "seconds_per_batch": 2.2437877445481718,
+          "events_per_second": 228.1855764851326,
+          "prepare_per_batch": 1.6316367296967655,
+          "forward_without_prepare_per_batch": 0.3976255126763135,
+          "backward_per_batch": 0.20924611040391028,
+          "adam_per_batch": 0.003361141076311469,
+          "load_per_batch": 0.0018659308552742004,
+          "h2d_per_batch": 3.131013363599777e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.7355971983633935,
+          "events_per_second": 696.0331022727279,
+          "prepare_per_batch": 0.1134510925039649,
+          "forward_without_prepare_per_batch": 0.41790043795481324,
+          "backward_per_batch": 0.20067830360494554,
+          "adam_per_batch": 0.002448012586683035,
+          "load_per_batch": 0.0010695764794945717,
+          "h2d_per_batch": 3.058207221329212e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 3.050294032576936,
+          "prepare": 14.381851189663449,
+          "forward_without_prepare": 0.9514838381655585
+        }
+      }
+    }
+  },
+  "bench_e5": {
+    "dataset": "THEIA_E5",
+    "device": "cpu",
+    "stages": {
+      "Early": {
+        "start_batch": 32,
+        "python": {
+          "seconds_per_batch": 0.35015058098360896,
+          "events_per_second": 1462.2280464642938,
+          "prepare_per_batch": 0.07943507074378431,
+          "forward_without_prepare_per_batch": 0.13281567301601171,
+          "backward_per_batch": 0.1344469483010471,
+          "adam_per_batch": 0.0024379335809499025,
+          "load_per_batch": 0.0009671000298112631,
+          "h2d_per_batch": 3.0260765925049782e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.2926860931329429,
+          "events_per_second": 1749.3144088928102,
+          "prepare_per_batch": 0.028952284483239055,
+          "forward_without_prepare_per_batch": 0.12849476747214794,
+          "backward_per_batch": 0.1316919808741659,
+          "adam_per_batch": 0.0025493723805993795,
+          "load_per_batch": 0.0009508978109806776,
+          "h2d_per_batch": 3.0032126232981682e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 1.196334876165656,
+          "prepare": 2.7436546773975836,
+          "forward_without_prepare": 1.033627093374058
+        }
+      },
+      "Middle": {
+        "start_batch": 12000,
+        "python": {
+          "seconds_per_batch": 0.38278349209576845,
+          "events_per_second": 1337.5707431811163,
+          "prepare_per_batch": 0.15094694658182561,
+          "forward_without_prepare_per_batch": 0.15070503507740796,
+          "backward_per_batch": 0.07323165377601981,
+          "adam_per_batch": 0.0025648828595876694,
+          "load_per_batch": 0.005288212327286601,
+          "h2d_per_batch": 2.7902889996767044e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.28777564060874283,
+          "events_per_second": 1779.163792032386,
+          "prepare_per_batch": 0.054005084559321404,
+          "forward_without_prepare_per_batch": 0.1566167175769806,
+          "backward_per_batch": 0.06970727490261197,
+          "adam_per_batch": 0.002481621690094471,
+          "load_per_batch": 0.004917619517073035,
+          "h2d_per_batch": 3.1296396628022194e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 1.3301455650869263,
+          "prepare": 2.7950506477963066,
+          "forward_without_prepare": 0.9622538219991303
+        }
+      },
+      "Hot": {
+        "start_batch": 450,
+        "python": {
+          "seconds_per_batch": 16.12479117908515,
+          "events_per_second": 31.752349181680913,
+          "prepare_per_batch": 15.631617210106924,
+          "forward_without_prepare_per_batch": 0.191967885941267,
+          "backward_per_batch": 0.29756758245639503,
+          "adam_per_batch": 0.002567610004916787,
+          "load_per_batch": 0.0010210999753326178,
+          "h2d_per_batch": 3.186636604368687e-05,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 1.3713623452931643,
+          "events_per_second": 373.35136242970617,
+          "prepare_per_batch": 0.8713226448744535,
+          "forward_without_prepare_per_batch": 0.19696563063189387,
+          "backward_per_batch": 0.29948923643678427,
+          "adam_per_batch": 0.002517706947401166,
+          "load_per_batch": 0.0010165974963456392,
+          "h2d_per_batch": 3.149546682834625e-05,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 11.758228038292868,
+          "prepare": 17.940102098872043,
+          "forward_without_prepare": 0.9746263108208606
+        }
+      }
+    }
+  },
+  "bench_gpu_e3": {
+    "dataset": "THEIA_E3",
+    "device": "cuda",
+    "stages": {
+      "Middle": {
+        "start_batch": 4000,
+        "python": {
+          "seconds_per_batch": 1.482564335456118,
+          "events_per_second": 345.347576327931,
+          "prepare_per_batch": 1.1802173384930938,
+          "forward_without_prepare_per_batch": 0.23603086289949715,
+          "backward_per_batch": 0.057443226454779506,
+          "adam_per_batch": 0.007051073480397463,
+          "load_per_batch": 0.0013981845695525408,
+          "h2d_per_batch": 0.00032995548099279404,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.5122554518748075,
+          "events_per_second": 999.5013193634688,
+          "prepare_per_batch": 0.1694386110175401,
+          "forward_without_prepare_per_batch": 0.2753569621127099,
+          "backward_per_batch": 0.057248488534241915,
+          "adam_per_batch": 0.008444640319794416,
+          "load_per_batch": 0.0013737305998802185,
+          "h2d_per_batch": 0.00030211941339075565,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 2.894189471346903,
+          "prepare": 6.965456877894963,
+          "forward_without_prepare": 0.8571813877104162
+        }
+      }
+    }
+  },
+  "bench_gpu_e5": {
+    "dataset": "THEIA_E5",
+    "device": "cuda",
+    "stages": {
+      "Middle": {
+        "start_batch": 12000,
+        "python": {
+          "seconds_per_batch": 0.7448165861424059,
+          "events_per_second": 687.4175596058863,
+          "prepare_per_batch": 0.15899989986792207,
+          "forward_without_prepare_per_batch": 0.4988137127365917,
+          "backward_per_batch": 0.03329901420511305,
+          "adam_per_batch": 0.012341965921223164,
+          "load_per_batch": 0.0049154190346598625,
+          "h2d_per_batch": 0.036360414465889335,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 0.23179117124527693,
+          "events_per_second": 2208.884821839101,
+          "prepare_per_batch": 0.06614521192386746,
+          "forward_without_prepare_per_batch": 0.12663654563948512,
+          "backward_per_batch": 0.027472062036395073,
+          "adam_per_batch": 0.0055637110490351915,
+          "load_per_batch": 0.004850618075579405,
+          "h2d_per_batch": 0.0010375501587986946,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 3.213308695671827,
+          "prepare": 2.4038005963444413,
+          "forward_without_prepare": 3.9389396656209974
+        }
+      },
+      "Hot": {
+        "start_batch": 450,
+        "python": {
+          "seconds_per_batch": 15.192328439559788,
+          "events_per_second": 33.701219798986635,
+          "prepare_per_batch": 15.046112048905343,
+          "forward_without_prepare_per_batch": 0.0841750418767333,
+          "backward_per_batch": 0.04840938653796911,
+          "adam_per_batch": 0.011113666463643312,
+          "load_per_batch": 0.0013805655762553215,
+          "h2d_per_batch": 0.0010437655728310347,
+          "batches": 2
+        },
+        "catalogue": {
+          "seconds_per_batch": 1.075585155049339,
+          "events_per_second": 476.0199576913217,
+          "prepare_per_batch": 0.9262042168993503,
+          "forward_without_prepare_per_batch": 0.08438106370158494,
+          "backward_per_batch": 0.051487759221345186,
+          "adam_per_batch": 0.011092811822891235,
+          "load_per_batch": 0.0013298839330673218,
+          "h2d_per_batch": 0.0010008742101490498,
+          "batches": 2
+        },
+        "speedup": {
+          "full_batch": 14.124710041077956,
+          "prepare": 16.244918533490534,
+          "forward_without_prepare": 0.9975584353193243
+        }
+      }
+    }
+  },
+  "win_e3_mid": {
+    "batches": 100,
+    "events": 50976,
+    "total_seconds": 55.06202582176775,
+    "mean_ms": 550.6202582176775,
+    "median_ms": 540.333456825465,
+    "p90_ms": 812.4794010072947,
+    "max_ms": 965.6572849489748,
+    "prepare_share": 0.4375926864172274,
+    "events_per_second": 925.7923085686322,
+    "replay_seconds": 16.922539978753775,
+    "replay_batches": 3950,
+    "peak_cuda_allocated_bytes": 1161931776
+  },
+  "win_e5_hot": {
+    "batches": 100,
+    "events": 51200,
+    "total_seconds": 72.04810587130487,
+    "mean_ms": 720.4810587130487,
+    "median_ms": 689.1737980768085,
+    "p90_ms": 974.4686642661691,
+    "max_ms": 1293.3436180464923,
+    "prepare_share": 0.8260127964931835,
+    "events_per_second": 710.6363086276749,
+    "replay_seconds": 1.9892030553892255,
+    "replay_batches": 430,
+    "peak_cuda_allocated_bytes": 412782592
+  },
+  "win_e5_mid": {
+    "batches": 100,
+    "events": 51200,
+    "total_seconds": 76.85799799999222,
+    "mean_ms": 768.5799799999222,
+    "median_ms": 403.26677169650793,
+    "p90_ms": 1514.7205293178558,
+    "max_ms": 1889.968039933592,
+    "prepare_share": 0.37570376124363614,
+    "events_per_second": 666.163591718915,
+    "replay_seconds": 50.00677629886195,
+    "replay_batches": 11800,
+    "peak_cuda_allocated_bytes": 1987116032
+  },
+  "val_e3_20": {
+    "status": "PASS",
+    "ranked_reference": 370945,
+    "ranked_candidate": 370945,
+    "catalogue_digest_equal": true,
+    "worker_threads": 8,
+    "universe_audited": true,
+    "timing": {
+      "rows": [
+        {
+          "round": 0,
+          "variant": "reference",
+          "seconds": 0.12898656213656068
+        },
+        {
+          "round": 0,
+          "variant": "candidate",
+          "seconds": 0.03674237709492445
+        },
+        {
+          "round": 1,
+          "variant": "candidate",
+          "seconds": 0.033194505609571934
+        },
+        {
+          "round": 1,
+          "variant": "reference",
+          "seconds": 0.10925302421674132
+        }
+      ],
+      "reference_seconds": 0.238239586353302,
+      "candidate_seconds": 0.06993688270449638,
+      "speedup": 3.406494215075804
+    }
+  },
+  "val_e3_4000_p16": {
+    "status": "PASS",
+    "ranked_reference": 3933892,
+    "ranked_candidate": 0,
+    "catalogue_digest_equal": true,
+    "worker_threads": 16,
+    "universe_audited": false,
+    "timing": {
+      "rows": [
+        {
+          "round": 0,
+          "variant": "reference",
+          "seconds": 2.625843627844006
+        },
+        {
+          "round": 0,
+          "variant": "candidate",
+          "seconds": 0.45028572902083397
+        }
+      ],
+      "reference_seconds": 2.625843627844006,
+      "candidate_seconds": 0.45028572902083397,
+      "speedup": 5.831505327859308
+    }
+  },
+  "val_THEIA_E3_7000_p16": {
+    "status": "PASS",
+    "ranked_reference": 3279821,
+    "ranked_candidate": 0,
+    "catalogue_digest_equal": true,
+    "worker_threads": 16,
+    "universe_audited": false,
+    "timing": {
+      "rows": [
+        {
+          "round": 0,
+          "variant": "reference",
+          "seconds": 2.2699320102110505
+        },
+        {
+          "round": 0,
+          "variant": "candidate",
+          "seconds": 0.5406326320953667
+        }
+      ],
+      "reference_seconds": 2.2699320102110505,
+      "candidate_seconds": 0.5406326320953667,
+      "speedup": 4.198658895992498
+    }
+  },
+  "val_THEIA_E5_450_p16": {
+    "status": "PASS",
+    "ranked_reference": 31177984,
+    "ranked_candidate": 0,
+    "catalogue_digest_equal": true,
+    "worker_threads": 16,
+    "universe_audited": false,
+    "timing": {
+      "rows": [
+        {
+          "round": 0,
+          "variant": "reference",
+          "seconds": 16.349872570950538
+        },
+        {
+          "round": 0,
+          "variant": "candidate",
+          "seconds": 0.9467406668700278
+        }
+      ],
+      "reference_seconds": 16.349872570950538,
+      "candidate_seconds": 0.9467406668700278,
+      "speedup": 17.269642197798515
+    }
+  },
+  "val_THEIA_E5_450_p1": {
+    "status": "PASS",
+    "ranked_reference": 31177984,
+    "ranked_candidate": 0,
+    "catalogue_digest_equal": true,
+    "worker_threads": 1,
+    "universe_audited": false,
+    "timing": {
+      "rows": [
+        {
+          "round": 0,
+          "variant": "reference",
+          "seconds": 16.370419992133975
+        },
+        {
+          "round": 0,
+          "variant": "candidate",
+          "seconds": 4.395079853013158
+        }
+      ],
+      "reference_seconds": 16.370419992133975,
+      "candidate_seconds": 4.395079853013158,
+      "speedup": 3.724715031266342
+    }
+  },
+  "model_equiv_THEIA_E3_20": {
+    "status": "PASS",
+    "tensors_compared": 11217,
+    "problem_count": 0,
+    "device": "cpu",
+    "steps": 3,
+    "continuation_steps": 2,
+    "checkpoint_sha256": "40122097a7bfc95fc1b47102a2dce71cd5bcb27f798330141b70360c27de75cb"
+  },
+  "model_equiv_THEIA_E5_40": {
+    "status": "PASS",
+    "tensors_compared": 6662,
+    "problem_count": 0,
+    "device": "cpu",
+    "steps": 2,
+    "continuation_steps": 2,
+    "checkpoint_sha256": "e5105801278c65dfccf170f0ace34666c7b675c70cdc8512d7b68c83b647291d"
+  }
+}

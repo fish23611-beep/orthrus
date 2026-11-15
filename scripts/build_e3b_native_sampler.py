@@ -16,12 +16,22 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sanitize', action='store_true', help='UBSan validation build')
+    parser.add_argument('--no-openmp', action='store_true',
+                        help='compile the serial reduction only')
     args = parser.parse_args()
     source = ROOT / 'src/mstc/native/rcd_native.cpp'
     target = ROOT / 'src/mstc' / ('_rcd_native' + sysconfig.get_config_var('EXT_SUFFIX'))
     compiler = shlex.split(os.environ.get('CXX', 'g++'))
-    flags = ['-std=c++17', '-O3', '-shared', '-fPIC', '-Wall', '-Wextra',
+    flags = ['-std=c++17', '-O3', '-shared', '-fPIC', '-pthread', '-Wall', '-Wextra',
              '-Wno-missing-field-initializers', '-I' + sysconfig.get_path('include')]
+    if not args.no_openmp:
+        candidate = flags + ['-fopenmp']
+        probe = subprocess.run(compiler + candidate + [str(source), '-fsyntax-only'],
+                               capture_output=True, text=True)
+        if probe.returncode == 0:
+            flags = candidate
+        else:
+            print('OpenMP unavailable; building the serial reduction only:\n' + probe.stderr)
     if args.sanitize:
         flags += ['-fsanitize=undefined', '-fno-sanitize-recover=undefined']
     with tempfile.TemporaryDirectory(prefix='e3b-build-', dir=target.parent) as temp:

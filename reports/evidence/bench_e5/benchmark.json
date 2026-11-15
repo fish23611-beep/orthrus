@@ -1,0 +1,536 @@
+{
+  "dataset": "THEIA_E5",
+  "device": "cpu",
+  "batches": 2,
+  "warmup": 1,
+  "rounds": 1,
+  "threads": 16,
+  "stages": {
+    "Early": {
+      "start_batch": 32,
+      "aggregate": {
+        "python": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 0.7003011619672179,
+          "seconds_per_batch": 0.35015058098360896,
+          "events_per_second": 1462.2280464642938,
+          "prepare_seconds": 0.15887014148756862,
+          "forward_seconds": 0.42450148751959205,
+          "forward_without_prepare_seconds": 0.26563134603202343,
+          "backward_seconds": 0.2688938966020942,
+          "adam_seconds": 0.004875867161899805,
+          "load_seconds": 0.0019342000596225262,
+          "h2d_seconds": 6.0521531850099564e-05,
+          "process_cpu_seconds": 0.9580033700000001,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            0.29148215986788273,
+            0.4088190020993352
+          ],
+          "effective_negatives": [
+            2016,
+            1948
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 0.11413940414786339,
+              "rows": [
+                {
+                  "batch_index": 33,
+                  "events": 512,
+                  "load_seconds": 0.0009599481709301472,
+                  "h2d_seconds": 3.125332295894623e-05,
+                  "prepare_seconds": 0.06560073606669903,
+                  "forward_seconds": 0.17804710334166884,
+                  "forward_without_prepare_seconds": 0.11244636727496982,
+                  "backward_seconds": 0.10974853159859776,
+                  "adam_seconds": 0.002676227129995823,
+                  "internal_seconds": 0.29148215986788273,
+                  "wall_seconds": 0.29148215986788273,
+                  "process_cpu_seconds": 0.29145210800000054,
+                  "loss": 2.4432113345265867,
+                  "candidate_seconds": 0.06549799628555775,
+                  "positive_encoder_seconds": 0.022451751865446568,
+                  "candidate_encoder_seconds": 0.08652291120961308,
+                  "compatibility_head_seconds": 0.0013016927987337112,
+                  "info_nce_seconds": 0.00012143561616539955,
+                  "effective_negative_count": 2016,
+                  "mean_effective_negatives": 3.9375,
+                  "start_batch": 32,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 34,
+                  "events": 512,
+                  "load_seconds": 0.000974251888692379,
+                  "h2d_seconds": 2.9268208891153336e-05,
+                  "prepare_seconds": 0.09326940542086959,
+                  "forward_seconds": 0.2464543841779232,
+                  "forward_without_prepare_seconds": 0.1531849787570536,
+                  "backward_seconds": 0.1591453650034964,
+                  "adam_seconds": 0.002199640031903982,
+                  "internal_seconds": 0.4088190020993352,
+                  "wall_seconds": 0.4088190020993352,
+                  "process_cpu_seconds": 0.4087245830000015,
+                  "loss": 2.4542304117658325,
+                  "candidate_seconds": 0.09313109191134572,
+                  "positive_encoder_seconds": 0.02888171188533306,
+                  "candidate_encoder_seconds": 0.11997773591428995,
+                  "compatibility_head_seconds": 0.0013506989926099777,
+                  "info_nce_seconds": 0.00011916132643818855,
+                  "effective_negative_count": 1948,
+                  "mean_effective_negatives": 3.8046875,
+                  "start_batch": 32,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "catalogue": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 0.5853721862658858,
+          "seconds_per_batch": 0.2926860931329429,
+          "events_per_second": 1749.3144088928102,
+          "prepare_seconds": 0.05790456896647811,
+          "forward_seconds": 0.314894103910774,
+          "forward_without_prepare_seconds": 0.2569895349442959,
+          "backward_seconds": 0.2633839617483318,
+          "adam_seconds": 0.005098744761198759,
+          "load_seconds": 0.0019017956219613552,
+          "h2d_seconds": 6.0064252465963364e-05,
+          "process_cpu_seconds": 0.8102403240000005,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            0.24275445938110352,
+            0.3426177268847823
+          ],
+          "effective_negatives": [
+            2016,
+            1948
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 0.1131489328108728,
+              "rows": [
+                {
+                  "batch_index": 33,
+                  "events": 512,
+                  "load_seconds": 0.0009216638281941414,
+                  "h2d_seconds": 3.0984170734882355e-05,
+                  "prepare_seconds": 0.024122016970068216,
+                  "forward_seconds": 0.13241837499663234,
+                  "forward_without_prepare_seconds": 0.10829635802656412,
+                  "backward_seconds": 0.1064470550045371,
+                  "adam_seconds": 0.002917687874287367,
+                  "internal_seconds": 0.24275445938110352,
+                  "wall_seconds": 0.24275445938110352,
+                  "process_cpu_seconds": 0.2427500810000005,
+                  "loss": 2.4432113345265867,
+                  "candidate_seconds": 0.024024635087698698,
+                  "positive_encoder_seconds": 0.019517424050718546,
+                  "candidate_encoder_seconds": 0.0853203278966248,
+                  "compatibility_head_seconds": 0.001327435951679945,
+                  "info_nce_seconds": 0.00011920975521206856,
+                  "effective_negative_count": 2016,
+                  "mean_effective_negatives": 3.9375,
+                  "start_batch": 32,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 34,
+                  "events": 512,
+                  "load_seconds": 0.0009801317937672138,
+                  "h2d_seconds": 2.908008173108101e-05,
+                  "prepare_seconds": 0.03378255199640989,
+                  "forward_seconds": 0.18247572891414165,
+                  "forward_without_prepare_seconds": 0.14869317691773176,
+                  "backward_seconds": 0.15693690674379468,
+                  "adam_seconds": 0.002181056886911392,
+                  "internal_seconds": 0.3426177268847823,
+                  "wall_seconds": 0.3426177268847823,
+                  "process_cpu_seconds": 0.34260477599999906,
+                  "loss": 2.4542304117658325,
+                  "candidate_seconds": 0.033670660108327866,
+                  "positive_encoder_seconds": 0.028041517361998558,
+                  "candidate_encoder_seconds": 0.11645753681659698,
+                  "compatibility_head_seconds": 0.0013592583127319813,
+                  "info_nce_seconds": 0.00012254389002919197,
+                  "effective_negative_count": 1948,
+                  "mean_effective_negatives": 3.8046875,
+                  "start_batch": 32,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "speedup": {
+          "full_batch": 1.196334876165656,
+          "prepare": 2.7436546773975836,
+          "forward_without_prepare": 1.033627093374058
+        }
+      }
+    },
+    "Middle": {
+      "start_batch": 12000,
+      "aggregate": {
+        "python": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 0.7655669841915369,
+          "seconds_per_batch": 0.38278349209576845,
+          "events_per_second": 1337.5707431811163,
+          "prepare_seconds": 0.30189389316365123,
+          "forward_seconds": 0.6033039633184671,
+          "forward_without_prepare_seconds": 0.3014100701548159,
+          "backward_seconds": 0.14646330755203962,
+          "adam_seconds": 0.005129765719175339,
+          "load_seconds": 0.010576424654573202,
+          "h2d_seconds": 5.580577999353409e-05,
+          "process_cpu_seconds": 52.202670384,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            0.6449055951088667,
+            0.12066138908267021
+          ],
+          "effective_negatives": [
+            1876,
+            1844
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 51.444412937853485,
+              "rows": [
+                {
+                  "batch_index": 12001,
+                  "events": 512,
+                  "load_seconds": 0.005292278714478016,
+                  "h2d_seconds": 2.6417896151542664e-05,
+                  "prepare_seconds": 0.2511351308785379,
+                  "forward_seconds": 0.5145349060185254,
+                  "forward_without_prepare_seconds": 0.26339977513998747,
+                  "backward_seconds": 0.12208944512531161,
+                  "adam_seconds": 0.002946858759969473,
+                  "internal_seconds": 0.6449055951088667,
+                  "wall_seconds": 0.6449055951088667,
+                  "process_cpu_seconds": 0.5788052629999996,
+                  "loss": 2.468762654981833,
+                  "candidate_seconds": 0.2463446850888431,
+                  "positive_encoder_seconds": 0.036936525255441666,
+                  "candidate_encoder_seconds": 0.20794338267296553,
+                  "compatibility_head_seconds": 0.001318200957030058,
+                  "info_nce_seconds": 0.00012621795758605003,
+                  "effective_negative_count": 1876,
+                  "mean_effective_negatives": 3.6640625,
+                  "start_batch": 12000,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 12002,
+                  "events": 512,
+                  "load_seconds": 0.005284145940095186,
+                  "h2d_seconds": 2.9387883841991425e-05,
+                  "prepare_seconds": 0.050758762285113335,
+                  "forward_seconds": 0.08876905729994178,
+                  "forward_without_prepare_seconds": 0.038010295014828444,
+                  "backward_seconds": 0.02437386242672801,
+                  "adam_seconds": 0.002182906959205866,
+                  "internal_seconds": 0.12066138908267021,
+                  "wall_seconds": 0.12066138908267021,
+                  "process_cpu_seconds": 0.11686085200000207,
+                  "loss": 2.4709373780431094,
+                  "candidate_seconds": 0.045972073916345835,
+                  "positive_encoder_seconds": 0.00640353187918663,
+                  "candidate_encoder_seconds": 0.016173395793884993,
+                  "compatibility_head_seconds": 0.0013156221248209476,
+                  "info_nce_seconds": 0.00011341320350766182,
+                  "effective_negative_count": 1844,
+                  "mean_effective_negatives": 3.6015625,
+                  "start_batch": 12000,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "catalogue": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 0.5755512812174857,
+          "seconds_per_batch": 0.28777564060874283,
+          "events_per_second": 1779.163792032386,
+          "prepare_seconds": 0.10801016911864281,
+          "forward_seconds": 0.421243604272604,
+          "forward_without_prepare_seconds": 0.3132334351539612,
+          "backward_seconds": 0.13941454980522394,
+          "adam_seconds": 0.004963243380188942,
+          "load_seconds": 0.00983523903414607,
+          "h2d_seconds": 6.259279325604439e-05,
+          "process_cpu_seconds": 53.173582655,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            0.4702918301336467,
+            0.10525945108383894
+          ],
+          "effective_negatives": [
+            1876,
+            1844
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 52.36604543495923,
+              "rows": [
+                {
+                  "batch_index": 12001,
+                  "events": 512,
+                  "load_seconds": 0.004374760668724775,
+                  "h2d_seconds": 2.9704999178647995e-05,
+                  "prepare_seconds": 0.075045021250844,
+                  "forward_seconds": 0.34715441428124905,
+                  "forward_without_prepare_seconds": 0.27210939303040504,
+                  "backward_seconds": 0.11587707884609699,
+                  "adam_seconds": 0.0028389543294906616,
+                  "internal_seconds": 0.4702918301336467,
+                  "wall_seconds": 0.4702918301336467,
+                  "process_cpu_seconds": 0.4718189069999994,
+                  "loss": 2.468762654981833,
+                  "candidate_seconds": 0.06746522383764386,
+                  "positive_encoder_seconds": 0.03733238810673356,
+                  "candidate_encoder_seconds": 0.21606580587103963,
+                  "compatibility_head_seconds": 0.0013129389844834805,
+                  "info_nce_seconds": 0.00012065889313817024,
+                  "effective_negative_count": 1876,
+                  "mean_effective_negatives": 3.6640625,
+                  "start_batch": 12000,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 12002,
+                  "events": 512,
+                  "load_seconds": 0.005460478365421295,
+                  "h2d_seconds": 3.288779407739639e-05,
+                  "prepare_seconds": 0.032965147867798805,
+                  "forward_seconds": 0.07408918999135494,
+                  "forward_without_prepare_seconds": 0.04112404212355614,
+                  "backward_seconds": 0.02353747095912695,
+                  "adam_seconds": 0.0021242890506982803,
+                  "internal_seconds": 0.10525945108383894,
+                  "wall_seconds": 0.10525945108383894,
+                  "process_cpu_seconds": 0.10136265299999536,
+                  "loss": 2.4709373780431094,
+                  "candidate_seconds": 0.028081145137548447,
+                  "positive_encoder_seconds": 0.006667307112365961,
+                  "candidate_encoder_seconds": 0.016502284910529852,
+                  "compatibility_head_seconds": 0.0013358090072870255,
+                  "info_nce_seconds": 0.0001108967699110508,
+                  "effective_negative_count": 1844,
+                  "mean_effective_negatives": 3.6015625,
+                  "start_batch": 12000,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "speedup": {
+          "full_batch": 1.3301455650869263,
+          "prepare": 2.7950506477963066,
+          "forward_without_prepare": 0.9622538219991303
+        }
+      }
+    },
+    "Hot": {
+      "start_batch": 450,
+      "aggregate": {
+        "python": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 32.2495823581703,
+          "seconds_per_batch": 16.12479117908515,
+          "events_per_second": 31.752349181680913,
+          "prepare_seconds": 31.26323442021385,
+          "forward_seconds": 31.647170192096382,
+          "forward_without_prepare_seconds": 0.383935771882534,
+          "backward_seconds": 0.5951351649127901,
+          "adam_seconds": 0.005135220009833574,
+          "load_seconds": 0.0020421999506652355,
+          "h2d_seconds": 6.373273208737373e-05,
+          "process_cpu_seconds": 49.927008984000004,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            16.330495656002313,
+            15.919086702167988
+          ],
+          "effective_negatives": [
+            2048,
+            2048
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 2.0565561479888856,
+              "rows": [
+                {
+                  "batch_index": 451,
+                  "events": 512,
+                  "load_seconds": 0.0010005519725382328,
+                  "h2d_seconds": 2.918066456913948e-05,
+                  "prepare_seconds": 15.847163126803935,
+                  "forward_seconds": 16.03019943833351,
+                  "forward_without_prepare_seconds": 0.18303631152957678,
+                  "backward_seconds": 0.2964565819129348,
+                  "adam_seconds": 0.0027888198383152485,
+                  "internal_seconds": 16.330495656002313,
+                  "wall_seconds": 16.330495656002313,
+                  "process_cpu_seconds": 16.326764122000004,
+                  "loss": 2.3766293576000885,
+                  "candidate_seconds": 15.84533335128799,
+                  "positive_encoder_seconds": 0.03642531717196107,
+                  "candidate_encoder_seconds": 0.14197176275774837,
+                  "compatibility_head_seconds": 0.0013168761506676674,
+                  "info_nce_seconds": 0.00011610100045800209,
+                  "effective_negative_count": 2048,
+                  "mean_effective_negatives": 4.0,
+                  "start_batch": 450,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 452,
+                  "events": 512,
+                  "load_seconds": 0.0010416479781270027,
+                  "h2d_seconds": 3.455206751823425e-05,
+                  "prepare_seconds": 15.416071293409914,
+                  "forward_seconds": 15.616970753762871,
+                  "forward_without_prepare_seconds": 0.20089946035295725,
+                  "backward_seconds": 0.2986785829998553,
+                  "adam_seconds": 0.002346400171518326,
+                  "internal_seconds": 15.919086702167988,
+                  "wall_seconds": 15.919086702167988,
+                  "process_cpu_seconds": 15.917225514000002,
+                  "loss": 2.3716966254269325,
+                  "candidate_seconds": 15.414278314914554,
+                  "positive_encoder_seconds": 0.03583930619060993,
+                  "candidate_encoder_seconds": 0.15788601618260145,
+                  "compatibility_head_seconds": 0.0013563684187829494,
+                  "info_nce_seconds": 0.00013325130566954613,
+                  "effective_negative_count": 2048,
+                  "mean_effective_negatives": 4.0,
+                  "start_batch": 450,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "catalogue": {
+          "runs": 1,
+          "batches": 2,
+          "events": 1024,
+          "total_seconds": 2.7427246905863285,
+          "seconds_per_batch": 1.3713623452931643,
+          "events_per_second": 373.35136242970617,
+          "prepare_seconds": 1.742645289748907,
+          "forward_seconds": 2.136576551012695,
+          "forward_without_prepare_seconds": 0.39393126126378775,
+          "backward_seconds": 0.5989784728735685,
+          "adam_seconds": 0.005035413894802332,
+          "load_seconds": 0.0020331949926912785,
+          "h2d_seconds": 6.29909336566925e-05,
+          "process_cpu_seconds": 24.324695512999998,
+          "peak_cuda_allocated_bytes": null,
+          "per_batch_seconds": [
+            1.3831495526246727,
+            1.3595751379616559
+          ],
+          "effective_negatives": [
+            2048,
+            2048
+          ],
+          "raw_runs": [
+            {
+              "round": 0,
+              "replay_seconds": 2.0599144310690463,
+              "rows": [
+                {
+                  "batch_index": 451,
+                  "events": 512,
+                  "load_seconds": 0.0010374300181865692,
+                  "h2d_seconds": 3.009522333741188e-05,
+                  "prepare_seconds": 0.8794972207397223,
+                  "forward_seconds": 1.0767329498194158,
+                  "forward_without_prepare_seconds": 0.19723572907969356,
+                  "backward_seconds": 0.30252304393798113,
+                  "adam_seconds": 0.0028044781647622585,
+                  "internal_seconds": 1.3831495526246727,
+                  "wall_seconds": 1.3831495526246727,
+                  "process_cpu_seconds": 7.57184183,
+                  "loss": 2.3766293576000885,
+                  "candidate_seconds": 0.8783049271441996,
+                  "positive_encoder_seconds": 0.040725843980908394,
+                  "candidate_encoder_seconds": 0.15180594101548195,
+                  "compatibility_head_seconds": 0.001378403976559639,
+                  "info_nce_seconds": 0.00012004794552922249,
+                  "effective_negative_count": 2048,
+                  "mean_effective_negatives": 4.0,
+                  "start_batch": 450,
+                  "warmup": 1
+                },
+                {
+                  "batch_index": 452,
+                  "events": 512,
+                  "load_seconds": 0.0009957649745047092,
+                  "h2d_seconds": 3.2895710319280624e-05,
+                  "prepare_seconds": 0.8631480690091848,
+                  "forward_seconds": 1.059843601193279,
+                  "forward_without_prepare_seconds": 0.1966955321840942,
+                  "backward_seconds": 0.2964554289355874,
+                  "adam_seconds": 0.0022309357300400734,
+                  "internal_seconds": 1.3595751379616559,
+                  "wall_seconds": 1.3595751379616559,
+                  "process_cpu_seconds": 7.428772861999999,
+                  "loss": 2.3716966254269325,
+                  "candidate_seconds": 0.8620034400373697,
+                  "positive_encoder_seconds": 0.0354250930249691,
+                  "candidate_encoder_seconds": 0.1552859446965158,
+                  "compatibility_head_seconds": 0.0013262629508972168,
+                  "info_nce_seconds": 0.00015143631026148796,
+                  "effective_negative_count": 2048,
+                  "mean_effective_negatives": 4.0,
+                  "start_batch": 450,
+                  "warmup": 1
+                }
+              ]
+            }
+          ]
+        },
+        "speedup": {
+          "full_batch": 11.758228038292868,
+          "prepare": 17.940102098872043,
+          "forward_without_prepare": 0.9746263108208606
+        }
+      }
+    }
+  },
+  "variant_environment": {
+    "python": {
+      "MSTC_RCD_SAMPLER_BACKEND": "python",
+      "MSTC_RCD_CATALOGUE": "0"
+    },
+    "catalogue": {
+      "MSTC_RCD_SAMPLER_BACKEND": "native",
+      "MSTC_RCD_CATALOGUE": "1"
+    }
+  }
+}
