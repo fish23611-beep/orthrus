@@ -1,0 +1,72 @@
+{
+  "comparison": {
+    "status": "PASS",
+    "max_absolute_error": 0.0,
+    "max_relative_error": 0.0,
+    "tensors": 3759
+  },
+  "steps": 16,
+  "events": 8192,
+  "effective_negatives": 24470,
+  "audited_selected_candidates": 24470,
+  "distance_counts": {
+    "1": 7774,
+    "0": 13304,
+    "2": 1528,
+    "3": 1616,
+    "4": 101,
+    "6": 29,
+    "5": 118
+  },
+  "reason_counts": {
+    "cold_start_target": 1981,
+    "no_visible_type_role_candidate": 31,
+    "insufficient_type_role_history": 88,
+    "ok": 6092
+  },
+  "epoch": 2,
+  "checkpoint_sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+  "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6",
+  "resume_old": {
+    "status": "PROBE_COMPLETE_REQUIRES_COMPARISON",
+    "checkpoint_sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+    "epoch": 2,
+    "batches": 16,
+    "backend": "python",
+    "repo": "/home/yby/mstc/code/orthrus-ab-fast",
+    "code_head": "2195f9eac85688e72c85bd29c2e9b080adfa64b9",
+    "native_artifacts_sha256": {},
+    "code_sha256": {
+      "src/mstc/rcd_sampler.py": "b7761879fab4921b452d1093b9140b88adff1f233c8070c43486330f5b33743d",
+      "src/mstc/multiscale_encoder.py": "c836a9ed0593b4103b0eb55c8d67a61889b6c054c5c1b7744f52740bdc73d6eb"
+    },
+    "source_identity_sha256": "bd72dd4cae6b71b17fa8909e15a86e0b8043d3d0ffc3018637c90a8a9da12479",
+    "configuration_sha256": "b28750374f9c6f912c814d86db6f6f4c878c18772026eb50bc02643b0f45222f",
+    "raw_receipt_path": "/home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_gpu_validation/resume_old/receipt.json",
+    "raw_receipt_sha256": "0d6797c06595cbdba8895b00f9c25a3b1fc356b05160b6bfbeb106eb0dc7ce7e",
+    "trace_sha256": "49f25e5b1f9d8d02a77c7d5e397730622e4292bc7a80ecfd84771ea731d64afb"
+  },
+  "resume_native": {
+    "status": "PROBE_COMPLETE_REQUIRES_COMPARISON",
+    "checkpoint_sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+    "epoch": 2,
+    "batches": 16,
+    "backend": "native",
+    "repo": "/home/yby/mstc/code/orthrus-e3b-sampler-fast",
+    "code_head": "43a79e272b48ff0db9cde46b5cb620d6208f1dc5",
+    "native_artifacts_sha256": {
+      "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "00a3fce105778b3add47432c107d88536a11e7f34393bf20cd79d9c067d2443d",
+      "src/mstc/native/rcd_native.cpp": "ab7090699995bc469acecf506a6f61f0332c23055a9102543ec146d5f093736b",
+      "src/mstc/_rcd_native.build.json": "5a485d865af8dfe6f9854cc3f2b5a9de0c53ab884be07d12ffc55c1476b60c08"
+    },
+    "code_sha256": {
+      "src/mstc/rcd_sampler.py": "0fc7357e10f876ce1ee0d5ea967e86b001c2b361c5554932b58dadbe71fc6dd7",
+      "src/mstc/multiscale_encoder.py": "c836a9ed0593b4103b0eb55c8d67a61889b6c054c5c1b7744f52740bdc73d6eb"
+    },
+    "source_identity_sha256": "bd72dd4cae6b71b17fa8909e15a86e0b8043d3d0ffc3018637c90a8a9da12479",
+    "configuration_sha256": "b28750374f9c6f912c814d86db6f6f4c878c18772026eb50bc02643b0f45222f",
+    "raw_receipt_path": "/home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_gpu_validation/resume_native/receipt.json",
+    "raw_receipt_sha256": "10348627a2f8e94efb5343e6248e101f37f5979efdebc88567bc0f51ea5a9022",
+    "trace_sha256": "49f25e5b1f9d8d02a77c7d5e397730622e4292bc7a80ecfd84771ea731d64afb"
+  }
+}

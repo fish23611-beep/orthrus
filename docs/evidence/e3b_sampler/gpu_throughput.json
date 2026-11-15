@@ -1,0 +1,822 @@
+{
+  "implementation_commit": "43a79e272b48ff0db9cde46b5cb620d6208f1dc5",
+  "frozen_reference_commit": "2195f9e",
+  "device": "cuda:0",
+  "arguments": {
+    "repo": "/home/yby/mstc/code/orthrus-e3b-sampler-fast",
+    "dataset": "THEIA_E3",
+    "output": "/home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_gpu_validation/throughput",
+    "snapshots": "/mnt/datadisk/yby/mstc/artifacts/p5_21_validation_20261113_222517/snapshots_fast_E3",
+    "prepare_snapshots": false,
+    "fast_catalogue_replay": false,
+    "verify_replay_against": null,
+    "device": "cuda",
+    "physical_gpu_id": 1,
+    "models": [
+      "B"
+    ],
+    "stages": [
+      "Middle",
+      "Late"
+    ],
+    "repeats": 3,
+    "batches": 2,
+    "warmup": 1,
+    "threads": 1,
+    "trace": false,
+    "profile": false,
+    "sampler_only": false,
+    "compare_reference": true,
+    "reference_commit": "2195f9e"
+  },
+  "source_identity_sha256": "bd72dd4cae6b71b17fa8909e15a86e0b8043d3d0ffc3018637c90a8a9da12479",
+  "core_source_sha256": {
+    "src/mstc/rcd_sampler.py": "0fc7357e10f876ce1ee0d5ea967e86b001c2b361c5554932b58dadbe71fc6dd7",
+    "src/mstc/multiscale_encoder.py": "c836a9ed0593b4103b0eb55c8d67a61889b6c054c5c1b7744f52740bdc73d6eb",
+    "src/model.py": "ebaa4117b9b942931445eff2d4681062172795de75440074b1d89dcb37af2a4f"
+  },
+  "raw_report_path": "/home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_gpu_validation/throughput/report.json",
+  "raw_report_sha256": "717cf194b8fa53092fe83a5106cfec84775f38477be4fc881e933fe5ca98b111",
+  "results": {
+    "B_Middle_baseline": [
+      {
+        "rep": 0,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 12.445006637834013,
+        "events_s": 64.28281022911818,
+        "batches_s": 0.16070702557279548,
+        "batch_seconds": [
+          7.543032355140895,
+          4.901974282693118
+        ],
+        "latency_seconds": {
+          "p50": 6.222503318917006,
+          "p90": 7.278926547896117,
+          "p95": 7.4109794515185055,
+          "p99": 7.516621774416417
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0015069018118083477,
+            "h2d": 0.0010345149785280228,
+            "forward": 7.415597588289529,
+            "backward": 0.12154500698670745,
+            "optimizer": 0.003348343074321747
+          },
+          {
+            "load": 0.00808995496481657,
+            "h2d": 0.0013327589258551598,
+            "forward": 4.763813958037645,
+            "backward": 0.1271106731146574,
+            "optimizer": 0.0016269376501441002
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 4,
+        "minor_faults": 332602,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 34.716864,
+        "cpu_system_seconds": 0.72797,
+        "cpu_peak_rss_kib": 4797028,
+        "cpu_rss_kib": 4078932,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 0.7787428610026836,
+        "gpu_allocated": 722789376,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "3 %, 1471 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 11.458612204995006,
+        "complete_prepare_batch_seconds": [
+          7.047211818862706,
+          4.4114003861323
+        ]
+      },
+      {
+        "rep": 1,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 12.175937541760504,
+        "events_s": 65.70335937222038,
+        "batches_s": 0.16425839843055096,
+        "batch_seconds": [
+          7.318323326762766,
+          4.857614214997739
+        ],
+        "latency_seconds": {
+          "p50": 6.087968770880252,
+          "p90": 7.072252415586263,
+          "p95": 7.195287871174514,
+          "p99": 7.293716235645116
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0016417629085481167,
+            "h2d": 0.001002144068479538,
+            "forward": 7.188005255069584,
+            "backward": 0.12423589080572128,
+            "optimizer": 0.003438273910433054
+          },
+          {
+            "load": 0.004655641037970781,
+            "h2d": 0.0012649483978748322,
+            "forward": 4.721952181775123,
+            "backward": 0.12804755102843046,
+            "optimizer": 0.0016938927583396435
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 113890,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 37.11216999999999,
+        "cpu_system_seconds": 0.47335300000000036,
+        "cpu_peak_rss_kib": 6853240,
+        "cpu_rss_kib": 6172720,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 0.8336192690767348,
+        "gpu_allocated": 728985600,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "0 %, 1441 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 11.175310727208853,
+        "complete_prepare_batch_seconds": [
+          6.813153673429042,
+          4.362157053779811
+        ]
+      },
+      {
+        "rep": 2,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 12.389349957928061,
+        "events_s": 64.57158791354283,
+        "batches_s": 0.16142896978385707,
+        "batch_seconds": [
+          7.543655043933541,
+          4.845694913994521
+        ],
+        "latency_seconds": {
+          "p50": 6.194674978964031,
+          "p90": 7.273859030939638,
+          "p95": 7.408757037436589,
+          "p99": 7.51667544263415
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0016495753079652786,
+            "h2d": 0.001005716621875763,
+            "forward": 7.414813217241317,
+            "backward": 0.1228439249098301,
+            "optimizer": 0.003342609852552414
+          },
+          {
+            "load": 0.009750756900757551,
+            "h2d": 0.0013260371051728725,
+            "forward": 4.70433436287567,
+            "backward": 0.128614601213485,
+            "optimizer": 0.0016691558994352818
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 113656,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 37.33692099999999,
+        "cpu_system_seconds": 0.4259970000000006,
+        "cpu_peak_rss_kib": 6853260,
+        "cpu_rss_kib": 6183916,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 0.8229902498424053,
+        "gpu_allocated": 728985600,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "0 %, 1441 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 11.39202864607796,
+        "complete_prepare_batch_seconds": [
+          7.05610499670729,
+          4.33592364937067
+        ]
+      }
+    ],
+    "B_Middle_optimized": [
+      {
+        "rep": 0,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 6.759024973027408,
+        "events_s": 118.36026693087881,
+        "batches_s": 0.29590066732719705,
+        "batch_seconds": [
+          4.053911614697427,
+          2.7051133583299816
+        ],
+        "latency_seconds": {
+          "p50": 3.379512486513704,
+          "p90": 3.919031789060682,
+          "p95": 3.9864717018790543,
+          "p99": 4.040423632133752
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0016412599943578243,
+            "h2d": 0.00099924486130476,
+            "forward": 3.9255146072246134,
+            "backward": 0.12244616076350212,
+            "optimizer": 0.003310341853648424
+          },
+          {
+            "load": 0.007212172262370586,
+            "h2d": 0.0013136169873178005,
+            "forward": 2.5675555211491883,
+            "backward": 0.12737186765298247,
+            "optimizer": 0.001660180278122425
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 167799,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 27.378395999999995,
+        "cpu_system_seconds": 0.5232789999999996,
+        "cpu_peak_rss_kib": 6816588,
+        "cpu_rss_kib": 6122584,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 2.1092117480002344,
+        "gpu_allocated": 728985600,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "0 %, 1441 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 5.721052346751094,
+        "complete_prepare_batch_seconds": [
+          3.5366847361437976,
+          2.1843676106072962
+        ]
+      },
+      {
+        "rep": 1,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 6.890702771488577,
+        "events_s": 116.09846288975521,
+        "batches_s": 0.29024615722438807,
+        "batch_seconds": [
+          4.114804092794657,
+          2.7758986786939204
+        ],
+        "latency_seconds": {
+          "p50": 3.4453513857442886,
+          "p90": 3.980913551384583,
+          "p95": 4.04785882208962,
+          "p99": 4.101415038653649
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0015287226997315884,
+            "h2d": 0.001000814139842987,
+            "forward": 3.986173748038709,
+            "backward": 0.12272591982036829,
+            "optimizer": 0.0033748880960047245
+          },
+          {
+            "load": 0.007601488847285509,
+            "h2d": 0.0013469019904732704,
+            "forward": 2.6381498919799924,
+            "backward": 0.12712370604276657,
+            "optimizer": 0.0016766898334026337
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 113850,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 27.703028000000003,
+        "cpu_system_seconds": 0.503924,
+        "cpu_peak_rss_kib": 6853228,
+        "cpu_rss_kib": 6167456,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 0.8772697099484503,
+        "gpu_allocated": 728985600,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "0 %, 1441 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 5.838419922161847,
+        "complete_prepare_batch_seconds": [
+          3.5891436082310975,
+          2.24927631393075
+        ]
+      },
+      {
+        "rep": 2,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 4038,
+        "events": 800,
+        "batches": 2,
+        "seconds": 6.774304946884513,
+        "events_s": 118.09329610529537,
+        "batches_s": 0.29523324026323844,
+        "batch_seconds": [
+          4.0482456111349165,
+          2.7260593357495964
+        ],
+        "latency_seconds": {
+          "p50": 3.3871524734422565,
+          "p90": 3.9160269835963843,
+          "p95": 3.9821362973656504,
+          "p99": 4.035023748381064
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0016343328170478344,
+            "h2d": 0.001005892176181078,
+            "forward": 3.9192857979796827,
+            "backward": 0.12297565396875143,
+            "optimizer": 0.003343934193253517
+          },
+          {
+            "load": 0.007805157918483019,
+            "h2d": 0.0013123769313097,
+            "forward": 2.588352474849671,
+            "backward": 0.12691396102309227,
+            "optimizer": 0.0016753650270402431
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 91707,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 27.707253000000037,
+        "cpu_system_seconds": 0.4261480000000004,
+        "cpu_peak_rss_kib": 6885960,
+        "cpu_rss_kib": 6225524,
+        "node_reference_table_bytes": 10485856,
+        "index_bytes": 104621332,
+        "index_restore_seconds": 0.8166746031492949,
+        "gpu_allocated": 728985600,
+        "gpu_reserved": 977272832,
+        "physical_gpu_utilization": "0 %, 1441 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 5.716356210410595,
+        "complete_prepare_batch_seconds": [
+          3.5169284492731094,
+          2.1994277611374855
+        ]
+      }
+    ],
+    "B_Late_baseline": [
+      {
+        "rep": 0,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 19.062227084767073,
+        "events_s": 53.141744429721136,
+        "batches_s": 0.10491953490566858,
+        "batch_seconds": [
+          10.744953801855445,
+          8.317273282911628
+        ],
+        "latency_seconds": {
+          "p50": 9.531113542383537,
+          "p90": 10.502185749961063,
+          "p95": 10.623569775908255,
+          "p99": 10.720676996666008
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0019536935724318027,
+            "h2d": 0.0013147382996976376,
+            "forward": 10.53790681483224,
+            "backward": 0.20043984102085233,
+            "optimizer": 0.0033387141302227974
+          },
+          {
+            "load": 0.009279187768697739,
+            "h2d": 0.0013318541459739208,
+            "forward": 8.080897925887257,
+            "backward": 0.2240154603496194,
+            "optimizer": 0.001748854760080576
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 259143,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 58.85373099999998,
+        "cpu_system_seconds": 0.866441,
+        "cpu_peak_rss_kib": 7658868,
+        "cpu_rss_kib": 6941704,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.4012369010597467,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "7 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 17.376958783715963,
+        "complete_prepare_batch_seconds": [
+          10.233634282834828,
+          7.1433245008811355
+        ]
+      },
+      {
+        "rep": 1,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 22.605127311311662,
+        "events_s": 44.81284206230028,
+        "batches_s": 0.0884755025909186,
+        "batch_seconds": [
+          10.66364740813151,
+          11.941479903180152
+        ],
+        "latency_seconds": {
+          "p50": 11.302563655655831,
+          "p90": 11.813696653675288,
+          "p95": 11.87758827842772,
+          "p99": 11.928701578229665
+        },
+        "phase_seconds": [
+          {
+            "load": 0.001983657944947481,
+            "h2d": 0.0013299542479217052,
+            "forward": 10.456056320108473,
+            "backward": 0.20102680893614888,
+            "optimizer": 0.00325066689401865
+          },
+          {
+            "load": 0.08967670612037182,
+            "h2d": 0.0013132658787071705,
+            "forward": 11.623052200302482,
+            "backward": 0.2257493739016354,
+            "optimizer": 0.001688356976956129
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 198472,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 59.23848099999998,
+        "cpu_system_seconds": 0.811119999999999,
+        "cpu_peak_rss_kib": 7776196,
+        "cpu_rss_kib": 7060680,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.4598096832633018,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "12 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 17.184622428379953,
+        "complete_prepare_batch_seconds": [
+          10.14966929005459,
+          7.034953138325363
+        ]
+      },
+      {
+        "rep": 2,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 19.067927441559732,
+        "events_s": 53.12585770554715,
+        "batches_s": 0.10488816921134679,
+        "batch_seconds": [
+          10.775553273968399,
+          8.292374167591333
+        ],
+        "latency_seconds": {
+          "p50": 9.533963720779866,
+          "p90": 10.527235363330693,
+          "p95": 10.651394318649546,
+          "p99": 10.750721482904629
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0019469643011689186,
+            "h2d": 0.0013021696358919144,
+            "forward": 10.568509023170918,
+            "backward": 0.20050369203090668,
+            "optimizer": 0.0032914248295128345
+          },
+          {
+            "load": 0.009934220928698778,
+            "h2d": 0.0013175709173083305,
+            "forward": 8.055891336873174,
+            "backward": 0.22346325125545263,
+            "optimizer": 0.001767787616699934
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 198483,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 59.42328700000007,
+        "cpu_system_seconds": 0.7358449999999994,
+        "cpu_peak_rss_kib": 7776196,
+        "cpu_rss_kib": 7065992,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.4215187840163708,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "12 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "baseline",
+        "complete_prepare_seconds": 17.41452169092372,
+        "complete_prepare_batch_seconds": [
+          10.262770122848451,
+          7.1517515680752695
+        ]
+      }
+    ],
+    "B_Late_optimized": [
+      {
+        "rep": 0,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 10.275903577916324,
+        "events_s": 98.58013870206138,
+        "batches_s": 0.1946300862824509,
+        "batch_seconds": [
+          5.5869066109880805,
+          4.688996966928244
+        ],
+        "latency_seconds": {
+          "p50": 5.137951788958162,
+          "p90": 5.497115646582097,
+          "p95": 5.542011128785089,
+          "p99": 5.577927514547482
+        },
+        "phase_seconds": [
+          {
+            "load": 0.0020179529674351215,
+            "h2d": 0.0013138707727193832,
+            "forward": 5.38029908016324,
+            "backward": 0.19997662492096424,
+            "optimizer": 0.003299082163721323
+          },
+          {
+            "load": 0.009777950122952461,
+            "h2d": 0.0013323398306965828,
+            "forward": 4.451584408991039,
+            "backward": 0.22458115220069885,
+            "optimizer": 0.0017211157828569412
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 186187,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 45.21174300000001,
+        "cpu_system_seconds": 0.7489899999999992,
+        "cpu_peak_rss_kib": 7776152,
+        "cpu_rss_kib": 7059616,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.3615048918873072,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "18 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 8.538556629326195,
+        "complete_prepare_batch_seconds": [
+          5.024999397341162,
+          3.5135572319850326
+        ]
+      },
+      {
+        "rep": 1,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 19.41098678484559,
+        "events_s": 52.18693986185505,
+        "batches_s": 0.10303443210632784,
+        "batch_seconds": [
+          5.7061896389350295,
+          13.704797145910561
+        ],
+        "latency_seconds": {
+          "p50": 9.705493392422795,
+          "p90": 12.904936395213008,
+          "p95": 13.304866770561784,
+          "p99": 13.624811070840806
+        },
+        "phase_seconds": [
+          {
+            "load": 0.001966645009815693,
+            "h2d": 0.0013184580020606518,
+            "forward": 5.497157846111804,
+            "backward": 0.2024352760054171,
+            "optimizer": 0.0033114138059318066
+          },
+          {
+            "load": 0.137267401907593,
+            "h2d": 0.0013437648303806782,
+            "forward": 13.341035605408251,
+            "backward": 0.22342933574691415,
+            "optimizer": 0.0017210380174219608
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 198472,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 45.546018999999944,
+        "cpu_system_seconds": 0.7987659999999988,
+        "cpu_peak_rss_kib": 7776192,
+        "cpu_rss_kib": 7059608,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.339174137916416,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "15 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 8.858760291244835,
+        "complete_prepare_batch_seconds": [
+          5.136777643114328,
+          3.7219826481305063
+        ]
+      },
+      {
+        "rep": 2,
+        "profile": false,
+        "trace": false,
+        "initial_identity": "96fd8c377fe592afb5a62bb3cd4172da2273f542360316844ca9295827a06163",
+        "warmup_mode": "独立热身后恢复全部模型/Adam/RNG/历史/目录；测量从快照边界开始",
+        "start_batch_index": 7225,
+        "events": 1013,
+        "batches": 2,
+        "seconds": 10.296982537955046,
+        "events_s": 98.37833523229216,
+        "batches_s": 0.19423165889889862,
+        "batch_seconds": [
+          5.587395477108657,
+          4.709587060846388
+        ],
+        "latency_seconds": {
+          "p50": 5.148491268977523,
+          "p90": 5.4996146354824305,
+          "p95": 5.543505056295544,
+          "p99": 5.578617392946034
+        },
+        "phase_seconds": [
+          {
+            "load": 0.002000056207180023,
+            "h2d": 0.0013480009511113167,
+            "forward": 5.379440761171281,
+            "backward": 0.2013206770643592,
+            "optimizer": 0.0032859817147254944
+          },
+          {
+            "load": 0.009112242143601179,
+            "h2d": 0.001327812671661377,
+            "forward": 4.47422812692821,
+            "backward": 0.22324932040646672,
+            "optimizer": 0.001669558696448803
+          }
+        ],
+        "graph_diagnostic": null,
+        "gc_diagnostic": null,
+        "cpu_time_scope": "轮次生命周期含热身/状态恢复；不能与纯采样墙钟相除",
+        "major_faults": 0,
+        "minor_faults": 198569,
+        "diagnostic_components": {},
+        "cpu_user_seconds": 45.29414699999995,
+        "cpu_system_seconds": 0.7333590000000019,
+        "cpu_peak_rss_kib": 7776216,
+        "cpu_rss_kib": 7081712,
+        "node_reference_table_bytes": 20971608,
+        "index_bytes": 187730384,
+        "index_restore_seconds": 1.4126808308064938,
+        "gpu_allocated": 1065446912,
+        "gpu_reserved": 1629487104,
+        "physical_gpu_utilization": "0 %, 2093 MiB",
+        "cpu_gpu_synchronization": "吞吐样本仅外层边界同步；模块同步仅剖析",
+        "checkpoint_restore_exact": null,
+        "variant": "optimized",
+        "complete_prepare_seconds": 8.540259144734591,
+        "complete_prepare_batch_seconds": [
+          5.023171370383352,
+          3.517087774351239
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "torch_version": "2.4.1+cu124",
+    "threads": 1,
+    "interop_threads": 24,
+    "host": "u4090",
+    "cpu_affinity": [
+      31
+    ],
+    "nice": 10,
+    "cuda_visible_devices": "1",
+    "GPU_EXECUTION_AUTHORIZATION": "1",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "gpu_identity": "NVIDIA GeForce RTX 4090, 580.178.04, GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162"
+  }
+}

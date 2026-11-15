@@ -1,0 +1,227 @@
+{
+  "frozen_commit": "2195f9e",
+  "dataset": "THEIA_E3",
+  "source_sha256": {
+    "src/mstc/rcd_sampler.py": "0fc7357e10f876ce1ee0d5ea967e86b001c2b361c5554932b58dadbe71fc6dd7",
+    "src/mstc/native_sampler.py": "e57f5e8f45e95bf61c9986d45cac6ff747764c79525b09a977e083a33338eeb4",
+    "src/mstc/native/rcd_native.cpp": "ab7090699995bc469acecf506a6f61f0332c23055a9102543ec146d5f093736b"
+  },
+  "device": "cpu",
+  "threads": 1,
+  "affinity": [
+    31
+  ],
+  "priority": 10,
+  "results": {
+    "Middle": {
+      "status": "PASS",
+      "batches": 2,
+      "events": 800,
+      "next_batch_index": 4038,
+      "rank_count": 9727917,
+      "enumeration_digest": "043fe115967b4b3db41afc7f6415dbbfb235f3627a7a1aa8367b65c57beb206e",
+      "catalogue_and_indices_exact": true,
+      "reasons_masks_features_relations_exact": true,
+      "observer_exact": true,
+      "rng_exact": true,
+      "history_snapshot_unchanged": true,
+      "max_absolute_error": 0,
+      "max_relative_error": 0,
+      "performance": [
+        {
+          "frozen": {
+            "prepare_seconds": 12.084061992354691,
+            "batch_seconds": [
+              7.563598378095776,
+              4.520463614258915
+            ],
+            "events_s": 66.20290433019474,
+            "cpu_seconds": 11.905608,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "native": {
+            "prepare_seconds": 5.2417048290371895,
+            "batch_seconds": [
+              3.2060655262321234,
+              2.035639302805066
+            ],
+            "events_s": 152.62210026941676,
+            "cpu_seconds": 5.250893999999988,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "speedup": 2.3053686513237572
+        },
+        {
+          "native": {
+            "prepare_seconds": 5.226297774817795,
+            "batch_seconds": [
+              3.2009183526970446,
+              2.02537942212075
+            ],
+            "events_s": 153.07202812948992,
+            "cpu_seconds": 5.236696999999992,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "frozen": {
+            "prepare_seconds": 12.098777660168707,
+            "batch_seconds": [
+              7.51601857598871,
+              4.5827590841799974
+            ],
+            "events_s": 66.12238215053245,
+            "cpu_seconds": 12.107345999999978,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "speedup": 2.314980542912236
+        },
+        {
+          "frozen": {
+            "prepare_seconds": 11.945223488844931,
+            "batch_seconds": [
+              7.446914412081242,
+              4.4983090767636895
+            ],
+            "events_s": 66.97237609217454,
+            "cpu_seconds": 11.954103000000003,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "native": {
+            "prepare_seconds": 5.249491412192583,
+            "batch_seconds": [
+              3.220910381991416,
+              2.028581030201167
+            ],
+            "events_s": 152.3957155433958,
+            "cpu_seconds": 5.260005999999976,
+            "peak_rss_kib": 2674892,
+            "rss_kib": 2322876
+          },
+          "speedup": 2.2755011011353776
+        }
+      ]
+    },
+    "Late": {
+      "status": "PASS",
+      "batches": 2,
+      "events": 1013,
+      "next_batch_index": 7225,
+      "rank_count": 14886483,
+      "enumeration_digest": "b93f41aa173e8ba1eaabfe01d26b8c58eea9714ce0a576399bc5435bf22a269a",
+      "catalogue_and_indices_exact": true,
+      "reasons_masks_features_relations_exact": true,
+      "observer_exact": true,
+      "rng_exact": true,
+      "history_snapshot_unchanged": true,
+      "max_absolute_error": 0,
+      "max_relative_error": 0,
+      "performance": [
+        {
+          "frozen": {
+            "prepare_seconds": 18.344988930039108,
+            "batch_seconds": [
+              10.909139689989388,
+              7.43584924004972
+            ],
+            "events_s": 55.21943915383112,
+            "cpu_seconds": 18.364441999999997,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "native": {
+            "prepare_seconds": 8.14895581221208,
+            "batch_seconds": [
+              4.755123413167894,
+              3.393832399044186
+            ],
+            "events_s": 124.31040532603103,
+            "cpu_seconds": 8.172679000000016,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "speedup": 2.251207314506134
+        },
+        {
+          "native": {
+            "prepare_seconds": 8.015185643918812,
+            "batch_seconds": [
+              4.687504233792424,
+              3.327681410126388
+            ],
+            "events_s": 126.38509511861045,
+            "cpu_seconds": 8.040475000000015,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "frozen": {
+            "prepare_seconds": 18.376504385843873,
+            "batch_seconds": [
+              10.948808984830976,
+              7.4276954010128975
+            ],
+            "events_s": 55.12473856455272,
+            "cpu_seconds": 18.38869600000004,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "speedup": 2.292711011601619
+        },
+        {
+          "frozen": {
+            "prepare_seconds": 18.40995722776279,
+            "batch_seconds": [
+              10.921236681751907,
+              7.488720546010882
+            ],
+            "events_s": 55.02457107680644,
+            "cpu_seconds": 18.43467099999998,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "native": {
+            "prepare_seconds": 8.012857222929597,
+            "batch_seconds": [
+              4.715173992794007,
+              3.29768323013559
+            ],
+            "events_s": 126.4218208083377,
+            "cpu_seconds": 8.02706099999989,
+            "peak_rss_kib": 3526892,
+            "rss_kib": 3120788
+          },
+          "speedup": 2.2975521359697817
+        }
+      ]
+    }
+  },
+  "implementation_commit": "639294d7d78082744b64bf9a32d375d8abd638a0",
+  "captured_before_commit_source_verified": true,
+  "source_identity_sha256": "bd72dd4cae6b71b17fa8909e15a86e0b8043d3d0ffc3018637c90a8a9da12479",
+  "raw_report_path": "/home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_sampler_cpu_v2/report.json",
+  "raw_report_sha256": "a0e325ce7e062b93cfd2d774af8794d6648048b98ade349a07f353812a7762ac",
+  "native_build": {
+    "source_sha256": "ab7090699995bc469acecf506a6f61f0332c23055a9102543ec146d5f093736b",
+    "binary_sha256": "00a3fce105778b3add47432c107d88536a11e7f34393bf20cd79d9c067d2443d",
+    "python": "3.10.19 (main, Feb 12 2026, 00:42:18) [Clang 21.1.4 ]",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "command": [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-shared",
+      "-fPIC",
+      "-Wall",
+      "-Wextra",
+      "-Wno-missing-field-initializers",
+      "-I/home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/include/python3.10",
+      "/home/yby/mstc/code/orthrus-e3b-sampler-fast/src/mstc/native/rcd_native.cpp",
+      "-o",
+      "/home/yby/mstc/code/orthrus-e3b-sampler-fast/src/mstc/e3b-build-o5pw3p3o/_rcd_native.cpython-310-x86_64-linux-gnu.so"
+    ],
+    "sanitize": false
+  }
+}

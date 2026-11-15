@@ -1,0 +1,31 @@
+{
+  "implementation_commit": "639294d7d78082744b64bf9a32d375d8abd638a0",
+  "zero_tolerance": true,
+  "tests": {
+    "baseline_before_native": {
+      "passed": 10,
+      "description": "Initial frozen/current baseline before native implementation; recorded in command output."
+    },
+    "release_regressions": {
+      "passed": 99,
+      "summary": "99 passed, 3 warnings in 287.31s (0:04:47)",
+      "log_path": "/tmp/e3b_sampler_regressions.log",
+      "sha256": "84fca356663a2f883b51512cd10b811b059a5ad790f0bcaa5c2e1394dc702f43"
+    },
+    "resource_label_guards": {
+      "passed": 3,
+      "summary": "3 passed, 25 deselected, 2 warnings in 4.49s",
+      "log_path": "/tmp/e3b_sampler_guards.log",
+      "sha256": "5c3aefede8ebbda5ab8af320e03060881a0038f2adcb4ab753945956a4c455a9"
+    },
+    "ubsan": {
+      "passed": 15,
+      "summary": "15 passed, 10 deselected, 2 warnings in 7.35s",
+      "log_path": "/tmp/e3b_sampler_ubsan_tests.log",
+      "sha256": "a8387f444b6291c348b4f81d59137a1f6a5c22d856c1aa2afb08b22eaef10d6d"
+    }
+  },
+  "final_validation_tree": "43a79e272b48ff0db9cde46b5cb620d6208f1dc5",
+  "gpu_snapshot_cases": 3,
+  "real_checkpoint_steps": 16
+}

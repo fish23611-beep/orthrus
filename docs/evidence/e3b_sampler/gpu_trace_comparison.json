@@ -1,0 +1,113 @@
+{
+  "B_Early": {
+    "steps": 2,
+    "discrete_exact": true,
+    "checkpoint_exact": true,
+    "rcd_nonzero_gradient_steps": 2,
+    "gnn_nonzero_gradient_steps": 2,
+    "loss": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    },
+    "gradients": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "parameters": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "optimizer": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 264
+    },
+    "rng": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 4
+    },
+    "normal_val_probe": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    }
+  },
+  "B_Late": {
+    "steps": 2,
+    "discrete_exact": true,
+    "checkpoint_exact": true,
+    "rcd_nonzero_gradient_steps": 2,
+    "gnn_nonzero_gradient_steps": 2,
+    "loss": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    },
+    "gradients": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "parameters": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "optimizer": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 264
+    },
+    "rng": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 4
+    },
+    "normal_val_probe": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    }
+  },
+  "B_Middle": {
+    "steps": 2,
+    "discrete_exact": true,
+    "checkpoint_exact": true,
+    "rcd_nonzero_gradient_steps": 2,
+    "gnn_nonzero_gradient_steps": 2,
+    "loss": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    },
+    "gradients": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "parameters": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 88
+    },
+    "optimizer": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 264
+    },
+    "rng": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 4
+    },
+    "normal_val_probe": {
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "tensors": 6
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source_checkpoint": "/mnt/datadisk/yby/mstc/artifacts/seed0_ab_fast_20261114_170509/THEIA_E3/seed_0/B/epoch_002/checkpoint.pt",
+  "checkpoint_sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+  "epoch": 2,
+  "source_unchanged_after_copy": true,
+  "time": "2026-11-15T16:01:57.186038+08:00",
+  "training_pid_2531969_untouched": true,
+  "files": {
+    "checkpoint.pt": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+    "training_manifest.json": "c59fc75c3ce904184cfad408b846deafad5b96fa6483735c0e64484e72a83fe7",
+    "experiment_contract.json": "a8b3cd92320aa24000259847258ceeddf79a24e2448efa882ba9e74f66e18b94",
+    "config_resolved.json": "f11b31a6ac43ddce912280cc43732096a538383e9782b5c8738500ffb82a0510"
+  }
+}
