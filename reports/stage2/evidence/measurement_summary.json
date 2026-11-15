@@ -1,0 +1,207 @@
+{
+  "verify_e3": {
+    "status": "PASS",
+    "variants": {
+      "baseline": {
+        "batches": 9,
+        "mean_seconds": 0.4181173467077315,
+        "p50_seconds": 0.44881763216108084,
+        "p90_seconds": 0.6873260793276131,
+        "p99_seconds": 0.6938083937950432,
+        "events_per_second": 1224.5366140187757,
+        "encoder_seconds": 0.22653915722750956,
+        "history_seconds": 0.1293681951550146,
+        "prepare_seconds": 0.12738016040788758,
+        "process_cpu_seconds": 0.7432406738888888,
+        "load_seconds": 0.0009825810686581666
+      },
+      "candidate": {
+        "batches": 9,
+        "mean_seconds": 0.27187765286200577,
+        "p50_seconds": 0.2910959389992058,
+        "p90_seconds": 0.4327498112805188,
+        "p99_seconds": 0.5152034517563879,
+        "events_per_second": 1883.2000151916523,
+        "encoder_seconds": 0.09901415432492892,
+        "history_seconds": 0.02775992975673742,
+        "prepare_seconds": 0.12422565965809756,
+        "process_cpu_seconds": 0.6546032949999976,
+        "load_seconds": 0.0008389586582779884
+      }
+    },
+    "speedup": 1.5378878782654164
+  },
+  "verify_e5": {
+    "status": "PASS",
+    "variants": {
+      "baseline": {
+        "batches": 12,
+        "mean_seconds": 0.5811171545647085,
+        "p50_seconds": 0.5677617215551436,
+        "p90_seconds": 1.0202475146390497,
+        "p99_seconds": 1.0365321898413822,
+        "events_per_second": 881.0615828120211,
+        "encoder_seconds": 0.21252011298201978,
+        "history_seconds": 0.1040934908669442,
+        "prepare_seconds": 0.30115179896044236,
+        "process_cpu_seconds": 2.1864801197499997,
+        "load_seconds": 0.0020481094252318144
+      },
+      "candidate": {
+        "batches": 12,
+        "mean_seconds": 0.47315010758272064,
+        "p50_seconds": 0.3819255505222827,
+        "p90_seconds": 0.9778677070047707,
+        "p99_seconds": 0.9996806145319715,
+        "events_per_second": 1082.109021629013,
+        "encoder_seconds": 0.11577190947718918,
+        "history_seconds": 0.03389591172647973,
+        "prepare_seconds": 0.3050232457074647,
+        "process_cpu_seconds": 2.1251251194166607,
+        "load_seconds": 0.0007752579404041171
+      }
+    },
+    "speedup": 1.2281877257379932
+  },
+  "stratified_e3": {
+    "status": "TIMING_ONLY",
+    "variants": {
+      "baseline": {
+        "batches": 288,
+        "mean_seconds": 0.5726849233469693,
+        "p50_seconds": 0.5145458264742047,
+        "p90_seconds": 1.0097310748882593,
+        "p99_seconds": 1.4544068168802182,
+        "events_per_second": 875.4389612954661,
+        "encoder_seconds": 0.29377147636195233,
+        "history_seconds": 0.20556589580438514,
+        "prepare_seconds": 0.21170620798754194,
+        "process_cpu_seconds": 1.1465187635486116,
+        "load_seconds": 0.001692761346930638
+      },
+      "candidate": {
+        "batches": 288,
+        "mean_seconds": 0.40331298695269246,
+        "p50_seconds": 0.3668350495863706,
+        "p90_seconds": 0.7266753861214966,
+        "p99_seconds": 0.9854994404595345,
+        "events_per_second": 1243.0809586185023,
+        "encoder_seconds": 0.13505214486051248,
+        "history_seconds": 0.04868463977214156,
+        "prepare_seconds": 0.21096799541717498,
+        "process_cpu_seconds": 1.0914554332465292,
+        "load_seconds": 0.0008343160847693475
+      }
+    },
+    "speedup": 1.4199516055111405,
+    "weighted_train_seconds": {
+      "baseline": 4607.805708922057,
+      "candidate": 3244.982501041765
+    }
+  },
+  "stratified_e5": {
+    "status": "TIMING_ONLY",
+    "variants": {
+      "baseline": {
+        "batches": 384,
+        "mean_seconds": 0.7975789068295853,
+        "p50_seconds": 0.5352457633707672,
+        "p90_seconds": 1.5685872721951453,
+        "p99_seconds": 1.9558973063295708,
+        "events_per_second": 639.490671663803,
+        "encoder_seconds": 0.3885867873735454,
+        "history_seconds": 0.27753159510636277,
+        "prepare_seconds": 0.3394145721892225,
+        "process_cpu_seconds": 2.195129039421869,
+        "load_seconds": 0.0049694352310325485
+      },
+      "candidate": {
+        "batches": 384,
+        "mean_seconds": 0.6016599960142534,
+        "p50_seconds": 0.42391892010346055,
+        "p90_seconds": 1.0828331754542886,
+        "p99_seconds": 1.5612926962925127,
+        "events_per_second": 847.7284084236346,
+        "encoder_seconds": 0.20264911216387796,
+        "history_seconds": 0.08898468490345597,
+        "prepare_seconds": 0.3425312981053139,
+        "process_cpu_seconds": 2.1395813693489587,
+        "load_seconds": 0.0008556935778566791
+      }
+    },
+    "speedup": 1.3256306088375711,
+    "weighted_train_seconds": {
+      "baseline": 19386.82719935011,
+      "candidate": 14624.190096464785
+    }
+  },
+  "val_e3": {
+    "status": "PASS",
+    "val_seconds": {
+      "baseline": 269.4773799418472,
+      "candidate": 148.83754128217697
+    },
+    "replay_seconds": {
+      "baseline": 38.90383642585948,
+      "candidate": 36.10801331093535
+    },
+    "full": true
+  },
+  "val_e5": {
+    "status": "PASS",
+    "val_seconds": {
+      "baseline": 8255.956943583946,
+      "candidate": 5494.3806518486235
+    },
+    "replay_seconds": {
+      "baseline": 108.76254477910697,
+      "candidate": 104.6831757123582
+    },
+    "full": false
+  },
+  "rows_micro": {
+    "status": "PASS"
+  },
+  "historical_checkpoint_e3": {
+    "status": "PASS"
+  },
+  "sustained_e3": {
+    "status": "PASS"
+  },
+  "sustained_e5": {
+    "status": "PASS"
+  },
+  "async_e3": {
+    "status": "PASS"
+  },
+  "async_e5": {
+    "status": "PASS"
+  },
+  "async_e3_reverse": {
+    "status": "PASS"
+  },
+  "async_e5_reverse": {
+    "status": "PASS"
+  },
+  "candidate_audit_e3": {
+    "status": "PASS"
+  },
+  "candidate_audit_e5": {
+    "status": "PASS"
+  },
+  "candidate_audit_norm_e3": {
+    "status": "PASS"
+  },
+  "candidate_audit_norm_e5": {
+    "status": "PASS"
+  },
+  "bitwise_e3": {
+    "status": "PASS"
+  },
+  "bitwise_e5": {
+    "status": "PASS"
+  },
+  "rows_bitwise": {
+    "status": "PASS"
+  }
+}

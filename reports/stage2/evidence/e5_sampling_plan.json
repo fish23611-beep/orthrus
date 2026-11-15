@@ -1,0 +1,258 @@
+[
+  {
+    "stratum": 0,
+    "left": 0,
+    "right": 759,
+    "start": 373,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 1,
+    "left": 759,
+    "right": 1518,
+    "start": 1231,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 2,
+    "left": 1518,
+    "right": 2278,
+    "start": 1893,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 3,
+    "left": 2278,
+    "right": 3037,
+    "start": 2921,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 4,
+    "left": 3037,
+    "right": 3797,
+    "start": 3216,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 5,
+    "left": 3797,
+    "right": 4556,
+    "start": 4354,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 6,
+    "left": 4556,
+    "right": 5316,
+    "start": 4600,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 7,
+    "left": 5316,
+    "right": 6075,
+    "start": 5941,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 8,
+    "left": 6075,
+    "right": 6835,
+    "start": 6509,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 9,
+    "left": 6835,
+    "right": 7594,
+    "start": 6843,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 10,
+    "left": 7594,
+    "right": 8354,
+    "start": 7962,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 11,
+    "left": 8354,
+    "right": 9113,
+    "start": 8922,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 12,
+    "left": 9113,
+    "right": 9873,
+    "start": 9419,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 13,
+    "left": 9873,
+    "right": 10632,
+    "start": 10205,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 14,
+    "left": 10632,
+    "right": 11392,
+    "start": 11240,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 15,
+    "left": 11392,
+    "right": 12151,
+    "start": 11753,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 16,
+    "left": 12151,
+    "right": 12910,
+    "start": 12539,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 17,
+    "left": 12910,
+    "right": 13670,
+    "start": 13243,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 18,
+    "left": 13670,
+    "right": 14429,
+    "start": 13759,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 19,
+    "left": 14429,
+    "right": 15189,
+    "start": 14643,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 20,
+    "left": 15189,
+    "right": 15948,
+    "start": 15287,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 21,
+    "left": 15948,
+    "right": 16708,
+    "start": 15983,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 22,
+    "left": 16708,
+    "right": 17467,
+    "start": 17125,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 23,
+    "left": 17467,
+    "right": 18227,
+    "start": 18121,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 24,
+    "left": 18227,
+    "right": 18986,
+    "start": 18323,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 25,
+    "left": 18986,
+    "right": 19746,
+    "start": 19441,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 26,
+    "left": 19746,
+    "right": 20505,
+    "start": 20397,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 27,
+    "left": 20505,
+    "right": 21265,
+    "start": 20964,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 28,
+    "left": 21265,
+    "right": 22024,
+    "start": 21620,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 29,
+    "left": 22024,
+    "right": 22784,
+    "start": 22574,
+    "count": 12,
+    "weight": 760
+  },
+  {
+    "stratum": 30,
+    "left": 22784,
+    "right": 23543,
+    "start": 22910,
+    "count": 12,
+    "weight": 759
+  },
+  {
+    "stratum": 31,
+    "left": 23543,
+    "right": 24303,
+    "start": 23784,
+    "count": 12,
+    "weight": 760
+  }
+]

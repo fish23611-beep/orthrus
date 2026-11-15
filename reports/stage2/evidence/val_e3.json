@@ -1,0 +1,55 @@
+{
+  "dataset": "THEIA_E3",
+  "full": true,
+  "total_val_batches": 516,
+  "plan": [
+    {
+      "left": 0,
+      "right": 516,
+      "start": 0,
+      "count": 516,
+      "weight": 516
+    }
+  ],
+  "rows": [],
+  "results": {
+    "baseline": {
+      "replay": {
+        "events": 4063357,
+        "seconds": 38.90383642585948
+      },
+      "val_seconds": 269.4773799418472,
+      "metrics": {
+        "val_type_ce": 2.2904575504543487,
+        "val_joint_loss": 2.455030835277274,
+        "val_rcd": 1.6457328482292506,
+        "val_events": 257199,
+        "val_rcd_valid": 224406
+      },
+      "full": true
+    },
+    "candidate": {
+      "replay": {
+        "events": 4063357,
+        "seconds": 36.10801331093535
+      },
+      "val_seconds": 148.83754128217697,
+      "metrics": {
+        "val_type_ce": 2.2904575504543487,
+        "val_joint_loss": 2.455030835277274,
+        "val_rcd": 1.6457328482292506,
+        "val_events": 257199,
+        "val_rcd_valid": 224406
+      },
+      "full": true
+    }
+  },
+  "state_digests": {
+    "baseline": "561a4e6bd6e56ec414af01c53b8867a77238658f3ff08cbea0c43e8b7950b7bb",
+    "candidate": "561a4e6bd6e56ec414af01c53b8867a77238658f3ff08cbea0c43e8b7950b7bb"
+  },
+  "status": "PASS",
+  "problems": [],
+  "peak_rss_kib": 11085644,
+  "peak_cuda_bytes": 1696823808
+}

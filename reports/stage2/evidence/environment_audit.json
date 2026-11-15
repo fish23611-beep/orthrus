@@ -1,0 +1,88 @@
+{
+  "time": "2026-11-15T21:54:51.542903+08:00",
+  "repositories": {
+    "orthrus": {
+      "head": "99a544390625084a70af53891b960910bdafe391",
+      "branch": "perf/p5-20-rcd-fast-training",
+      "status": ""
+    },
+    "orthrus-extreme-20261115": {
+      "head": "4247e2bdb224b2aeed39fa572b962f827c473a8f",
+      "branch": "perf/e3-e5-extreme-20261115",
+      "status": ""
+    },
+    "orthrus-native-final-20261115": {
+      "head": "8a0fa62ec0b68732ca8fab0c73e6ddc31fcf3204",
+      "branch": "fix/e3-shared-gpu-20261115",
+      "status": ""
+    }
+  },
+  "sha256": {
+    "/home/yby/mstc/code/orthrus-extreme-20261115/src/mstc/native/rcd_native.cpp": "97b3d21204ebfd5302f0fc8e130ecf5cc36ec837ee9d0508b62c2375fb99540d",
+    "/home/yby/mstc/code/orthrus-extreme-20261115/src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "96ac112b37c121f546693c225dbd292e0ff2a67a09a301a16b42e70e3c42d86b",
+    "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/native/rcd_native.cpp": "97b3d21204ebfd5302f0fc8e130ecf5cc36ec837ee9d0508b62c2375fb99540d",
+    "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "c20e300016dbba34c90feef61af21803e46b6224cf1a3031874542c766d2c4ae",
+    "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/native/exact_rows.cpp": "0e4cd8e636343f577b28fadca5b026cff57c52c41636b29d93b1d3030d05a341",
+    "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/_exact_rows.cpython-310-x86_64-linux-gnu.so": "a4b7d1128e8d0066ead469967cd516e5bdf5e14bd9979bc4894f3281da42336e"
+  },
+  "build_receipts": {
+    "_rcd_native.build.json": {
+      "source_sha256": "97b3d21204ebfd5302f0fc8e130ecf5cc36ec837ee9d0508b62c2375fb99540d",
+      "binary_sha256": "c20e300016dbba34c90feef61af21803e46b6224cf1a3031874542c766d2c4ae",
+      "python": "3.10.19 (main, Feb 12 2026, 00:42:18) [Clang 21.1.4 ]",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-fPIC",
+        "-pthread",
+        "-Wall",
+        "-Wextra",
+        "-Wno-missing-field-initializers",
+        "-I/home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/include/python3.10",
+        "-fopenmp",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/native/rcd_native.cpp",
+        "-o",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/e3b-build-ahflqabj/_rcd_native.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "sanitize": false
+    },
+    "_exact_rows.build.json": {
+      "source_sha256": "0e4cd8e636343f577b28fadca5b026cff57c52c41636b29d93b1d3030d05a341",
+      "binary_sha256": "a4b7d1128e8d0066ead469967cd516e5bdf5e14bd9979bc4894f3281da42336e",
+      "torch": "2.4.1+cu124",
+      "python": "3.10.19 (main, Feb 12 2026, 00:42:18) [Clang 21.1.4 ]",
+      "compiler": "c++",
+      "build_backend": "setuptools BuildExtension(use_ninja=False), -O2 -g0"
+    }
+  },
+  "formal": {
+    "E3": {
+      "pid": "2095940",
+      "python_pid": "2095953",
+      "exit_code": "143",
+      "finished_at": "2026-11-15T10:09:47Z",
+      "command.sh": "/home/yby/mstc/envs/mstc-pids/bin/python /home/yby/mstc/code/orthrus-native-final-20261115/scripts/run_p5_19_paired.py --dataset THEIA_E3 --physical-gpu-id 0 --seed 0 --epochs 6 --output-root /mnt/datadisk/yby/mstc/artifacts/native_final_20261115_1707/E3/formal --mode B --device cuda --expected-contract-sha256 70bb3d7d22d4ed4d5cc92a04c56320f25c9e2192258c705436b3a3b5cddc2606 --resume-run /home/yby/mstc/code/orthrus/artifacts/native_final_20261115/releases/E3/protected/THEIA_E3/seed_0 --migration-receipt /home/yby/mstc/code/orthrus/artifacts/e3_shared_launcher_20261115/migration_receipt.json",
+      "historical_python_pid_currently_exists": false
+    },
+    "E5": {
+      "pid": "2025640",
+      "python_pid": "2025643",
+      "exit_code": "143",
+      "finished_at": "2026-11-15T10:09:47Z",
+      "command.sh": "/home/yby/mstc/envs/mstc-pids/bin/python /home/yby/mstc/code/orthrus-native-final-20261115/scripts/run_p5_19_paired.py --dataset THEIA_E5 --physical-gpu-id 1 --seed 0 --epochs 6 --output-root /mnt/datadisk/yby/mstc/artifacts/native_final_20261115_1707/E5/formal --mode B --device cuda --expected-contract-sha256 4802b6f7cc919081f8d106730dee171b864c8d2785994adec0b5260f84c049c2",
+      "historical_python_pid_currently_exists": false
+    }
+  },
+  "environment": {
+    "nvidia_smi": "Sun Nov 15 21:54:51 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4090        Off |   00000000:01:00.0 Off |                  Off |\n| 31%   44C    P2             59W /  450W |     505MiB /  24564MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA GeForce RTX 4090        Off |   00000000:05:00.0 Off |                  Off |\n|  0%   51C    P2             56W /  450W |    5783MiB /  24564MiB |     65%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            2168      G   /usr/lib/xorg/Xorg                        9MiB |\n|    0   N/A  N/A            2449      G   /usr/bin/gnome-shell                     10MiB |\n|    0   N/A  N/A         2906646      C   ...stc/envs/mstc-pids/bin/python        456MiB |\n|    1   N/A  N/A            2168      G   /usr/lib/xorg/Xorg                        4MiB |\n|    1   N/A  N/A         2899454      C   ...stc/envs/mstc-pids/bin/python       5760MiB |\n+-----------------------------------------------------------------------------------------+\n",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:           125Gi        22Gi        56Gi       278Mi        47Gi       103Gi\nSwap:          8.0Gi       7.9Gi        98Mi\n",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  1.7T   53G  98% /\n/dev/sda        7.3T  4.9T  2.5T  67% /mnt/datadisk\n"
+  },
+  "historical_backend": {
+    "E3": "native required by verify_migration before TRAIN; shell export absence is not evidence for Python",
+    "E5": "unknown: dead process, no environment or call trace persisted; do not infer from .so load or command.sh"
+  }
+}

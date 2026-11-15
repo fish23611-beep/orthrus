@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "timings": [
+    {
+      "variant": "candidate",
+      "seconds": 0.008018896915018559,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.7519980361685157,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.8439391697756946,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.008354785852134228,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.008239097893238068,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.7678283252753317,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.7506168936379254,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.0079823755659163,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.008181714918464422,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.7750459918752313,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.7271070992574096,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.008091527037322521,
+      "batches": 100
+    },
+    {
+      "variant": "candidate",
+      "seconds": 0.008001028094440699,
+      "batches": 100
+    },
+    {
+      "variant": "baseline",
+      "seconds": 0.741285930853337,
+      "batches": 100
+    }
+  ],
+  "mean_seconds_per_batch": {
+    "baseline": 0.007654030638347779,
+    "candidate": 8.124203753790684e-05
+  },
+  "speedup": 94.21268680978703,
+  "scope": "CPU bookkeeping only, frozen model outputs; not complete VAL"
+}

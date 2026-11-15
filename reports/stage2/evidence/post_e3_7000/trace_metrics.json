@@ -1,0 +1,10 @@
+{
+  "trace_path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/post_e3_7000/trace.json",
+  "sha256": "18d6256abc8ecf4ec83e6142373bb0e88a3bb69ffedd6a6e472334fcf15ba50e",
+  "kernel_calls": 12193,
+  "kernel_seconds": 0.024719173,
+  "copy_seconds": 0.002393205,
+  "active_union_seconds": 0.027112490234375,
+  "device_span_seconds": 0.4119455390625,
+  "cpu_cuda_sync_seconds": 0.0026163249999999996
+}

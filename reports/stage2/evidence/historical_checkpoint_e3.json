@@ -1,0 +1,196 @@
+{
+  "dataset": "THEIA_E3",
+  "base_commit": "4247e2b",
+  "points": [
+    [
+      0,
+      4
+    ]
+  ],
+  "device": "cuda:0",
+  "rows": [
+    {
+      "variant": "baseline",
+      "batch": 0,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.2555413618683815,
+      "compute_seconds": 0.2543899887241423,
+      "load_seconds": 0.0011513731442391872,
+      "process_cpu_seconds": 0.25445304199999974,
+      "loss": 1.0183149531843267,
+      "prepare": 0.008340362925082445,
+      "encoder": 0.12984574073925614
+    },
+    {
+      "variant": "candidate",
+      "batch": 0,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.023128807544708252,
+      "compute_seconds": 0.022316917777061462,
+      "load_seconds": 0.0008118897676467896,
+      "process_cpu_seconds": 0.022328863000000254,
+      "loss": 1.0183149531843267,
+      "prepare": 0.008705441839993,
+      "encoder": 0.005338040180504322
+    },
+    {
+      "variant": "candidate",
+      "batch": 1,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.05757097294554114,
+      "compute_seconds": 0.056605965830385685,
+      "load_seconds": 0.0009650071151554585,
+      "process_cpu_seconds": 0.05655796400000046,
+      "loss": 0.8055534703491256,
+      "prepare": 0.012507421895861626,
+      "history": 0.001995340920984745,
+      "encoder": 0.02794602606445551
+    },
+    {
+      "variant": "baseline",
+      "batch": 1,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.049154520500451326,
+      "compute_seconds": 0.04834665963426232,
+      "load_seconds": 0.000807860866189003,
+      "process_cpu_seconds": 0.0482765839999999,
+      "loss": 0.8055534703491256,
+      "prepare": 0.01243038009852171,
+      "history": 0.0026470557786524296,
+      "encoder": 0.019200106617063284
+    },
+    {
+      "variant": "baseline",
+      "batch": 2,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.07556182099506259,
+      "compute_seconds": 0.07451008912175894,
+      "load_seconds": 0.0010517318733036518,
+      "process_cpu_seconds": 0.07454996899999955,
+      "loss": 0.9054883932183336,
+      "prepare": 0.017284079920500517,
+      "history": 0.0042925141751766205,
+      "encoder": 0.031274312641471624
+    },
+    {
+      "variant": "candidate",
+      "batch": 2,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.0665325210429728,
+      "compute_seconds": 0.0654501412063837,
+      "load_seconds": 0.001082379836589098,
+      "process_cpu_seconds": 0.06541624800000001,
+      "loss": 0.9054883932183336,
+      "prepare": 0.016585716977715492,
+      "history": 0.0038182204589247704,
+      "encoder": 0.026627096347510815
+    },
+    {
+      "variant": "candidate",
+      "batch": 3,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.061448161490261555,
+      "compute_seconds": 0.06071337126195431,
+      "load_seconds": 0.0007347902283072472,
+      "process_cpu_seconds": 0.06072321799999969,
+      "loss": 0.854183890828572,
+      "prepare": 0.013381119817495346,
+      "history": 0.004965742584317923,
+      "encoder": 0.027030322700738907
+    },
+    {
+      "variant": "baseline",
+      "batch": 3,
+      "window": 0,
+      "events": 512,
+      "wall_seconds": 0.06471713213250041,
+      "compute_seconds": 0.06391674093902111,
+      "load_seconds": 0.0008003911934792995,
+      "process_cpu_seconds": 0.06384248599999953,
+      "loss": 0.854183890828572,
+      "prepare": 0.013226402923464775,
+      "history": 0.0042708865366876125,
+      "encoder": 0.02739848429337144
+    }
+  ],
+  "verification": [
+    {
+      "batch": 0,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "batch": 1,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "batch": 2,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "batch": 3,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "boundary": 3,
+      "history_catalogue_equal": true
+    },
+    {
+      "batch": 4,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "batch": 5,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "batch": 6,
+      "status": "PASS",
+      "problems": []
+    },
+    {
+      "checkpoint_continuation": 3,
+      "status": "PASS"
+    }
+  ],
+  "problems": [],
+  "problem_count": 0,
+  "tensors_compared": 1569,
+  "status": "PASS",
+  "checkpoint": true,
+  "loaded_checkpoint": {
+    "path": "/home/yby/mstc/code/orthrus/artifacts/native_final_20261115/releases/E3/protected/THEIA_E3/seed_0/B/epoch_002/checkpoint.pt",
+    "metadata": {
+      "epoch": 2,
+      "complete": true,
+      "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+    },
+    "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6"
+  },
+  "runtime_native_calls": {
+    "catalogue_select": 4752,
+    "select": 0
+  },
+  "wall_seconds": 3.624884703196585,
+  "peak_rss_kib": 5036020,
+  "peak_cuda_bytes": 285539328,
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "MSTC_RCD_SAMPLER_BACKEND": "native",
+    "MSTC_RCD_CATALOGUE": "1",
+    "MSTC_RCD_SAMPLER_THREADS": "8"
+  }
+}

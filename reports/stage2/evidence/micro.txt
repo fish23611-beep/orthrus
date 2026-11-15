@@ -1,0 +1,27 @@
+[{"count": 16, "python": 0.0013687041122466327, "native": 0.0011573623865842818, "speedup": 1.1826063539926182}, {"count": 256, "python": 0.017824506387114525, "native": 0.012294262927025557, "speedup": 1.4498230998405157}, {"count": 1024, "python": 0.06486236769706011, "native": 0.05050258333794773, "speedup": 1.2843376201771923}, {"count": 4096, "python": 0.25131769203580917, "native": 0.18927702154032885, "speedup": 1.3277770856208313}]
+................s.....F.......                                           [100%]
+=================================== FAILURES ===================================
+________________ test_projection_failure_restores_global_state _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77714a401f00>
+
+    def test_projection_failure_restores_global_state(monkeypatch):
+        original = torch.nn.functional.linear
+        before = torch.are_deterministic_algorithms_enabled()
+        warn = torch.is_deterministic_algorithms_warn_only_enabled()
+        monkeypatch.setenv('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+        def fail_historical(x, *args):
+            if x.ndim == 1:
+                raise RuntimeError('injected linear failure')
+            return original(x, *args)
+        monkeypatch.setattr(torch.nn.functional, 'linear', fail_historical)
+        try:
+            torch.use_deterministic_algorithms(True, warn_only=True)
+            w = torch.nn.Parameter(torch.ones(3, 4))
+>           with pytest.raises(RuntimeError, match='injected linear'):
+E           Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_ab_fast_autograd.py:117: Failed
+=========================== short test summary info ============================
+FAILED tests/test_ab_fast_autograd.py::test_projection_failure_restores_global_state
+1 failed, 28 passed, 1 skipped in 1.41s

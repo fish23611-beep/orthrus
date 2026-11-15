@@ -1,0 +1,107 @@
+{
+  "generated_at": "2026-11-15T23:06:40.809492+08:00",
+  "checks": [
+    {
+      "label": "verify_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/verify_e3/report.json",
+      "sha256": "98495894c97f92309d7b7a2ab6120f10cf29d3e210e622be6c883def228312ea"
+    },
+    {
+      "label": "verify_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/verify_e5/report.json",
+      "sha256": "2131c5c2040e33d7a318fcf57c529b2734c5d62f4a5cc858e5e6505f27eb0e31"
+    },
+    {
+      "label": "historical_checkpoint_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/historical_checkpoint_e3/report.json",
+      "sha256": "bcb6a455c1f799fa98d0c6e83b65a381f4e18debdb27f78967e36248ad0da4c6"
+    },
+    {
+      "label": "bitwise_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/bitwise_e3/report.json",
+      "sha256": "a05cdbcce67d8159c383345c6ef8dbdd52fcf97db68b09916db075b82c85de34"
+    },
+    {
+      "label": "bitwise_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/bitwise_e5/report.json",
+      "sha256": "91b58bc1b471096ec92f860d71be2a26fa00f84c816e5c6fea07d266473d08b2"
+    },
+    {
+      "label": "sustained_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/sustained_e3/report.json",
+      "sha256": "b4ea1845aceb78680832e8642df9bb7b5d5067f23f1b41dc10a712295725b11b"
+    },
+    {
+      "label": "sustained_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/sustained_e5/report.json",
+      "sha256": "12ca27131a6c3dafaec46accee87f3f37ac96d892c3526a6c41161f3dc60dd83"
+    },
+    {
+      "label": "val_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/val_e3/report.json",
+      "sha256": "a74268466b9b5d8271c54f012b313010541d950393b2fe4501675ff854820688"
+    },
+    {
+      "label": "val_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/val_e5/report.json",
+      "sha256": "79270fb45d927d7aca51248fa917a99a0ed3b44db42129b65e551c32b7808a6b"
+    },
+    {
+      "label": "async_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/async_e3/report.json",
+      "sha256": "e94a6769d327476045d44b199d28cbc1be26dfdff623df60306e1c3533533b47"
+    },
+    {
+      "label": "async_e3_reverse",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/async_e3_reverse/report.json",
+      "sha256": "e050213eddf7f31f6c0fc66efe4404229adb944c94f99604d9d608e7ca5a75bf"
+    },
+    {
+      "label": "async_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/async_e5/report.json",
+      "sha256": "aa29d3e021ce25785445f61f4a5297c774470839c8a50af2d951a1a29df363de"
+    },
+    {
+      "label": "async_e5_reverse",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/async_e5_reverse/report.json",
+      "sha256": "0a8d168dd61ef56a97b2c0ea251bef221080571233952d0b32eda18f35ce850a"
+    },
+    {
+      "label": "candidate_audit_norm_e3",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/candidate_audit_norm_e3/report.json",
+      "sha256": "0e61230d6e1652ac5298614860909d6d5568249132d7f3e368ee3a2b9516c233"
+    },
+    {
+      "label": "candidate_audit_norm_e5",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/candidate_audit_norm_e5/report.json",
+      "sha256": "0e194a6a71869fdbfcecd170e67493da14b4ddfa2757c4260cdc33b996dc6254"
+    },
+    {
+      "label": "rows_bitwise",
+      "status": "PASS",
+      "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/rows_bitwise/report.json",
+      "sha256": "0630a490a26906a5036dbfb79ea1baffce06b859cf24e042859be00e9e5b4529"
+    }
+  ],
+  "performance_goals": {
+    "E3_six_hours": "UNVERIFIED_ESTIMATE_ONLY",
+    "E5_six_hours": "FAIL",
+    "E3_gpu_util_60": "FAIL",
+    "E5_gpu_util_60": "FAIL"
+  }
+}

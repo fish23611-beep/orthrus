@@ -18,7 +18,7 @@ def main():
     lines=['# MSTC-RCD E3-B/E5-B 第二阶段性能优化最终报告','',f'生成时间：{now}（北京时间）。主机u4090，2×RTX4090，i9-13900K，125GiB RAM。',f'工作树：`{ROOT}`；分支：`perf/e3-e5-stage2-20261115`；冻结起点：`4247e2b`。','',
     '## 01. 执行摘要','',
     '**状态：部分完成。已交付通过严格等价测试的实际代码与性能证据；没有完成或启动六轮正式训练，不能将条件ETA称为目标已实测达成。**',
-    '实现了manifest约束的只读mmap窗口复用、CPU图索引、相同ATen运算的原生逐行循环、保持原求和顺序的VAL汇总。GPU利用率目标独立验收，不通过增加无用计算追求数字。异步候选准备仅在验收状态及收益均明确后列为正式成果。','',
+    '实现了manifest约束的只读mmap窗口复用、CPU图索引、相同ATen运算的原生逐行循环、保持原求和顺序的VAL汇总。GPU利用率目标独立验收，不通过增加无用计算追求数字。异步候选准备在E3两种顺序均约7.7%收益；E5收益较小，默认关闭且不计为已确认的E5持续端到端收益。','',
     '## 02. 第一阶段复核','',
     '- 第一阶段HEAD/分支为4247e2b/perf/e3-e5-extreme-20261115，原工作树干净；dac1b68确实提交了原生候选目录、并行Top-K和输出装配实现；4247e2b提交报告。原始工作树/冻结工作树均未修改。',
     '- 原生C++源码与第一阶段build收据SHA256一致，二进制SHA256也与收据匹配。本阶段在新工作树重新编译，构建环境、源码/二进制校验和见environment_audit.json；未把.so提交Git。',
@@ -55,6 +55,12 @@ def main():
         if not q:continue
         b=q['variants']['baseline'];c=q['variants']['candidate']
         lines.append(f"|{d.upper()}|{c['batches']}|{1000*b['mean_seconds']:.2f}|{1000*c['mean_seconds']:.2f}|{q['speedup']:.3f}×|{1000*b['encoder_seconds']:.2f}→{1000*c['encoder_seconds']:.2f}|{1000*b['history_seconds']:.2f}→{1000*c['history_seconds']:.2f}|{b['events_per_second']:.1f}→{c['events_per_second']:.1f}|")
+    lines+=['','数据准备占比（prepare与MappedHistory查询不重叠；其它图簿记尚未计入，因此是已测下界）：']
+    for d in ['e3','e5']:
+        q=s.get('stratified_'+d)
+        if q:
+            c=q['variants']['candidate'];fraction=(c['prepare_seconds']+c['history_seconds'])/c['mean_seconds']
+            lines.append(f"- {d.upper()}：候选准备+历史取值约{fraction*100:.1f}%完整batch wall，剩余包含其它CPU图组织、GPU前后向及优化器；不能把剩余全部称为纯GPU计算。")
     lines+=['','测试进程资源高水位（同进程保留参考/候选模型、快照，不能当作单模型正式训练内存需求）：','', '|数据集/持续试验|峰值RSS GiB|峰值CUDA allocated GiB|','|---|---:|---:|']
     for d in ['e3','e5']:
         x=read('sustained_'+d)
@@ -88,7 +94,7 @@ def main():
     '所有正确性比较容差为0；运行中时钟/耗时diagnostics不要求相等。Python、NumPy、Torch CPU/CUDA RNG均比较。checkpoint不包含历史/候选目录，按原生产协议在epoch边界reset+真实事件Replay恢复；不得声称支持任意mid-epoch无重放恢复。',
     '失败与修复记录没有删除：首次10项因worktree缺少Ground_Truth目录在配置解析处失败，改为隔离无标签路径；新增测试加载冻结paired_experiment缺__file__的2项工具错误已修复；legacy select流审计在catalogue=1下无法拦截select（0次），改在catalogue=0要求路径重跑通过；native路径不会经过Python F.linear mock，新增native故障注入通过。分支名硬断言test_branch_and_immutable_baseline明确排除，不能算数值检查通过。生产异步接入首次测试还发现了迭代器与batch计数器重名，已修复并通过六个合成epoch的训练/VAL/checkpoint对照。详见test_receipts.json及原始日志。','',
     '## 07. 完整六轮训练时间','',
-    '预注册分层：E3 24层/E5 32层，按训练batch位置等分，各层由独立固定Python Random(20261115)随机选择12个连续batch；权重=该层原始batch总数，不以热点窗口任意加权。E3 288/E5 384实测点覆盖全轮位置，原始计划在e3/e5_sampling_plan.json。','',
+    '预注册分层：E3 24层/E5 32层，按训练batch位置等分，由独立于模型RNG的Python Random(20261115)顺序生成（先E3后E5），每层选择12个连续batch；E5 VAL另以同seed生成32层计划；权重=该层原始batch总数，不以热点窗口任意加权。E3 288/E5 384实测点覆盖全轮位置，原始计划在e3/e5_sampling_plan.json。','',
     '`T六轮 = 6 × (Σ层(层batch数 × 层内平均完整步wall) + 完整Replay + VAL + Checkpoint)`。Checkpoint本阶段已实测CUDA生产保存+SHA256约0.015秒（3次、本地NVMe）；ETA仍保守预留5秒/轮覆盖正式输出文件系统及元数据写入，E5独立保存和正式NTFS输出路径未单独计时。不计TEST、后处理和一次性冷启动。','',
     '|项目（条件预测）|E3-B|E5-B|','|---|---:|---:|']
     eta={}
@@ -124,7 +130,7 @@ def main():
             lines.append(f"|{d.upper()}/{k}|{r['seconds']:.1f}/{r['batches']}|{r['events_per_second']:.1f}|{m['gpu_util_mean']:.2f}%|{m['process_sm_mean_observed']:.2f}% ({m['sm_valid_samples']}/{m['samples']})|{m['card_idle_equivalent_seconds']:.1f}|{m['explicit_sync_seconds']:.2f}|")
     lines+=['','*空闲等效秒=window wall×(1−NVML平均util)，是采样推算，不是600秒完整CUPTI kernel轨迹精确空闲时间。**显式等待计入finite(loss)、float(loss)和末尾synchronize，不包含encoder内部所有隐式.cpu/.to同步，不能声称是全部CPU等待。pmon缺失的SM用null保留，不当成0。','',
     '原始gpu_samples.jsonl保留时间戳、PID、整卡读数、进程SM及同卡所有计算PID；汇总排除区间跨界采样，并单独报告其他计算进程。桌面图形进程可能贡献极少整卡util，因此进程SM与整卡数据分别列示，不把整卡数值直接归于本模型。',
-    '60%–80%目标尚不能宣布达成。CPU精确排名、历史行适配和大量小算子的串行分派构成GPU空档；固定batch512/原模型下GPU单批必要算量有限。提高有效吞吐比util本身更重要，原生循环甚至可能缩短GPU活跃时间但提高events/s。异步原型的真实结果如下：','',
+    '60%–80%平均GPU-Util目标：**FAIL，两个数据集均未达成**。CPU精确排名、历史行适配和大量小算子的串行分派构成GPU空档；固定batch512/原模型下GPU单批必要算量有限。提高有效吞吐比util本身更重要，原生循环甚至可能缩短GPU活跃时间但提高events/s。异步原型的真实结果如下：','',
     '|数据集|状态|串行stage2 秒|异步stage2 秒|吞吐加速|','|---|---|---:|---:|---:|']
     for d in ['e3','e5']:
         x=read('async_'+d)
@@ -135,7 +141,7 @@ def main():
         x=read('async_'+d+'_reverse')
         if not x:lines.append(f'|{d.upper()}|未完成|—|—|—|');continue
         b=x['runs']['baseline'];c=x['runs']['candidate'];lines.append(f"|{d.upper()}|{x['status']}|{b['seconds']:.2f}|{c['seconds']:.2f}|{b['seconds']/c['seconds']:.3f}×|")
-    lines+=['','异步原型在前一批forward提交真实历史之后，才在单worker准备下一批静态输入与精确候选，与backward/Adam重叠；不执行encoder、不消费随机数、不缓存模型表示。异常/提前结束先等待worker，再回滚唯一未提交事务。120批消融不是新增10分钟目标的替代。已接入默认关闭的MSTC_TRAIN_PIPELINE=1开关，CPU/CUDA六个合成epoch的训练、VAL和最终checkpoint逐字节一致；不改变配置hash。E3在两种顺序中均有约7.7%收益。E5若两顺序收益过小/不稳定，正式建议保持关闭。未把单窗口加速统一乘到六轮ETA。','',
+    lines+=['','异步原型在前一批forward提交真实历史之后，才在单worker准备下一批静态输入与精确候选，与backward/Adam重叠；不执行encoder、不消费随机数、不缓存模型表示。异常/提前结束先等待worker，再回滚唯一未提交事务。120批消融不是新增10分钟目标的替代。已接入默认关闭的MSTC_TRAIN_PIPELINE=1开关，CPU/CUDA六个合成epoch的训练、VAL和最终checkpoint逐字节一致；不改变配置hash。E3在两种顺序中均有约7.7%收益。E5两顺序仅约2.5%/4.6%收益，未用代表性持续区间确认异步收益，正式建议保持关闭。未把单窗口加速统一乘到六轮ETA。','',
     '## 09. 未解决问题','',
     '- 隔离测试-march=native仅在100000个精确digest的微基准得到约1.019倍（不足2%），不足以证明端到端可靠收益，未改正式构建旗标。所有digest与hashlib.blake2b逐字节一致，证据compiler_probe.json。',
 
@@ -154,7 +160,15 @@ def main():
     '当前建议：**不自动启动正式E3-B/E5-B。** 原生循环/缓存/VAL路径已通过限定范围等价验收；E3有希望接近6h，先重建新版本合同并完成完整epoch计时；E5应继续优化排名/数据通路，不能承诺6h。',
     'checkpoint结构/模型identity/配置hash保持不变；真实E3历史epoch002加载及生产保存重载续算已通过，E5经过同格式保存/加载续算。只支持原生产epoch边界reset+Replay恢复；旧正式产物里若没有完整epoch checkpoint，不能从部分日志伪恢复。',
     '正式启用原生行循环需先构建两个扩展，并显式设置：MSTC_RCD_SAMPLER_BACKEND=native、MSTC_RCD_CATALOGUE=1、MSTC_EXACT_ROW_BACKEND=native、MSTC_RCD_SAMPLER_THREADS=8、CUBLAS_WORKSPACE_CONFIG=:4096:8；GPU0/E3、GPU1/E5；保持Torch/BLAS单线程及冻结实验配置。',
-    'E3可在新合同审核后按需设置MSTC_TRAIN_PIPELINE=1；E5依据专项反向复测判断，默认保持关闭。不能把当前未达标GPU利用率当作放宽数值或实验合同的理由。','']
+    'E3可在新合同审核后按需设置MSTC_TRAIN_PIPELINE=1；E5异步收益较小，默认保持关闭。不能把当前未达标GPU利用率当作放宽数值或实验合同的理由。','']
+    lines+=['## 有限测量复现与监控','', '以下仅启动有界测量，不启动正式六轮。输出目录必须不存在；公开启动器保存PID、开始/结束时间、日志和真实退出码。','', '```bash',
+    "CUDA_VISIBLE_DEVICES='' /home/yby/mstc/envs/mstc-pids/bin/python scripts/build_e3b_native_sampler.py",
+    "CUDA_VISIBLE_DEVICES='' /home/yby/mstc/envs/mstc-pids/bin/python scripts/build_exact_rows.py",
+    'bash scripts/launch_stage2_measurement.sh benchmark_stage2.py THEIA_E3 /tmp/stage2_new_e3 --points 30:3,4000:3,7000:3 --verify --checkpoint',
+    'bash scripts/launch_stage2_measurement.sh benchmark_stage2_sustained.py THEIA_E5 /tmp/stage2_new_e5 --start-batch 11000 --seconds 600',
+    'tail -f /tmp/stage2_new_e5.launcher/measurement.log',
+    'cat /tmp/stage2_new_e5.launcher/exit_code',
+    'nvidia-smi pmon -s um -c 5', '```','']
     report=ROOT/'reports/MSTC_RCD_E3_E5_第二阶段性能优化最终报告.md'
     report.write_text('\n'.join(lines))
     (E/'eta.json').write_text(json.dumps(eta,indent=2)+'\n')

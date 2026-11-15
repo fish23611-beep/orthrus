@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "device": "cuda:0",
+  "rows": [
+    {
+      "seconds": 0.01614182535558939,
+      "bytes": 9997360,
+      "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6"
+    },
+    {
+      "seconds": 0.015027652028948069,
+      "bytes": 9997360,
+      "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6"
+    },
+    {
+      "seconds": 0.013589690905064344,
+      "bytes": 9997360,
+      "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6"
+    }
+  ],
+  "mean_seconds": 0.014919722763200602,
+  "scope": "CUDA production save_training_checkpoint + SHA256 on local NVMe; model/Adam/state shape identical for E3/E5, E5 filesystem cost not independently measured"
+}

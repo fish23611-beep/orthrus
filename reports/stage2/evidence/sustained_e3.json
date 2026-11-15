@@ -1,0 +1,87 @@
+{
+  "dataset": "THEIA_E3",
+  "start_batch": 3500,
+  "pipeline": false,
+  "minimum_requested_seconds": 600.0,
+  "fixed_batches": null,
+  "runs": {
+    "candidate": {
+      "batches": 1514,
+      "events": 758365,
+      "seconds": 600.3059445586987,
+      "events_per_second": 1263.2975016722428,
+      "start_unix": 1794751477.7601862,
+      "end_unix": 1794752078.0661306,
+      "prefix_seconds": 15.143518662080169,
+      "pipeline": false,
+      "process_cpu_seconds": 1684.299014721
+    },
+    "baseline": {
+      "batches": 1514,
+      "events": 758365,
+      "seconds": 858.3315782141872,
+      "events_per_second": 883.5338454840798,
+      "start_unix": 1794752095.3332348,
+      "end_unix": 1794752953.664813,
+      "prefix_seconds": 15.881835846696049,
+      "pipeline": false,
+      "process_cpu_seconds": 1773.005967051
+    }
+  },
+  "status": "PASS",
+  "problems": [],
+  "tensors_compared": 223,
+  "pid": 2939107,
+  "physical_gpu_id": 0,
+  "peak_rss_kib": 8320752,
+  "peak_cuda_bytes": 1179020288,
+  "raw_report": {
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/sustained_e3/report.json",
+    "sha256": "b4ea1845aceb78680832e8642df9bb7b5d5067f23f1b41dc10a712295725b11b",
+    "bytes": 957295
+  },
+  "gpu_metrics": {
+    "candidate": {
+      "samples": 538,
+      "gpu_util_mean": 11.858736059479554,
+      "process_sm_mean_observed": 11.276951672862454,
+      "sm_valid_samples": 538,
+      "other_compute_processes": [],
+      "card_idle_equivalent_seconds": 529.1172470441169,
+      "explicit_sync_seconds": 0.2285812352783978,
+      "effective_cpu_cores": 2.8057343592677135,
+      "batch_stats": {
+        "batches": 1514,
+        "mean_seconds": 0.39648154665146373,
+        "p50_seconds": 0.3701419420540333,
+        "p90_seconds": 0.6200422583147883,
+        "p99_seconds": 0.8946604122361159,
+        "events_per_second": 1263.3667050463882,
+        "process_cpu_seconds": 1.1124763255667123
+      }
+    },
+    "baseline": {
+      "samples": 771,
+      "gpu_util_mean": 7.297016861219196,
+      "process_sm_mean_observed": 7.699092088197147,
+      "sm_valid_samples": 771,
+      "other_compute_processes": [],
+      "card_idle_equivalent_seconds": 795.6989782267291,
+      "explicit_sync_seconds": 0.2324025765992701,
+      "effective_cpu_cores": 2.0656422436884476,
+      "batch_stats": {
+        "batches": 1514,
+        "mean_seconds": 0.566907937832846,
+        "p50_seconds": 0.5323019763454795,
+        "p90_seconds": 0.8977739446796477,
+        "p99_seconds": 1.1412663073744604,
+        "events_per_second": 883.5677749011296,
+        "process_cpu_seconds": 1.1710677309907531
+      }
+    }
+  },
+  "gpu_samples": {
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/sustained_e3/gpu_samples.jsonl",
+    "sha256": "4eaaa627390a345c874e2c0049b1d737f3c86b152374f859b16e1459829b2e45"
+  }
+}

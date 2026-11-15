@@ -1,0 +1,100 @@
+[
+  {
+    "label": "unit",
+    "exit_code": "1",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/unit.log",
+    "sha256": "bdcb2b967e724e5db17804acc169d04889311ee6019b85553e8621024504ca08",
+    "tail": "info ============================\nFAILED tests/test_stage2_exact.py::test_owned_mmap_rows_cache_and_fields[THEIA_E3]\nFAILED tests/test_stage2_exact.py::test_owned_mmap_rows_cache_and_fields[THEIA_E5]\nFAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E3]\nFAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E5]\nFAILED tests/test_p5_20_performance.py::test_static_cache_exact_and_bounded_with_independent_return[THEIA_E3]\nFAILED tests/test_p5_20_performance.py::test_static_cache_exact_and_bounded_with_independent_return[THEIA_E5]\nFAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[A-THEIA_E3]\nFAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[A-THEIA_E5]\nFAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[B-THEIA_E3]\nFAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[B-THEIA_E5]\n10 failed, 91 passed, 12 skipped, 2 warnings in 4.83s\n"
+  },
+  {
+    "label": "unit_retry",
+    "exit_code": "1",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/unit_retry.log",
+    "sha256": "a8b042eb111b19a02a1658fd0dc335535d20d83716f3e69850f7beb24143f405",
+    "tail": "ric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E3]\nFAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E5]\n2 failed, 99 passed, 12 skipped, 2 warnings in 6.69s\n"
+  },
+  {
+    "label": "stage2_unit_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/stage2_unit_final.log",
+    "sha256": "5b559239902c63c2baa9f3910406fca3413d2233bcb3e520c3ed6e331174ab4c",
+    "tail": "................                                                         [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n16 passed, 2 warnings in 3.18s\n"
+  },
+  {
+    "label": "pipeline_regression",
+    "exit_code": "1",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_regression.log",
+    "sha256": "5be63e0daf8abeaaca47178835a7a0a4d8d465ea3f0e49a5f8616e59ccd9491d",
+    "tail": "nvs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_e3b_native_sampler.py::test_native_enumeration_digest_order_visibility_and_relations\n1 failed, 145 passed, 1 deselected, 2 warnings in 56.82s\n"
+  },
+  {
+    "label": "legacy_digest_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/legacy_digest_final.log",
+    "sha256": "e06ac4525d91d6f0a4612d55dd262e1f03b22e100e2e2925c5f6dcb36d5f3eee",
+    "tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 1.58s\n"
+  },
+  {
+    "label": "micro",
+    "exit_code": null,
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/micro.log",
+    "sha256": "3910c94d2488000e25dfe7452465672fe50b642b0f34edebbd4a4146bb92cc12",
+    "tail": ":\n        original = torch.nn.functional.linear\n        before = torch.are_deterministic_algorithms_enabled()\n        warn = torch.is_deterministic_algorithms_warn_only_enabled()\n        monkeypatch.setenv('CUBLAS_WORKSPACE_CONFIG', ':4096:8')\n        def fail_historical(x, *args):\n            if x.ndim == 1:\n                raise RuntimeError('injected linear failure')\n            return original(x, *args)\n        monkeypatch.setattr(torch.nn.functional, 'linear', fail_historical)\n        try:\n            torch.use_deterministic_algorithms(True, warn_only=True)\n            w = torch.nn.Parameter(torch.ones(3, 4))\n>           with pytest.raises(RuntimeError, match='injected linear'):\nE           Failed: DID NOT RAISE <class 'RuntimeError'>\n\ntests/test_ab_fast_autograd.py:117: Failed\n=========================== short test summary info ============================\nFAILED tests/test_ab_fast_autograd.py::test_projection_failure_restores_global_state\n1 failed, 28 passed, 1 skipped in 1.41s\n"
+  },
+  {
+    "label": "failure_scope_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/failure_scope_final.log",
+    "sha256": "73613f6c5ef0a63663f2305eb53c28e519e4fc33ac2f57181cc0a48fe04ec8fa",
+    "tail": "..                                                                       [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 2 warnings in 1.68s\n"
+  },
+  {
+    "label": "pipeline_unit",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_unit.log",
+    "sha256": "a865e15d41c2d88ce9034b3bbe794e3e63fbe78ceee4079427f08c70a8012ed4",
+    "tail": "......                                                                   [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n6 passed, 2 warnings in 2.84s\n"
+  },
+  {
+    "label": "pipeline_failure_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_failure_final.log",
+    "sha256": "e097847f02b1e1fa4da351fce6780c617e04876af95fb00d2f77fae35e174ddf",
+    "tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 1.60s\n"
+  },
+  {
+    "label": "pipeline_unit_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_unit_final.log",
+    "sha256": "5676dafd3d16c4a2623fe2a083b187d222b6973d2e95e4f02d30e4ea5a49b723",
+    "tail": ".......                                                                  [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 2 warnings in 2.71s\n"
+  },
+  {
+    "label": "pipeline_production",
+    "exit_code": "1",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_production.log",
+    "sha256": "f5fff7c1c294ca21e097413a4b327eacbf8fefe8ec4055c0bbaf7ece2b9f9ddf",
+    "tail": "ry ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_stage2_pipeline.py::test_production_training_flag_exact_across_epochs\n1 failed, 2 warnings in 1.88s\n"
+  },
+  {
+    "label": "pipeline_production_final",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_production_final.log",
+    "sha256": "94528e54865c2de9fe506a3527e162a0e1c45c2eae50117a620836e301691c90",
+    "tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 2 warnings in 4.20s\n"
+  },
+  {
+    "label": "pipeline_production_cuda",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/pipeline_production_cuda.log",
+    "sha256": "aa33bf7f86dce9d6c5a9f1e241e2991295003eb88722cc7c49a22bc903397919",
+    "tail": "..                                                                       [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 7 deselected, 2 warnings in 8.98s\n"
+  },
+  {
+    "label": "final_pipeline_regression",
+    "exit_code": "0",
+    "path": "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/final_pipeline_regression.log",
+    "sha256": "54c22baaa3bfe76f0f9171c725b878bccc521a753251a8fbe03b6f9b2ca0a897",
+    "tail": "......................................................................s  [100%]\n=============================== warnings summary ===============================\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4\n  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.\n    import torch_geometric.typing\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n70 passed, 1 skipped, 2 warnings in 14.35s\n"
+  }
+]

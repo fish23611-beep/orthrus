@@ -1,0 +1,108 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_production_training_flag_exact_across_epochs _______________
+
+paired_cache = <function paired_cache.<locals>.make at 0x7ab98003e7a0>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-88/test_production_training_flag_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ab98000ec50>
+
+    def test_production_training_flag_exact_across_epochs(paired_cache,tmp_path,monkeypatch):
+        import os
+        from mstc.paired_experiment import train_model,paired_contract
+        from mstc.experiment_utils import stable_config_hash
+        with patch('config._resolve_ground_truth_dir',return_value=str(tmp_path/'unused_labels')+'/'):
+            cfg=config_for('THEIA_E3',tmp_path,'B',6)
+        cfg.detection.gnn_training.encoder.batch_size=16
+        src=PairedWindowSource('THEIA_E3',paired_cache('THEIA_E3'));nodes=src.nodes();device=torch.device('cpu')
+        contract=paired_contract(src,tmp_path,6,0,device,nodes);states=[];metrics=[]
+        for setting in ['0','1']:
+            monkeypatch.setenv('MSTC_TRAIN_PIPELINE',setting)
+            out=tmp_path/('run_'+setting);out.mkdir()
+>           receipt=train_model(src,out,'B',cfg,device,nodes,contract,lambda **kwargs:None)
+
+tests/test_stage2_pipeline.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = <mstc.paired_data.PairedWindowSource object at 0x7ab980086230>
+output = PosixPath('/tmp/pytest-of-yby/pytest-88/test_production_training_flag_0/run_0')
+model_name = 'B'
+cfg = CfgNode({'_artifact_dir': '/tmp/pytest-of-yby/pytest-88/test_production_training_flag_0', '_data_root': None, '_test_m...0/graph_construction/THEIA_E3/build_graphs/3eb70eba13d9538396c158583c8370762c55ba1c3a9228ca8f30b5d9f5dbeddc/metadata'})
+device = device(type='cpu')
+nodes = tensor([ 0,  1,  2, 10, 11, 12, 13, 14, 15])
+contract = {'batch_size': 512, 'bcd_checkpoint': 'B minimum VAL joint loss, earliest epoch on ties', 'beta': 0.1, 'code_sha256': ...', 'src/detection/checkpoint_policy.py': 'fe0d01c125f158a0468e0869a82a97c6f1f1b794a5458cb669d6708d689431db', ...}, ...}
+status = <function test_production_training_flag_exact_across_epochs.<locals>.<lambda> at 0x7aba5d87c820>
+resume = None
+
+    def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None):
+        from data_utils import save_training_checkpoint, load_training_checkpoint
+        require_training(model_name)
+        dest = output/model_name; dest.mkdir()
+        write_json(dest/'config_resolved.json', sanitized_config(cfg))
+        model = build(source, cfg, device, nodes)
+        actual = parameter_digests(model, True)
+        if actual != contract['initial_shared_parameters']:
+            raise ValueError('initial parameters no longer match contract')
+        optimizer = torch.optim.Adam(model.parameters(), lr=cfg.detection.gnn_training.lr,
+                                     weight_decay=cfg.detection.gnn_training.weight_decay)
+        full = MappedHistory(source, cfg)
+        rows = []
+        if resume:
+            manifest_path = Path(resume)/model_name/'training_manifest.json'
+            if manifest_path.exists():
+                prior_manifest = json.loads(manifest_path.read_text())
+                if prior_manifest['model'] != model_name or prior_manifest['train_order_sha256'] != source.order_hash():
+                    raise ValueError('resume model/train order changed')
+                rows = prior_manifest['epochs']
+            # No completed epoch receipt (including an unstarted B): restart this model
+            # in the new destination; never consume orphan/partial checkpoint files.
+            if [r['epoch'] for r in rows] != list(range(1,len(rows)+1)) or len(rows) > cfg.detection.gnn_training.num_epochs:
+                raise ValueError('resume receipt has an invalid epoch sequence/budget')
+            for row in rows:
+                check_ref(row['checkpoint'])
+                if row['checkpoint']['epoch'] != row['epoch'] or row['checkpoint']['model'] != model_name or row['checkpoint']['config_hash'] != stable_config_hash(cfg):
+                    raise ValueError('resume checkpoint metadata/config changed')
+            if rows:
+                restored = load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
+                                                    cfg=cfg, map_location='cpu', restore_rng=True)
+                if not restored['complete'] or restored['epoch'] != rows[-1]['epoch']:
+                    raise ValueError('resume requires complete matching epoch/Adam/RNG')
+        # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
+        for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
+            started = perf_counter(); model.reset_state(); model.train()
+            status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
+            batches = events = 0; total = 0.
+            pipeline = None
+            setting = os.environ.get('MSTC_TRAIN_PIPELINE', '0')
+            if setting not in ('0', '1'):
+                raise ValueError('MSTC_TRAIN_PIPELINE must be 0 or 1')
+            batch_iterator = source.batches('train', cfg)
+            if model_name == 'B' and setting == '1':
+                from .train_pipeline import CandidatePrefetcher
+                pipeline = CandidatePrefetcher(model, batch_iterator, cfg.rcd.k_train)
+            with pipeline if pipeline is not None else nullcontext(batch_iterator) as batches:
+                for batch in batches:
+                    optimizer.zero_grad(set_to_none=True)
+                    result = model(batch.to(device), full)
+                    loss = result['loss']
+                    if not torch.isfinite(loss):
+                        raise ValueError('nonfinite training loss')
+                    if pipeline is not None:
+                        pipeline.prefetch_after_forward()
+                    loss.backward(); optimizer.step()
+>                   events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
+E                   TypeError: unsupported operand type(s) for +=: 'generator' and 'int'
+
+src/mstc/paired_experiment.py:298: TypeError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage2_pipeline.py::test_production_training_flag_exact_across_epochs
+1 failed, 2 warnings in 1.88s

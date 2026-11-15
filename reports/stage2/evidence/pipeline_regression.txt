@@ -1,0 +1,58 @@
+........................................................................ [ 49%]
+..................................................F..................... [ 98%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_native_enumeration_digest_order_visibility_and_relations _________
+
+    def test_native_enumeration_digest_order_visibility_and_relations():
+        mod = native()
+        original = mod.select
+        old, new = frozen_sampler()(-2**63), RelationCandidateSampler(-2**63)
+        # IDs above 2**53 must never pass through double or narrower integer types.
+        d = data(1024)
+        d.src = d.src + 2**53 + 7
+        d.dst = d.dst + 2**53 + 7
+        old_rank = old._rank
+        old_stream, new_stream = hashlib.sha256(), hashlib.sha256()
+        counts = [0, 0]
+        def record(stream, node, rank):
+            stream.update(node.to_bytes(8, 'little', signed=True))
+            stream.update(rank)
+        def oracle(eid, node):
+            rank = old_rank(eid, node)
+            record(old_stream, node, rank)
+            counts[0] += 1
+            return rank
+        old._rank = oracle
+        def select(*args):
+            prefix = args[0]
+            def audit(node, rank):
+                assert rank == hashlib.blake2b(prefix + str(node).encode(), digest_size=16).digest()
+                record(new_stream, node, rank)
+                counts[1] += 1
+            return original(*args, audit)
+        with patch.object(mod, 'select', select), patch.dict(os.environ, MSTC_RCD_SAMPLER_BACKEND='native'):
+            for b in batches(d, 64):
+                a, pa = old.prepare_batch(b, 4)
+                c, pc = new.prepare_batch(b, 4)
+                tree_errors(canonical_candidates(a), canonical_candidates(c))
+                tree_errors(complete_state(pa), complete_state(pc))
+                old.commit_prepared(pa)
+                new.commit_prepared(pc)
+>       assert counts[0] == counts[1] and counts[0] > 0
+E       assert (7300 == 0)
+
+tests/test_e3b_native_sampler.py:141: AssertionError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_e3b_native_sampler.py::test_native_enumeration_digest_order_visibility_and_relations
+1 failed, 145 passed, 1 deselected, 2 warnings in 56.82s

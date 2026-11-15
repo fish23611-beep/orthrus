@@ -1,0 +1,10 @@
+{
+  "torch_version": "2.4.1+cu124",
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true,
+  "float32_matmul_precision": "highest",
+  "NVIDIA_TF32_OVERRIDE": null,
+  "autocast_cpu": false,
+  "autocast_cuda": false,
+  "note": "Fresh process with inherited task environment; experiment code never enables AMP/TF32. cudnn default flag retained, model path uses ATen/cuBLAS/graph Transformer, no cudnn conv."
+}

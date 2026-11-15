@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "candidates": 100000,
+  "rows": [
+    {
+      "backend": "generic",
+      "seconds": 0.014843006618320942
+    },
+    {
+      "backend": "native",
+      "seconds": 0.014110537245869637
+    },
+    {
+      "backend": "native",
+      "seconds": 0.014782583806663752
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.01431149011477828
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.014609009958803654
+    },
+    {
+      "backend": "native",
+      "seconds": 0.013769208919256926
+    },
+    {
+      "backend": "native",
+      "seconds": 0.014316522050648928
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.014169523026794195
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.014179704710841179
+    },
+    {
+      "backend": "native",
+      "seconds": 0.013594144023954868
+    },
+    {
+      "backend": "native",
+      "seconds": 0.014239848125725985
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.013993613887578249
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.014230021741241217
+    },
+    {
+      "backend": "native",
+      "seconds": 0.013532031327486038
+    },
+    {
+      "backend": "native",
+      "seconds": 0.014035036321729422
+    },
+    {
+      "backend": "generic",
+      "seconds": 0.014199606142938137
+    }
+  ],
+  "means": {
+    "generic": 0.014316997025161982,
+    "native": 0.014047488977666944
+  },
+  "speedup": 1.0191854962779119,
+  "build": {
+    "generic": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-fPIC",
+        "-pthread",
+        "-fopenmp",
+        "-I/home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/include/python3.10",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/native/rcd_native.cpp",
+        "-o",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/compiler_probe/generic/_rcd_native.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "binary_sha256": "c20e300016dbba34c90feef61af21803e46b6224cf1a3031874542c766d2c4ae"
+    },
+    "native": {
+      "command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-shared",
+        "-fPIC",
+        "-pthread",
+        "-fopenmp",
+        "-I/home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/include/python3.10",
+        "-march=native",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/src/mstc/native/rcd_native.cpp",
+        "-o",
+        "/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/runtime/compiler_probe/native/_rcd_native.cpython-310-x86_64-linux-gnu.so"
+      ],
+      "binary_sha256": "e932692564ea69d387a7af7bf84293fb039f5b23cec497b4192a66981a07c7ce"
+    }
+  }
+}

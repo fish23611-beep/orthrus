@@ -1,0 +1,91 @@
+..FF.................................................................... [ 63%]
+...............ssssssssss.s.s............                                [100%]
+=================================== FAILURES ===================================
+________________ test_full_cpu_model_and_val_bitwise[THEIA_E3] _________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x75fff33cc790>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-81/test_full_cpu_model_and_val_bi0')
+dataset = 'THEIA_E3'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_full_cpu_model_and_val_bitwise(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset));cfg=config_for(dataset,tmp_path,'B',6)
+        cfg.detection.gnn_training.encoder.batch_size=16
+        nodes=source.nodes();device=torch.device('cpu')
+        with patch('factory.MultiScaleOrthrusEncoder',frozen('multiscale_encoder').MultiScaleOrthrusEncoder):
+            old=build(source,cfg,device,nodes)
+        new=build(source,cfg,device,nodes)
+        fulls=[frozen('paired_data').MappedHistory(source,cfg),MappedHistory(source,cfg)]
+        opts=[torch.optim.Adam(m.parameters(),lr=cfg.detection.gnn_training.lr,weight_decay=cfg.detection.gnn_training.weight_decay) for m in (old,new)]
+        for batch in source.batches('train',cfg):
+            initial=rng_state();states=[]
+            for m,opt,full in zip((old,new),opts,fulls):
+                restore_rng(initial);m.train();opt.zero_grad(set_to_none=True)
+                out=m(batch.clone(),full);out['loss'].backward();opt.step()
+                states.append(deepcopy(dict(out={k:out[k].detach() for k in ('loss','loss_type','loss_rcd')},
+                             params=m.state_dict(),grads={n:v.grad for n,v in m.named_parameters()},adam=opt.state_dict(),rng=rng_state(),history=m.encoder.history_state_dict())))
+            tree_errors(*states)
+        replay(old,source,cfg);replay(new,source,cfg)
+>       initial=rng_state();before=frozen('paired_experiment').val_objective(frozen('paired_experiment').score_batches(old,source,cfg,'val',fulls[0],device))
+
+tests/test_stage2_exact.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/benchmark_stage2.py:32: in frozen
+    exec(compile(code, 'stage1/'+module+'.py', 'exec'), result.__dict__)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   NameError: name '__file__' is not defined
+
+stage1/paired_experiment.py:21: NameError
+________________ test_full_cpu_model_and_val_bitwise[THEIA_E5] _________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x75fff25d0c10>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-81/test_full_cpu_model_and_val_bi1')
+dataset = 'THEIA_E5'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_full_cpu_model_and_val_bitwise(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset));cfg=config_for(dataset,tmp_path,'B',6)
+        cfg.detection.gnn_training.encoder.batch_size=16
+        nodes=source.nodes();device=torch.device('cpu')
+        with patch('factory.MultiScaleOrthrusEncoder',frozen('multiscale_encoder').MultiScaleOrthrusEncoder):
+            old=build(source,cfg,device,nodes)
+        new=build(source,cfg,device,nodes)
+        fulls=[frozen('paired_data').MappedHistory(source,cfg),MappedHistory(source,cfg)]
+        opts=[torch.optim.Adam(m.parameters(),lr=cfg.detection.gnn_training.lr,weight_decay=cfg.detection.gnn_training.weight_decay) for m in (old,new)]
+        for batch in source.batches('train',cfg):
+            initial=rng_state();states=[]
+            for m,opt,full in zip((old,new),opts,fulls):
+                restore_rng(initial);m.train();opt.zero_grad(set_to_none=True)
+                out=m(batch.clone(),full);out['loss'].backward();opt.step()
+                states.append(deepcopy(dict(out={k:out[k].detach() for k in ('loss','loss_type','loss_rcd')},
+                             params=m.state_dict(),grads={n:v.grad for n,v in m.named_parameters()},adam=opt.state_dict(),rng=rng_state(),history=m.encoder.history_state_dict())))
+            tree_errors(*states)
+        replay(old,source,cfg);replay(new,source,cfg)
+>       initial=rng_state();before=frozen('paired_experiment').val_objective(frozen('paired_experiment').score_batches(old,source,cfg,'val',fulls[0],device))
+
+tests/test_stage2_exact.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/benchmark_stage2.py:32: in frozen
+    exec(compile(code, 'stage1/'+module+'.py', 'exec'), result.__dict__)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   NameError: name '__file__' is not defined
+
+stage1/paired_experiment.py:21: NameError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E3]
+FAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E5]
+2 failed, 99 passed, 12 skipped, 2 warnings in 6.69s

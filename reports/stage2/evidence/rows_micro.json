@@ -1,0 +1,511 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "count": 16,
+      "iteration": 2,
+      "backend": "python",
+      "wall_seconds": 0.001431116834282875
+    },
+    {
+      "count": 16,
+      "iteration": 2,
+      "backend": "native",
+      "wall_seconds": 0.0012284251861274242
+    },
+    {
+      "count": 16,
+      "iteration": 3,
+      "backend": "native",
+      "wall_seconds": 0.00141187384724617
+    },
+    {
+      "count": 16,
+      "iteration": 3,
+      "backend": "python",
+      "wall_seconds": 0.0014362530782818794
+    },
+    {
+      "count": 16,
+      "iteration": 4,
+      "backend": "python",
+      "wall_seconds": 0.0013977428898215294
+    },
+    {
+      "count": 16,
+      "iteration": 4,
+      "backend": "native",
+      "wall_seconds": 0.0011242786422371864
+    },
+    {
+      "count": 16,
+      "iteration": 5,
+      "backend": "native",
+      "wall_seconds": 0.0012186779640614986
+    },
+    {
+      "count": 16,
+      "iteration": 5,
+      "backend": "python",
+      "wall_seconds": 0.0014258632436394691
+    },
+    {
+      "count": 16,
+      "iteration": 6,
+      "backend": "python",
+      "wall_seconds": 0.0014414829201996326
+    },
+    {
+      "count": 16,
+      "iteration": 6,
+      "backend": "native",
+      "wall_seconds": 0.0010917270556092262
+    },
+    {
+      "count": 16,
+      "iteration": 7,
+      "backend": "native",
+      "wall_seconds": 0.0011111409403383732
+    },
+    {
+      "count": 16,
+      "iteration": 7,
+      "backend": "python",
+      "wall_seconds": 0.0013369917869567871
+    },
+    {
+      "count": 16,
+      "iteration": 8,
+      "backend": "python",
+      "wall_seconds": 0.0013024769723415375
+    },
+    {
+      "count": 16,
+      "iteration": 8,
+      "backend": "native",
+      "wall_seconds": 0.0010458910837769508
+    },
+    {
+      "count": 16,
+      "iteration": 9,
+      "backend": "native",
+      "wall_seconds": 0.001179404091089964
+    },
+    {
+      "count": 16,
+      "iteration": 9,
+      "backend": "python",
+      "wall_seconds": 0.001291968859732151
+    },
+    {
+      "count": 16,
+      "iteration": 10,
+      "backend": "python",
+      "wall_seconds": 0.001309774350374937
+    },
+    {
+      "count": 16,
+      "iteration": 10,
+      "backend": "native",
+      "wall_seconds": 0.0010780110023915768
+    },
+    {
+      "count": 16,
+      "iteration": 11,
+      "backend": "native",
+      "wall_seconds": 0.001084194052964449
+    },
+    {
+      "count": 16,
+      "iteration": 11,
+      "backend": "python",
+      "wall_seconds": 0.0013133701868355274
+    },
+    {
+      "count": 256,
+      "iteration": 2,
+      "backend": "python",
+      "wall_seconds": 0.015843558125197887
+    },
+    {
+      "count": 256,
+      "iteration": 2,
+      "backend": "native",
+      "wall_seconds": 0.01248070364817977
+    },
+    {
+      "count": 256,
+      "iteration": 3,
+      "backend": "native",
+      "wall_seconds": 0.012488520704209805
+    },
+    {
+      "count": 256,
+      "iteration": 3,
+      "backend": "python",
+      "wall_seconds": 0.015999252907931805
+    },
+    {
+      "count": 256,
+      "iteration": 4,
+      "backend": "python",
+      "wall_seconds": 0.015932596754282713
+    },
+    {
+      "count": 256,
+      "iteration": 4,
+      "backend": "native",
+      "wall_seconds": 0.012498131021857262
+    },
+    {
+      "count": 256,
+      "iteration": 5,
+      "backend": "native",
+      "wall_seconds": 0.012280979659408331
+    },
+    {
+      "count": 256,
+      "iteration": 5,
+      "backend": "python",
+      "wall_seconds": 0.01582037890329957
+    },
+    {
+      "count": 256,
+      "iteration": 6,
+      "backend": "python",
+      "wall_seconds": 0.01696148095652461
+    },
+    {
+      "count": 256,
+      "iteration": 6,
+      "backend": "native",
+      "wall_seconds": 0.012066659051924944
+    },
+    {
+      "count": 256,
+      "iteration": 7,
+      "backend": "native",
+      "wall_seconds": 0.012378016021102667
+    },
+    {
+      "count": 256,
+      "iteration": 7,
+      "backend": "python",
+      "wall_seconds": 0.015595467295497656
+    },
+    {
+      "count": 256,
+      "iteration": 8,
+      "backend": "python",
+      "wall_seconds": 0.015870776027441025
+    },
+    {
+      "count": 256,
+      "iteration": 8,
+      "backend": "native",
+      "wall_seconds": 0.01222624396905303
+    },
+    {
+      "count": 256,
+      "iteration": 9,
+      "backend": "native",
+      "wall_seconds": 0.012270834762603045
+    },
+    {
+      "count": 256,
+      "iteration": 9,
+      "backend": "python",
+      "wall_seconds": 0.015711229760199785
+    },
+    {
+      "count": 256,
+      "iteration": 10,
+      "backend": "python",
+      "wall_seconds": 0.015746723860502243
+    },
+    {
+      "count": 256,
+      "iteration": 10,
+      "backend": "native",
+      "wall_seconds": 0.012088638730347157
+    },
+    {
+      "count": 256,
+      "iteration": 11,
+      "backend": "native",
+      "wall_seconds": 0.012163901701569557
+    },
+    {
+      "count": 256,
+      "iteration": 11,
+      "backend": "python",
+      "wall_seconds": 0.034763599280267954
+    },
+    {
+      "count": 1024,
+      "iteration": 2,
+      "backend": "python",
+      "wall_seconds": 0.06145472405478358
+    },
+    {
+      "count": 1024,
+      "iteration": 2,
+      "backend": "native",
+      "wall_seconds": 0.04679691372439265
+    },
+    {
+      "count": 1024,
+      "iteration": 3,
+      "backend": "native",
+      "wall_seconds": 0.04689251212403178
+    },
+    {
+      "count": 1024,
+      "iteration": 3,
+      "backend": "python",
+      "wall_seconds": 0.061850860714912415
+    },
+    {
+      "count": 1024,
+      "iteration": 4,
+      "backend": "python",
+      "wall_seconds": 0.0615675849840045
+    },
+    {
+      "count": 1024,
+      "iteration": 4,
+      "backend": "native",
+      "wall_seconds": 0.048346444964408875
+    },
+    {
+      "count": 1024,
+      "iteration": 5,
+      "backend": "native",
+      "wall_seconds": 0.04690367169678211
+    },
+    {
+      "count": 1024,
+      "iteration": 5,
+      "backend": "python",
+      "wall_seconds": 0.06258250493556261
+    },
+    {
+      "count": 1024,
+      "iteration": 6,
+      "backend": "python",
+      "wall_seconds": 0.061834666877985
+    },
+    {
+      "count": 1024,
+      "iteration": 6,
+      "backend": "native",
+      "wall_seconds": 0.04721813788637519
+    },
+    {
+      "count": 1024,
+      "iteration": 7,
+      "backend": "native",
+      "wall_seconds": 0.04758870787918568
+    },
+    {
+      "count": 1024,
+      "iteration": 7,
+      "backend": "python",
+      "wall_seconds": 0.06273187091574073
+    },
+    {
+      "count": 1024,
+      "iteration": 8,
+      "backend": "python",
+      "wall_seconds": 0.06350020179525018
+    },
+    {
+      "count": 1024,
+      "iteration": 8,
+      "backend": "native",
+      "wall_seconds": 0.053061510901898146
+    },
+    {
+      "count": 1024,
+      "iteration": 9,
+      "backend": "native",
+      "wall_seconds": 0.05244775116443634
+    },
+    {
+      "count": 1024,
+      "iteration": 9,
+      "backend": "python",
+      "wall_seconds": 0.07399592502042651
+    },
+    {
+      "count": 1024,
+      "iteration": 10,
+      "backend": "python",
+      "wall_seconds": 0.06393405376002192
+    },
+    {
+      "count": 1024,
+      "iteration": 10,
+      "backend": "native",
+      "wall_seconds": 0.05333662498742342
+    },
+    {
+      "count": 1024,
+      "iteration": 11,
+      "backend": "native",
+      "wall_seconds": 0.06243355805054307
+    },
+    {
+      "count": 1024,
+      "iteration": 11,
+      "backend": "python",
+      "wall_seconds": 0.07517128391191363
+    },
+    {
+      "count": 4096,
+      "iteration": 2,
+      "backend": "python",
+      "wall_seconds": 0.2663685600273311
+    },
+    {
+      "count": 4096,
+      "iteration": 2,
+      "backend": "native",
+      "wall_seconds": 0.18905296409502625
+    },
+    {
+      "count": 4096,
+      "iteration": 3,
+      "backend": "native",
+      "wall_seconds": 0.19690865091979504
+    },
+    {
+      "count": 4096,
+      "iteration": 3,
+      "backend": "python",
+      "wall_seconds": 0.2487250380218029
+    },
+    {
+      "count": 4096,
+      "iteration": 4,
+      "backend": "python",
+      "wall_seconds": 0.24567775009199977
+    },
+    {
+      "count": 4096,
+      "iteration": 4,
+      "backend": "native",
+      "wall_seconds": 0.190129647962749
+    },
+    {
+      "count": 4096,
+      "iteration": 5,
+      "backend": "native",
+      "wall_seconds": 0.1914409389719367
+    },
+    {
+      "count": 4096,
+      "iteration": 5,
+      "backend": "python",
+      "wall_seconds": 0.2727274661883712
+    },
+    {
+      "count": 4096,
+      "iteration": 6,
+      "backend": "python",
+      "wall_seconds": 0.24678333895280957
+    },
+    {
+      "count": 4096,
+      "iteration": 6,
+      "backend": "native",
+      "wall_seconds": 0.1875365562736988
+    },
+    {
+      "count": 4096,
+      "iteration": 7,
+      "backend": "native",
+      "wall_seconds": 0.1883271299302578
+    },
+    {
+      "count": 4096,
+      "iteration": 7,
+      "backend": "python",
+      "wall_seconds": 0.24430958786979318
+    },
+    {
+      "count": 4096,
+      "iteration": 8,
+      "backend": "python",
+      "wall_seconds": 0.24481543200090528
+    },
+    {
+      "count": 4096,
+      "iteration": 8,
+      "backend": "native",
+      "wall_seconds": 0.18389304308220744
+    },
+    {
+      "count": 4096,
+      "iteration": 9,
+      "backend": "native",
+      "wall_seconds": 0.19209753023460507
+    },
+    {
+      "count": 4096,
+      "iteration": 9,
+      "backend": "python",
+      "wall_seconds": 0.24311105208471417
+    },
+    {
+      "count": 4096,
+      "iteration": 10,
+      "backend": "python",
+      "wall_seconds": 0.2564640543423593
+    },
+    {
+      "count": 4096,
+      "iteration": 10,
+      "backend": "native",
+      "wall_seconds": 0.18544549494981766
+    },
+    {
+      "count": 4096,
+      "iteration": 11,
+      "backend": "native",
+      "wall_seconds": 0.18793825898319483
+    },
+    {
+      "count": 4096,
+      "iteration": 11,
+      "backend": "python",
+      "wall_seconds": 0.24419464077800512
+    }
+  ],
+  "summary": [
+    {
+      "count": 16,
+      "python": 0.0013687041122466327,
+      "native": 0.0011573623865842818,
+      "speedup": 1.1826063539926182
+    },
+    {
+      "count": 256,
+      "python": 0.017824506387114525,
+      "native": 0.012294262927025557,
+      "speedup": 1.4498230998405157
+    },
+    {
+      "count": 1024,
+      "python": 0.06486236769706011,
+      "native": 0.05050258333794773,
+      "speedup": 1.2843376201771923
+    },
+    {
+      "count": 4096,
+      "python": 0.25131769203580917,
+      "native": 0.18927702154032885,
+      "speedup": 1.3277770856208313
+    }
+  ]
+}

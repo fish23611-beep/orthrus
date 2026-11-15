@@ -1,0 +1,739 @@
+FFFF..................FFFFFF............................................ [ 63%]
+...............ssssssssss.s.s............                                [100%]
+=================================== FAILURES ===================================
+_______________ test_owned_mmap_rows_cache_and_fields[THEIA_E3] ________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024b69750>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_owned_mmap_rows_cache_and0')
+dataset = 'THEIA_E3'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_owned_mmap_rows_cache_and_fields(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset))
+        old_source=frozen('paired_data').PairedWindowSource(dataset,source.root)
+>       cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_stage2_exact.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+_______________ test_owned_mmap_rows_cache_and_fields[THEIA_E5] ________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024a5f6d0>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_owned_mmap_rows_cache_and1')
+dataset = 'THEIA_E5'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_owned_mmap_rows_cache_and_fields(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset))
+        old_source=frozen('paired_data').PairedWindowSource(dataset,source.root)
+>       cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_stage2_exact.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+________________ test_full_cpu_model_and_val_bitwise[THEIA_E3] _________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024c8ac20>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_cpu_model_and_val_bi0')
+dataset = 'THEIA_E3'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_full_cpu_model_and_val_bitwise(paired_cache,tmp_path,dataset):
+>       source=PairedWindowSource(dataset,paired_cache(dataset));cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_stage2_exact.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+________________ test_full_cpu_model_and_val_bitwise[THEIA_E5] _________________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773102185360>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_cpu_model_and_val_bi1')
+dataset = 'THEIA_E5'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_full_cpu_model_and_val_bitwise(paired_cache,tmp_path,dataset):
+>       source=PairedWindowSource(dataset,paired_cache(dataset));cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_stage2_exact.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+____ test_static_cache_exact_and_bounded_with_independent_return[THEIA_E3] _____
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024b6a170>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_static_cache_exact_and_bo0')
+dataset = 'THEIA_E3'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_static_cache_exact_and_bounded_with_independent_return(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset))
+>       cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_p5_20_performance.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+____ test_static_cache_exact_and_bounded_with_independent_return[THEIA_E5] _____
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024b69fc0>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_static_cache_exact_and_bo1')
+dataset = 'THEIA_E5'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    def test_static_cache_exact_and_bounded_with_independent_return(paired_cache,tmp_path,dataset):
+        source=PairedWindowSource(dataset,paired_cache(dataset))
+>       cfg=config_for(dataset,tmp_path,'B',6)
+
+tests/test_p5_20_performance.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+______________ test_full_train_step_bitwise_reference[A-THEIA_E3] ______________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024c34f70>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_train_step_bitwise_r0')
+dataset = 'THEIA_E3', name = 'A'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    @pytest.mark.parametrize('name',['A','B'])
+    def test_full_train_step_bitwise_reference(paired_cache,tmp_path,dataset,name):
+        source=PairedWindowSource(dataset,paired_cache(dataset)); nodes=source.nodes()
+>       cfg=config_for(dataset,tmp_path,name,6); cfg.detection.gnn_training.encoder.batch_size=16
+
+tests/test_p5_20_performance.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+______________ test_full_train_step_bitwise_reference[A-THEIA_E5] ______________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024c36680>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_train_step_bitwise_r1')
+dataset = 'THEIA_E5', name = 'A'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    @pytest.mark.parametrize('name',['A','B'])
+    def test_full_train_step_bitwise_reference(paired_cache,tmp_path,dataset,name):
+        source=PairedWindowSource(dataset,paired_cache(dataset)); nodes=source.nodes()
+>       cfg=config_for(dataset,tmp_path,name,6); cfg.detection.gnn_training.encoder.batch_size=16
+
+tests/test_p5_20_performance.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+______________ test_full_train_step_bitwise_reference[B-THEIA_E3] ______________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024c8a830>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_train_step_bitwise_r2')
+dataset = 'THEIA_E3', name = 'B'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    @pytest.mark.parametrize('name',['A','B'])
+    def test_full_train_step_bitwise_reference(paired_cache,tmp_path,dataset,name):
+        source=PairedWindowSource(dataset,paired_cache(dataset)); nodes=source.nodes()
+>       cfg=config_for(dataset,tmp_path,name,6); cfg.detection.gnn_training.encoder.batch_size=16
+
+tests/test_p5_20_performance.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+______________ test_full_train_step_bitwise_reference[B-THEIA_E5] ______________
+
+paired_cache = <function paired_cache.<locals>.make at 0x773024c8bb50>
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-80/test_full_train_step_bitwise_r3')
+dataset = 'THEIA_E5', name = 'B'
+
+    @pytest.mark.parametrize('dataset',['THEIA_E3','THEIA_E5'])
+    @pytest.mark.parametrize('name',['A','B'])
+    def test_full_train_step_bitwise_reference(paired_cache,tmp_path,dataset,name):
+        source=PairedWindowSource(dataset,paired_cache(dataset)); nodes=source.nodes()
+>       cfg=config_for(dataset,tmp_path,name,6); cfg.detection.gnn_training.encoder.batch_size=16
+
+tests/test_p5_20_performance.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/mstc/paired_experiment.py:45: in config_for
+    cfg = configuration(dataset, output, seed, EXPERIMENTS[model])
+src/mstc/rcd_realdata.py:34: in configuration
+    cfg = get_yml_cfg(args)
+src/config.py:1049: in get_yml_cfg
+    set_task_paths(cfg)
+src/config.py:742: in set_task_paths
+    cfg._ground_truth_dir = _resolve_ground_truth_dir()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cfg = None
+
+    def _resolve_ground_truth_dir(cfg=None):
+        """Resolve the actual ground truth root directory.
+    
+        Parameters
+        ----------
+        cfg : CfgNode, optional
+            Not used; retained for API compatibility.
+    
+        Returns
+        -------
+        str
+            Absolute path to the directory that contains E3-THEIA/, E5-THEIA/, etc.
+        """
+        base = ROOT_GROUND_TRUTH_DIR  # e.g. .../Ground_Truth/darpa/
+    
+        # Nested layout: Ground_Truth/darpa/darpa/ exists and contains E3-THEIA/
+        nested_root = os.path.join(base, "darpa")
+        if os.path.isdir(nested_root):
+            # Verify this is actually the nested layout by checking for a known
+            # subdirectory that exists only inside the submodule.
+            e3_theia_path = os.path.join(nested_root, "E3-THEIA")
+            e5_theia_path = os.path.join(nested_root, "E5-THEIA")
+            if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+                return os.path.join(nested_root, "")  # ensure trailing slash
+    
+        # Legacy layout: E3-THEIA/ exists directly under base
+        e3_theia_path = os.path.join(base, "E3-THEIA")
+        e5_theia_path = os.path.join(base, "E5-THEIA")
+        if os.path.isdir(e3_theia_path) or os.path.isdir(e5_theia_path):
+            return os.path.join(base, "")
+    
+        # Neither layout is valid
+>       raise FileNotFoundError(
+            f"Ground truth root not found. Checked:\n"
+            f"  nested: {nested_root}\n"
+            f"  legacy: {base}\n"
+            f"Neither contains E3-THEIA/ or E5-THEIA/. "
+            f"Ensure the git submodule 'Ground_Truth/darpa' is initialized "
+            f"(git submodule update --init --recursive)."
+        )
+E       FileNotFoundError: Ground truth root not found. Checked:
+E         nested: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/darpa
+E         legacy: /home/yby/mstc/code/orthrus-stage2-20261115/Ground_Truth/darpa/
+E       Neither contains E3-THEIA/ or E5-THEIA/. Ensure the git submodule 'Ground_Truth/darpa' is initialized (git submodule update --init --recursive).
+
+src/config.py:71: FileNotFoundError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage2_exact.py::test_owned_mmap_rows_cache_and_fields[THEIA_E3]
+FAILED tests/test_stage2_exact.py::test_owned_mmap_rows_cache_and_fields[THEIA_E5]
+FAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E3]
+FAILED tests/test_stage2_exact.py::test_full_cpu_model_and_val_bitwise[THEIA_E5]
+FAILED tests/test_p5_20_performance.py::test_static_cache_exact_and_bounded_with_independent_return[THEIA_E3]
+FAILED tests/test_p5_20_performance.py::test_static_cache_exact_and_bounded_with_independent_return[THEIA_E5]
+FAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[A-THEIA_E3]
+FAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[A-THEIA_E5]
+FAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[B-THEIA_E3]
+FAILED tests/test_p5_20_performance.py::test_full_train_step_bitwise_reference[B-THEIA_E5]
+10 failed, 91 passed, 12 skipped, 2 warnings in 4.83s
