@@ -61,6 +61,7 @@ def main():
     from mstc.paired_data import PairedWindowSource,MappedHistory,sha256
     from mstc.paired_experiment import build,config_for
     from mstc.experiment_utils import sanitized_config
+    from mstc.rcd_sampler import replacement_endpoint
     from data_utils import load_training_checkpoint
     torch.set_num_threads(1)
     device=torch.device('cuda:0');torch.cuda.set_device(device)
@@ -90,11 +91,31 @@ def main():
     model.reset_state();model.train()
     reset=dict(history=digest(model.encoder.history_state_dict()),
                catalogue=digest(catalogue_state(model.candidate_sampler)))
-    discrete=[]
+    discrete=[];candidate_audits=[]
     original=model.candidate_sampler.prepare_batch
     def prepare(*a,**kw):
+        counts={node:entry['count'] for node,entry in model.candidate_sampler.nodes.items()}
         result=original(*a,**kw)
-        discrete.append(('candidates',digest(canonical_candidates(result[0]))))
+        candidate=result[0];batch=a[0]
+        pairs=batch.edge_index.detach().cpu().t().tolist()
+        relations=batch.edge_type.detach().cpu().argmax(-1).tolist()
+        eids=batch.global_event_index.detach().cpu().tolist()
+        ids=candidate.edge_index.tolist();masks=candidate.mask.tolist();rows=[]
+        sampler=model.candidate_sampler
+        for i,((src,dst),relation,eid) in enumerate(zip(pairs,relations,eids)):
+            end=replacement_endpoint(relation);target=(src,dst)[end]
+            bucket=sampler.activity_bucket(counts.get(target,0))
+            selected=[]
+            for pair,valid in zip(ids[i],masks[i]):
+                if valid:
+                    node=pair[end]
+                    distance=abs(sampler.activity_bucket(counts[node])-bucket)
+                    rank=hashlib.blake2b(f'{sampler.version}|{sampler.seed}|{eid}|{node}'.encode(),digest_size=16).digest()
+                    selected.append((node,distance,rank))
+            rows.append((eid,relation,masks[i],candidate.reasons[i],selected))
+            counts[src]=counts.get(src,0)+1;counts[dst]=counts.get(dst,0)+1
+        candidate_audits.append(rows)
+        discrete.append(('candidates',digest(canonical_candidates(candidate))))
         return result
     model.candidate_sampler.prepare_batch=prepare
     for obj,name,label in ((type(model.encoder.neighbor_loader),'__call__','neighbors'),
@@ -120,10 +141,10 @@ def main():
         optimizer.step()
         steps.append(dict(event=event,discrete=list(discrete),
             loss={k:out[k].detach().cpu().clone() for k in ('loss','loss_type','loss_rcd')},
-            gradients=gradients,**cpu_state(),history=digest(model.encoder.history_state_dict()),
+            gradients=gradients,candidate_audit=list(candidate_audits),**cpu_state(),history=digest(model.encoder.history_state_dict()),
             catalogue=digest(catalogue_state(model.candidate_sampler)),
             effective_negatives=model.last_rcd_diagnostics['effective_negative_count']))
-        discrete.clear()
+        discrete.clear();candidate_audits.clear()
     if checkpoint_sha!=sha256(a.checkpoint):raise AssertionError('source checkpoint changed')
     torch.save(dict(checkpoint_sha256=checkpoint_sha,epoch=a.expected_epoch,initial=initial,
                     reset=reset,steps=steps),a.output/'trace.pt')
