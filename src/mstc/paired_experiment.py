@@ -150,25 +150,63 @@ def score_batches(model, source, cfg, split, full, device, tracker=None):
             out = model(batch.to(device), full, inference=True)
             out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
             batch = batch.cpu()
-            n = batch.num_events
-            records = []
-            for i in range(n):
-                valid = bool(out['relation_valid'][i]) if 'relation_valid' in out else False
-                r = dict(event_index=int(batch.global_event_index[i]), time=int(batch.t[i]),
-                         srcnode=int(batch.src[i]), dstnode=int(batch.dst[i]),
-                         src_type=int(batch.src_type[i]), dst_type=int(batch.dst_type[i]),
-                         edge_type_index=int(batch.edge_type_index[i]),
-                         score_raw=float(out['score_raw'][i]), loss_type=float(out['loss_type'][i]),
-                         score_relation=float(out['score_relation'][i]) if valid else None,
-                         loss_rcd=float(out['loss_rcd'][i]) if valid else None,
-                         relation_valid=valid, candidate_count=int(out['candidate_count'][i]) if valid else 0)
-                r['loss_joint']=r['loss_type']+.1*r['loss_rcd'] if valid else r['loss_type']
-                if not math.isfinite(r['loss_type']) or (valid and not math.isfinite(r['score_relation'])):
-                    raise ValueError('nonfinite scores')
-                if tracker is not None:
-                    r.update(tracker.observe(r['srcnode'], r['edge_type_index'], r['dstnode']))
-                records.append(r)
-            yield records
+            yield _score_records(batch, out, tracker)
+
+
+def _score_records(batch, out, tracker=None):
+    """Materialize scalar columns once; preserve record order and Python floats."""
+    columns = {name: getattr(batch, name).tolist() for name in
+               ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')}
+    scores = {name: out[name].tolist() for name in
+              ('score_raw', 'loss_type', 'score_relation', 'loss_rcd', 'relation_valid', 'candidate_count')
+              if name in out}
+    records = []
+    for i in range(batch.num_events):
+        valid = scores['relation_valid'][i] if 'relation_valid' in scores else False
+        r = dict(event_index=columns['global_event_index'][i], time=columns['t'][i],
+                 srcnode=columns['src'][i], dstnode=columns['dst'][i],
+                 src_type=columns['src_type'][i], dst_type=columns['dst_type'][i],
+                 edge_type_index=columns['edge_type_index'][i],
+                 score_raw=scores['score_raw'][i], loss_type=scores['loss_type'][i],
+                 score_relation=scores['score_relation'][i] if valid else None,
+                 loss_rcd=scores['loss_rcd'][i] if valid else None,
+                 relation_valid=valid, candidate_count=scores['candidate_count'][i] if valid else 0)
+        r['loss_joint'] = r['loss_type']+.1*r['loss_rcd'] if valid else r['loss_type']
+        if not math.isfinite(r['loss_type']) or (valid and not math.isfinite(r['score_relation'])):
+            raise ValueError('nonfinite scores')
+        if tracker is not None:
+            r.update(tracker.observe(r['srcnode'], r['edge_type_index'], r['dstnode']))
+        records.append(r)
+    return records
+
+
+def validation_objective(model, source, cfg, full, device):
+    """Same per-batch math.fsum and cross-batch additions as val_objective.
+
+    The training selector needs only losses/validity. Do not construct event
+    export records or copy unused logits/candidate features back to the CPU.
+    No changes to model forward, replay, or checkpoint selection.
+    """
+    model.eval()
+    types = relations = 0.; events = valid = 0
+    with torch.no_grad():
+        for batch in source.batches('val', cfg):
+            out = model(batch.to(device), full, inference=True)
+            losses = out['loss_type'].detach().cpu().tolist()
+            flags = out['relation_valid'].detach().cpu().tolist() if 'relation_valid' in out else [False]*len(losses)
+            relation_losses = out['loss_rcd'].detach().cpu().tolist() if 'loss_rcd' in out else [None]*len(losses)
+            scores = out['score_relation'].detach().cpu().tolist() if 'score_relation' in out else [None]*len(losses)
+            if any(not math.isfinite(x) for x in losses) or any(
+                    flag and not math.isfinite(score) for flag, score in zip(flags, scores)):
+                raise ValueError('nonfinite scores')
+            types += math.fsum(losses); events += len(losses)
+            rr = [loss for flag, loss in zip(flags, relation_losses) if flag]
+            relations += math.fsum(rr); valid += len(rr)
+    if not events:
+        raise ValueError('empty VAL')
+    return dict(val_type_ce=types/events,
+                val_joint_loss=types/events+.1*relations/valid if valid else types/events,
+                val_rcd=relations/valid if valid else None, val_events=events, val_rcd_valid=valid)
 
 
 def val_objective(chunks):
@@ -250,7 +288,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         train_seconds = perf_counter()-started
         status(stage='VAL', model=model_name, epoch=epoch)
         replay_receipt = replay(model, source, cfg)
-        metrics = val_objective(score_batches(model, source, cfg, 'val', full, device))
+        metrics = validation_objective(model, source, cfg, full, device)
         if model_name == 'A':
             metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
         metrics['val_joint_applicable'] = model_name == 'B'
