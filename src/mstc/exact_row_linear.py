@@ -38,6 +38,8 @@ from contextlib import contextmanager, nullcontext
 import torch
 from torch import Tensor
 
+from mstc.exact_rows_backend import backend as exact_rows_backend
+
 _WORKSPACE_ENV = "CUBLAS_WORKSPACE_CONFIG"
 
 # Validation-only ablation switch.  ``custom_last`` is the performance path;
@@ -174,10 +176,14 @@ class FusedSheetProjection(torch.autograd.Function):
                         (features.shape[0], output_dim),
                         dtype=features.dtype, device=features.device,
                     )
-                    for row in range(features.shape[0]):
-                        projected[row] = torch.nn.functional.linear(
-                            features[row], weight, bias
-                        )
+                    native = exact_rows_backend()
+                    if native is not None:
+                        projected = native.project_rows(features, weight, bias)
+                    else:
+                        for row in range(features.shape[0]):
+                            projected[row] = torch.nn.functional.linear(
+                                features[row], weight, bias
+                            )
                 else:
                     projected = torch.empty(
                         (0, output_dim), dtype=current.dtype,
@@ -243,10 +249,14 @@ class FusedSheetProjection(torch.autograd.Function):
                             continue
                         grad_rows = grad_node.index_select(0, kept[index])
                         feature_rows = features[index]
-                        for row in range(grad_rows.shape[0] - 1, -1, -1):
-                            acc_weight += torch.outer(grad_rows[row], feature_rows[row])
-                            if acc_bias is not None:
-                                acc_bias += grad_rows[row]
+                        native = exact_rows_backend()
+                        if native is not None:
+                            native.accumulate_rows(grad_rows, feature_rows, acc_weight, acc_bias)
+                        else:
+                            for row in range(grad_rows.shape[0] - 1, -1, -1):
+                                acc_weight += torch.outer(grad_rows[row], feature_rows[row])
+                                if acc_bias is not None:
+                                    acc_bias += grad_rows[row]
                     if grad_current is not None:
                         acc_weight += torch.mm(grad_current.t(), current_x)
                         if acc_bias is not None:

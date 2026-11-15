@@ -171,3 +171,6 @@ artifacts/
 /analysis/
 
 /src/mstc/_rcd_native.build.json
+
+/src/mstc/_exact_rows.build.json
+/reports/stage2/runtime/
