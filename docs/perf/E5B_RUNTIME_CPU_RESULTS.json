@@ -1,0 +1,794 @@
+{
+  "final_formal_state": {
+    "observed_at_shanghai": "2026-11-15T16:09:45.485224+08:00",
+    "e5_pid_exists": false,
+    "e3_pid_exists": true,
+    "e5_exit_code": 143,
+    "e5_finished_at": "2026-11-15T07:45:58Z",
+    "e5_stale_status": {
+      "status": "RUNNING",
+      "stage": "TRAIN",
+      "dataset": "THEIA_E5",
+      "seed": 0,
+      "physical_gpu_id": 1,
+      "internal_device": "cuda:0",
+      "dry_run": false,
+      "gpu_executed": true,
+      "test_read": false,
+      "pid": 1607127,
+      "started_at": "2026-11-15T07:23:21.646801+00:00",
+      "git_commit": "2195f9eac85688e72c85bd29c2e9b080adfa64b9",
+      "host": "u4090",
+      "cuda_visible_devices": "1",
+      "updated_at": "2026-11-15T07:25:31.284364+00:00",
+      "model": "B",
+      "epoch": 1,
+      "batch": 400,
+      "events": 204280
+    },
+    "e5_checkpoint_directories": [],
+    "process_snapshot": "    PID    PPID     ELAPSED     TIME %CPU COMMAND\n1736988 1736430       06:05 00:05:25 89.1 /home/yby/mstc/envs/mstc-pids/bin/python scripts/probe_e3b_sampler_batches.py --repo /home/yby/mstc/code/orthrus-e3b-sampler-fast --dataset THEIA_E3 --snapshots /mnt/datadisk/yby/mstc/artifacts/p5_21_validation_20261113_222517/snapshots_fast_E3 --device cuda --physical-gpu-id 1 --models B --batches 2 --warmup 1 --compare-reference --reference-commit 2195f9e --stages Early Middle Late --trace --repeats 1 --output /home/yby/mstc/code/orthrus-e3b-sampler-fast/artifacts/e3b_gpu_validation/trace\n2531969 2531965    23:04:36 19:27:15 84.3 /home/yby/mstc/envs/mstc-pids/bin/python /home/yby/mstc/code/orthrus-ab-fast/scripts/run_p5_19_paired.py --dataset THEIA_E3 --physical-gpu-id 0 --seed 0 --epochs 6 --output-root /mnt/datadisk/yby/mstc/artifacts/seed0_ab_fast_20261114_170509 --mode B --device cuda\n"
+  },
+  "description": "E5 CPU候选准备专项结果；不是CUDA端到端或完整Epoch加速",
+  "frozen_commit": "2195f9eac85688e72c85bd29c2e9b080adfa64b9",
+  "candidate_sha256": {
+    "src/mstc/rcd_sampler.py": "0fc7357e10f876ce1ee0d5ea967e86b001c2b361c5554932b58dadbe71fc6dd7",
+    "src/mstc/native_sampler.py": "e57f5e8f45e95bf61c9986d45cac6ff747764c79525b09a977e083a33338eeb4",
+    "src/mstc/native/rcd_native.cpp": "ab7090699995bc469acecf506a6f61f0332c23055a9102543ec146d5f093736b",
+    "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "00a3fce105778b3add47432c107d88536a11e7f34393bf20cd79d9c067d2443d"
+  },
+  "source_manifest_sha256": "247261f92aa80700d4d52fe74efaad06f244845f10c541438e5cb7c795555153",
+  "stages": [
+    {
+      "stage": "Early",
+      "next_batch": 32,
+      "catalogue": {
+        "nodes": 2179,
+        "max_role": 1421,
+        "max_activity_pool": 835,
+        "positives": 1,
+        "roles": 22,
+        "role_memberships": 5288
+      },
+      "window_boundary": false,
+      "events": 1024,
+      "frozen_median_prepare_seconds": 0.3617547967005521,
+      "native_median_prepare_seconds": 0.27017223252914846,
+      "speedup_by_round": [
+        1.3363847899122232,
+        1.3415752996002406
+      ],
+      "correctness": {
+        "status": "PASS",
+        "enumerated_rank_count": 192980,
+        "enumeration_order_and_all_digest_sha256": "b6106c39d088ef04705289ba83a8354a5ca1fef35ca04a53233ae191689dfd44",
+        "candidate_outputs_and_topk_exact": true,
+        "authoritative_and_derived_state_exact": true,
+        "parent_unchanged_before_commit": true,
+        "rng_unchanged": true,
+        "event_observer_exact": true,
+        "graph_history_update": "未执行；共享实现无改动，CUDA 连续性待验收",
+        "max_absolute_error": 0
+      },
+      "components": [
+        {
+          "before": {
+            "nodes": 2179,
+            "max_role": 1421,
+            "max_activity_pool": 835,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 5288
+          },
+          "after": {
+            "nodes": 2230,
+            "max_role": 1421,
+            "max_activity_pool": 834,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 5417
+          },
+          "events": 512,
+          "instrumented_prepare_seconds": 0.19777151523157954,
+          "prepare_copy_and_call_overhead_seconds": 0.00022040633484721184,
+          "commit_seconds": 0.00011865422129631042,
+          "components": {
+            "input_conversion": 0.0003409530036151409,
+            "output_allocation": 0.0002541416324675083,
+            "positive_scan_rows": 512.0,
+            "excluded_set_and_collisions": 0.0009082024917006493,
+            "distance_index_and_sort": 0.005175558850169182,
+            "bucket_rows": 70941.0,
+            "rank_seconds": 0.05275793094187975,
+            "rank_calls": 70480.0,
+            "enumeration_with_rank": 0.08929897379130125,
+            "eligible_rows": 70480.0,
+            "topk": 0.004337684717029333,
+            "output_tensor_writes": 0.08601054456084967,
+            "catalogue_update": 0.008009163662791252,
+            "enumeration_without_rank_estimate": 0.0365410428494215
+          }
+        },
+        {
+          "before": {
+            "nodes": 2230,
+            "max_role": 1421,
+            "max_activity_pool": 834,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 5417
+          },
+          "after": {
+            "nodes": 2242,
+            "max_role": 1422,
+            "max_activity_pool": 810,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 5450
+          },
+          "events": 512,
+          "instrumented_prepare_seconds": 0.27281118696555495,
+          "prepare_copy_and_call_overhead_seconds": 0.0001837732270359993,
+          "commit_seconds": 0.00014534173533320427,
+          "components": {
+            "input_conversion": 0.00024064211174845695,
+            "output_allocation": 0.00037395674735307693,
+            "positive_scan_rows": 512.0,
+            "excluded_set_and_collisions": 0.0009102462790906429,
+            "distance_index_and_sort": 0.005422256886959076,
+            "bucket_rows": 123003.0,
+            "rank_seconds": 0.09315860224887729,
+            "rank_calls": 122500.0,
+            "enumeration_with_rank": 0.15306404931470752,
+            "eligible_rows": 122500.0,
+            "topk": 0.006436643190681934,
+            "output_tensor_writes": 0.09448017505928874,
+            "catalogue_update": 0.0084355054423213,
+            "enumeration_without_rank_estimate": 0.05990544706583023
+          }
+        }
+      ],
+      "index_lookup": {
+        "lookups_per_round": 2179,
+        "seconds": [
+          0.00012357672676444054,
+          0.00011419085785746574,
+          0.00011397479102015495,
+          0.0001139538362622261,
+          0.0001138630323112011
+        ],
+        "checksum": 16966655179251350906705,
+        "scope": "已见前缀的至多4096个节点；单独微测，不能当作实际枚举的独占耗时"
+      },
+      "peak_rss_kib": 640060
+    },
+    {
+      "stage": "Middle",
+      "next_batch": 12077,
+      "catalogue": {
+        "nodes": 380103,
+        "max_role": 221413,
+        "max_activity_pool": 83321,
+        "positives": 1,
+        "roles": 22,
+        "role_memberships": 800149
+      },
+      "window_boundary": true,
+      "events": 708,
+      "frozen_median_prepare_seconds": 0.5618878463283181,
+      "native_median_prepare_seconds": 0.35089402296580374,
+      "speedup_by_round": [
+        1.5999432417424913,
+        1.602668636162886
+      ],
+      "correctness": {
+        "status": "PASS",
+        "enumerated_rank_count": 342464,
+        "enumeration_order_and_all_digest_sha256": "80c912b8e52887a0066cbeddd1fdf3a1df9e18a29d7d1ef2ba132f9f09e947ea",
+        "candidate_outputs_and_topk_exact": true,
+        "authoritative_and_derived_state_exact": true,
+        "parent_unchanged_before_commit": true,
+        "rng_unchanged": true,
+        "event_observer_exact": true,
+        "graph_history_update": "未执行；共享实现无改动，CUDA 连续性待验收",
+        "max_absolute_error": 0
+      },
+      "components": [
+        {
+          "before": {
+            "nodes": 380103,
+            "max_role": 221413,
+            "max_activity_pool": 83321,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 800149
+          },
+          "after": {
+            "nodes": 380110,
+            "max_role": 221413,
+            "max_activity_pool": 83325,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 800177
+          },
+          "events": 196,
+          "instrumented_prepare_seconds": 0.1876535709016025,
+          "prepare_copy_and_call_overhead_seconds": 0.007700896821916103,
+          "commit_seconds": 0.006407622713595629,
+          "components": {
+            "input_conversion": 0.00025133322924375534,
+            "output_allocation": 0.00015746476128697395,
+            "positive_scan_rows": 196.0,
+            "excluded_set_and_collisions": 0.0004200735129415989,
+            "distance_index_and_sort": 0.0031223557889461517,
+            "bucket_rows": 72198.0,
+            "rank_seconds": 0.05798412533476949,
+            "rank_calls": 72009.0,
+            "enumeration_with_rank": 0.093183359131217,
+            "eligible_rows": 72009.0,
+            "topk": 0.0032311505638062954,
+            "output_tensor_writes": 0.035972428042441607,
+            "catalogue_update": 0.0269414852373302,
+            "enumeration_without_rank_estimate": 0.035199233796447515
+          }
+        },
+        {
+          "before": {
+            "nodes": 380110,
+            "max_role": 221413,
+            "max_activity_pool": 83325,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 800177
+          },
+          "after": {
+            "nodes": 380111,
+            "max_role": 221414,
+            "max_activity_pool": 83325,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 800179
+          },
+          "events": 512,
+          "instrumented_prepare_seconds": 0.5903978841379285,
+          "prepare_copy_and_call_overhead_seconds": 0.01360600208863616,
+          "commit_seconds": 0.0014915741048753262,
+          "components": {
+            "input_conversion": 0.03126680012792349,
+            "output_allocation": 0.0003162482753396034,
+            "positive_scan_rows": 512.0,
+            "excluded_set_and_collisions": 0.0009888517670333385,
+            "distance_index_and_sort": 0.00833045644685626,
+            "bucket_rows": 270965.0,
+            "rank_seconds": 0.28609483130276203,
+            "rank_calls": 270455.0,
+            "enumeration_with_rank": 0.41176970722153783,
+            "eligible_rows": 270455.0,
+            "topk": 0.011442757211625576,
+            "output_tensor_writes": 0.09615549445152283,
+            "catalogue_update": 0.013179844710975885,
+            "enumeration_without_rank_estimate": 0.1256748759187758
+          }
+        }
+      ],
+      "index_lookup": {
+        "lookups_per_round": 4096,
+        "seconds": [
+          0.00026764022186398506,
+          0.00020615803077816963,
+          0.00020576780661940575,
+          0.00020552566275000572,
+          0.00020549772307276726
+        ],
+        "checksum": 31894554832944097731035,
+        "scope": "已见前缀的至多4096个节点；单独微测，不能当作实际枚举的独占耗时"
+      },
+      "peak_rss_kib": 1970020
+    },
+    {
+      "stage": "Late",
+      "next_batch": 21880,
+      "catalogue": {
+        "nodes": 666658,
+        "max_role": 344422,
+        "max_activity_pool": 174128,
+        "positives": 1,
+        "roles": 22,
+        "role_memberships": 1522845
+      },
+      "window_boundary": true,
+      "events": 539,
+      "frozen_median_prepare_seconds": 0.32426807354204357,
+      "native_median_prepare_seconds": 0.3331979587674141,
+      "speedup_by_round": [
+        0.9953217639040518,
+        0.9510340757697132
+      ],
+      "correctness": {
+        "status": "PASS",
+        "enumerated_rank_count": 6284,
+        "enumeration_order_and_all_digest_sha256": "c0b5c639fcccc1a9ec5cac19c89c5b3fff4b9b458f0cbd3d6132b3ae615c789f",
+        "candidate_outputs_and_topk_exact": true,
+        "authoritative_and_derived_state_exact": true,
+        "parent_unchanged_before_commit": true,
+        "rng_unchanged": true,
+        "event_observer_exact": true,
+        "graph_history_update": "未执行；共享实现无改动，CUDA 连续性待验收",
+        "max_absolute_error": 0
+      },
+      "components": [
+        {
+          "before": {
+            "nodes": 666658,
+            "max_role": 344422,
+            "max_activity_pool": 174128,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 1522845
+          },
+          "after": {
+            "nodes": 666661,
+            "max_role": 344422,
+            "max_activity_pool": 174131,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 1522857
+          },
+          "events": 27,
+          "instrumented_prepare_seconds": 0.046561424154788256,
+          "prepare_copy_and_call_overhead_seconds": 0.01147886086255312,
+          "commit_seconds": 0.009758396074175835,
+          "components": {
+            "input_conversion": 0.00020170677453279495,
+            "output_allocation": 7.189204916357994e-05,
+            "positive_scan_rows": 27.0,
+            "excluded_set_and_collisions": 7.042521610856056e-05,
+            "distance_index_and_sort": 0.00046601472422480583,
+            "bucket_rows": 132.0,
+            "rank_seconds": 0.00018176110461354256,
+            "rank_calls": 108.0,
+            "enumeration_with_rank": 0.00041973870247602463,
+            "eligible_rows": 108.0,
+            "topk": 7.371418178081512e-05,
+            "output_tensor_writes": 0.0047782971523702145,
+            "catalogue_update": 0.028648077975958586,
+            "enumeration_without_rank_estimate": 0.00023797759786248207
+          }
+        },
+        {
+          "before": {
+            "nodes": 666661,
+            "max_role": 344422,
+            "max_activity_pool": 174131,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 1522857
+          },
+          "after": {
+            "nodes": 666707,
+            "max_role": 344422,
+            "max_activity_pool": 174176,
+            "positives": 1,
+            "roles": 22,
+            "role_memberships": 1523039
+          },
+          "events": 512,
+          "instrumented_prepare_seconds": 0.32310960069298744,
+          "prepare_copy_and_call_overhead_seconds": 0.027949973475188017,
+          "commit_seconds": 0.018634697888046503,
+          "components": {
+            "input_conversion": 0.1451228391379118,
+            "output_allocation": 0.00031534209847450256,
+            "positive_scan_rows": 512.0,
+            "excluded_set_and_collisions": 0.0009959968738257885,
+            "distance_index_and_sort": 0.007799823768436909,
+            "bucket_rows": 6643.0,
+            "rank_seconds": 0.005604898557066917,
+            "rank_calls": 6176.0,
+            "enumeration_with_rank": 0.011313463561236858,
+            "eligible_rows": 6176.0,
+            "topk": 0.0012024398893117905,
+            "output_tensor_writes": 0.08579377131536603,
+            "catalogue_update": 0.03941033687442541,
+            "enumeration_without_rank_estimate": 0.005708565004169941
+          }
+        }
+      ],
+      "index_lookup": {
+        "lookups_per_round": 4096,
+        "seconds": [
+          0.00026200106367468834,
+          0.00020315172150731087,
+          0.00020294077694416046,
+          0.00020523695275187492,
+          0.00020234612748026848
+        ],
+        "checksum": 31895577862308219660840,
+        "scope": "已见前缀的至多4096个节点；单独微测，不能当作实际枚举的独占耗时"
+      },
+      "peak_rss_kib": 2900400
+    }
+  ],
+  "hot451": {
+    "stats": {
+      "nodes": 87865,
+      "max_role": 82438,
+      "max_activity_pool": 61151,
+      "positives": 1,
+      "roles": 22,
+      "role_memberships": 104125
+    },
+    "events": 512,
+    "performance": [
+      {
+        "frozen": {
+          "prepare_seconds": 26.90189605485648,
+          "commit_seconds": 0.0004606088623404503,
+          "events_per_second": 19.03211576447865
+        },
+        "native": {
+          "prepare_seconds": 9.95790860708803,
+          "commit_seconds": 0.0004095430485904217,
+          "events_per_second": 51.41641886887362
+        },
+        "prepare_speedup": 2.7015608514128897
+      },
+      {
+        "native": {
+          "prepare_seconds": 9.962301905732602,
+          "commit_seconds": 0.0004887203685939312,
+          "events_per_second": 51.393744622955076
+        },
+        "frozen": {
+          "prepare_seconds": 26.972975947894156,
+          "commit_seconds": 0.0004527457058429718,
+          "events_per_second": 18.981961834284476
+        },
+        "prepare_speedup": 2.7075043702874644
+      }
+    ],
+    "correctness": "候选输出、全部权威目录字节、父事务隔离及CPU RNG严格一致；全候选顺序/Digest由阶段差分另验"
+  },
+  "prefix": {
+    "32": {
+      "batch_index_zero_based": 32,
+      "window": 0,
+      "first_event": 16384,
+      "last_event": 16895,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 2179,
+          "max_role": 1421,
+          "max_activity_pool": 835,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 5288
+        },
+        "after": {
+          "nodes": 2230,
+          "max_role": 1421,
+          "max_activity_pool": 834,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 5417
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 0.1969118877314031,
+        "commit_seconds": 0.00011405209079384804,
+        "components": {
+          "input_conversion": 0.0003395490348339081,
+          "output_allocation": 0.00041759200394153595,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0009248824790120125,
+          "distance_index_and_sort": 0.005012265406548977,
+          "bucket_rows": 70941.0,
+          "rank_seconds": 0.05259822495281696,
+          "rank_calls": 70480.0,
+          "enumeration_with_rank": 0.08882671175524592,
+          "eligible_rows": 70480.0,
+          "topk": 0.004333777818828821,
+          "output_tensor_writes": 0.08570176642388105,
+          "catalogue_update": 0.007922469172626734,
+          "enumeration_without_rank_estimate": 0.03622848680242896
+        }
+      }
+    },
+    "300": {
+      "batch_index_zero_based": 300,
+      "window": 1,
+      "first_event": 153129,
+      "last_event": 153640,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 77641,
+          "max_role": 74240,
+          "max_activity_pool": 71760,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 88495
+        },
+        "after": {
+          "nodes": 78153,
+          "max_role": 74752,
+          "max_activity_pool": 72272,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 89007
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 0.023503731936216354,
+        "commit_seconds": 0.0006616306491196156,
+        "components": {
+          "input_conversion": 0.001901849638670683,
+          "output_allocation": 0.0005498710088431835,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0009026979096233845,
+          "output_tensor_writes": 0.00018102256581187248,
+          "catalogue_update": 0.016172558069229126,
+          "enumeration_without_rank_estimate": 0.0
+        }
+      }
+    },
+    "399": {
+      "batch_index_zero_based": 399,
+      "window": 2,
+      "first_event": 203768,
+      "last_event": 204279,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 87472,
+          "max_role": 82415,
+          "max_activity_pool": 79791,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 102869
+        },
+        "after": {
+          "nodes": 87522,
+          "max_role": 82416,
+          "max_activity_pool": 79792,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 103000
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 0.2174322810024023,
+        "commit_seconds": 0.0011677131988108158,
+        "components": {
+          "input_conversion": 0.002070243004709482,
+          "output_allocation": 0.0003131181001663208,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0009325118735432625,
+          "distance_index_and_sort": 0.005271737463772297,
+          "bucket_rows": 83586.0,
+          "rank_seconds": 0.059008337557315826,
+          "rank_calls": 83125.0,
+          "enumeration_with_rank": 0.09902472607791424,
+          "eligible_rows": 83125.0,
+          "topk": 0.004583972971886396,
+          "output_tensor_writes": 0.08607931155711412,
+          "catalogue_update": 0.012944311369210482,
+          "enumeration_without_rank_estimate": 0.04001638852059841
+        }
+      }
+    },
+    "400": {
+      "batch_index_zero_based": 400,
+      "window": 2,
+      "first_event": 204280,
+      "last_event": 204791,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 87522,
+          "max_role": 82416,
+          "max_activity_pool": 79792,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 103000
+        },
+        "after": {
+          "nodes": 87561,
+          "max_role": 82416,
+          "max_activity_pool": 79792,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 103101
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 0.22303642379119992,
+        "commit_seconds": 0.0002897479571402073,
+        "components": {
+          "input_conversion": 0.0022746180184185505,
+          "output_allocation": 0.0003020288422703743,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0009474563412368298,
+          "distance_index_and_sort": 0.0054035307839512825,
+          "bucket_rows": 89788.0,
+          "rank_seconds": 0.06327405059710145,
+          "rank_calls": 89315.0,
+          "enumeration_with_rank": 0.1058365311473608,
+          "eligible_rows": 89315.0,
+          "topk": 0.0050875600427389145,
+          "output_tensor_writes": 0.08881263108924031,
+          "catalogue_update": 0.008051969110965729,
+          "enumeration_without_rank_estimate": 0.04256248055025935
+        }
+      }
+    },
+    "410": {
+      "batch_index_zero_based": 410,
+      "window": 2,
+      "first_event": 209400,
+      "last_event": 209911,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 87741,
+          "max_role": 82437,
+          "max_activity_pool": 79794,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 103757
+        },
+        "after": {
+          "nodes": 87766,
+          "max_role": 82437,
+          "max_activity_pool": 79794,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 103871
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 0.16925808554515243,
+        "commit_seconds": 0.000307444017380476,
+        "components": {
+          "input_conversion": 0.0025262879207730293,
+          "output_allocation": 0.0003373296931385994,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0009300974197685719,
+          "distance_index_and_sort": 0.00537664070725441,
+          "bucket_rows": 42501.0,
+          "rank_seconds": 0.030970647931098938,
+          "rank_calls": 42015.0,
+          "enumeration_with_rank": 0.0527813034132123,
+          "eligible_rows": 42015.0,
+          "topk": 0.003188410308212042,
+          "output_tensor_writes": 0.08993344102054834,
+          "catalogue_update": 0.00781476590782404,
+          "enumeration_without_rank_estimate": 0.02181065548211336
+        }
+      }
+    },
+    "450": {
+      "batch_index_zero_based": 450,
+      "window": 2,
+      "first_event": 229880,
+      "last_event": 230391,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 87865,
+          "max_role": 82438,
+          "max_activity_pool": 61151,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 104125
+        },
+        "after": {
+          "nodes": 87865,
+          "max_role": 82438,
+          "max_activity_pool": 60639,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 104125
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 43.09481124812737,
+        "commit_seconds": 0.000586475245654583,
+        "components": {
+          "input_conversion": 0.002142183016985655,
+          "output_allocation": 0.00030335690826177597,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0022796266712248325,
+          "distance_index_and_sort": 0.008550135418772697,
+          "bucket_rows": 31178496.0,
+          "rank_seconds": 23.27295516245067,
+          "rank_calls": 31177984.0,
+          "enumeration_with_rank": 41.5705780768767,
+          "eligible_rows": 31177984.0,
+          "topk": 1.328832205850631,
+          "output_tensor_writes": 0.14764142222702503,
+          "catalogue_update": 0.022637242451310158,
+          "enumeration_without_rank_estimate": 18.29762291442603
+        }
+      }
+    },
+    "499": {
+      "batch_index_zero_based": 499,
+      "window": 2,
+      "first_event": 254968,
+      "last_event": 255479,
+      "distinct_timestamps": 512,
+      "max_same_timestamp": 1,
+      "profile": {
+        "before": {
+          "nodes": 87865,
+          "max_role": 82438,
+          "max_activity_pool": 44117,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 104125
+        },
+        "after": {
+          "nodes": 87865,
+          "max_role": 82438,
+          "max_activity_pool": 44629,
+          "positives": 1,
+          "roles": 22,
+          "role_memberships": 104125
+        },
+        "events": 512,
+        "instrumented_prepare_seconds": 25.43654098175466,
+        "commit_seconds": 0.0008063949644565582,
+        "components": {
+          "input_conversion": 0.00032610073685646057,
+          "output_allocation": 0.0003070589154958725,
+          "positive_scan_rows": 512.0,
+          "excluded_set_and_collisions": 0.0022768587805330753,
+          "distance_index_and_sort": 0.00850481865927577,
+          "bucket_rows": 18333440.0,
+          "rank_seconds": 13.813266520388424,
+          "rank_calls": 18332928.0,
+          "enumeration_with_rank": 24.026522856671363,
+          "eligible_rows": 18332928.0,
+          "topk": 1.2152530583553016,
+          "output_tensor_writes": 0.14700653636828065,
+          "catalogue_update": 0.023230970837175846,
+          "enumeration_without_rank_estimate": 10.213256336282939
+        }
+      }
+    },
+    "end": {
+      "nodes": 87865,
+      "max_role": 82438,
+      "max_activity_pool": 45141,
+      "positives": 1,
+      "roles": 22,
+      "role_memberships": 104125
+    }
+  },
+  "evidence": {
+    "Early": {
+      "path": "artifacts/e5b_early_20261115/report.json",
+      "sha256": "c5c2f08e10e1b7cace1c9754419b1bb222c9220f87e6db8ad70d422ccef21447"
+    },
+    "Middle": {
+      "path": "artifacts/e5b_middle_20261115/report.json",
+      "sha256": "e8801f65af81c54a61920656e8587f2d0d4dbb377f57651e9e5f5ab74cf6718f"
+    },
+    "Late": {
+      "path": "artifacts/e5b_late_20261115/report.json",
+      "sha256": "84042e0b8359f82ee4929b6636bf59626190d400bf5de7ad4b4ae125b1e0a4f6"
+    },
+    "hot451": {
+      "path": "artifacts/e5b_hot451_20261115/report.json",
+      "sha256": "13ee7913c562a3efc0373aa63b518491d2d30eb2091f5e996dc6ea86117ed586"
+    },
+    "prefix": {
+      "path": "artifacts/e5b_prefix_20261115/report.json",
+      "sha256": "e863467dde9d0fbba4dc529ed0d6cfee91a516f2efcdffafa0afbd47ea6ebdc9"
+    }
+  },
+  "pending": "真实CUDA loss/梯度/参数/Adam/RNG/图历史及checkpoint恢复连续性严格验收未授权、未执行",
+  "migration_qualified": false
+}
