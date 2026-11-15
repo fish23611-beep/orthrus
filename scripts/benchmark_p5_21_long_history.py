@@ -180,6 +180,7 @@ def main():
                 if snap['base_commit']!=BASE_COMMIT or snap['source_identity']!=source.identity():raise ValueError('快照来源身份不匹配')
                 model=build(source,cfg,device,nodes)
                 if name=='B' and variant=='baseline':model.candidate_sampler=reference_sampler(cfg.rcd.seed,cfg.rcd.sampler_version,cfg.rcd.sampler_strategy)
+                if hasattr(model,'_attach_sampler_prepare_timer'):model._attach_sampler_prepare_timer()
                 model.encoder.load_history_state_dict(snap['history'])
                 index_started=perf_counter()
                 if name=='B':restore_catalogue(model.candidate_sampler,snap['catalogue'])

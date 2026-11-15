@@ -41,13 +41,17 @@ def main():
         model=original_build(*a,**kw)
         times=[]
         builds.append(times)
-        if hasattr(model,'candidate_sampler'):
+        def attach():
+            if not hasattr(model,'candidate_sampler'):
+                return
             prepare=model.candidate_sampler.prepare_batch
             def timed(*a,**kw):
                 start=perf_counter();out=prepare(*a,**kw)
                 times.append(perf_counter()-start)
                 return out
             model.candidate_sampler.prepare_batch=timed
+        # The benchmark may install a frozen reference after build().
+        model._attach_sampler_prepare_timer=attach
         return model
     with patch('config._resolve_ground_truth_dir',return_value=str(args.output/'unused_labels')+'/'), \
          patch.object(experiment,'build',build):
