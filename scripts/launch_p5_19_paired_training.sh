@@ -22,6 +22,14 @@ done
 [[ "$p519_dataset" =~ ^THEIA_E[35]$ && "$p519_gpu" =~ ^[01]$ && "$p519_seed" == 0 ]]
 [[ "$p519_epochs" =~ ^[1-9][0-9]*$ && "$p519_mode" =~ ^(paired|A|B|evaluate)$ ]]
 [[ "$p519_root" == /* ]]
+# Sharing is an explicit exception for the authorized E3-B / physical GPU 0 run.
+p519_shared=${MSTC_ALLOW_SHARED_GPU_E3:-0}
+[[ "$p519_shared" =~ ^[01]$ ]] || { printf 'MSTC_ALLOW_SHARED_GPU_E3 must be 0 or 1\n' >&2; false; }
+if ((p519_shared)); then
+  [[ "$p519_dataset" == THEIA_E3 && "$p519_gpu" == 0 && "$p519_mode" == B ]] || {
+    printf 'Shared GPU mode is restricted to THEIA_E3, GPU 0, Model B\n' >&2; false;
+  }
+fi
 p519_target="$p519_root/$p519_dataset/seed_0"
 if [[ -e "$p519_target" || -e "$p519_root/$p519_dataset/launcher" ]]; then
   printf 'Output conflict: %s\n' "$p519_target" >&2; false
@@ -38,9 +46,14 @@ if ((!p519_dry)); then
   exec 9>"/tmp/p5_19_gpu_${p519_gpu}.lock"
   flock -n 9 || { printf 'Existing P5-19 task on GPU %s\n' "$p519_gpu" >&2; false; }
   p519_busy=$(nvidia-smi -i "$p519_gpu" --query-compute-apps=pid --format=csv,noheader,nounits)
-  [[ -z "$p519_busy" ]] || { printf 'GPU busy; existing PIDs: %s\n' "$p519_busy" >&2; false; }
   p519_free=$(nvidia-smi -i "$p519_gpu" --query-gpu=memory.free --format=csv,noheader,nounits)
-  ((p519_free >= 20000)) || { printf 'Less than 20000 MiB GPU memory free\n' >&2; false; }
+  printf 'GPU %s free memory: %s MiB; shared mode: %s\n' "$p519_gpu" "$p519_free" "$p519_shared"
+  if ((p519_shared)); then
+    printf 'WARNING: shared GPU; existing compute PIDs: %s; free memory may change; CUDA OOM risk. Training parameters remain fixed.\n' "${p519_busy:-none}" >&2
+  else
+    [[ -z "$p519_busy" ]] || { printf 'GPU busy; existing PIDs: %s\n' "$p519_busy" >&2; false; }
+    ((p519_free >= 20000)) || { printf 'Less than 20000 MiB GPU memory free\n' >&2; false; }
+  fi
 fi
 mkdir -p "$p519_root/$p519_dataset"
 mkdir "$p519_root/$p519_dataset/launcher"
@@ -54,6 +67,9 @@ if ((!p519_dry)); then
   }
 fi
 { date -u +%FT%TZ; git -C "$p519_repo" rev-parse HEAD; df -h "$p519_root"; free -h;
+  printf 'MSTC_ALLOW_SHARED_GPU_E3=%s\n' "$p519_shared"
+  if ((!p519_dry)); then printf 'GPU_FREE_MIB=%s\nCOMPUTE_PIDS=%s\n' "$p519_free" "${p519_busy:-none}"; fi
+  if ((p519_shared)); then printf 'WARNING: shared GPU; CUDA OOM risk; training parameters unchanged.\n'; fi;
   if ((!p519_dry)); then nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv; fi;
 } > "$p519_launcher/preflight.log"
 p519_cmd=("$p519_python" "$p519_repo/scripts/run_p5_19_paired.py" --dataset "$p519_dataset"
