@@ -12,6 +12,8 @@ from time import perf_counter
 
 import torch
 
+from .native_sampler import backend as sampler_backend
+
 SAMPLER_VERSION = "rcd_sampler_v1"
 
 
@@ -183,6 +185,10 @@ class RelationCandidateSampler:
         if any(getattr(batch, field, None) is None for field in required):
             raise ValueError("RCD 需要显式 src_type/dst_type/global_event_index")
         started = perf_counter()
+        native = sampler_backend()
+        # Keep custom/debug rank functions on the exact Python path.
+        if getattr(self._rank, "__func__", None) is not _PYTHON_RANK:
+            native = None
         edges = batch.edge_index.detach().cpu().t().tolist()
         relations = batch.edge_type.detach().cpu().argmax(-1).tolist()
         times = batch.t.detach().cpu().tolist()
@@ -223,15 +229,24 @@ class RelationCandidateSampler:
                     for bucket in self._active_buckets.get(pool_key, ())
                     if self._activity_pools.get((pool_key, bucket))})
                 for distance in distances:
-                    eligible = []
-                    for bucket in sorted({target_bucket-distance, target_bucket+distance}):
-                        for node in self._activity_pools.get((pool_key, bucket), ()):
-                            if node == target or node == (dst if end == 0 else src) or node in excluded:
-                                continue
-                            if self.nodes[node]['first_t'] >= timestamp:
-                                continue
-                            eligible.append((distance, self._rank(eid, node), node))
-                    selected.extend(heapq.nsmallest(k-len(selected), eligible))
+                    buckets = tuple(self._activity_pools.get((pool_key, bucket), ())
+                                    for bucket in sorted({target_bucket-distance, target_bucket+distance}))
+                    remaining = k-len(selected)
+                    if native is not None:
+                        ranked = native.select(f'{self.version}|{self.seed}|{eid}|'.encode(),
+                                               buckets, self.nodes, excluded, timestamp,
+                                               target, dst if end == 0 else src, remaining)
+                        selected.extend((distance, rank, node) for rank, node in ranked)
+                    else:
+                        eligible = []
+                        for bucket in buckets:
+                            for node in bucket:
+                                if node == target or node == (dst if end == 0 else src) or node in excluded:
+                                    continue
+                                if self.nodes[node]['first_t'] >= timestamp:
+                                    continue
+                                eligible.append((distance, self._rank(eid, node), node))
+                        selected.extend(heapq.nsmallest(remaining, eligible))
                     if len(selected) == k:
                         break
             reasons.append("cold_start_target" if not target_count else
@@ -276,6 +291,9 @@ class RelationCandidateSampler:
             "sampler_version": self.version,
         }
         return CandidateBatch(result, mask, out_src, out_dst, reasons, diagnostics)
+
+
+_PYTHON_RANK = RelationCandidateSampler._rank
 
 
 def summarize_diagnostics(batches):

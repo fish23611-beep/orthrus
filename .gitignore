@@ -169,3 +169,5 @@ nohup.out
 artifacts/
 .env.local
 /analysis/
+
+/src/mstc/_rcd_native.build.json
