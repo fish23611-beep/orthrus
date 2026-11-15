@@ -15,7 +15,7 @@ while (($#)); do
     --mode) p519_mode=$2; shift 2;;
     --include-test) p519_test=1; shift;;
     --dry-run) p519_dry=1; shift;;
-    --resume-run|--frozen-run|--source-root|--max-events) p519_extra+=("$1" "$2"); shift 2;;
+    --resume-run|--migration-receipt|--expected-contract-sha256|--frozen-run|--source-root|--max-events) p519_extra+=("$1" "$2"); shift 2;;
     *) printf 'Unknown argument: %s\n' "$1" >&2; return 2 2>/dev/null || false;;
   esac
 done

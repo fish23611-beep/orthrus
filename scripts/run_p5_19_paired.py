@@ -27,6 +27,8 @@ def parser():
     p.add_argument('--mode',choices=('prepare','paired','A','B','evaluate'),default='paired')
     p.add_argument('--include-test',action='store_true')
     p.add_argument('--resume-run',type=Path,help='prior dataset/seed_0 directory; write only to a new output root')
+    p.add_argument('--migration-receipt',type=Path,help='verified native migration receipt; requires --resume-run and Model B')
+    p.add_argument('--expected-contract-sha256',help='prepared release contract digest; checked before training')
     p.add_argument('--frozen-run',type=Path,help='completed paired dataset/seed_0 directory for independent TEST')
     p.add_argument('--device',choices=('cuda','cpu'),default='cuda')
     p.add_argument('--dry-run',action='store_true')
@@ -44,6 +46,8 @@ def execution_device(args):
 
 
 def run(args):
+    if args.migration_receipt and (not args.resume_run or args.mode != 'B' or args.include_test):
+        raise ValueError('migration receipt requires resume-run, B, and normal TRAIN/VAL only')
     if args.epochs < 1:
         raise ValueError('epochs must be positive')
     if args.dry_run:
@@ -95,6 +99,10 @@ def run(args):
         else:
             nodes=source.nodes()
         contract=paired_contract(source,output,args.epochs,args.seed,device,nodes)
+        if args.expected_contract_sha256:
+            from mstc.native_migration import object_hash
+            if object_hash(contract) != args.expected_contract_sha256:
+                raise ValueError('prepared release contract changed before launch')
         write_json(output/'experiment_contract.json',contract)
         if args.mode=='prepare':
             for name,cfg in contract['resolved'].items():
@@ -103,7 +111,11 @@ def run(args):
             return status_data
         if args.resume_run:
             previous=json.loads((args.resume_run/'experiment_contract.json').read_text())
-            if contract != previous:
+            if args.migration_receipt:
+                from mstc.native_migration import verify_migration
+                verify_migration(args.migration_receipt,args.resume_run,previous,contract)
+                write_json(output/'migration_provenance.json',json.loads(args.migration_receipt.read_text()))
+            elif contract != previous:
                 raise ValueError('resume contract/data/code/budget changed; preserve original run')
         if args.mode=='evaluate':
             frozen=json.loads((args.frozen_run/'frozen_evaluation.json').read_text())

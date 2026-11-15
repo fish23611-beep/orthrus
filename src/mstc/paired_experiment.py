@@ -215,16 +215,23 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
     if resume:
         manifest_path = Path(resume)/model_name/'training_manifest.json'
         if manifest_path.exists():
-            rows = json.loads(manifest_path.read_text())['epochs']
+            prior_manifest = json.loads(manifest_path.read_text())
+            if prior_manifest['model'] != model_name or prior_manifest['train_order_sha256'] != source.order_hash():
+                raise ValueError('resume model/train order changed')
+            rows = prior_manifest['epochs']
         # No completed epoch receipt (including an unstarted B): restart this model
         # in the new destination; never consume orphan/partial checkpoint files.
         if [r['epoch'] for r in rows] != list(range(1,len(rows)+1)) or len(rows) > cfg.detection.gnn_training.num_epochs:
             raise ValueError('resume receipt has an invalid epoch sequence/budget')
         for row in rows:
             check_ref(row['checkpoint'])
+            if row['checkpoint']['epoch'] != row['epoch'] or row['checkpoint']['model'] != model_name or row['checkpoint']['config_hash'] != stable_config_hash(cfg):
+                raise ValueError('resume checkpoint metadata/config changed')
         if rows:
-            load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
-                                     cfg=cfg, map_location='cpu', restore_rng=True)
+            restored = load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
+                                                cfg=cfg, map_location='cpu', restore_rng=True)
+            if not restored['complete'] or restored['epoch'] != rows[-1]['epoch']:
+                raise ValueError('resume requires complete matching epoch/Adam/RNG')
     # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
     for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
         started = perf_counter(); model.reset_state(); model.train()
