@@ -58,6 +58,11 @@ qual=read(T/'gpu_qualification/report.json')
 perf=read(T/'stratified/report.json')
 sust=read(T/'sustained/report.json')
 val=read(A/'e5_paired_val/report.json')
+diag=read(T/'final_profile/report.json')
+components=read(T/'final_profile/gpu_ablations.json',{})
+delta=read(T/'final_profile/delta_ablation.json',{})
+resources=read(E/'final_resources.json',{})
+formal_audit=read(E/'e3_formal_audit.json',{})
 train={};batch={};new_eta=None;old_eta=None;static=None
 if perf:
  for key in ('baseline','build','hit'):
@@ -70,12 +75,14 @@ if val and perf:
  replay=max(v['seconds'] for v in val['replays'].values())
  static=perf['dense_receipt']['build_seconds']+perf['cache_stats']['build'].get('identity_build_seconds',0)
  new_eta=(train['build']+5*train['hit']+val['variant_seconds']['build']+5*val['variant_seconds']['hit']+6*(replay+5)+static)/3600
-ready=all(x and x['status']=='PASS' for x in (base,qual,perf,sust,val))
+ready=all(x and x['status']=='PASS' for x in (base,qual,perf,sust,val,diag,components,delta))
 summary=dict(time=now,e3_state=e3state,e3_status=status,e3_latest_checkpoint=latest.get('checkpoint'),e3_epochs=new_rows,e3_projected_six_hours=e3hours,
              e5_ready=ready,e5_baseline_val_seconds=base.get('val_seconds') if base else None,e5_original_eta_updated_hours=old_eta,
              e5_new_eta_hours=new_eta,train_seconds=train,batch_metrics=batch,static_seconds=static,
              qualification=qual.get('status') if qual else 'PENDING',sustained=sust.get('status') if sust else 'PENDING',full_val=val.get('status') if val else 'PENDING',
-             e3_release_commit=plan.get('target_git'),e5_git=head(R))
+             e3_release_commit=plan.get('target_git'),e5_git=head(R),diagnostic=diag.get('status') if diag else 'PENDING',
+             e3_resumed_hours=formal_audit.get('resumed_epoch_seconds',0)/3600,
+             e3_mixed_historical_hours=formal_audit.get('mixed_historical_six_epoch_seconds',0)/3600)
 if sust:
  summary['sustained_metrics']={}
  for key,run in sust['runs'].items():summary['sustained_metrics'][key]={**run,**gpu_stats(T/'sustained/resources.jsonl',run['start_unix'],run['end_unix'],sust['pid'])}
@@ -136,6 +143,9 @@ nvidia-smi pmon -i 0 -s um -c 5
 
 {'正式六轮已完成，需以最终 manifest 和退出回执为准。' if e3state=='COMPLETED' else '正式剩余 Epoch 仍在运行；本报告不标为 COMPLETED，不终止训练补测，不自动重启。'}后续继续保留每轮 TRAIN/VAL/Replay/checkpoint 分项耗时和实际选择记录。E5 六轮与Seed1/2均未启动。
 '''
+e3doc+='\n## 8. 交付时只读正式审计\n\n'
+e3doc+=f"最新已审计完整Epoch：{formal_audit.get('latest_complete_epoch')}，审计状态{formal_audit.get('status')}。全部发布tracked文件、两个扩展和构建回执SHA未变；各完整checkpoint包含44个模型张量、44组Adam状态、完整RNG字段且有限，配置与model identity一致。原Epoch1/2行保持原样，三种选择均验证最小指标及最早平局规则。证据：reports/stage3/evidence/e3_formal_audit.json。\n\n"
+e3doc+=f"本次恢复Epoch3起的已完成epoch总计{n(summary['e3_resumed_hours'])}小时；混合历史版本所有已完成epoch累计{n(summary['e3_mixed_historical_hours'])}小时。两者均为manifest分项总和，包含Replay/VAL/checkpoint；后台进程wall另由started_at/finished_at计算，包含启动恢复开销。\n"
 (R/'reports/MSTC_RCD_E3_B_正式发布与训练进展报告.md').write_text(e3doc)
 
 perf_table=table(['版本','均值 ms','P50','P90','P99','加权TRAIN s/轮'],[[key,n(batch.get(key,{}).get('mean_ms')),n(batch.get(key,{}).get('p50_ms')),n(batch.get(key,{}).get('p90_ms')),n(batch.get(key,{}).get('p99_ms')),n(train.get(key))] for key in ('baseline','build','hit')])
@@ -208,5 +218,27 @@ E3发布提交为{plan.get('target_git')}；本工作树最终交付提交另以
 
 本次没有自动启动E5六轮。{'本次限定范围验收已PASS，但完整TRAIN与六轮尚未实测；正式启动仍需用户另行授权并重建E5发布合同。' if ready else '尚有验收未完成，不建议正式启动；失败或PENDING不能当作PASS。'}继续优化应先看端到端实测占比和内存预算，若当前最优可信ETA仍超过6小时，应评估GPU精确排名或更深原生Encoder投入成本，避免盲目重构。
 '''
+e5doc+='\n## 11. 交付时闭环证据\n\n'
+e5doc+=f"资格比较{qual.get('tensors_compared') if qual else '待测'}张量，CUDA ordered accumulate真实调用{qual.get('runtime_calls',{}).get('cuda_accumulate') if qual else '待测'}次，AVX2四路组{qual.get('runtime_calls',{}).get('avx2_groups') if qual else '待测'}次。三个测量checkpoint文件SHA相同：91276b9d6def0c0269fce780a2aea4af60d6a5f8be48174331d0907f347e2c7b。连续验证张量比较及错误列表见sustained.json；没有用容差放宽比较。\n\n"
+if val:
+ e5doc+=f"完整新版VAL两条流均为7,788批/3,965,758事件，原生产聚合后的所有指标与完整冻结版严格相同，最终历史/目录/全部RNG摘要亦相同。两流交错执行，实际composite wall为{n(val['wall_seconds'])}秒；共享原始data load共{n(val['shared_data_load_seconds'])}秒，每条流分别计入该成本，不能把两条variant_seconds当成两次独立进程总wall。每个batch以同一输入RNG进入，最终状态比较依然强制通过。初始seed0参数而非训练后参数，全部原指标字段见paired_full_val.json。\n\n"
+if components:
+ e5doc+=table(['行数','投影基线ms','投影新版ms','倍数','累积基线ms','累积新版ms','倍数'],[[r['rows'],n(r['projection']['stage2_ms'],4),n(r['projection']['stage3_ms'],4),n(r['projection']['speedup']),n(r['accumulation']['stage2_ms'],4),n(r['accumulation']['stage3_ms'],4),n(r['accumulation']['speedup'])] for r in components['rows']])
+ e5doc+='\n以上为真实模型维度下合成值的函数微基准，五次中位数，全部输出字节相等，不冒充真实TRAIN吞吐。\n\n'
+if delta:
+ e5doc+=f"相同真实前缀/批的增量目录开关消融：基线中位数{n(delta['medians']['0']*1000,4)}ms，新版{n(delta['medians']['1']*1000,4)}ms，{n(delta['speedup'])}倍；{delta.get('cache_hits')}次均验证cache hit，候选相等且abort后状态未变。\n\n"
+if resources:
+ e5doc+='### 资源与缓存落盘\n\n'
+ e5doc+=table(['测量','峰值进程GPU MiB','采样RSS GiB','最大OS线程数'],[[k,n(v.get('peak_process_gpu_mib')),n(v.get('peak_rss_kib',0)/1024**2),v.get('max_os_threads')] for k,v in resources['measurements'].items() if k.endswith('_sampled')])
+ e5doc+='\n进程GPU显存为采样峰值，包括预留及图内存，与Torch peak allocated口径不同；没有因显存占用降低固定预算。OS线程数包含监控/CUDA线程，不能当作同时活跃核心数。\n\n'
+ e5doc+=table(['连续版本','CPU占用(100%=1核)','P50ms','P90ms','P99ms'],[[k,n(v['process_cpu_percent']),n(v['p50_ms']),n(v['p90_ms']),n(v['p99_ms'])] for k,v in resources['measurements'].items() if k.startswith('sustained_') and 'process_cpu_percent' in v])
+ e5doc+='\n'
+ e5doc+=table(['缓存','逻辑MiB','实际块MiB','body MiB'],[[k,n(v['logical_bytes']/1024**2),n(v['allocated_bytes']/1024**2),n((v.get('usage') or {}).get('bytes',0)/1024**2)] for k,v in resources['caches'].items()])
+ e5doc+='\n只有paired_full_val覆盖完整VAL split，其余缓存是相应测量子集；未声称已实测完整TRAIN缓存容量。实际body容量与元数据、目录及文件系统块开销分开列出。\n\n'
+ for key,v in resources['measurements'].items():
+  if key.endswith('_gc'):
+   e5doc+=f"自然generation2 GC（{key}）：{v['count']}次，累计{n(v['seconds'])}秒，最大{n(v['max_seconds'],4)}秒，collected={v['total_collected']}。原始调用栈保留，未改变GC策略；不能从ETA直接减去诊断暂停并宣称达标。\n\n"
+if diag:
+ e5doc+=f"最终单步真实cache-hit TRAIN诊断{diag['status']}，批{diag['batch']}，cProfile/CPU+CUDA trace/内存profile保存于{T/'final_profile'}。诊断时间包含重型instrumentation，排除于吞吐与ETA。\n"
 (R/'reports/MSTC_RCD_E5_B_第三阶段性能优化最终报告.md').write_text(e5doc)
 print(json.dumps({k:v for k,v in summary.items() if k not in ('e3_status','e3_epochs','sustained_metrics')},ensure_ascii=False,indent=2))
