@@ -57,6 +57,7 @@ def check_compatibility(previous, current):
 
 
 def runtime_identity():
+    import torch  # Load ATen shared libraries before dlopen in a fresh launcher.
     from . import _rcd_native, _exact_rows
     files = []
     for module, stem, source, builder in (
