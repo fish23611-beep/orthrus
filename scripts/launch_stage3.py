@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 ROOT=Path(__file__).resolve().parents[1]
-SCRIPTS={'stage3_paired_val.py','stage3_history_micro.py','stage3_full_val.py','stage3_benchmark.py','stage3_cache_audit.py','stage3_sustained.py'}
+SCRIPTS={'stage3_universe_audit.py','stage3_paired_val.py','stage3_history_micro.py','stage3_full_val.py','stage3_benchmark.py','stage3_cache_audit.py','stage3_sustained.py'}
 
 
 def now():return datetime.now(timezone.utc).isoformat()
@@ -21,7 +21,7 @@ def main():
  p.add_argument('--after',type=Path);p.add_argument('--wait-for-lock',action='store_true');p.add_argument('--cpu',action='store_true');p.add_argument('--worker',action='store_true');p.add_argument('--output',type=Path,required=True)
  p.add_argument('script',choices=sorted(SCRIPTS));p.add_argument('args',nargs=argparse.REMAINDER)
  a=p.parse_args();receipt=Path(str(a.output)+'.launcher')
- if a.cpu and a.script not in ('stage3_cache_audit.py','stage3_history_micro.py'):raise ValueError('CPU mode is only for the bounded candidate/history audit')
+ if a.cpu and a.script not in ('stage3_cache_audit.py','stage3_history_micro.py','stage3_universe_audit.py'):raise ValueError('CPU mode is only for the bounded candidate/history audit')
  env=dict(os.environ,CUDA_VISIBLE_DEVICES='1',GPU_EXECUTION_AUTHORIZATION='1',
           CUBLAS_WORKSPACE_CONFIG=':4096:8',MSTC_RCD_SAMPLER_BACKEND='native',
           MSTC_RCD_CATALOGUE='1',MSTC_RCD_SAMPLER_THREADS='8',MSTC_EXACT_ROW_BACKEND='native',
