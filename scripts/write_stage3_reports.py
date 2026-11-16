@@ -225,6 +225,9 @@ e5doc+='\n## 11. 交付时闭环证据\n\n'
 e5doc+=f"资格比较{qual.get('tensors_compared') if qual else '待测'}张量，CUDA ordered accumulate真实调用{qual.get('runtime_calls',{}).get('cuda_accumulate') if qual else '待测'}次，AVX2四路组{qual.get('runtime_calls',{}).get('avx2_groups') if qual else '待测'}次。三个测量checkpoint文件SHA相同：91276b9d6def0c0269fce780a2aea4af60d6a5f8be48174331d0907f347e2c7b。连续验证张量比较及错误列表见sustained.json；没有用容差放宽比较。\n\n"
 if val:
  e5doc+=f"完整新版VAL两条流均为7,788批/3,965,758事件，原生产聚合后的所有指标与完整冻结版严格相同，最终历史/目录/全部RNG摘要亦相同。两流交错执行，实际composite wall为{n(val['wall_seconds'])}秒；共享原始data load共{n(val['shared_data_load_seconds'])}秒，每条流分别计入该成本，不能把两条variant_seconds当成两次独立进程总wall。每个batch以同一输入RNG进入，最终状态比较依然强制通过。初始seed0参数而非训练后参数，全部原指标字段见paired_full_val.json。\n\n"
+if val:
+ e5doc+=table(['完整VAL路径','wall秒','events/s','CPU秒'],[['冻结原版',n(base['val_seconds']),n(base['events_per_second']),n(base['process_cpu_seconds'])],*[[key,n(val['variant_seconds'][key]),n(val['events']/val['variant_seconds'][key]),n(val['process_cpu_seconds'][key])] for key in ('build','hit')]])
+ e5doc+=f"\n新版两模型共进程峰值RSS={n(val['peak_rss_kib']/1024**2)}GiB，Torch peak allocated={n(val['peak_cuda_bytes']/1024**3)}GiB；CPU秒为各自forward/聚合计时，不含共享data load。原版聚合/传输残差为{n(base['aggregate_and_transfer_residual_seconds'])}秒，包含原Loss D2H、CPU聚合与最终同步；forward内仍有隐式同步，不能重复相加。\n\n"
 if components:
  e5doc+=table(['行数','投影基线ms','投影新版ms','倍数','累积基线ms','累积新版ms','倍数'],[[r['rows'],n(r['projection']['stage2_ms'],4),n(r['projection']['stage3_ms'],4),n(r['projection']['speedup']),n(r['accumulation']['stage2_ms'],4),n(r['accumulation']['stage3_ms'],4),n(r['accumulation']['speedup'])] for r in components['rows']])
  e5doc+='\n以上为真实模型维度下合成值的函数微基准，五次中位数，全部输出字节相等，不冒充真实TRAIN吞吐。\n\n'
