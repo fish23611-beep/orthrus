@@ -64,3 +64,12 @@ def startup_receipt(output):
                  environment={k:os.environ.get(k) for k in ('CUDA_VISIBLE_DEVICES','CUBLAS_WORKSPACE_CONFIG','OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','MSTC_RCD_SAMPLER_BACKEND','MSTC_RCD_CATALOGUE','MSTC_RCD_SAMPLER_THREADS')})
     if receipt['frozen_status'] or not receipt['frozen_git'].startswith(BASE):raise ValueError('frozen stage2 reference changed')
     write(Path(output)/'startup_identity.json',receipt)
+
+
+def precision_receipt(output,model):
+    import torch
+    from mstc import _rcd_native
+    write(Path(output)/'precision.json',dict(torch=torch.__version__,matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
+        float32_precision=torch.get_float32_matmul_precision(),autocast=torch.is_autocast_enabled(),
+        deterministic=torch.are_deterministic_algorithms_enabled(),sampler_threads=_rcd_native.sampler_threads(),
+        state_dtypes=sorted({str(v.dtype) for v in model.state_dict().values()})))

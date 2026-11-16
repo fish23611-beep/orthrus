@@ -35,6 +35,8 @@ def main():
  with patch('factory.MultiScaleOrthrusEncoder',frozen('multiscale_encoder').MultiScaleOrthrusEncoder),patch('mstc.rcd_sampler.RelationCandidateSampler',reference_sampler()):
   old=build(old_source,cfg,torch.device('cuda:0'),nodes)
  models={'build':build(source,cfg,torch.device('cuda:0'),nodes),'baseline':old,'hit':build(source,cfg,torch.device('cuda:0'),nodes)}
+ from stage3_common import precision_receipt
+ precision_receipt(a.output,models['build'])
  fulls={'baseline':frozen('paired_data').MappedHistory(old_source,cfg)}
  with variant('candidate'):fulls.update({key:MappedHistory(source,cfg) for key in ('build','hit')})
  caches={key:attach_candidate_cache(models[key].candidate_sampler,source,cfg,a.output/'cache') for key in ('build','hit')}

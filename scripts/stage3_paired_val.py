@@ -32,6 +32,8 @@ def main():
   cfg=config_for('THEIA_E5',a.output/'config','B',6,0)
  assert stable_config_hash(cfg)==reference['config_hash'] and source.identity()==reference['source_identity']
  nodes=source.nodes();models={key:build(source,cfg,torch.device('cuda:0'),nodes) for key in ('build','hit')}
+ from stage3_common import precision_receipt
+ precision_receipt(a.output,models['build'])
  with variant('candidate'):fulls={key:MappedHistory(source,cfg) for key in models}
  caches={key:attach_candidate_cache(model.candidate_sampler,source,cfg,a.output/'cache') for key,model in models.items()}
  rows=[];metrics={key:dict(types=0.,relations=0.,events=0,valid=0) for key in models};replays={};cpu_totals={key:0. for key in models};seconds={key:0. for key in models}

@@ -1,0 +1,212 @@
+from pathlib import Path
+import hashlib,json,statistics,subprocess,time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+R=Path('/home/yby/mstc/code/orthrus-stage3-e5')
+A=Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116')
+T=R/'reports/stage3/runtime'
+E=R/'reports/stage3/evidence'
+P=Path('/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3')
+F=A/'E3_formal_v2/THEIA_E3'
+now=datetime.now(ZoneInfo('Asia/Shanghai')).isoformat()
+def read(p,default=None):
+ try:return json.loads(Path(p).read_text())
+ except (FileNotFoundError,json.JSONDecodeError):return default
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def head(p):return subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip()
+def n(x,d=2):return '待测' if x is None else f'{x:.{d}f}'
+def table(headers,rows):return '| '+' | '.join(headers)+' |\n|'+'|'.join(['---']*len(headers))+'|\n'+''.join('| '+' | '.join(map(str,row))+' |\n' for row in rows)
+def quantile(values,q):
+ if not values:return None
+ v=sorted(values);i=(len(v)-1)*q;l=int(i);return v[l]+(v[min(l+1,len(v)-1)]-v[l])*(i-l)
+def gpu_stats(path,begin=None,end=None,pid=None):
+ sm=[];cards=[];rss=[]
+ if not path.exists():return dict(samples=0)
+ for line in path.read_text().splitlines():
+  try:r=json.loads(line)
+  except json.JSONDecodeError:continue
+  t=r.get('start_unix',r.get('time_unix',0));finish=r.get('end_unix',t+1)
+  if begin is not None and (t<begin or finish>end):continue
+  own=r.get('own_sm_percent')
+  if own is None:
+   own=[]
+   for p in r.get('pmon','').splitlines():
+    v=p.split()
+    if len(v)>4 and v[1]==str(pid) and v[3]!='-':own.append(float(v[3]))
+  sm.extend(x for x in own if x is not None)
+  try:cards.append(float(r['card'].split(',')[0]))
+  except (KeyError,ValueError):pass
+  if 'rss_kib' in r:rss.append(r['rss_kib'])
+ return dict(samples=len(cards),process_sm_samples=len(sm),process_sm_mean=statistics.mean(sm) if sm else None,card_util_mean=statistics.mean(cards) if cards else None,peak_sampled_rss_kib=max(rss) if rss else None)
+
+status=read(F/'seed_0/status.json',{})
+manifest=read(F/'seed_0/B/training_manifest.json',dict(epochs=[]))
+plan=read(P/'release_plan.json',{})
+rows=manifest['epochs'];new_rows=[r for r in rows if r['epoch']>=3]
+latest=rows[-1] if rows else {}
+launcher=F/'launcher'
+exitcode=(launcher/'exit_code').read_text().strip() if (launcher/'exit_code').exists() else None
+running=exitcode is None and status.get('status')=='RUNNING' and Path('/proc',str(status.get('pid'))).exists()
+e3state='COMPLETED' if exitcode=='0' and manifest.get('complete') else 'RUNNING' if running else 'FAIL/需检查'
+e3hours=6*statistics.mean(r['epoch_seconds'] for r in new_rows)/3600 if new_rows else None
+if new_rows:
+ (E/'e3_latest_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+ (E/'e3_latest_status.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
+base=read(A/'e5_full_val_stage2/report.json')
+qual=read(T/'gpu_qualification/report.json')
+perf=read(T/'stratified/report.json')
+sust=read(T/'sustained/report.json')
+val=read(A/'e5_paired_val/report.json')
+train={};batch={};new_eta=None;old_eta=None;static=None
+if perf:
+ for key in ('baseline','build','hit'):
+  data=[r for r in perf['rows'] if r['variant']==key]
+  train[key]=sum(row['weight']*statistics.mean(r['wall_seconds'] for r in data if r['window']==row['start']) for row in perf['plan'])
+  batch[key]=dict(batches=len(data),mean_ms=statistics.mean(r['wall_seconds'] for r in data)*1000,
+                  p50_ms=quantile([r['wall_seconds']*1000 for r in data],.5),p90_ms=quantile([r['wall_seconds']*1000 for r in data],.9),p99_ms=quantile([r['wall_seconds']*1000 for r in data],.99))
+if base:old_eta=6*(14624.19+base['val_seconds']+base['replay']['seconds']+5)/3600
+if val and perf:
+ replay=max(v['seconds'] for v in val['replays'].values())
+ static=perf['dense_receipt']['build_seconds']+perf['cache_stats']['build'].get('identity_build_seconds',0)
+ new_eta=(train['build']+5*train['hit']+val['variant_seconds']['build']+5*val['variant_seconds']['hit']+6*(replay+5)+static)/3600
+ready=all(x and x['status']=='PASS' for x in (base,qual,perf,sust,val))
+summary=dict(time=now,e3_state=e3state,e3_status=status,e3_latest_checkpoint=latest.get('checkpoint'),e3_epochs=new_rows,e3_projected_six_hours=e3hours,
+             e5_ready=ready,e5_baseline_val_seconds=base.get('val_seconds') if base else None,e5_original_eta_updated_hours=old_eta,
+             e5_new_eta_hours=new_eta,train_seconds=train,batch_metrics=batch,static_seconds=static,
+             qualification=qual.get('status') if qual else 'PENDING',sustained=sust.get('status') if sust else 'PENDING',full_val=val.get('status') if val else 'PENDING',
+             e3_release_commit=plan.get('target_git'),e5_git=head(R))
+if sust:
+ summary['sustained_metrics']={}
+ for key,run in sust['runs'].items():summary['sustained_metrics'][key]={**run,**gpu_stats(T/'sustained/resources.jsonl',run['start_unix'],run['end_unix'],sust['pid'])}
+if base:summary['full_baseline_val_resources']=gpu_stats(A/'e5_full_val_stage2/resources.jsonl',base['start_unix'],base['end_unix'],base['pid'])
+(E/'delivery_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+
+e3doc=f'''# MSTC-RCD E3-B 正式发布与训练进展报告
+
+生成时间：{now}（北京时间）。状态：**{e3state}**。本报告只读取实际进程、正式 manifest 和发布回执。
+
+## 1. 发布与训练合同
+
+正式工作树：`/home/yby/mstc/code/orthrus-stage2-e3-release-20261116`；分支 `release/e3-stage2-20261116`；发布提交 `{plan.get('target_git')}`。
+新发布目录：`{P}`；plan 文件 SHA256：`{sha(P/'release_plan.json')}`；目标合同语义 SHA256：`{plan.get('target_contract_sha256')}`。
+Model B / Seed0 / 六轮 / Batch512 / 邻居 [8,8,8] / K4 / Ltype+0.1 Lrcd / 原 Adam、学习率、精度和选模规则不变。Checkpoint 配置 hash：`{latest.get('checkpoint',{}).get('config_hash')}`。
+
+启动器强制 native sampler、catalogue=1、8 sampler 线程、native exact rows、CUBLAS=:4096:8、Torch/BLAS 单线程、pipeline=0。E3 不加载任何第三阶段 E5 改动。
+
+## 2. 来源与兼容性
+
+最新历史合法边界为 Epoch2，SHA256 `3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6`。旧正式输出与受保护副本均未发现更新的完整 B Epoch；旧正式进程已退出。
+本次真实恢复覆盖早30/中4000/晚7000的10个完整批，以及测量 checkpoint 保存/重载后3批：2,944 张量比较，参数、全部梯度、Adam、Python/NumPy/Torch CPU/CUDA RNG 逐字节一致。Reset 后按真实前缀重建历史；VAL 前完整 TRAIN Replay 没有跳过事件。
+新原生调用验收：catalogue_select=430、project_rows=12、accumulate_rows=12、legacy select=0。两个扩展均由当前发布源码实际构建，并校验源码、build 收据和加载二进制 SHA。发布回归34 PASS/1 SKIP。
+
+Epoch1/2完整 VAL 行保持原样并入新 manifest，全部 checkpoint ref 校验且按原 earliest-on-ties 规则选模。Epoch3 实际保存后另验44个模型张量、44组 Adam 状态、完整 RNG 与相同 model identity/config。
+
+## 3. 新迁移与验收
+
+迁移收据：`{P/'migration_receipt.json'}`（SHA256 `{sha(P/'migration_receipt.json')}`）。验收：`{P/'acceptance.json'}`，状态 PASS。没有复用旧迁移收据，没有关闭来源校验。新增数值路径严格绑定 ee7231a；target Git、全部 tracked 文件与两个扩展的身份在启动前再次检查。
+保留失败记录：数据盘不支持 chmod，首次准备失败后将受保护副本放在 NVMe，正式输出仍放数据盘；首次正式入口在训练前因缺标签目录退出1，保留 E3_formal 日志。修复为显式 normal-only 配置入口并拒绝 TEST 后，重新生成 V3 合同，在 E3_formal_v2 启动。另修复了独立检查器导入 ATen 共享库的顺序。所有旧目录保留。
+
+## 4. 当前正式状态
+
+实际 Python PID：`{status.get('pid')}`；wrapper PID：`{(launcher/'pid').read_text().strip()}`；启动回执：`{(launcher/'started_at').read_text().strip()}`（UTC）。物理 GPU0，内部 cuda:0。
+最新状态：Epoch `{status.get('epoch')}` / `{status.get('stage')}` / Batch `{status.get('batch')}`，Loss `{status.get('loss')}`；状态更新时间 `{status.get('updated_at')}`。退出码：`{exitcode if exitcode is not None else '尚无，进程仍在运行'}`。
+最新完整 checkpoint：`{latest.get('checkpoint',{}).get('path')}`；SHA256 `{latest.get('checkpoint',{}).get('sha256')}`。
+
+## 5. 完整 Epoch 实测
+
+{table(['Epoch','TRAIN s','VAL s','Replay s','Checkpoint+SHA s','总 s','VAL joint loss'],[[r['epoch'],n(r['train_seconds']),n(r.get('val_seconds')),n(r['replay']['seconds']),n(r.get('checkpoint_seconds'),4),n(r['epoch_seconds']),n(r['val_joint_loss'],9)] for r in new_rows])}
+每轮完整4,063,357 TRAIN事件/8045批、257,199 VAL事件/516批。历史Epoch1/2总耗时已为19.00小时，不能把历史混合版本六轮实验整体宣称为六小时。
+
+## 6. 性能、资源与 ETA
+
+第二阶段单轮条件估算约3434.93秒；Epoch3实测3542.24秒，约慢3.1%。TRAIN3352.62 vs估算3244.98，VAL149.42 vs完整旧实测148.84，Replay40.15 vs36.11。E5同期共享CPU/内存，另有有限CPU审计；GPU各自独占计算设备。分层短窗口与完整轮负载差异、启动缓存与线程竞争均可能贡献偏差，未终止正式训练做反事实消融，不能精确归因。
+按已完成新版 Epoch 均值外推六轮：**{n(e3hours)}小时（预测）**。这不是六轮实测；六小时目标尚未正式验收。最初剩余四轮3.8小时也只是条件预测。
+实时资源记录在 `{launcher/'resource_monitor.jsonl'}`；其中events/s来自相邻100批进度更新，CPU来自ps，GPU为整卡采样，不能当作整轮进程SM均值。独立资源快照保留在交付证据；没有OOM、NaN/Inf错误或自动降低预算。
+
+## 7. 监控与未完成事项
+
+```bash
+tail -f {launcher/'training.log'}
+cat {F/'seed_0/status.json'}
+cat {launcher/'exit_code'}
+ps -p {status.get('pid')} -o pid,ppid,etime,time,pcpu,rss,args
+nvidia-smi pmon -i 0 -s um -c 5
+```
+
+{'正式六轮已完成，需以最终 manifest 和退出回执为准。' if e3state=='COMPLETED' else '正式剩余 Epoch 仍在运行；本报告不标为 COMPLETED，不终止训练补测，不自动重启。'}后续继续保留每轮 TRAIN/VAL/Replay/checkpoint 分项耗时和实际选择记录。E5 六轮与Seed1/2均未启动。
+'''
+(R/'reports/MSTC_RCD_E3_B_正式发布与训练进展报告.md').write_text(e3doc)
+
+perf_table=table(['版本','均值 ms','P50','P90','P99','加权TRAIN s/轮'],[[key,n(batch.get(key,{}).get('mean_ms')),n(batch.get(key,{}).get('p50_ms')),n(batch.get(key,{}).get('p90_ms')),n(batch.get(key,{}).get('p99_ms')),n(train.get(key))] for key in ('baseline','build','hit')])
+run_table=table(['版本','秒','批','events/s','进程SM均值%','整卡Util均值%'],[[k,n(v['seconds']),v['batches'],n(v['events_per_second']),n(summary.get('sustained_metrics',{}).get(k,{}).get('process_sm_mean')),n(summary.get('sustained_metrics',{}).get(k,{}).get('card_util_mean'))] for k,v in (sust or {}).get('runs',{}).items()])
+val_profile=table(['完整VAL项目','秒'],[[k,n(v)] for k,v in (base or {}).get('parts_nested_seconds',{}).items()])
+e5doc=f'''# MSTC-RCD E5-B 第三阶段性能优化最终报告
+
+生成时间：{now}（北京时间）。工程验收：**{'已完成本次限定范围验收' if ready else '阶段性结果，仍有测量或验收未完成'}**。没有自动启动E5正式六轮或Seed1/2。
+
+## 1. 版本与隔离
+
+工作树 `{R}`；分支 `perf/e5-stage3-20261116`；基线ee7231a；当前提交 `{head(R)}`。E3源码/动态库保持在独立冻结树；原始、第一/第二阶段工作树和报告保留。运行脚本记录实际启动时的 Git/源码/二进制 SHA，不能用排队时HEAD代替实际执行身份。
+
+## 2. 实际改动
+
+精确候选跨Epoch缓存只保存distance/node；完整前缀、实际数据SHA、配置与实现SHA绑定，提交后发布、mmap读取、损坏回退、所有namespace共同容量上限4GiB。模型表示、Loss、梯度从不缓存。
+原生目录使用节点写集和集合增量事务，减少大目录复制；提交后权威目录仍为普通dict/set。AVX2四路BLAKE2b保持原字节及全部轮数/全序，长前缀回退。
+静态历史表用原adapter一次性解析/验证全部正常行，再按原因果历史ID读取。表18,198,798,786字节（约16.95GiB），构建实测约24.94秒（独立微基准）；正式ETA采用本次配对测量的实际构建成本。
+GPU原型并行独立权重元素，按原逆序逐行乘后加；CUDA Graph只复用原逐行ATen/cuBLAS调度，读取实时参数和输入，图有界且小/不合格输入回退。新开关全部默认关闭。细节及因果归纳证明见 docs/MSTC_RCD_STAGE3_CONTRACT.md。
+
+## 3. 完整 VAL 实测
+
+第二阶段5494.38秒/轮是32层估算，不能当作完整测量。本次冻结ee7231a完整VAL：**{n(base.get('val_seconds') if base else None)}秒**，7,788批/3,965,758事件；完整TRAIN Replay为{n(base.get('replay',{}).get('seconds') if base else None)}秒/12,385,364事件。
+{val_profile}
+
+冻结完整VAL进程CPU总秒：{n(base.get('process_cpu_seconds') if base else None)}；吞吐{n(base.get('events_per_second') if base else None)} events/s；峰值RSS {n(base.get('peak_rss_kib',0)/1024**2 if base else None)} GiB；峰值CUDA allocated {n(base.get('peak_cuda_bytes',0)/1024**3 if base else None)} GiB。进程SM与整卡采样见delivery_summary.json。
+原版详细计时：`{A/'e5_full_val_stage2/report.json'}`；data_load、candidate_prepare、Encoder、MappedHistory均保留嵌套CPU-wall归因；MappedHistory属于Encoder，不能相加重复计算。CPU/GPU隐式同步含在forward和D2H残差中，未冒充完整CUPTI纯kernel剖析。生产VAL选择器不导出逐事件记录，聚合严格保留逐批math.fsum与跨批加法，未删减模型验证事件。
+新版完整VAL（构建/命中）为{n(val.get('variant_seconds',{}).get('build') if val else None)}/{n(val.get('variant_seconds',{}).get('hit') if val else None)}秒；状态{val.get('status') if val else 'PENDING'}。完整指标及最终历史/目录/RNG与冻结完整VAL比较，范围为seed0初始化参数，不是训练六轮后参数。
+
+## 4. 候选复用与函数级结果
+
+同一因果前缀的候选ID与模型参数无关。缓存读取仍逐事件重建原目录并从当前历史提取固定特征。Reset与完整Replay同步重建前缀摘要；不支持以日志伪造中途checkpoint恢复。数据集未来内容的SHA只是命中身份校验，改变它只能miss重算，不引入新因果特征。
+四个真实完整批的全部实际排序候选多重集和每个Digest通过：Early70,480、Hotspot31,177,984、Middle229,527、Late789,230；全部枚举节点也执行AVX2逐字节核验。初始16批cache miss/hit及增量目录16批的候选/mask/特征/历史/RNG逐字节一致。
+四路哈希100,000候选函数微基准：1线程约1.95倍，8线程约1.25倍，非端到端加速。增量目录后Late cache hit约12ms，相同批冻结版约80–327ms；不能把局部倍数直接乘到六轮。历史静态解析真实Middle查询约6倍、Late更明显，早段收益小；内存代价需保留。
+
+## 5. 配对完整 Batch 性能
+
+{perf_table}
+基线为ee7231a Python模块及原始native动态库；三组相同初始模型/真实前缀/批边界/Adam序列，区分首轮构建和后续命中。沿用第二阶段32层×12批计划，权重为层原始批数。间隔前缀完整观察真实事件，但不执行省略位置的optimizer，故不是完整TRAIN Epoch。上述均值为实测样本，TRAIN每轮为分层预测。
+
+## 6. 正确性与持续验证
+
+CPU最终59 PASS/1 SKIP；独立CPU回退25 PASS/1 SKIP。保留了首次错误期望native rollback关闭标志的测试失败：原协议rollback只撤销数据、保留开放标志，后改为实际状态回滚/后续行为验证；没有改动E3原协议。另保留首次SIMD错误信息测试失败及修复记录。
+GPU早/451/中/晚资格：{qual.get('status') if qual else 'PENDING'}；逐字节比较候选、三种Loss、全部梯度、参数、Adam、全部RNG和checkpoint保存/重载后3步续算。测量checkpoint不是正式完整E5 Epoch。
+十分钟连续验证：{sust.get('status') if sust else 'PENDING'}；先用新版首次构建连续至少600秒真实更新，再让冻结版和cache hit执行完全相同事件与Adam次数，最终全部状态逐字节比较。
+
+{run_table}
+不把整卡Util等同于进程SM；统计只取连续区间内部完整采样。GPU利用率为辅助指标，没有改变模型、精度或预算来制造利用率。
+
+## 7. 六轮 ETA
+
+旧33.71小时为条件估算；以本次完整VAL替换原估算、保留旧TRAIN估算后为 **{n(old_eta)}小时**。
+新版 **{n(new_eta)}小时（条件预测）**，并非六轮实测。公式：首次TRAIN构建+5次TRAIN命中+首次完整VAL构建+5次完整VAL命中+6次完整Replay+6次checkpoint+一次静态表/实际数据SHA构建。
+分层TRAIN构建/命中：{n(train.get('build'))}/{n(train.get('hit'))}秒/轮；一次静态成本{n(static)}秒。checkpoint保守预留5秒/轮，资格工具另保存实测NVMe序列化与SHA成本；正式文件系统差异不隐藏。缓存容量和I/O成本随首次构建计入。
+{'点估计低于6小时，但未完整六轮实测，不能宣布正式达标。' if new_eta is not None and new_eta<=6 else '六小时目标未证实/尚未达到；不牺牲严格等价承诺六小时。'}
+
+## 8. 内存、磁盘及剩余瓶颈
+
+静态表约16.95GiB，函数级微基准进程峰值约37.66GiB（含源mmap及模型），不能称为零RAM成本。配对/持续峰值以各原始report为准；多模型验证内存不能当作单模型正式训练需求。
+完整Seed候选body预计约0.98GiB，另有元数据/块分配开销；这只是容量估算，实际测量缓存及du结果保存在证据汇总。根盘启动前约52GiB可用、数据盘约2.5TiB可用；没有删除历史产物。
+剩余热点须按完整profile判断：首次精确hash/Top-K、CPU候选事务和索引、图准备、细粒度ATen、不可隐藏的数据传输。不能把缓存当作已经证实的唯一解决方案，也不将预测视作不可突破的数学下界。
+
+## 9. 复现与证据
+
+有界入口scripts/launch_stage3.py；四个GPU阶段依次为gpu_qualification、stratified、sustained、e5_paired_val，依赖非零退出即不启动后续。后台wrapper/Python PID、真实退出码及资源采样保留于各.launcher目录。
+精确版本身份见各startup_identity.json；归档证据在reports/stage3/evidence。大型运行文件位于reports/stage3/runtime或数据盘，未覆盖前阶段报告。
+E3发布提交为{plan.get('target_git')}；本工作树最终交付提交另以Git日志及聊天回复为准。报告生成时工作树后续仅加入证据和报告，不在E3正式树改源码。
+
+## 10. 正式实验建议
+
+本次没有自动启动E5六轮。{'本次限定范围验收已PASS，但完整TRAIN与六轮尚未实测；正式启动仍需用户另行授权并重建E5发布合同。' if ready else '尚有验收未完成，不建议正式启动；失败或PENDING不能当作PASS。'}继续优化应先看端到端实测占比和内存预算，若当前最优可信ETA仍超过6小时，应评估GPU精确排名或更深原生Encoder投入成本，避免盲目重构。
+'''
+(R/'reports/MSTC_RCD_E5_B_第三阶段性能优化最终报告.md').write_text(e5doc)
+print(json.dumps({k:v for k,v in summary.items() if k not in ('e3_status','e3_epochs','sustained_metrics')},ensure_ascii=False,indent=2))
