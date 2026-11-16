@@ -71,7 +71,7 @@ def main():
     env=dict(os.environ,GPU_EXECUTION_AUTHORIZATION='1',MSTC_RCD_SAMPLER_BACKEND='native',
              PYTHONDONTWRITEBYTECODE='1',MKL_NUM_THREADS='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
              MSTC_RCD_CATALOGUE='1',MSTC_RCD_SAMPLER_THREADS='8',MSTC_EXACT_ROW_BACKEND='native',
-             CUBLAS_WORKSPACE_CONFIG=':4096:8',MSTC_TRAIN_PIPELINE='0',MSTC_RUNTIME_NATIVE_AUDIT='1')
+             CUBLAS_WORKSPACE_CONFIG=':4096:8',MSTC_TRAIN_PIPELINE='0',MSTC_RUNTIME_NATIVE_AUDIT='1',MSTC_NORMAL_ONLY_LABEL_FREE='1')
     cmd=['bash',str(ROOT/'scripts/launch_p5_19_paired_training.sh'),'--dataset',plan['dataset'],
          '--physical-gpu-id',str(plan['physical_gpu']),'--seed','0','--epochs','6','--output-root',plan['formal_root'],'--mode','B',
          '--expected-contract-sha256',plan['target_contract_sha256']]

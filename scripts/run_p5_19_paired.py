@@ -178,4 +178,16 @@ def run(args):
 
 
 if __name__=='__main__':
-    run(parser().parse_args())
+    args=parser().parse_args()
+    if os.environ.get('MSTC_NORMAL_ONLY_LABEL_FREE') == '1':
+        if args.include_test or args.mode != 'B' or args.frozen_run:
+            raise ValueError('label-free release permits normal-only Model B training')
+        from unittest.mock import patch
+        # Private label path is not part of sanitized training config. Never
+        # discover labels for an explicitly normal-only TRAIN/VAL release.
+        with patch('config._resolve_ground_truth_dir',
+                   return_value=str(args.output_root/'unused_labels')+'/'):
+            run(args)
+    else:
+        run(args)
+
