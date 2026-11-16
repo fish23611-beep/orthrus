@@ -21,7 +21,7 @@ def main():
     outputs={'full_val_stage2':DATA/'e5_full_val_stage2','gpu_qualification':RUN/'gpu_qualification',
              'stratified':RUN/'stratified','sustained':RUN/'sustained','paired_full_val':DATA/'e5_paired_val',
              'final_profile':RUN/'final_profile'}
-    receipts={};resources={}
+    receipts={};resources={};identities={}
     for name,path in outputs.items():
         launcher=Path(str(path)+'.launcher');report=path/'report.json'
         assert (launcher/'exit_code').read_text().strip()=='0',(name,'not closed successfully')
@@ -34,6 +34,12 @@ def main():
             if source.exists():
                 destination=OUT/(name+('' if filename=='report.json' else '_'+source.stem)+'.json')
                 destination.write_bytes(source.read_bytes())
+        if (path/'startup_identity.json').exists():
+            identity=read(path/'startup_identity.json')
+            checks={relative:sha(ROOT/relative)==expected for relative,expected in identity['source_sha256'].items()
+                    if relative.startswith('src/mstc/')}
+            assert checks and all(checks.values()),(name,'final numerical identity mismatch')
+            identities[name]=checks
         if (path/'resources.jsonl').exists():
             samples=[json.loads(line) for line in (path/'resources.jsonl').read_text().splitlines()]
             pid=(launcher/'python_pid').read_text().strip();memory=[];thread_counts=[]
@@ -88,6 +94,8 @@ def main():
          whole_card_util_mean=statistics.mean(cards),
          train_card_util_mean_by_epoch={key:statistics.mean(value) for key,value in by_epoch.items()},
          scope='30-second monitoring; ps CPU is cumulative since process start; GPU is whole-card sample, not own SM')
+    write(OUT/'final_numerical_source_identity.json',dict(status='PASS',runs=identities,
+          scope='all recorded src/mstc Python/native sources, binaries and build receipts match final delivery'))
     write(OUT/'closed_measurement_artifacts.json',receipts)
     write(OUT/'final_resources.json',dict(time=datetime.now(timezone.utc).isoformat(),measurements=resources,caches=caches,
           host=dict(free=command(['free','-h']),disk=command(['df','-h','/','/mnt/datadisk']),
