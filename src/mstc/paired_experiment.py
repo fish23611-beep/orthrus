@@ -306,21 +306,27 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                 loss.backward(); optimizer.step()
                 events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
                 if batches % 100 == 0:
-                    status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
+                    status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events,
+                           cache_stats=None if cache is None else dict(cache.stats))
         train_seconds = perf_counter()-started
         status(stage='VAL', model=model_name, epoch=epoch)
         replay_receipt = replay(model, source, cfg)
+        val_started = perf_counter()
         metrics = validation_objective(model, source, cfg, full, device)
+        val_seconds = perf_counter()-val_started
         if model_name == 'A':
             metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
         metrics['val_joint_applicable'] = model_name == 'B'
         checkpoint_dir = dest/f'epoch_{epoch:03d}'; checkpoint_dir.mkdir()
+        checkpoint_started = perf_counter()
         save_training_checkpoint(model, optimizer, epoch, str(checkpoint_dir), cfg=cfg)
         checkpoint = checkpoint_dir/'checkpoint.pt'
+        checkpoint_sha256 = sha256(checkpoint)
+        checkpoint_seconds = perf_counter()-checkpoint_started
         row = dict(epoch=epoch, **metrics, train_events=events, train_batches=batches,
                    train_mean_objective=total/events, train_seconds=train_seconds,
-                   replay=replay_receipt, cache_stats=None if cache is None else dict(cache.stats), epoch_seconds=perf_counter()-started,
-                   checkpoint=dict(path=str(checkpoint.resolve()),sha256=sha256(checkpoint),epoch=epoch,
+                   replay=replay_receipt, val_seconds=val_seconds, checkpoint_seconds=checkpoint_seconds, cache_stats=None if cache is None else dict(cache.stats), epoch_seconds=perf_counter()-started,
+                   checkpoint=dict(path=str(checkpoint.resolve()),sha256=checkpoint_sha256,epoch=epoch,
                                    model=model_name,config_hash=stable_config_hash(cfg)))
         rows.append(row)
         receipt = dict(model=model_name, epochs=rows, selection=select_references(rows, model_name),
