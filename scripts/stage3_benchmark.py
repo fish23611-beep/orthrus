@@ -64,7 +64,7 @@ def main():
   return original_accum(*args,**kw)
  _exact_accum_cuda.accumulate_rows=counted_accum
  vector_groups_before=_rcd_native.hash_vector_groups()
- rows=[];errors=[];tensors=[0];initial=rng_state('cuda:0');begin=time.perf_counter()
+ rows=[];errors=[];checkpoint_times={};tensors=[0];initial=rng_state('cuda:0');begin=time.perf_counter()
  def state(m,opt):return dict(params=deepcopy(m.state_dict()),grads={n:None if v.grad is None else v.grad.detach().clone() for n,v in m.named_parameters()},adam=deepcopy(opt.state_dict()),rng=rng_state('cuda:0'))
  iters={'baseline':iter(old_source.batches('train',cfg)),'candidate':iter(source.batches('train',cfg))}
  for index in range(last+1):
@@ -112,7 +112,10 @@ def main():
   if a.checkpoint and index==last:
    paths={}
    for key in models:
-    dest=a.output/('checkpoint_'+key);dest.mkdir();save_training_checkpoint(models[key],opts[key],1,str(dest),cfg=cfg);paths[key]=dest/'checkpoint.pt'
+    dest=a.output/('checkpoint_'+key);dest.mkdir();torch.cuda.synchronize();cp_started=time.perf_counter()
+    save_training_checkpoint(models[key],opts[key],1,str(dest),cfg=cfg);paths[key]=dest/'checkpoint.pt'
+    from mstc.candidate_cache import file_sha256
+    cp_sha=file_sha256(paths[key]);checkpoint_times[key]=dict(seconds=time.perf_counter()-cp_started,sha256=cp_sha,bytes=paths[key].stat().st_size)
    payloads={k:torch.load(p,map_location='cpu',weights_only=False) for k,p in paths.items()}
    for key in ('build','hit'):compare(payloads['baseline'],payloads[key],'checkpoint/'+key,errors,tensors)
    # Complete supported epoch-boundary restore: reset then replay the exact
@@ -133,7 +136,7 @@ def main():
  report=dict(status='PASS' if not errors else 'FAIL',reference_commit='ee7231a',points=points,plan=plan,rows=rows,errors=errors[:30],tensors_compared=tensors[0],
              graph_stats=dict(__import__('mstc.graph_rows',fromlist=['STATS']).STATS),
              runtime_calls=dict(**runtime_calls,avx2_groups=_rcd_native.hash_vector_groups()-vector_groups_before),
-             checkpoint_continuation=3 if a.checkpoint else 0,cache_stats={k:c.stats for k,c in caches.items()},dense_receipt=fulls['build'].dense_receipt,
+             checkpoint_measurements=checkpoint_times,checkpoint_continuation=3 if a.checkpoint else 0,cache_stats={k:c.stats for k,c in caches.items()},dense_receipt=fulls['build'].dense_receipt,
              wall_seconds=time.perf_counter()-begin,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,peak_cuda_bytes=torch.cuda.max_memory_allocated(),
              scope='paired full batch TRAIN steps; gap prefixes replayed without optimizer; build costs included in build rows; checks add timing overhead and are labelled')
  assert runtime_calls['cuda_accumulate']>0

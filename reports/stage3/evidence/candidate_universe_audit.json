@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "reference": "ee7231a native binary",
+  "rows": [
+    {
+      "batch": 32,
+      "events": 512,
+      "rank_calls": 461,
+      "ranked_candidates": 70480,
+      "multiset_sha256": "f0eeb32418d4ad626b7b359b1f856f0f0508af4d803051b5f039ea8df9cc354d",
+      "seconds": 0.15505510102957487,
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "events": 512,
+      "rank_calls": 512,
+      "ranked_candidates": 31177984,
+      "multiset_sha256": "b8d67f2cd6acc6fd2b6d1407d1fe6e44c40e6f48386b9ea646e3a9811be43768",
+      "seconds": 27.664190753828734,
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "events": 512,
+      "rank_calls": 512,
+      "ranked_candidates": 229527,
+      "multiset_sha256": "e0dc7c8edff6c9e05f5d058320663692c5bbfb61dddb11443e6cbca4b964d042",
+      "seconds": 1.3967769709415734,
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "events": 512,
+      "rank_calls": 504,
+      "ranked_candidates": 789230,
+      "multiset_sha256": "d26ff42f46588c8c0693d05e4ac77a3bbe4f54b4c22b85cdce6079ea196bc9cc",
+      "seconds": 3.1563531500287354,
+      "status": "PASS"
+    }
+  ],
+  "digests_checked": 64534442,
+  "wall_seconds": 165.4851294341497,
+  "scope": "full actual ranked multiset of every invoked distance-layer selection in four real full batches; all enumerated digests also executed through AVX2 rank_many; not performance timing"
+}
