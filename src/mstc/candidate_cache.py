@@ -69,7 +69,8 @@ class ExactCandidateCache:
     def __init__(self,root,identity,max_bytes=4*1024**3):
         if max_bytes<0:raise ValueError('cache capacity must be nonnegative')
         self.identity=identity;self.namespace=object_sha256(identity)
-        self.root=Path(root)/self.namespace;self.root.mkdir(parents=True,exist_ok=True)
+        self.base=Path(root)
+        self.root=self.base/self.namespace;self.root.mkdir(parents=True,exist_ok=True)
         self.max_bytes=max_bytes
         self.stats=dict(hits=0,misses=0,invalid=0,writes=0,capacity_fallback=0,read_seconds=0.,write_seconds=0.)
         path=self.root/'identity.json'
@@ -114,13 +115,13 @@ class ExactCandidateCache:
     def store(self,key,metadata,rows):
         mark=time.perf_counter();directory=self.root/key[:2];directory.mkdir(exist_ok=True)
         body=directory/(key+'.npy');header=directory/(key+'.json')
-        with (self.root/'writer.lock').open('a') as lock:
+        with (self.base/'writer.lock').open('a') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            usage=self.root/'usage.json'
+            usage=self.base/'usage.json'
             # Account committed bodies and any orphan produced by a crashed
             # writer. Scanning is needed only for a new namespace/process.
             if not hasattr(self,'_disk_bytes'):
-                self._disk_bytes=sum(p.stat().st_size for p in self.root.glob('*/*.npy'))
+                self._disk_bytes=sum(p.stat().st_size for p in self.base.glob('*/*/*.npy'))
             if usage.exists():
                 self._disk_bytes=max(self._disk_bytes,json.loads(usage.read_text())['bytes'])
             old=body.stat().st_size if body.exists() else 0

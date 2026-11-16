@@ -125,6 +125,8 @@ class RelationCandidateSampler:
 
     def prepare_batch(self, batch, k, observer=None):
         """事务内浅拷贝节点引用表；固定属性保持写时复制，评分后只提交写集。"""
+        delta_setting = os.environ.get('MSTC_RCD_DELTA_STATE','0')
+        if delta_setting not in ('0','1'):raise ValueError('MSTC_RCD_DELTA_STATE must be 0 or 1')
         native = sampler_backend()
         catalogue = None
         if (native is not None and getattr(self._rank, "__func__", None) is _PYTHON_RANK
@@ -138,7 +140,7 @@ class RelationCandidateSampler:
         # Native dict lookup avoids a Python ChainMap call for every eligible
         # candidate. Only references are copied; entries/features stay COW.
         # The bounded transient table is released when this batch finishes.
-        delta_state = catalogue is not None and os.environ.get('MSTC_RCD_DELTA_STATE','0') == '1'
+        delta_state = catalogue is not None and delta_setting == '1'
         pending._node_updates = {}
         pending.nodes = ChainMap(pending._node_updates,self.nodes) if delta_state else self.nodes.copy()
         pending.pools = ChainMap({}, self.pools)
@@ -149,17 +151,17 @@ class RelationCandidateSampler:
         pending._activity_pools._mstc_delta_sets = delta_state
         pending.positives = set(self.positives)
         pending._cache_session = None
-        if self._candidate_cache is not None:
-            from .candidate_cache import batch_fingerprint, next_prefix
-            # Custom ranks/universe audit must execute every original candidate.
-            cacheable = (getattr(self._rank, '__func__', None) is _PYTHON_RANK
-                         and observer is None and self._catalogue_audit is None)
-            if cacheable:
-                pending._cache_session, pending._cache_prefix = self._candidate_cache.begin(
-                    self._cache_prefix, batch, k, self.version, self.seed)
-            else:
-                pending._cache_prefix = next_prefix(self._cache_prefix, batch_fingerprint(batch))
         try:
+            if self._candidate_cache is not None:
+                from .candidate_cache import batch_fingerprint, next_prefix
+                # Custom ranks/universe audit must execute every original candidate.
+                cacheable = (getattr(self._rank, '__func__', None) is _PYTHON_RANK
+                             and observer is None and self._catalogue_audit is None)
+                if cacheable:
+                    pending._cache_session, pending._cache_prefix = self._candidate_cache.begin(
+                        self._cache_prefix, batch, k, self.version, self.seed)
+                else:
+                    pending._cache_prefix = next_prefix(self._cache_prefix, batch_fingerprint(batch))
             candidates = pending.sample_batch(batch, k, observer=observer)
         except BaseException:
             if catalogue is not None:

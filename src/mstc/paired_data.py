@@ -186,6 +186,8 @@ class MappedHistory:
             return
         if not self.headers:return
         first = self.source._raw(self.headers[0]['path'])
+        if first.msg.ndim != 2:
+            self.dense_receipt.update(reason='malformed source fallback');return
         width = first.msg.shape[1]
         count = max(h['global_offset']+h['selected_events'] for h in self.headers)
         bytes_needed = count*(3*8+width*first.msg.element_size()+1)

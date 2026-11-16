@@ -177,3 +177,5 @@ artifacts/
 
 # Stage3 generated builds, measurements and runtime caches
 reports/stage3/runtime/
+
+src/mstc/_exact_accum_cuda.build.json

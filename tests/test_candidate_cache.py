@@ -100,3 +100,37 @@ def test_custom_rank_and_universe_audit_bypass_cache(tmp_path):
     b=next(batches(data(64),64));actual,pending=a.prepare_batch(b,4);a.commit_prepared(pending)
     assert cache.stats['writes']==cache.stats['hits']==0
     assert a._cache_prefix!=PREFIX_ROOT
+
+
+def test_payload_capacity_covers_all_namespaces(tmp_path):
+    b=next(batches(data(64),64))
+    first=ExactCandidateCache(tmp_path,dict(config='one'),5000)
+    session,_=first.begin(PREFIX_ROOT,b,4,'rcd_sampler_v1',0);session.commit()
+    assert first.stats['writes']==1
+    second=ExactCandidateCache(tmp_path,dict(config='two'),5000)
+    session,_=second.begin(PREFIX_ROOT,b,4,'rcd_sampler_v1',0);session.commit()
+    assert second.stats['capacity_fallback']==1
+
+
+def test_failed_cache_prepare_rolls_back_native_transaction(tmp_path,monkeypatch):
+    monkeypatch.setenv('MSTC_RCD_SAMPLER_BACKEND','native');monkeypatch.setenv('MSTC_RCD_CATALOGUE','1')
+    sampler=RelationCandidateSampler();cache=attach(sampler,tmp_path)
+    def fail(*a,**kw):
+        sampler._catalogue_module.catalogue_add(sampler._catalogue,999,0,123,1)
+        raise RuntimeError('cache failure')
+    monkeypatch.setattr(cache,'begin',fail)
+    with pytest.raises(RuntimeError,match='cache failure'):sampler.prepare_batch(next(batches(data(64),64)),4)
+    # The frozen native protocol deliberately keeps the transaction open
+    # after rollback; prove the mutations are undone rather than changing it.
+    assert sampler._catalogue_module.catalogue_stats(sampler._catalogue)['entries']==0
+    sampler.verify_native_catalogue()
+    assert not sampler.nodes and sampler._cache_prefix==PREFIX_ROOT
+
+
+def test_cache_io_failure_preserves_committed_forward_state(tmp_path,monkeypatch):
+    sampler=RelationCandidateSampler();cache=attach(sampler,tmp_path)
+    b=next(batches(data(64),64));_,pending=sampler.prepare_batch(b,4)
+    monkeypatch.setattr(cache,'store',lambda *a:(_ for _ in ()).throw(OSError('disk full')))
+    sampler.commit_prepared(pending)
+    assert sampler.last_key is not None and sampler._cache_prefix!=PREFIX_ROOT
+    assert cache.stats['io_failures']==1

@@ -1,0 +1,34 @@
+.........................F.................................s             [100%]
+=================================== FAILURES ===================================
+___________ test_failed_cache_prepare_rolls_back_native_transaction ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-yby/pytest-100/test_failed_cache_prepare_roll0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79e263502380>
+
+    def test_failed_cache_prepare_rolls_back_native_transaction(tmp_path,monkeypatch):
+        monkeypatch.setenv('MSTC_RCD_SAMPLER_BACKEND','native');monkeypatch.setenv('MSTC_RCD_CATALOGUE','1')
+        sampler=RelationCandidateSampler();cache=attach(sampler,tmp_path)
+        def fail(*a,**kw):raise RuntimeError('cache failure')
+        monkeypatch.setattr(cache,'begin',fail)
+        with pytest.raises(RuntimeError,match='cache failure'):sampler.prepare_batch(next(batches(data(64),64)),4)
+>       assert not sampler._catalogue_module.catalogue_txn_open(sampler._catalogue)
+E       assert not True
+E        +  where True = <built-in function catalogue_txn_open>(<capsule object "mstc.rcd_catalogue" at 0x79e263501080>)
+E        +    where <built-in function catalogue_txn_open> = <module 'mstc._rcd_native' from '/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so'>.catalogue_txn_open
+E        +      where <module 'mstc._rcd_native' from '/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so'> = <mstc.rcd_sampler.RelationCandidateSampler object at 0x79e34113bc10>._catalogue_module
+E        +    and   <capsule object "mstc.rcd_catalogue" at 0x79e263501080> = <mstc.rcd_sampler.RelationCandidateSampler object at 0x79e34113bc10>._catalogue
+
+tests/test_candidate_cache.py:121: AssertionError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_candidate_cache.py::test_failed_cache_prepare_rolls_back_native_transaction
+1 failed, 58 passed, 1 skipped, 2 warnings in 10.03s
