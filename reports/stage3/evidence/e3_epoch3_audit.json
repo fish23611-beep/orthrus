@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "latest_complete_epoch": 3,
+  "checkpoint": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_003/checkpoint.pt",
+    "sha256": "3638957b04e5ff698678b9dd092e6b1652762aedeef8f9741888a035c881ddf8",
+    "epoch": 3,
+    "model": "B",
+    "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+  },
+  "prior_epochs_merged_unchanged": true,
+  "model_identity": {
+    "semantics_version": "rcd_v1",
+    "beta": 0.1,
+    "temperature": 0.2,
+    "k_train": 4,
+    "k_eval": 4,
+    "seed": 0,
+    "sampler_strategy": "type_role_activity",
+    "sampler_version": "rcd_sampler_v1",
+    "checkpoint_group": "rcd_v1_aux"
+  },
+  "adam_parameter_states": 44,
+  "model_tensors": 44,
+  "latest_new_epoch": {
+    "epoch": 3,
+    "val_type_ce": 0.672755623026105,
+    "val_joint_loss": 0.7887624909313398,
+    "val_rcd": 1.1600686790523467,
+    "val_events": 257199,
+    "val_rcd_valid": 224406,
+    "val_joint_applicable": true,
+    "train_events": 4063357,
+    "train_batches": 8045,
+    "train_mean_objective": 0.739760528360639,
+    "train_seconds": 3352.6243242849596,
+    "replay": {
+      "events": 4063357,
+      "seconds": 40.1523478529416
+    },
+    "val_seconds": 149.42312169121578,
+    "checkpoint_seconds": 0.036858552135527134,
+    "native_calls": {
+      "catalogue_select": 3902968,
+      "select": 0,
+      "project_rows": 87168,
+      "accumulate_rows": 96510
+    },
+    "epoch_seconds": 3542.243933124002,
+    "checkpoint": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_003/checkpoint.pt",
+      "sha256": "3638957b04e5ff698678b9dd092e6b1652762aedeef8f9741888a035c881ddf8",
+      "epoch": 3,
+      "model": "B",
+      "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+    }
+  },
+  "all_selection_rules_preserved": true,
+  "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6",
+  "new_version_six_epoch_projection_hours": 5.903739888540003,
+  "scope": "real complete formal Epoch3 receipt; six epoch number is extrapolation, not six epoch measurement"
+}

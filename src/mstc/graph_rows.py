@@ -29,8 +29,9 @@ class GraphRows:
 
 def project_rows(native,features,weight,bias):
     if (not features.is_cuda or not features.is_contiguous() or not weight.is_contiguous()
-            or features.ndim!=2 or weight.ndim!=2 or not features.size(0)
-            or (bias is not None and (not bias.is_contiguous() or bias.ndim!=1 or bias.numel()!=weight.size(0)))):
+            or features.ndim!=2 or weight.ndim!=2 or features.size(0)<2*_TILE
+            or features.storage_offset()!=0 or weight.storage_offset()!=0
+            or (bias is not None and (not bias.is_contiguous() or bias.storage_offset()!=0 or bias.ndim!=1 or bias.numel()!=weight.size(0)))):
         return native.project_rows(features,weight,bias)
     if torch.cuda.is_current_stream_capturing():
         return native.project_rows(features,weight,bias)

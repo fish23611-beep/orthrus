@@ -1,0 +1,104 @@
+{
+  "version": "stage2_migration_v2",
+  "protected_run": "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/protected/THEIA_E3/seed_0",
+  "old_contract_sha256": "a8b3cd92320aa24000259847258ceeddf79a24e2448efa882ba9e74f66e18b94",
+  "target_contract_sha256": "870d8c06794ff4a7cf16d6c5e73d10ba3de583bfb8fc02e45638e0994704bdd0",
+  "changed_code": [
+    "scripts/launch_p5_19_paired_training.sh",
+    "scripts/run_p5_19_paired.py",
+    "src/mstc/exact_row_linear.py",
+    "src/mstc/exact_rows_backend.py",
+    "src/mstc/multiscale_encoder.py",
+    "src/mstc/native_migration.py",
+    "src/mstc/native_sampler.py",
+    "src/mstc/paired_data.py",
+    "src/mstc/paired_experiment.py",
+    "src/mstc/rcd_sampler.py",
+    "src/mstc/train_pipeline.py"
+  ],
+  "target_git": "770a748df4406e007b8fd3c85172dbfd849a8bc9",
+  "old_git": "2195f9eac85688e72c85bd29c2e9b080adfa64b9",
+  "native_artifacts": {
+    "src/mstc/native/rcd_native.cpp": "97b3d21204ebfd5302f0fc8e130ecf5cc36ec837ee9d0508b62c2375fb99540d",
+    "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "d5428b6a3543bf7403b73a09a1b15009ca5700b829bb44e1e5e2b5e0c06a04b3",
+    "scripts/build_e3b_native_sampler.py": "6d7e83e10800b6d2f9d0d5552f00e37b31b65a212088104a472abcf1232adc32",
+    "src/mstc/_rcd_native.build.json": "cfc008bb63375f72ae94720023a880eeba857bf56db736ed0cc803cf58e73021",
+    "src/mstc/native/exact_rows.cpp": "0e4cd8e636343f577b28fadca5b026cff57c52c41636b29d93b1d3030d05a341",
+    "src/mstc/_exact_rows.cpython-310-x86_64-linux-gnu.so": "2f3ce53ba8a01f612c3308597c940ba43081e01ec7bb6bafe7d78428faec1116",
+    "scripts/build_exact_rows.py": "103df42d16ed0686743dbbba8c747b283e14ec7806dfee571d9f27b763ef7343",
+    "src/mstc/_exact_rows.build.json": "d4e32a22de6c6646f427d611e10b27843e6723ee7d989e38220a8f11147e542e"
+  },
+  "protected_files": {
+    "experiment_contract.json": "a8b3cd92320aa24000259847258ceeddf79a24e2448efa882ba9e74f66e18b94",
+    "source_identity.json": "50bffc3ded5e6c651cf9b3fd1d6e888f4dc6b0576e07c0a23aaaacc2d98fc47c",
+    "normal_inventory.json": "0928bf5ae6ca6220643b4ef5dbd595c906ae48091256630bca23d9114d83232d",
+    "B/config_resolved.json": "f11b31a6ac43ddce912280cc43732096a538383e9782b5c8738500ffb82a0510",
+    "B/original_training_manifest.json": "c59fc75c3ce904184cfad408b846deafad5b96fa6483735c0e64484e72a83fe7",
+    "B/epoch_001/checkpoint.pt": "e9e77d6fcd422e81b057027bfdf3d6678b2668682f74620289f6974304794f84",
+    "B/epoch_002/checkpoint.pt": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+    "B/training_manifest.json": "65a54efbdf4058f57ce01cbf68d37c62662cdbe634b348112fa0c4a99f7bbaea"
+  },
+  "completed_epoch": 2,
+  "next_epoch": 3,
+  "total_epochs": 6,
+  "origins": [
+    {
+      "original": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/seed0_ab_fast_20261114_170509/THEIA_E3/seed_0/B/epoch_001/checkpoint.pt",
+        "sha256": "e9e77d6fcd422e81b057027bfdf3d6678b2668682f74620289f6974304794f84",
+        "epoch": 1,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "protected": {
+        "path": "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/protected/THEIA_E3/seed_0/B/epoch_001/checkpoint.pt",
+        "sha256": "e9e77d6fcd422e81b057027bfdf3d6678b2668682f74620289f6974304794f84",
+        "epoch": 1,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_identity": {
+        "semantics_version": "rcd_v1",
+        "beta": 0.1,
+        "temperature": 0.2,
+        "k_train": 4,
+        "k_eval": 4,
+        "seed": 0,
+        "sampler_strategy": "type_role_activity",
+        "sampler_version": "rcd_sampler_v1",
+        "checkpoint_group": "rcd_v1_aux"
+      },
+      "adam_parameters": 44,
+      "model_tensor_count": 44
+    },
+    {
+      "original": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/seed0_ab_fast_20261114_170509/THEIA_E3/seed_0/B/epoch_002/checkpoint.pt",
+        "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+        "epoch": 2,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "protected": {
+        "path": "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/protected/THEIA_E3/seed_0/B/epoch_002/checkpoint.pt",
+        "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+        "epoch": 2,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_identity": {
+        "semantics_version": "rcd_v1",
+        "beta": 0.1,
+        "temperature": 0.2,
+        "k_train": 4,
+        "k_eval": 4,
+        "seed": 0,
+        "sampler_strategy": "type_role_activity",
+        "sampler_version": "rcd_sampler_v1",
+        "checkpoint_group": "rcd_v1_aux"
+      },
+      "adam_parameters": 44,
+      "model_tensor_count": 44
+    }
+  ]
+}

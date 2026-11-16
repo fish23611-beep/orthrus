@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "version": "stage2_acceptance_v2",
+  "plan_sha256": "1ff95e52c52b70624d2cb73ba4fb315b68f1a2817dc48d7c1cc7448d57575fbf",
+  "evidence_sha256": {
+    "/home/yby/mstc/code/orthrus-stage2-e3-release-20261116/reports/stage3/evidence/e3_resume.json": "05f665e7e4de714c93057ff1ab38ec413f8e6e6a0b2d348cda1039885b8fdeea",
+    "/home/yby/mstc/code/orthrus-stage2-e3-release-20261116/reports/stage3/evidence/e3_native_calls.json": "a5377e568869010cf609c7b74ea400ec8fa56469c63050ab533b50c8e92b1066",
+    "/home/yby/mstc/code/orthrus-stage2-e3-release-20261116/reports/stage3/evidence/e3_release_tests.txt": "3fed4375b8dd29c2e93a0d4969ed688fed353704cf3eed487b016545119fa148",
+    "/home/yby/mstc/code/orthrus-stage2-e3-release-20261116/reports/stage2/evidence/val_e3.json": "a74268466b9b5d8271c54f012b313010541d950393b2fe4501675ff854820688",
+    "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/target_contract.json": "0f212bae1dd70226d74e09eced0e2099ed917b2c363acd553348770bffbf3d99",
+    "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/migration_receipt.json": "fc964a932604be208b284bf6562b6157b60c8aba9b2c9b6f295e559816c26f86"
+  },
+  "checks": {
+    "complete_epoch2_resume": "PASS",
+    "parameters_gradients_adam_rng_bytes": "PASS",
+    "native_actual_calls": "PASS",
+    "source_build_hashes": "PASS",
+    "old_val_selection_merge": "PASS",
+    "reset_and_real_causal_replay": "PASS",
+    "fixed_budget": "PASS"
+  },
+  "full_val_scope": "frozen stage2 complete E3 VAL evidence; numerical sources pinned to ee7231a; this run repeats real checkpoint resume",
+  "formal_started": false,
+  "verified_git": "770a748df4406e007b8fd3c85172dbfd849a8bc9"
+}
