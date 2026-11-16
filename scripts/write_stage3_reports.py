@@ -147,6 +147,8 @@ nvidia-smi pmon -i 0 -s um -c 5
 e3doc+='\n## 8. 交付时只读正式审计\n\n'
 e3doc+=f"最新已审计完整Epoch：{formal_audit.get('latest_complete_epoch')}，审计状态{formal_audit.get('status')}。全部发布tracked文件、两个扩展和构建回执SHA未变；各完整checkpoint包含44个模型张量、44组Adam状态、完整RNG字段且有限，配置与model identity一致。原Epoch1/2行保持原样，三种选择均验证最小指标及最早平局规则。证据：reports/stage3/evidence/e3_formal_audit.json。\n\n"
 e3doc+=f"本次恢复Epoch3起的已完成epoch总计{n(summary['e3_resumed_hours'])}小时；混合历史版本所有已完成epoch累计{n(summary['e3_mixed_historical_hours'])}小时。两者均为manifest分项总和，包含Replay/VAL/checkpoint；后台进程wall另由started_at/finished_at计算，包含启动恢复开销。\n"
+if formal_audit.get('launcher'):
+ v=formal_audit['launcher'];e3doc+=f"\n正式后台wrapper实际wall={n(v['wall_seconds'])}秒（{n(v['wall_seconds']/3600)}小时），started={v['started_at']}，finished={v['finished_at']}；包括本次启动恢复开销。最终选模见e3_formal_audit.json的selection，未以最后Epoch无条件替代最优VAL。\n"
 if resources.get('measurements',{}).get('e3_formal_sampled'):
  v=resources['measurements']['e3_formal_sampled']
  e3doc+=f"\n完整采样{v['samples']}次，最后ps累计CPU={n(v['last_ps_cpu_percent'])}%（100%=1核），采样峰值RSS={n(v['peak_sampled_rss_kib']/1024**2)}GiB，整卡显存峰值={n(v['peak_whole_card_gpu_mib'])}MiB。整卡Util采样均值{n(v['whole_card_util_mean'])}%，不作为本进程SM均值。各完整TRAIN吞吐为事件总数/完整TRAIN秒数："+', '.join(f"Epoch{r['epoch']}={n(r['train_events']/r['train_seconds'])}events/s" for r in new_rows)+'。\n'

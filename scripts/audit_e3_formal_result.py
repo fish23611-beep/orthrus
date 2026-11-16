@@ -57,10 +57,17 @@ def main():
         assert manifest['selection'][selection]==best['checkpoint']
     exit_path=root/'launcher/exit_code'
     exit_code=exit_path.read_text().strip() if exit_path.exists() else None
+    started=(root/'launcher/started_at').read_text().strip()
+    finish_path=root/'launcher/finished_at'
+    finished=finish_path.read_text().strip() if finish_path.exists() else None
+    started_time=datetime.fromisoformat(started.replace('Z','+00:00'))
+    end_time=datetime.fromisoformat(finished.replace('Z','+00:00')) if finished else datetime.now(timezone.utc)
+    launcher=dict(started_at=started,finished_at=finished,wall_seconds=(end_time-started_time).total_seconds(),
+                  wrapper_pid=(root/'launcher/pid').read_text().strip(),python_pid=(root/'launcher/python_pid').read_text().strip())
     if manifest['complete']:
         assert len(checks)==6 and exit_code=='0'
     result=dict(status='PASS',time=datetime.now(timezone.utc).isoformat(),formal_complete=manifest['complete'],
-                exit_code=exit_code,latest_complete_epoch=len(checks),release_commit=plan['target_git'],
+                exit_code=exit_code,launcher=launcher,latest_complete_epoch=len(checks),release_commit=plan['target_git'],
                 source_and_binaries_unchanged=True,prior_epochs_merged_unchanged=True,
                 config_hash=reference[0],model_identity=reference[1],selection=manifest['selection'],checkpoints=checks,
                 resumed_epoch_seconds=sum(r['epoch_seconds'] for r in manifest['epochs'][2:]),
