@@ -1,5 +1,5 @@
 """Process CPU/RSS, own GPU SM and whole-card sampling for bounded measurements."""
-import json,os
+import gc,json,os,sys
 from pathlib import Path
 import subprocess,threading,time
 
@@ -8,8 +8,24 @@ class ResourceMonitor:
     def __init__(self,output,gpu=1):
         self.output=Path(output);self.gpu=gpu;self.state={};self.stop=threading.Event()
         self.thread=threading.Thread(target=self.run,daemon=True)
-    def __enter__(self):self.thread.start();return self
-    def __exit__(self,*args):self.stop.set();self.thread.join(timeout=10)
+    def __enter__(self):
+        self.gc_started=None;gc.callbacks.append(self.gc_event)
+        self.thread.start();return self
+    def __exit__(self,*args):
+        self.stop.set();self.thread.join(timeout=10)
+        gc.callbacks.remove(self.gc_event)
+    def gc_event(self,phase,info):
+        if info.get('generation')!=2:return
+        if phase=='start':
+            frame=sys._getframe(1);stack=[]
+            for _ in range(5):
+                if frame is None:break
+                stack.append((frame.f_code.co_filename,frame.f_code.co_name,frame.f_lineno));frame=frame.f_back
+            self.gc_started=(time.perf_counter(),time.time(),dict(self.state),stack)
+        elif self.gc_started is not None:
+            started,unix,state,stack=self.gc_started;self.gc_started=None
+            row=dict(start_unix=unix,seconds=time.perf_counter()-started,**state,**info,stack=stack)
+            with (self.output/'gc_samples.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
     def run(self):
         while not self.stop.is_set():
             begin=time.time()
