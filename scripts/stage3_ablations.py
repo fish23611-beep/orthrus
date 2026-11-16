@@ -41,6 +41,7 @@ def measure_gpu(model):
 def measure_delta(model,batch):
     from p521_support import canonical_candidates,catalogue_state,digest
     sampler=model.candidate_sampler;before=digest(catalogue_state(sampler));rows=[];expected=None
+    cache=sampler._candidate_cache;hits_before=cache.stats['hits']
     for repeat in range(6):
         for value in ('0','1') if repeat%2==0 else ('1','0'):
             with patch.dict('os.environ',MSTC_RCD_DELTA_STATE=value):
@@ -50,7 +51,8 @@ def measure_delta(model,batch):
             if expected is None:expected=actual
             assert actual==expected
             rows.append(dict(repeat=repeat,delta_state=value,seconds=seconds))
+    assert cache.stats['hits']==hits_before+len(rows),'every delta probe must use a validated cache hit'
     assert digest(catalogue_state(sampler))==before
     sampler.verify_native_catalogue()
     medians={key:median(r['seconds'] for r in rows if r['delta_state']==key) for key in ('0','1')}
-    return dict(status='PASS',rows=rows,medians=medians,speedup=medians['0']/medians['1'],scope='paired exact-cache-hit candidate prepare, same real prefix/input; abort each probe')
+    return dict(status='PASS',cache_hits=len(rows),rows=rows,medians=medians,speedup=medians['0']/medians['1'],scope='paired exact-cache-hit candidate prepare, same real prefix/input; abort each probe')

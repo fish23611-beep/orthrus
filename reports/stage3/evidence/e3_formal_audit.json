@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "time": "2026-11-16T05:11:51.586793+00:00",
+  "formal_complete": false,
+  "exit_code": null,
+  "latest_complete_epoch": 5,
+  "release_commit": "770a748df4406e007b8fd3c85172dbfd849a8bc9",
+  "source_and_binaries_unchanged": true,
+  "prior_epochs_merged_unchanged": true,
+  "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6",
+  "model_identity": {
+    "semantics_version": "rcd_v1",
+    "beta": 0.1,
+    "temperature": 0.2,
+    "k_train": 4,
+    "k_eval": 4,
+    "seed": 0,
+    "sampler_strategy": "type_role_activity",
+    "sampler_version": "rcd_sampler_v1",
+    "checkpoint_group": "rcd_v1_aux"
+  },
+  "selection": {
+    "primary": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
+      "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
+      "epoch": 5,
+      "model": "B",
+      "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+    },
+    "val_type_ce": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
+      "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
+      "epoch": 5,
+      "model": "B",
+      "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+    },
+    "val_joint_loss": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
+      "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
+      "epoch": 5,
+      "model": "B",
+      "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+    }
+  },
+  "checkpoints": [
+    {
+      "epoch": 1,
+      "checkpoint": {
+        "path": "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/protected/THEIA_E3/seed_0/B/epoch_001/checkpoint.pt",
+        "sha256": "e9e77d6fcd422e81b057027bfdf3d6678b2668682f74620289f6974304794f84",
+        "epoch": 1,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        8044,
+        8045
+      ],
+      "epoch_seconds": 32348.208845098037
+    },
+    {
+      "epoch": 2,
+      "checkpoint": {
+        "path": "/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3/protected/THEIA_E3/seed_0/B/epoch_002/checkpoint.pt",
+        "sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6",
+        "epoch": 2,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        16088,
+        16090
+      ],
+      "epoch_seconds": 36046.72277226206
+    },
+    {
+      "epoch": 3,
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_003/checkpoint.pt",
+        "sha256": "3638957b04e5ff698678b9dd092e6b1652762aedeef8f9741888a035c881ddf8",
+        "epoch": 3,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        24132,
+        24135
+      ],
+      "epoch_seconds": 3542.243933124002
+    },
+    {
+      "epoch": 4,
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_004/checkpoint.pt",
+        "sha256": "4e149df2a19fe8606582f11f77bcdf2cd295b2410c2004a459b77b44c4287193",
+        "epoch": 4,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        32176,
+        32180
+      ],
+      "epoch_seconds": 3524.2762290979736
+    },
+    {
+      "epoch": 5,
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
+        "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
+        "epoch": 5,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        40220,
+        40225
+      ],
+      "epoch_seconds": 3481.112202301156
+    }
+  ],
+  "resumed_epoch_seconds": 10547.632364523131,
+  "mixed_historical_six_epoch_seconds": 78942.56398188323,
+  "scope": "SHA/config/model/Adam/RNG presence/finiteness/protocol/counts/selection audit; does not rerun trained epochs"
+}
