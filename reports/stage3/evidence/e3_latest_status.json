@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "stage": "TRAIN_VAL_COMPLETE",
+  "dataset": "THEIA_E3",
+  "seed": 0,
+  "physical_gpu_id": 0,
+  "internal_device": "cuda:0",
+  "dry_run": false,
+  "gpu_executed": true,
+  "test_read": false,
+  "pid": 1304917,
+  "started_at": "2026-11-16T02:07:39.469813+00:00",
+  "git_commit": "770a748df4406e007b8fd3c85172dbfd849a8bc9",
+  "host": "u4090",
+  "cuda_visible_devices": "0",
+  "updated_at": "2026-11-16T06:01:47.820432+00:00",
+  "model": "B",
+  "epoch": 6,
+  "batch": 8000,
+  "events": 4040536,
+  "loss": 0.7540994478307659,
+  "train_elapsed_seconds": 3285.001289471984,
+  "native_calls": {
+    "catalogue_select": 15366318,
+    "select": 0,
+    "project_rows": 342996,
+    "accumulate_rows": 385500
+  },
+  "checkpoint": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_006/checkpoint.pt",
+    "sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e",
+    "epoch": 6,
+    "model": "B",
+    "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+  },
+  "finished_at": "2026-11-16T06:01:47.820415+00:00"
+}

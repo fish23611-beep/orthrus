@@ -1,0 +1,480 @@
+{
+  "time": "2026-11-16T06:02:56.955618+00:00",
+  "measurements": {
+    "full_val_stage2_sampled": {
+      "samples": 1278,
+      "peak_process_gpu_mib": 14506.0,
+      "max_os_threads": 12,
+      "peak_rss_kib": 25069064,
+      "scope": "sampled process GPU footprint includes reservations; distinct from Torch peak allocated"
+    },
+    "sustained_sampled": {
+      "samples": 1994,
+      "peak_process_gpu_mib": 8992.0,
+      "max_os_threads": 13,
+      "peak_rss_kib": 54370184,
+      "scope": "sampled process GPU footprint includes reservations; distinct from Torch peak allocated"
+    },
+    "paired_full_val_sampled": {
+      "samples": 3723,
+      "peak_process_gpu_mib": 14630.0,
+      "max_os_threads": 12,
+      "peak_rss_kib": 46374384,
+      "scope": "sampled process GPU footprint includes reservations; distinct from Torch peak allocated"
+    },
+    "paired_full_val_gc": {
+      "count": 109,
+      "seconds": 130.75875959545374,
+      "max_seconds": 1.8554567890241742,
+      "total_collected": 11,
+      "top": [
+        {
+          "start_unix": 1794808096.5630808,
+          "seconds": 1.8554567890241742,
+          "variant": "build",
+          "stage": "VAL",
+          "batch": 7015,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794808268.0898871,
+          "seconds": 1.8039543121121824,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 7646,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794807882.2633476,
+          "seconds": 1.7456272193230689,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 6209,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794808050.8279262,
+          "seconds": 1.7246727789752185,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 6842,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<genexpr>",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794807959.6981812,
+          "seconds": 1.7190050999633968,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 6490,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<genexpr>",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794807827.1987035,
+          "seconds": 1.7151124929077923,
+          "variant": "build",
+          "stage": "VAL",
+          "batch": 6067,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<genexpr>",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794808222.4177222,
+          "seconds": 1.701640878804028,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 7484,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<genexpr>",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794807748.9846396,
+          "seconds": 1.689256883226335,
+          "variant": "hit",
+          "stage": "VAL",
+          "batch": 5996,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794808137.5324953,
+          "seconds": 1.6865078671835363,
+          "variant": "build",
+          "stage": "VAL",
+          "batch": 7164,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        },
+        {
+          "start_unix": 1794807557.0221128,
+          "seconds": 1.6860240953974426,
+          "variant": "build",
+          "stage": "VAL",
+          "batch": 5576,
+          "generation": 2,
+          "collected": 0,
+          "uncollectable": 0,
+          "stack": [
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "__init__",
+              27
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_scan_scale",
+              287
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "_prepare_scale",
+              342
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "<listcomp>",
+              536
+            ],
+            [
+              "/home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py",
+              "forward",
+              535
+            ]
+          ]
+        }
+      ]
+    },
+    "sustained_build": {
+      "process_cpu_percent": 210.3307408345957,
+      "p50_ms": 127.8152959421277,
+      "p90_ms": 448.34733121097094,
+      "p99_ms": 734.5191598637052
+    },
+    "sustained_baseline": {
+      "process_cpu_percent": 211.54572784114106,
+      "p50_ms": 253.45884496346116,
+      "p90_ms": 939.6552830934525,
+      "p99_ms": 1083.6326360609385
+    },
+    "sustained_hit": {
+      "process_cpu_percent": 100.03059521702684,
+      "p50_ms": 89.10904126241803,
+      "p90_ms": 122.38152148202063,
+      "p99_ms": 138.59175078570846
+    },
+    "e3_formal_sampled": {
+      "samples": 235,
+      "peak_sampled_rss_kib": 8336888,
+      "peak_whole_card_gpu_mib": 11667.0,
+      "last_ps_cpu_percent": 279.0,
+      "whole_card_util_mean": 10.442553191489361,
+      "train_card_util_mean_by_epoch": {
+        "3": 11.781818181818181,
+        "4": 9.418181818181818,
+        "5": 8.872727272727273,
+        "6": 13.309090909090909
+      },
+      "scope": "periodic monitoring; ps CPU is cumulative since process start; GPU is whole-card sample, not own SM",
+      "actual_interval_median_seconds": 60.108847975730896
+    }
+  },
+  "caches": {
+    "gpu_qualification": {
+      "path": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/cache",
+      "logical_bytes": 903183,
+      "allocated_bytes": 1138688,
+      "usage": {
+        "bytes": 625024
+      },
+      "scope": "actually measured subset; only paired VAL cache covers its entire split"
+    },
+    "stratified": {
+      "path": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified/cache",
+      "logical_bytes": 13009621,
+      "allocated_bytes": 16760832,
+      "usage": {
+        "bytes": 12584000
+      },
+      "scope": "actually measured subset; only paired VAL cache covers its entire split"
+    },
+    "sustained": {
+      "path": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/sustained/cache",
+      "logical_bytes": 107771711,
+      "allocated_bytes": 133615616,
+      "usage": {
+        "bytes": 106190656
+      },
+      "scope": "actually measured subset; only paired VAL cache covers its entire split"
+    },
+    "paired_full_val": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_paired_val/cache",
+      "logical_bytes": 258222202,
+      "allocated_bytes": 296155648,
+      "usage": {
+        "bytes": 254805376
+      },
+      "scope": "actually measured subset; only paired VAL cache covers its entire split"
+    }
+  },
+  "host": {
+    "free": "total        used        free      shared  buff/cache   available\nMem:           125Gi        14Gi        50Gi       251Mi        61Gi       110Gi\nSwap:          8.0Gi       7.8Gi       243Mi",
+    "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  1.8T  1.7T   52G  98% /\n/dev/sda        7.3T  4.9T  2.5T  67% /mnt/datadisk",
+    "gpu": "0, NVIDIA GeForce RTX 4090, 24564 MiB, 40 MiB, 0 %\n1, NVIDIA GeForce RTX 4090, 24564 MiB, 15 MiB, 0 %"
+  }
+}

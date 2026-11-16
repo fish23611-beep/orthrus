@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "cache_hits": 12,
+  "rows": [
+    {
+      "repeat": 0,
+      "delta_state": "0",
+      "seconds": 0.04483897006139159
+    },
+    {
+      "repeat": 0,
+      "delta_state": "1",
+      "seconds": 0.02053473237901926
+    },
+    {
+      "repeat": 1,
+      "delta_state": "1",
+      "seconds": 0.022358613088726997
+    },
+    {
+      "repeat": 1,
+      "delta_state": "0",
+      "seconds": 0.041155558079481125
+    },
+    {
+      "repeat": 2,
+      "delta_state": "0",
+      "seconds": 0.04417291982099414
+    },
+    {
+      "repeat": 2,
+      "delta_state": "1",
+      "seconds": 0.015378632117062807
+    },
+    {
+      "repeat": 3,
+      "delta_state": "1",
+      "seconds": 0.010873275808990002
+    },
+    {
+      "repeat": 3,
+      "delta_state": "0",
+      "seconds": 0.024891403038054705
+    },
+    {
+      "repeat": 4,
+      "delta_state": "0",
+      "seconds": 0.03031799988821149
+    },
+    {
+      "repeat": 4,
+      "delta_state": "1",
+      "seconds": 0.015554828103631735
+    },
+    {
+      "repeat": 5,
+      "delta_state": "1",
+      "seconds": 0.010980381164699793
+    },
+    {
+      "repeat": 5,
+      "delta_state": "0",
+      "seconds": 0.0249805124476552
+    }
+  ],
+  "medians": {
+    "0": 0.03573677898384631,
+    "1": 0.015466730110347271
+  },
+  "speedup": 2.310558128892308,
+  "scope": "paired exact-cache-hit candidate prepare, same real prefix/input; abort each probe"
+}

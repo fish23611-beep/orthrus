@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "batches": 384,
+  "scope": "three stored total loss scalar values exactly equal per real batch; full gradient/state checks supplied separately"
+}

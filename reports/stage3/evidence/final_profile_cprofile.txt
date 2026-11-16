@@ -1,0 +1,98 @@
+         87172 function calls (86855 primitive calls) in 0.353 seconds
+
+   Ordered by: cumulative time
+   List reduced from 682 to 90 due to restriction <90>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    104/1    0.000    0.000    0.288    0.288 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/nn/modules/module.py:1549(_wrapped_call_impl)
+    104/1    0.000    0.000    0.288    0.288 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/nn/modules/module.py:1555(_call_impl)
+        1    0.002    0.002    0.288    0.288 /home/yby/mstc/code/orthrus-stage3-e5/src/model.py:272(forward)
+        2    0.001    0.000    0.235    0.118 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:620(encode_readonly)
+        2    0.001    0.000    0.235    0.117 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:501(forward)
+        6    0.005    0.001    0.116    0.019 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:438(_encode_scale)
+        8    0.032    0.004    0.057    0.007 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:302(_assign_current_hidden_last_write)
+        4    0.000    0.000    0.053    0.013 /home/yby/mstc/code/orthrus-stage3-e5/src/encoders.py:18(forward)
+        8    0.000    0.000    0.052    0.007 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/conv/transformer_conv.py:196(forward)
+        2    0.000    0.000    0.045    0.022 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:535(<listcomp>)
+        6    0.008    0.001    0.045    0.007 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:328(_prepare_scale)
+        8    0.000    0.000    0.043    0.005 /tmp/torch_geometric.nn.conv.transformer_conv_TransformerConv_propagate_3sqpe78_.py:157(propagate)
+        1    0.000    0.000    0.040    0.040 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/_tensor.py:465(backward)
+        1    0.000    0.000    0.040    0.040 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/autograd/__init__.py:183(backward)
+        1    0.000    0.000    0.040    0.040 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/autograd/graph.py:764(_engine_run_backward)
+        1    0.040    0.040    0.040    0.040 {method 'run_backward' of 'torch._C._EngineBase' objects}
+        8    0.004    0.001    0.036    0.005 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/conv/transformer_conv.py:263(message)
+    44/22    0.000    0.000    0.034    0.002 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/_jit_internal.py:493(fn)
+       21    0.000    0.000    0.033    0.002 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/functional.py:761(_unique_impl)
+      104    0.033    0.000    0.033    0.000 {method 'index_select' of 'torch._C.TensorBase' objects}
+       15    0.000    0.000    0.032    0.002 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/functional.py:1001(_return_inverse)
+       20    0.024    0.001    0.024    0.001 {built-in method torch._unique2}
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/optimizer.py:464(wrapper)
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/optimizer.py:70(_use_grad)
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/adam.py:192(step)
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/optimizer.py:147(maybe_fallback)
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/adam.py:699(adam)
+        1    0.000    0.000    0.023    0.023 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/optim/adam.py:440(_multi_tensor_adam)
+        8    0.000    0.000    0.023    0.003 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/utils/_softmax.py:12(softmax)
+        1    0.000    0.000    0.022    0.022 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_sampler.py:126(prepare_batch)
+        2    0.000    0.000    0.022    0.011 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_sampler.py:339(__call__)
+      176    0.022    0.000    0.022    0.000 {method 'to' of 'torch._C.TensorBase' objects}
+       24    0.000    0.000    0.021    0.001 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:115(_full_values)
+        1    0.007    0.007    0.021    0.021 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_sampler.py:331(sample_batch)
+       24    0.000    0.000    0.021    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/utils/_scatter.py:14(scatter)
+       16    0.019    0.001    0.019    0.001 {method 'scatter_add_' of 'torch._C.TensorBase' objects}
+        4    0.000    0.000    0.019    0.005 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:134(_historical_node_features)
+        6    0.001    0.000    0.017    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_sampler.py:206(_sample_scale_vectorized)
+        6    0.000    0.000    0.012    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_sampler.py:43(_recency_order_rows)
+       60    0.011    0.000    0.011    0.000 {built-in method torch._C._nn.linear}
+        6    0.000    0.000    0.011    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:152(_scan_scale)
+        4    0.000    0.000    0.010    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/exact_row_linear.py:284(sheet_projection)
+        4    0.000    0.000    0.010    0.002 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/autograd/function.py:558(apply)
+        1    0.010    0.010    0.010    0.010 {built-in method torch._foreach_sqrt}
+        4    0.000    0.000    0.010    0.002 {built-in method apply}
+        4    0.000    0.000    0.010    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/exact_row_linear.py:166(forward)
+        1    0.009    0.009    0.009    0.009 {built-in method unique_dim}
+       15    0.008    0.001    0.008    0.001 {built-in method torch.argsort}
+        1    0.001    0.001    0.007    0.007 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_loss.py:19(contrastive_loss)
+       40    0.000    0.000    0.007    0.000 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/dense/linear.py:121(forward)
+        1    0.000    0.000    0.007    0.007 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_loss.py:6(relation_score)
+       24    0.001    0.000    0.007    0.000 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/paired_data.py:237(get_event_values)
+        8    0.007    0.001    0.007    0.001 {method 'exp' of 'torch._C.TensorBase' objects}
+        1    0.006    0.006    0.006    0.006 {built-in method torch.logsumexp}
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/conv/message_passing.py:577(aggregate)
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/experimental.py:114(wrapper)
+        2    0.000    0.000    0.006    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:31(_masked_softmax_with_fallback)
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/aggr/base.py:101(__call__)
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/aggr/basic.py:19(forward)
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/nn/aggr/base.py:173(reduce)
+        8    0.000    0.000    0.006    0.001 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/exact_rows_backend.py:32(project_rows)
+        8    0.001    0.000    0.005    0.001 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/graph_rows.py:30(project_rows)
+        2    0.005    0.003    0.005    0.003 {built-in method torch.softmax}
+       64    0.005    0.000    0.005    0.000 {method 'any' of 'torch._C.TensorBase' objects}
+        6    0.001    0.000    0.005    0.001 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:26(__init__)
+      149    0.004    0.000    0.004    0.000 {method 'cpu' of 'torch._C.TensorBase' objects}
+        2    0.001    0.001    0.004    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_realdata.py:178(query)
+      512    0.001    0.000    0.004    0.000 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_sampler.py:285(_observe_true)
+        1    0.004    0.004    0.004    0.004 {built-in method torch._foreach_add}
+      512    0.000    0.000    0.004    0.000 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/candidate_cache.py:51(selection)
+       17    0.004    0.000    0.004    0.000 {method 'sum' of 'torch._C.TensorBase' objects}
+        8    0.004    0.000    0.004    0.000 {method 'mean' of 'torch._C.TensorBase' objects}
+     3072    0.001    0.000    0.004    0.000 /home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/lib/python3.10/collections/__init__.py:988(get)
+       13    0.000    0.000    0.004    0.000 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/nn/functional.py:1279(dropout)
+        1    0.000    0.000    0.004    0.004 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_encoder.py:624(commit_history)
+       13    0.003    0.000    0.003    0.000 {built-in method torch.dropout}
+        1    0.000    0.000    0.003    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/multiscale_sampler.py:495(insert)
+        1    0.000    0.000    0.003    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/rcd_realdata.py:175(insert)
+        5    0.000    0.000    0.003    0.001 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/nn/modules/container.py:217(forward)
+        1    0.000    0.000    0.003    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/history_store.py:125(insert)
+        1    0.003    0.003    0.003    0.003 {built-in method torch._foreach_mul_}
+        1    0.002    0.002    0.003    0.003 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/history_store.py:221(_insert_vectorized)
+        1    0.003    0.003    0.003    0.003 {built-in method torch._foreach_div_}
+       68    0.003    0.000    0.003    0.000 {built-in method torch.where}
+       15    0.003    0.000    0.003    0.000 {built-in method torch.stack}
+      512    0.001    0.000    0.003    0.000 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/candidate_cache.py:56(<listcomp>)
+        2    0.002    0.001    0.003    0.001 /home/yby/mstc/code/orthrus-stage3-e5/src/mstc/history_store.py:352(query)
+       46    0.003    0.000    0.003    0.000 /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch/cuda/graphs.py:85(replay)
+       42    0.002    0.000    0.002    0.000 {method 'gather' of 'torch._C.TensorBase' objects}
+        1    0.000    0.000    0.002    0.002 /home/yby/mstc/code/orthrus-stage3-e5/src/decoders.py:43(loss)
+
+

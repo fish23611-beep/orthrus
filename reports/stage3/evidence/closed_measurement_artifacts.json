@@ -1,0 +1,267 @@
+{
+  "full_val_stage2": {
+    "report": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_full_val_stage2/report.json",
+    "sha256": "eda0885462a6b802c8a67de19f39ecf42254e8f91b6dc31e03b35d83c0f2c415",
+    "launcher": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_full_val_stage2.launcher",
+    "launcher_files": {
+      "command.json": {
+        "sha256": "5b1e8be8bc877430e06ac11b2fcd82d2fe1c8cd827c9e6b60718f5b303ef2760",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_full_val.py\",\n  \"--output\",\n  \"/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_full_val_stage2\",\n  \"--repo\",\n  \"/home/yby/mstc/code/orthrus-stage2-20261115\"\n]\n"
+      },
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "finished_at": {
+        "sha256": "ee17f7cc3de8a51b6519052641f80ca440703a31d32ab1d63f11f97e6eafd957",
+        "text": "2026-11-16T03:33:31.442781+00:00\n"
+      },
+      "git": {
+        "sha256": "ebdadac7629ee1721628c524ad24907ed64b72ef5c508c5d0e8a20c7e9017ac6",
+        "text": "ee7231a109c2daa4b50b76c2f2228aa8bac67fd9\n"
+      },
+      "pid": {
+        "sha256": "b4438fbcf128cc6aa8ada4c7df23fba118a4c346c0e09cc3a87dbaa43240d037",
+        "text": "1299178\n"
+      },
+      "python_pid": {
+        "sha256": "b08839450ae962154055c1ca58c02a72448c3b71816dfee97a2785028747c4f4",
+        "text": "1299190\n"
+      },
+      "started_at": {
+        "sha256": "72224a6f916483dd4017c37f08f7e8364be971bde8437eaa169aeea206fc6b66",
+        "text": "2026-11-16T02:05:35.928131+00:00\n"
+      }
+    }
+  },
+  "gpu_qualification": {
+    "report": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/report.json",
+    "sha256": "102dbb31b1d17d940279601710b5bc2104b65a8abe8394aa2caed301f974bec7",
+    "launcher": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification.launcher",
+    "launcher_files": {
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "started_at": {
+        "sha256": "e91c9ef9da11dbc29be1ca69c04281ac5772e634926fe2c4d6256d41d165a661",
+        "text": "2026-11-16T02:28:49.425066+00:00\n"
+      },
+      "pid": {
+        "sha256": "4e271ef3f84a963c587f240f8a3bfbf9f75bc1b740a389d33283e91dc6c31b50",
+        "text": "1549256\n"
+      },
+      "git": {
+        "sha256": "ebdadac7629ee1721628c524ad24907ed64b72ef5c508c5d0e8a20c7e9017ac6",
+        "text": "ee7231a109c2daa4b50b76c2f2228aa8bac67fd9\n"
+      },
+      "python_pid": {
+        "sha256": "70dd5d1b0f38168fd6549b9af962761c93a16a2fd2b783ab7749190c315f7f55",
+        "text": "2442824\n"
+      },
+      "command.json": {
+        "sha256": "1590741107743eb3bc483158716c290f6475f1b2e31710bcab01b5bef7e32ab0",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_benchmark.py\",\n  \"--output\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification\",\n  \"--verify\",\n  \"--checkpoint\"\n]\n"
+      },
+      "finished_at": {
+        "sha256": "e8bfa671a4fd60e62fc39842d42cdaebf965e21dc92958e15482e7889f6a92e6",
+        "text": "2026-11-16T03:45:47.974999+00:00\n"
+      }
+    }
+  },
+  "stratified": {
+    "report": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified/report.json",
+    "sha256": "a2b15cafcab2118e81a6912a6b58c50929b83f24278b5fce85cdfa01e656d8af",
+    "launcher": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified.launcher",
+    "launcher_files": {
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "started_at": {
+        "sha256": "43094da9dccaffb2ab9bbf9a6dd57aa3f328fb379f00d3efb983a8b7ca486c44",
+        "text": "2026-11-16T02:55:51.456654+00:00\n"
+      },
+      "pid": {
+        "sha256": "5985bf8016d30fcc10a875893f4c7610fb0f23d1e7fa4b891a8964cad885a380",
+        "text": "1974383\n"
+      },
+      "python_started_at": {
+        "sha256": "5e7b82b309e26b5f9a45709817e5da57d8724e37489bccfd91fd77d1b858d7c8",
+        "text": "2026-11-16T03:45:49.309899+00:00\n"
+      },
+      "git": {
+        "sha256": "ebdadac7629ee1721628c524ad24907ed64b72ef5c508c5d0e8a20c7e9017ac6",
+        "text": "ee7231a109c2daa4b50b76c2f2228aa8bac67fd9\n"
+      },
+      "python_pid": {
+        "sha256": "4c60815d61e92884491999f9ed9deb6c3adb1a02ae1cc25c2001204beb4c2d76",
+        "text": "2573005\n"
+      },
+      "command.json": {
+        "sha256": "376f8bcb74b61c299421a131e91a521080254932144b8db6ef3e000794083481",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_benchmark.py\",\n  \"--output\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified\",\n  \"--skip-kernel-checks\",\n  \"--stratified\",\n  \"/home/yby/mstc/code/orthrus-stage2-20261115/reports/stage2/evidence/e5_sampling_plan.json\"\n]\n"
+      },
+      "finished_at": {
+        "sha256": "4b8f57817dfe5e9426c882040384fb0adc9051337bfc4ae28a8655eb0f0cd044",
+        "text": "2026-11-16T04:02:02.650306+00:00\n"
+      }
+    }
+  },
+  "sustained": {
+    "report": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/sustained/report.json",
+    "sha256": "b2648189a142b877aef0804efdda249ede3fd550ce31e59ecea93de76cf1ef99",
+    "launcher": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/sustained.launcher",
+    "launcher_files": {
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "started_at": {
+        "sha256": "6eb9e5892352ee97fa5c5b4739dee538f25e847da9efffa3c84d92f06c14f06e",
+        "text": "2026-11-16T02:55:51.485420+00:00\n"
+      },
+      "pid": {
+        "sha256": "3d623eb5c11ff36d79a3710cd708158d54e4182f96fb65f7bd7acd2f753b74e6",
+        "text": "1974402\n"
+      },
+      "python_started_at": {
+        "sha256": "10387008d9ed67b9e3a008137c811457d6fbfb71f4d77b525c2764ae8292cbf9",
+        "text": "2026-11-16T04:02:05.325706+00:00\n"
+      },
+      "git": {
+        "sha256": "ebdadac7629ee1721628c524ad24907ed64b72ef5c508c5d0e8a20c7e9017ac6",
+        "text": "ee7231a109c2daa4b50b76c2f2228aa8bac67fd9\n"
+      },
+      "python_pid": {
+        "sha256": "dbfc976a89c499421c46831a2d8c85f89f2a6f2d5c947910ee353494ba2a7e2f",
+        "text": "2752074\n"
+      },
+      "command.json": {
+        "sha256": "f24e33dc19ec0238a17ed7cd228970dc1449c25a0fd75dda1f9fbe50708267ea",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_sustained.py\",\n  \"--output\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/sustained\",\n  \"--after-report\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/report.json\",\n  \"--seconds\",\n  \"600\"\n]\n"
+      },
+      "finished_at": {
+        "sha256": "69f516366282f8a5b67b4b5e961e71aed69f140bcd1283a6ef18b2b937c4ac26",
+        "text": "2026-11-16T04:40:34.533970+00:00\n"
+      }
+    }
+  },
+  "paired_full_val": {
+    "report": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_paired_val/report.json",
+    "sha256": "60fbc6db436f70fdbfd4accf22f81b4650f537cef276da88b16b4aea0df90185",
+    "launcher": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_paired_val.launcher",
+    "launcher_files": {
+      "command.json": {
+        "sha256": "7a86cf963433e91b6e429730fd5af5e5b6a6734f8352e5f9b73186b65ade6f24",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_paired_val.py\",\n  \"--output\",\n  \"/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_paired_val\",\n  \"--reference-report\",\n  \"/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/e5_full_val_stage2/report.json\",\n  \"--qualification\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/report.json\"\n]\n"
+      },
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "finished_at": {
+        "sha256": "c17b71369dc031c1eb97a1f6d532cf25fabab9f6fee8fe02552892a5c8d2c897",
+        "text": "2026-11-16T05:51:59.815430+00:00\n"
+      },
+      "git": {
+        "sha256": "ebdadac7629ee1721628c524ad24907ed64b72ef5c508c5d0e8a20c7e9017ac6",
+        "text": "ee7231a109c2daa4b50b76c2f2228aa8bac67fd9\n"
+      },
+      "pid": {
+        "sha256": "6ac81cf07a656ff6dd0895a55174160752dfa1526161f8bdee55447541b3f57f",
+        "text": "1974410\n"
+      },
+      "python_pid": {
+        "sha256": "23f252c9517aa7d695c667e30d3b517503f9180398ddafaf52f920ac0cd5124a",
+        "text": "3132152\n"
+      },
+      "python_started_at": {
+        "sha256": "d6d0ccc8679429b8b903812aa381676fad3ad1fb5ad696b96658c5f005f5e80e",
+        "text": "2026-11-16T04:40:37.559387+00:00\n"
+      },
+      "started_at": {
+        "sha256": "07d445736cc2c569bc05a094e4f5aee5355e3dfb810950c5f7f8981bfe0ab572",
+        "text": "2026-11-16T02:55:51.517234+00:00\n"
+      }
+    }
+  },
+  "final_profile": {
+    "report": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile_warm/report.json",
+    "sha256": "8e107168b7b95b40d4b71e3ad0b902f904bc734f331ac40961ff004609519d9f",
+    "launcher": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile_warm.launcher",
+    "launcher_files": {
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "started_at": {
+        "sha256": "88f3cd59490a9b89bffd890f22aa75fd143f0c851c8ada976b5f741af89d7b91",
+        "text": "2026-11-16T05:56:05.750692+00:00\n"
+      },
+      "pid": {
+        "sha256": "01a0c36e462d01b42dc79f1f3428f6c56304b4ad3a962be0b6fd2af0527834c2",
+        "text": "40194\n"
+      },
+      "python_started_at": {
+        "sha256": "350256c5c76359d03ed8ffbde4e97f77548a5b5abf4d4f16aac6da936419723e",
+        "text": "2026-11-16T05:56:05.798471+00:00\n"
+      },
+      "git": {
+        "sha256": "9bec877fd434d9790b1424919929e53fee27cf567824aacd171662bd667eade6",
+        "text": "9bc8c94c9cd676192cc7da64cc7abff37f9534b8\n"
+      },
+      "python_pid": {
+        "sha256": "c7fed8fa96cfff7126748f088caa709b372400d42a905844ce4ab478fca4ce30",
+        "text": "40208\n"
+      },
+      "command.json": {
+        "sha256": "55d01809e2cf30d6546eb973f4c74e0468ba37922eef3f415ad73621a3ff7071",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_profile.py\",\n  \"--output\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile_warm\",\n  \"--cache-root\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified/cache\",\n  \"--checkpoint\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/checkpoint_baseline/checkpoint.pt\",\n  \"--start-batch\",\n  \"11753\"\n]\n"
+      },
+      "finished_at": {
+        "sha256": "0983f9eb8eb2893b71dc12104afb4f97c078859d4d34b81aaf17ced545260c5b",
+        "text": "2026-11-16T05:58:46.169760+00:00\n"
+      }
+    }
+  },
+  "prefix_cold_profile": {
+    "report": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile/report.json",
+    "sha256": "f8b0cf499e3e153b3d18ee5748ea3249680d46354b5dc11019b7136b617ad186",
+    "launcher": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile.launcher",
+    "launcher_files": {
+      "exit_code": {
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "text": "0\n"
+      },
+      "started_at": {
+        "sha256": "64655d6bbe04a5927bcac85827054b8c37e25f90e8c7b2ab6081dd5f1bcc1256",
+        "text": "2026-11-16T04:00:00.101191+00:00\n"
+      },
+      "pid": {
+        "sha256": "b7e29786dda64b4e192c600f6afe9d27955a1992ca9958ef51c805a1fc310758",
+        "text": "2732597\n"
+      },
+      "python_started_at": {
+        "sha256": "0cbce8624893957b3d2c23e1413afb96b8181bb0e60a4b40e5f2cadaf7c2086a",
+        "text": "2026-11-16T05:52:02.752068+00:00\n"
+      },
+      "git": {
+        "sha256": "185bebc1b99461ae0e21e4e53ac75e366dbe48f2315d90ad71ca0f486717f337",
+        "text": "dc25fe876b831e17af3441614b2f3cc46ac7dcbd\n"
+      },
+      "python_pid": {
+        "sha256": "85b258bb3f866e27a690907f31d66fe5b32eb9d76b8e70eb9565be9b08cd1a59",
+        "text": "1389\n"
+      },
+      "command.json": {
+        "sha256": "7006874f3a53b13406c7a18b4ddf73acfdaced2b5802b1dc411356667ff996cf",
+        "text": "[\n  \"/home/yby/mstc/envs/mstc-pids/bin/python\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/scripts/stage3_profile.py\",\n  \"--output\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile\",\n  \"--cache-root\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/stratified/cache\",\n  \"--checkpoint\",\n  \"/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/checkpoint_baseline/checkpoint.pt\",\n  \"--start-batch\",\n  \"11753\"\n]\n"
+      },
+      "finished_at": {
+        "sha256": "41b5cb6663aaa92159a46cd4f9df1ae7a9340a403c706432fa9d76617cad0c3f",
+        "text": "2026-11-16T05:53:51.650399+00:00\n"
+      }
+    }
+  }
+}

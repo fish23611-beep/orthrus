@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "batch": 11753,
+  "events": 512,
+  "profiled_wall_seconds": 0.3532613618299365,
+  "loss": 2.3244538267582757,
+  "catalogue_warm_seconds": 0.2672756081447005,
+  "cuda_kernel_events": 9983,
+  "cache_stats": {
+    "hits": 13,
+    "misses": 0,
+    "invalid": 0,
+    "writes": 0,
+    "capacity_fallback": 0,
+    "read_seconds": 0.00625070882961154,
+    "write_seconds": 0.0,
+    "identity_build_seconds": 15.148796707391739
+  },
+  "scope": "single real complete TRAIN step, cache-hit/static graph/native catalogue warmed; instrumented time excluded from speed/ETA",
+  "source_checkpoint": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/gpu_qualification/checkpoint_baseline/checkpoint.pt",
+  "trace": "/home/yby/mstc/code/orthrus-stage3-e5/reports/stage3/runtime/final_profile_warm/trace.json"
+}

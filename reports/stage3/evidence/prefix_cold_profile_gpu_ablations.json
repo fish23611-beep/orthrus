@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "rows": 16,
+      "inputs": 131,
+      "outputs": 100,
+      "projection": {
+        "stage2_ms": 0.19556796178221703,
+        "stage3_ms": 0.1947302371263504,
+        "speedup": 1.0043019752259792
+      },
+      "accumulation": {
+        "stage2_ms": 0.17005996778607368,
+        "stage3_ms": 0.015821773558855057,
+        "speedup": 10.748476910851458
+      }
+    },
+    {
+      "rows": 256,
+      "inputs": 131,
+      "outputs": 100,
+      "projection": {
+        "stage2_ms": 2.874542959034443,
+        "stage3_ms": 0.7270216010510921,
+        "speedup": 3.9538618314484326
+      },
+      "accumulation": {
+        "stage2_ms": 2.6377392932772636,
+        "stage3_ms": 0.02006860449910164,
+        "speedup": 131.4361092419426
+      }
+    },
+    {
+      "rows": 1024,
+      "inputs": 131,
+      "outputs": 100,
+      "projection": {
+        "stage2_ms": 11.830870062112808,
+        "stage3_ms": 2.7159908786416054,
+        "speedup": 4.356005079085532
+      },
+      "accumulation": {
+        "stage2_ms": 10.25556493550539,
+        "stage3_ms": 0.04588300362229347,
+        "speedup": 223.5155531649295
+      }
+    },
+    {
+      "rows": 4096,
+      "inputs": 131,
+      "outputs": 100,
+      "projection": {
+        "stage2_ms": 47.19963017851114,
+        "stage3_ms": 10.016042273491621,
+        "speedup": 4.712403251674497
+      },
+      "accumulation": {
+        "stage2_ms": 41.154992301017046,
+        "stage3_ms": 0.1441589556634426,
+        "speedup": 285.48342426327366
+      }
+    }
+  ],
+  "scope": "warmed function-level wall, median of five; synthetic values at actual model dimensions, not TRAIN throughput"
+}

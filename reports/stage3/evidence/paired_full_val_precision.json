@@ -1,0 +1,11 @@
+{
+  "torch": "2.4.1+cu124",
+  "matmul_allow_tf32": false,
+  "float32_precision": "highest",
+  "autocast": false,
+  "deterministic": true,
+  "sampler_threads": 8,
+  "state_dtypes": [
+    "torch.float32"
+  ]
+}

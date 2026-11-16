@@ -1,9 +1,16 @@
 {
   "status": "PASS",
-  "time": "2026-11-16T05:11:51.586793+00:00",
-  "formal_complete": false,
-  "exit_code": null,
-  "latest_complete_epoch": 5,
+  "time": "2026-11-16T06:02:26.314435+00:00",
+  "formal_complete": true,
+  "exit_code": "0",
+  "launcher": {
+    "started_at": "2026-11-16T02:07:37Z",
+    "finished_at": "2026-11-16T06:01:48Z",
+    "wall_seconds": 14051.0,
+    "wrapper_pid": "1304914",
+    "python_pid": "1304917"
+  },
+  "latest_complete_epoch": 6,
   "release_commit": "770a748df4406e007b8fd3c85172dbfd849a8bc9",
   "source_and_binaries_unchanged": true,
   "prior_epochs_merged_unchanged": true,
@@ -21,9 +28,9 @@
   },
   "selection": {
     "primary": {
-      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
-      "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
-      "epoch": 5,
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_006/checkpoint.pt",
+      "sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e",
+      "epoch": 6,
       "model": "B",
       "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
     },
@@ -35,9 +42,9 @@
       "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
     },
     "val_joint_loss": {
-      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_005/checkpoint.pt",
-      "sha256": "4c90593563a7a2f403e19547532b3dd4c203c743c998e89f1d01cb973392f0e7",
-      "epoch": 5,
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_006/checkpoint.pt",
+      "sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e",
+      "epoch": 6,
       "model": "B",
       "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
     }
@@ -127,9 +134,26 @@
         40225
       ],
       "epoch_seconds": 3481.112202301156
+    },
+    {
+      "epoch": 6,
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_006/checkpoint.pt",
+        "sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e",
+        "epoch": 6,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "model_tensors": 44,
+      "adam_states": 44,
+      "adam_steps": [
+        48264,
+        48270
+      ],
+      "epoch_seconds": 3495.396646053996
     }
   ],
-  "resumed_epoch_seconds": 10547.632364523131,
-  "mixed_historical_six_epoch_seconds": 78942.56398188323,
+  "resumed_epoch_seconds": 14043.029010577127,
+  "mixed_historical_six_epoch_seconds": 82437.96062793722,
   "scope": "SHA/config/model/Adam/RNG presence/finiteness/protocol/counts/selection audit; does not rerun trained epochs"
 }
