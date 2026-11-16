@@ -192,6 +192,7 @@ GPU原型并行独立权重元素，按原逆序逐行乘后加；CUDA Graph只�
 ## 6. 正确性与持续验证
 
 CPU最终59 PASS/1 SKIP；独立CPU回退25 PASS/1 SKIP。保留了首次错误期望native rollback关闭标志的测试失败：原协议rollback只撤销数据、保留开放标志，后改为实际状态回滚/后续行为验证；没有改动E3原协议。另保留首次SIMD错误信息测试失败及修复记录。
+CUDA构建使用12.8工具链、Torch 2.4.1+cu124，实际小版本告警保留于cuda_accum_build.txt；35项CUDA测试及真实模型字节比较均通过。本次二进制资格针对u4090的sm_89，未将其推广为其他CUDA/驱动/架构均已验收。
 GPU早/451/中/晚资格：{qual.get('status') if qual else 'PENDING'}；逐字节比较候选、三种Loss、全部梯度、参数、Adam、全部RNG和checkpoint保存/重载后3步续算。测量checkpoint不是正式完整E5 Epoch。
 十分钟连续验证：{sust.get('status') if sust else 'PENDING'}；先用新版首次构建连续至少600秒真实更新，再让冻结版和cache hit执行完全相同事件与Adam次数，最终全部状态逐字节比较。
 
