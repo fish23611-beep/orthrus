@@ -128,7 +128,7 @@ Epoch1/2完整 VAL 行保持原样并入新 manifest，全部 checkpoint ref 校
 ## 6. 性能、资源与 ETA
 
 第二阶段单轮条件估算约3434.93秒；Epoch3实测3542.24秒，约慢3.1%。TRAIN3352.62 vs估算3244.98，VAL149.42 vs完整旧实测148.84，Replay40.15 vs36.11。E5同期共享CPU/内存，另有有限CPU审计；GPU各自独占计算设备。分层短窗口与完整轮负载差异、启动缓存与线程竞争均可能贡献偏差，未终止正式训练做反事实消融，不能精确归因。
-按已完成新版 Epoch 均值外推六轮：**{n(e3hours)}小时（预测）**。这不是六轮实测；六小时目标尚未正式验收。最初剩余四轮3.8小时也只是条件预测。
+按已完成新版 Epoch 均值外推六轮：**{n(e3hours)}小时（预测）**。这是新版本从零六轮的条件外推，尚未完成该口径的整段实测；不能据此宣布六小时达标。最初剩余四轮3.8小时也只是条件预测。
 实时资源记录在 `{launcher/'resource_monitor.jsonl'}`；其中events/s来自相邻100批进度更新，CPU来自ps，GPU为整卡采样，不能当作整轮进程SM均值。独立资源快照保留在交付证据；没有OOM、NaN/Inf错误或自动降低预算。
 
 ## 7. 监控与未完成事项
@@ -204,7 +204,7 @@ GPU早/451/中/晚资格：{qual.get('status') if qual else 'PENDING'}；逐字�
 旧33.71小时为条件估算；以本次完整VAL替换原估算、保留旧TRAIN估算后为 **{n(old_eta)}小时**。
 新版 **{n(new_eta)}小时（条件预测）**，并非六轮实测。公式：首次TRAIN构建+5次TRAIN命中+首次完整VAL构建+5次完整VAL命中+6次完整Replay+6次checkpoint+一次静态表/实际数据SHA构建。
 分层TRAIN构建/命中：{n(train.get('build'))}/{n(train.get('hit'))}秒/轮；一次静态成本{n(static)}秒。checkpoint保守预留5秒/轮，资格工具另保存实测NVMe序列化与SHA成本；正式文件系统差异不隐藏。缓存容量和I/O成本随首次构建计入。
-{'点估计低于6小时，但未完整六轮实测，不能宣布正式达标。' if new_eta is not None and new_eta<=6 else '六小时目标未证实/尚未达到；不牺牲严格等价承诺六小时。'}
+{'点估计低于6小时，但未完整六轮实测，不能宣布正式达标。' if new_eta is not None and new_eta<=6 else '当前可信条件ETA超过六小时，六小时及四小时目标均未达到；不牺牲严格等价承诺六小时。'}
 
 ## 8. 内存、磁盘及剩余瓶颈
 
@@ -222,10 +222,12 @@ E3发布提交为{plan.get('target_git')}；本工作树最终交付提交另以
 ## 10. 正式实验建议
 
 本次没有自动启动E5六轮。{'本次限定范围验收已PASS，但完整TRAIN与六轮尚未实测；正式启动仍需用户另行授权并重建E5发布合同。' if ready else '尚有验收未完成，不建议正式启动；失败或PENDING不能当作PASS。'}继续优化应先看端到端实测占比和内存预算，若当前最优可信ETA仍超过6小时，应评估GPU精确排名或更深原生Encoder投入成本，避免盲目重构。
+本次多个高价值方案已完成严格等价与真实收益验证，若最终可信ETA仍超过6h，即按用户停止条件结束本轮大改。若≤6h是正式训练的硬门槛，建议暂缓E5正式Seed0，先做独立的热点可行性验证；不得把现有热缓存路径当作首次构建零成本。
 '''
 e5doc+='\n## 11. 交付时闭环证据\n\n'
 e5doc+=f"资格比较{qual.get('tensors_compared') if qual else '待测'}张量，CUDA ordered accumulate真实调用{qual.get('runtime_calls',{}).get('cuda_accumulate') if qual else '待测'}次，AVX2四路组{qual.get('runtime_calls',{}).get('avx2_groups') if qual else '待测'}次。三个测量checkpoint文件SHA相同：91276b9d6def0c0269fce780a2aea4af60d6a5f8be48174331d0907f347e2c7b。连续验证张量比较及错误列表见sustained.json；没有用容差放宽比较。\n\n"
 if val:
+ e5doc+=table(['指标','值'],[[key,value] for key,value in base['metrics'].items()])+ '\n以下仅为seed0初始化参数的完整VAL，不作为训练后选模结果。\n\n'
  e5doc+=f"完整新版VAL两条流均为7,788批/3,965,758事件，原生产聚合后的所有指标与完整冻结版严格相同，最终历史/目录/全部RNG摘要亦相同。两流交错执行，实际composite wall为{n(val['wall_seconds'])}秒；共享原始data load共{n(val['shared_data_load_seconds'])}秒，每条流分别计入该成本，不能把两条variant_seconds当成两次独立进程总wall。每个batch以同一输入RNG进入，最终状态比较依然强制通过。初始seed0参数而非训练后参数，全部原指标字段见paired_full_val.json。\n\n"
 if val:
  e5doc+=table(['完整VAL路径','wall秒','events/s','CPU秒'],[['冻结原版',n(base['val_seconds']),n(base['events_per_second']),n(base['process_cpu_seconds'])],*[[key,n(val['variant_seconds'][key]),n(val['events']/val['variant_seconds'][key]),n(val['process_cpu_seconds'][key])] for key in ('build','hit')]])
