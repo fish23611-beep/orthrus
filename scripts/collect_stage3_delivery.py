@@ -20,7 +20,7 @@ def percentile(values,q):
 def main():
     outputs={'full_val_stage2':DATA/'e5_full_val_stage2','gpu_qualification':RUN/'gpu_qualification',
              'stratified':RUN/'stratified','sustained':RUN/'sustained','paired_full_val':DATA/'e5_paired_val',
-             'final_profile':RUN/'final_profile'}
+             'final_profile':RUN/'final_profile_warm','prefix_cold_profile':RUN/'final_profile'}
     receipts={};resources={};identities={}
     for name,path in outputs.items():
         launcher=Path(str(path)+'.launcher');report=path/'report.json'

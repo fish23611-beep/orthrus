@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 R=Path('/home/yby/mstc/code/orthrus-stage3-e5')
 A=Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116')
 T=R/'reports/stage3/runtime'
+D=T/'final_profile_warm'
 E=R/'reports/stage3/evidence'
 P=Path('/home/yby/mstc/code/orthrus/artifacts/stage3_20261116/E3_release_v3')
 F=A/'E3_formal_v2/THEIA_E3'
@@ -58,9 +59,9 @@ qual=read(T/'gpu_qualification/report.json')
 perf=read(T/'stratified/report.json')
 sust=read(T/'sustained/report.json')
 val=read(A/'e5_paired_val/report.json')
-diag=read(T/'final_profile/report.json')
-components=read(T/'final_profile/gpu_ablations.json',{})
-delta=read(T/'final_profile/delta_ablation.json',{})
+diag=read(D/'report.json')
+components=read(D/'gpu_ablations.json',{})
+delta=read(D/'delta_ablation.json',{})
 resources=read(E/'final_resources.json',{})
 formal_audit=read(E/'e3_formal_audit.json',{})
 train={};batch={};new_eta=None;old_eta=None;static=None
@@ -259,6 +260,6 @@ if resources:
   if key.endswith('_gc'):
    e5doc+=f"自然generation2 GC（{key}）：{v['count']}次，累计{n(v['seconds'])}秒，最大{n(v['max_seconds'],4)}秒，collected={v['total_collected']}。原始调用栈保留，未改变GC策略；不能从ETA直接减去诊断暂停并宣称达标。\n\n"
 if diag:
- e5doc+=f"最终单步真实cache-hit TRAIN诊断{diag['status']}，批{diag['batch']}，cProfile/CPU+CUDA trace/内存profile保存于{T/'final_profile'}。诊断时间包含重型instrumentation，排除于吞吐与ETA。\n"
+ e5doc+=f"最终单步真实cache-hit TRAIN诊断{diag['status']}，批{diag['batch']}，cProfile/CPU+CUDA trace/内存profile保存于{D}。诊断时间包含重型instrumentation，排除于吞吐与ETA。初次prefix-cold诊断另保留在runtime/final_profile，其原生目录首次重建不是稳态热点；当前诊断显式预热该派生目录并核验同步状态，预热成本单独记录，不修改模型、历史或RNG。\n"
 (R/'reports/MSTC_RCD_E5_B_第三阶段性能优化最终报告.md').write_text(e5doc)
 print(json.dumps({k:v for k,v in summary.items() if k not in ('e3_status','e3_epochs','sustained_metrics')},ensure_ascii=False,indent=2))

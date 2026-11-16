@@ -41,6 +41,13 @@ def main():
   with _plain_blas_scope(),torch.no_grad():
    for linear in (model.encoder.src_linear,model.encoder.dst_linear):
     project_rows(_exact_rows,torch.zeros(256,linear.weight.size(1),device='cuda'),linear.weight,linear.bias)
+  # Prefix replay observes events without eagerly creating the optional
+  # native index. A real TRAIN epoch has built it on its first batch already.
+  from mstc.rcd_sampler import sampler_backend
+  mark=time.perf_counter();model.candidate_sampler._native_catalogue(sampler_backend())
+  catalogue_warm_seconds=time.perf_counter()-mark
+  model.candidate_sampler.verify_native_catalogue()
+  assert not model.candidate_sampler._catalogue_stale
   torch.cuda.synchronize();before=cache.stats['hits'];profiler=cProfile.Profile()
   with torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA],record_shapes=True,profile_memory=True) as trace:
    profiler.enable();mark=time.perf_counter();opt.zero_grad(set_to_none=True)
@@ -65,7 +72,7 @@ def main():
   write(a.output/'gpu_ablations.json',measure_gpu(model))
   write(a.output/'delta_ablation.json',measure_delta(model,next(it)))
   write(a.output/'report.json',dict(status='PASS',batch=a.start_batch,events=int(b.num_events),profiled_wall_seconds=seconds,loss=loss,
-        cuda_kernel_events=len(kernels),cache_stats=cache.stats,scope='single real complete TRAIN step, cache-hit/static graph warmed; instrumented time excluded from speed/ETA',
+        catalogue_warm_seconds=catalogue_warm_seconds,cuda_kernel_events=len(kernels),cache_stats=cache.stats,scope='single real complete TRAIN step, cache-hit/static graph/native catalogue warmed; instrumented time excluded from speed/ETA',
         source_checkpoint=str(a.checkpoint),trace=str(a.output/'trace.json')))
 
 
