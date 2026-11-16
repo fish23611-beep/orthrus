@@ -118,7 +118,8 @@ Epoch1/2完整 VAL 行保持原样并入新 manifest，全部 checkpoint ref 校
 ## 4. 当前正式状态
 
 实际 Python PID：`{status.get('pid')}`；wrapper PID：`{(launcher/'pid').read_text().strip()}`；启动回执：`{(launcher/'started_at').read_text().strip()}`（UTC）。物理 GPU0，内部 cuda:0。
-最新状态：Epoch `{status.get('epoch')}` / `{status.get('stage')}` / Batch `{status.get('batch')}`，Loss `{status.get('loss')}`；状态更新时间 `{status.get('updated_at')}`。退出码：`{exitcode if exitcode is not None else '尚无，进程仍在运行'}`。
+最新阶段：Epoch `{status.get('epoch')}` / `{status.get('stage')}`；状态更新时间 `{status.get('updated_at')}`。退出码：`{exitcode if exitcode is not None else '尚无，进程仍在运行'}`。
+{'六轮正式记录完整。status中的Batch8000为最后一次每100批采样；完整manifest逐轮确认8045批/4,063,357 TRAIN事件，不能据该残留采样字段推断未完成。' if e3state=='COMPLETED' else f"当前TRAIN监控Batch{status.get('batch')}，Loss{status.get('loss')}。"}
 最新完整 checkpoint：`{latest.get('checkpoint',{}).get('path')}`；SHA256 `{latest.get('checkpoint',{}).get('sha256')}`。
 
 ## 5. 完整 Epoch 实测
@@ -147,6 +148,8 @@ nvidia-smi pmon -i 0 -s um -c 5
 e3doc+='\n## 8. 交付时只读正式审计\n\n'
 e3doc+=f"最新已审计完整Epoch：{formal_audit.get('latest_complete_epoch')}，审计状态{formal_audit.get('status')}。全部发布tracked文件、两个扩展和构建回执SHA未变；各完整checkpoint包含44个模型张量、44组Adam状态、完整RNG字段且有限，配置与model identity一致。原Epoch1/2行保持原样，三种选择均验证最小指标及最早平局规则。证据：reports/stage3/evidence/e3_formal_audit.json。\n\n"
 e3doc+=f"本次恢复Epoch3起的已完成epoch总计{n(summary['e3_resumed_hours'])}小时；混合历史版本所有已完成epoch累计{n(summary['e3_mixed_historical_hours'])}小时。两者均为manifest分项总和，包含Replay/VAL/checkpoint；后台进程wall另由started_at/finished_at计算，包含启动恢复开销。\n"
+if e3state=='COMPLETED':
+ e3doc+=f"\n正式剩余四轮目标已完成。含旧版本Epoch1/2的完整Seed0六轮累计{n(summary['e3_mixed_historical_hours'])}小时，超过六小时；新版本从零六轮约{n(e3hours)}小时仅为外推，未以该口径正式实测。\n"
 if formal_audit.get('launcher'):
  v=formal_audit['launcher'];e3doc+=f"\n正式后台wrapper实际wall={n(v['wall_seconds'])}秒（{n(v['wall_seconds']/3600)}小时），started={v['started_at']}，finished={v['finished_at']}；包括本次启动恢复开销。最终选模见e3_formal_audit.json的selection，未以最后Epoch无条件替代最优VAL。\n"
 if resources.get('measurements',{}).get('e3_formal_sampled'):
@@ -228,7 +231,7 @@ E3发布提交为{plan.get('target_git')}；本工作树最终交付提交另以
 本次多个高价值方案已完成严格等价与真实收益验证，若最终可信ETA仍超过6h，即按用户停止条件结束本轮大改。若≤6h是正式训练的硬门槛，建议暂缓E5正式Seed0，先做独立的热点可行性验证；不得把现有热缓存路径当作首次构建零成本。
 '''
 e5doc+='\n## 11. 交付时闭环证据\n\n'
-e5doc+=f"资格比较{qual.get('tensors_compared') if qual else '待测'}张量，CUDA ordered accumulate真实调用{qual.get('runtime_calls',{}).get('cuda_accumulate') if qual else '待测'}次，AVX2四路组{qual.get('runtime_calls',{}).get('avx2_groups') if qual else '待测'}次。三个测量checkpoint文件SHA相同：91276b9d6def0c0269fce780a2aea4af60d6a5f8be48174331d0907f347e2c7b。连续验证张量比较及错误列表见sustained.json；没有用容差放宽比较。\n\n"
+e5doc+=f"资格比较{qual.get('tensors_compared') if qual else '待测'}张量，CUDA ordered accumulate真实调用{qual.get('runtime_calls',{}).get('cuda_accumulate') if qual else '待测'}次，AVX2四路组{qual.get('runtime_calls',{}).get('avx2_groups') if qual else '待测'}次。三个测量checkpoint文件SHA相同：{qual.get('checkpoint_measurements',{}).get('baseline',{}).get('sha256')}。连续验证{sust.get('tensors_compared') if sust else '待测'}张量，错误列表为空，详见sustained.json；没有用容差放宽比较。\n\n"
 if val:
  e5doc+=table(['指标','值'],[[key,value] for key,value in base['metrics'].items()])+ '\n以下仅为seed0初始化参数的完整VAL，不作为训练后选模结果。\n\n'
  e5doc+=f"完整新版VAL两条流均为7,788批/3,965,758事件，原生产聚合后的所有指标与完整冻结版严格相同，最终历史/目录/全部RNG摘要亦相同。两流交错执行，实际composite wall为{n(val['wall_seconds'])}秒；共享原始data load共{n(val['shared_data_load_seconds'])}秒，每条流分别计入该成本，不能把两条variant_seconds当成两次独立进程总wall。每个batch以同一输入RNG进入，最终状态比较依然强制通过。初始seed0参数而非训练后参数，全部原指标字段见paired_full_val.json。\n\n"

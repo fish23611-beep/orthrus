@@ -92,11 +92,13 @@ def main():
             use=float(card[1].replace('%',''));memory.append(float(card[2].replace('MiB','')));cards.append(use)
             progress=row.get('progress',{})
             if progress.get('stage')=='TRAIN':by_epoch.setdefault(str(progress['epoch']),[]).append(use)
-    resources['e3_formal_sampled']=dict(samples=len(samples),peak_sampled_rss_kib=max(rss),
+    sample_times=[datetime.fromisoformat(row['time'].replace('Z','+00:00')).timestamp() for row in samples]
+    intervals=[b-a for a,b in zip(sample_times,sample_times[1:])]
+    resources['e3_formal_sampled']=dict(samples=len(samples),actual_interval_median_seconds=statistics.median(intervals),peak_sampled_rss_kib=max(rss),
          peak_whole_card_gpu_mib=max(memory),last_ps_cpu_percent=cpu[-1],
          whole_card_util_mean=statistics.mean(cards),
          train_card_util_mean_by_epoch={key:statistics.mean(value) for key,value in by_epoch.items()},
-         scope='30-second monitoring; ps CPU is cumulative since process start; GPU is whole-card sample, not own SM')
+         scope='periodic monitoring; intervals are recorded in timestamps; ps CPU is cumulative since process start; GPU is whole-card sample, not own SM')
     write(OUT/'final_numerical_source_identity.json',dict(status='PASS',runs=identities,
           scope='all recorded src/mstc Python/native sources, binaries and build receipts match final delivery'))
     write(OUT/'closed_measurement_artifacts.json',receipts)
