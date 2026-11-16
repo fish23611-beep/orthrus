@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 ROOT=Path(__file__).resolve().parents[1]
-SCRIPTS={'stage3_universe_audit.py','stage3_paired_val.py','stage3_history_micro.py','stage3_full_val.py','stage3_benchmark.py','stage3_cache_audit.py','stage3_sustained.py'}
+SCRIPTS={'stage3_profile.py','stage3_universe_audit.py','stage3_paired_val.py','stage3_history_micro.py','stage3_full_val.py','stage3_benchmark.py','stage3_cache_audit.py','stage3_sustained.py'}
 
 
 def now():return datetime.now(timezone.utc).isoformat()
