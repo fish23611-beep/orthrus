@@ -1,0 +1,12 @@
+..................................s                                      [100%]
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+34 passed, 1 skipped, 2 warnings in 7.58s

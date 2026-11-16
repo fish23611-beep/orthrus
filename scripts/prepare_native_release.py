@@ -46,7 +46,7 @@ def main():
               native_artifacts=runtime_identity(),old_run=str(a.old_run.resolve()),
               formal_root=str(formal),physical_gpu=0 if a.dataset=='THEIA_E3' else 1,
               target_contract_sha256=object_hash(target),total_epochs=6,seed=0,backend='native',
-              authorization='本文件仅准备；正式停止/启动仍需用户最终确认',
+              authorization='2026-11-16 用户任务授权：A1–A3 真实验收全部 PASS 后自动启动 E3 Seed0 剩余 Epoch；不授权 E5 正式启动',
               launch_script_sha256=file_hash(ROOT/'scripts/launch_p5_19_paired_training.sh'))
     write_json(a.destination/'target_contract.json',target)
     if a.dataset=='THEIA_E3':
@@ -86,7 +86,7 @@ def main():
         write_json(protected/'B/training_manifest.json',migrated)
         (protected/'B/training_manifest.json').chmod(0o444)
         protected_files['B/training_manifest.json']=file_hash(protected/'B/training_manifest.json')
-        receipt=dict(version='native_migration_v1',protected_run=str(protected.resolve()),
+        receipt=dict(version='stage2_migration_v2',protected_run=str(protected.resolve()),
                      old_contract_sha256=file_hash(protected/'experiment_contract.json'),
                      target_contract_sha256=object_hash(target),changed_code=changed,target_git=head,
                      old_git=BASE,native_artifacts=runtime_identity(),protected_files=protected_files,

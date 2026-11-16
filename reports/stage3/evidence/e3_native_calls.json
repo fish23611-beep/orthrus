@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "runtime_native_calls": {
+    "catalogue_select": 430,
+    "select": 0,
+    "project_rows": 12,
+    "accumulate_rows": 12
+  },
+  "loaded": {
+    "epoch": 2,
+    "complete": true,
+    "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+  },
+  "artifacts": {
+    "src/mstc/native/rcd_native.cpp": "97b3d21204ebfd5302f0fc8e130ecf5cc36ec837ee9d0508b62c2375fb99540d",
+    "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "d5428b6a3543bf7403b73a09a1b15009ca5700b829bb44e1e5e2b5e0c06a04b3",
+    "scripts/build_e3b_native_sampler.py": "6d7e83e10800b6d2f9d0d5552f00e37b31b65a212088104a472abcf1232adc32",
+    "src/mstc/_rcd_native.build.json": "cfc008bb63375f72ae94720023a880eeba857bf56db736ed0cc803cf58e73021",
+    "src/mstc/native/exact_rows.cpp": "0e4cd8e636343f577b28fadca5b026cff57c52c41636b29d93b1d3030d05a341",
+    "src/mstc/_exact_rows.cpython-310-x86_64-linux-gnu.so": "2f3ce53ba8a01f612c3308597c940ba43081e01ec7bb6bafe7d78428faec1116",
+    "scripts/build_exact_rows.py": "103df42d16ed0686743dbbba8c747b283e14ec7806dfee571d9f27b763ef7343",
+    "src/mstc/_exact_rows.build.json": "d4e32a22de6c6646f427d611e10b27843e6723ee7d989e38220a8f11147e542e"
+  },
+  "checkpoint_sha256": "3efe184a3ed05b621acde508c6a481d958c4fbefd54d0633fd044d15ddad69a6"
+}

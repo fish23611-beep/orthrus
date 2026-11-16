@@ -20,6 +20,8 @@ def main():
     a=p.parse_args()
     from mstc.native_migration import file_hash,runtime_identity,verify_migration
     plan=json.loads(a.plan.read_text());base=a.plan.parent
+    if plan['dataset'] != 'THEIA_E3' and a.action != 'verify':
+        raise ValueError('this release only authorizes E3 continuation')
     if Path(plan['repo']).resolve()!=ROOT or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()!=plan['target_git']:
         raise ValueError('wrong source checkout/commit')
     if subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True).strip():raise ValueError('tracked source dirty')
@@ -67,7 +69,9 @@ def main():
         print('旧 Python 已退出；原 wrapper 保留真实退出回执，尚未启动替代训练。');return
     if old_alive():raise ValueError('old formal process still alive; refuse duplicate training')
     env=dict(os.environ,GPU_EXECUTION_AUTHORIZATION='1',MSTC_RCD_SAMPLER_BACKEND='native',
-             PYTHONDONTWRITEBYTECODE='1',MKL_NUM_THREADS='1')
+             PYTHONDONTWRITEBYTECODE='1',MKL_NUM_THREADS='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
+             MSTC_RCD_CATALOGUE='1',MSTC_RCD_SAMPLER_THREADS='8',MSTC_EXACT_ROW_BACKEND='native',
+             CUBLAS_WORKSPACE_CONFIG=':4096:8',MSTC_TRAIN_PIPELINE='0',MSTC_RUNTIME_NATIVE_AUDIT='1')
     cmd=['bash',str(ROOT/'scripts/launch_p5_19_paired_training.sh'),'--dataset',plan['dataset'],
          '--physical-gpu-id',str(plan['physical_gpu']),'--seed','0','--epochs','6','--output-root',plan['formal_root'],'--mode','B',
          '--expected-contract-sha256',plan['target_contract_sha256']]
