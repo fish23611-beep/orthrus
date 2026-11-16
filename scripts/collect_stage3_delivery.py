@@ -34,6 +34,9 @@ def main():
             if source.exists():
                 destination=OUT/(name+('' if filename=='report.json' else '_'+source.stem)+'.json')
                 destination.write_bytes(source.read_bytes())
+        for filename in ('cprofile.txt','torch_profile.txt','torch_profile_cuda.txt'):
+            source=path/filename
+            if source.exists():(OUT/(name+'_'+filename)).write_bytes(source.read_bytes())
         if (path/'startup_identity.json').exists():
             identity=read(path/'startup_identity.json')
             checks={relative:sha(ROOT/relative)==expected for relative,expected in identity['source_sha256'].items()

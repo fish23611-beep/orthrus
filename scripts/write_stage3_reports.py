@@ -261,5 +261,15 @@ if resources:
    e5doc+=f"自然generation2 GC（{key}）：{v['count']}次，累计{n(v['seconds'])}秒，最大{n(v['max_seconds'],4)}秒，collected={v['total_collected']}。原始调用栈保留，未改变GC策略；不能从ETA直接减去诊断暂停并宣称达标。\n\n"
 if diag:
  e5doc+=f"最终单步真实cache-hit TRAIN诊断{diag['status']}，批{diag['batch']}，cProfile/CPU+CUDA trace/内存profile保存于{D}。诊断时间包含重型instrumentation，排除于吞吐与ETA。初次prefix-cold诊断另保留在runtime/final_profile，其原生目录首次重建不是稳态热点；当前诊断显式预热该派生目录并核验同步状态，预热成本单独记录，不修改模型、历史或RNG。\n"
+if diag and (D/'cprofile.txt').exists():
+ def profile_cost(needle):
+  for line in (D/'cprofile.txt').read_text().splitlines():
+   if needle in line:
+    try:return float(line.split()[3])*1000
+    except (ValueError,IndexError):continue
+  return None
+ e5doc+='\n稳态单步cProfile累计CPU-wall（插桩后，含嵌套，不能相加或替代正常batch延迟）：\n\n'
+ e5doc+=table(['函数','累计ms'],[[name,n(profile_cost(token))] for name,token in [('encode_readonly','(encode_readonly)'),('prepare_batch','(prepare_batch)'),('assign_current_hidden_last_write','(_assign_current_hidden_last_write)'),('prepare_scale','(_prepare_scale)'),('index_select',"method 'index_select'"),('unique_impl','(_unique_impl)')]])
+ e5doc+=f"\n稳态诊断CUDA kernel事件{diag['cuda_kernel_events']}个；GPU kernel摘要、CPU/CUDA表和原始trace均保留。首次派生目录预热{n(diag['catalogue_warm_seconds'],4)}秒单列，完整VAL实际计时已包含其真实首批开销，ETA未扣除。命中路径后续应优先考察CPU图索引与原写回顺序、H2D/DtoH等待和大量小kernel；不得为减少调度改变原Adam或浮点累积顺序。\n"
 (R/'reports/MSTC_RCD_E5_B_第三阶段性能优化最终报告.md').write_text(e5doc)
 print(json.dumps({k:v for k,v in summary.items() if k not in ('e3_status','e3_epochs','sustained_metrics')},ensure_ascii=False,indent=2))
