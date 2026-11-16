@@ -70,6 +70,24 @@ def main():
                               allocated_bytes=int(command(['du','-s','--block-size=1',str(cache)]).split()[0]),
                               usage=read(cache/'usage.json') if (cache/'usage.json').exists() else None,
                               scope='actually measured subset; only paired VAL cache covers its entire split')
+    e3=DATA/'E3_formal_v2/THEIA_E3'
+    samples=[json.loads(line) for line in (e3/'launcher/resource_monitor.jsonl').read_text().splitlines()]
+    cpu=[];rss=[];memory=[];cards=[];by_epoch={}
+    for row in samples:
+        process=row.get('process','').splitlines()
+        if len(process)>1:
+            parts=process[-1].split()
+            if len(parts)>7:cpu.append(float(parts[5]));rss.append(int(parts[7]))
+        card=row.get('gpu','').split(',')
+        if len(card)>2:
+            use=float(card[1].replace('%',''));memory.append(float(card[2].replace('MiB','')));cards.append(use)
+            progress=row.get('progress',{})
+            if progress.get('stage')=='TRAIN':by_epoch.setdefault(str(progress['epoch']),[]).append(use)
+    resources['e3_formal_sampled']=dict(samples=len(samples),peak_sampled_rss_kib=max(rss),
+         peak_whole_card_gpu_mib=max(memory),last_ps_cpu_percent=cpu[-1],
+         whole_card_util_mean=statistics.mean(cards),
+         train_card_util_mean_by_epoch={key:statistics.mean(value) for key,value in by_epoch.items()},
+         scope='30-second monitoring; ps CPU is cumulative since process start; GPU is whole-card sample, not own SM')
     write(OUT/'closed_measurement_artifacts.json',receipts)
     write(OUT/'final_resources.json',dict(time=datetime.now(timezone.utc).isoformat(),measurements=resources,caches=caches,
           host=dict(free=command(['free','-h']),disk=command(['df','-h','/','/mnt/datadisk']),
