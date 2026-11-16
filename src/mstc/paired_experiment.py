@@ -272,6 +272,15 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                                                 cfg=cfg, map_location='cpu', restore_rng=True)
             if not restored['complete'] or restored['epoch'] != rows[-1]['epoch']:
                 raise ValueError('resume requires complete matching epoch/Adam/RNG')
+    cache = None
+    cache_root = os.environ.get('MSTC_CANDIDATE_CACHE_DIR')
+    if cache_root and model_name == 'B':
+        from .candidate_cache import attach_candidate_cache
+        cache = attach_candidate_cache(model.candidate_sampler, source, cfg, cache_root,
+            max_bytes=int(os.environ.get('MSTC_CANDIDATE_CACHE_MAX_BYTES',str(4*1024**3))))
+    write_json(dest/'static_input_receipt.json',dict(
+        dense_history=getattr(full,'dense_receipt',{}),
+        candidate_cache=None if cache is None else dict(namespace=cache.namespace,stats=cache.stats)))
     # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
     for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
         started = perf_counter(); model.reset_state(); model.train()
@@ -310,7 +319,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         checkpoint = checkpoint_dir/'checkpoint.pt'
         row = dict(epoch=epoch, **metrics, train_events=events, train_batches=batches,
                    train_mean_objective=total/events, train_seconds=train_seconds,
-                   replay=replay_receipt, epoch_seconds=perf_counter()-started,
+                   replay=replay_receipt, cache_stats=None if cache is None else dict(cache.stats), epoch_seconds=perf_counter()-started,
                    checkpoint=dict(path=str(checkpoint.resolve()),sha256=sha256(checkpoint),epoch=epoch,
                                    model=model_name,config_hash=stable_config_hash(cfg)))
         rows.append(row)

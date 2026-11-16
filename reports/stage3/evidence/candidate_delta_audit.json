@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "dataset": "THEIA_E5",
+  "reference": "ee7231a + its original .so",
+  "rows": [
+    {
+      "batch": 32,
+      "events": 512,
+      "stage2_seconds": 0.017784226685762405,
+      "simd_seconds": 0.013836727943271399,
+      "cache_build_seconds": 0.014847417827695608,
+      "cache_hit_seconds": 0.07650991389527917,
+      "digest": "28db7d770ea7b312f8cf4420003674d490266f64fd001ffc3558aa93a5ed7a01",
+      "status": "PASS"
+    },
+    {
+      "batch": 33,
+      "events": 512,
+      "stage2_seconds": 0.03270085994154215,
+      "simd_seconds": 0.04013235494494438,
+      "cache_build_seconds": 0.02518838783726096,
+      "cache_hit_seconds": 0.013502463698387146,
+      "digest": "a625b79e152b3264daaccc82a3439cb077090402ac996ed295102b16852ebe98",
+      "status": "PASS"
+    },
+    {
+      "batch": 34,
+      "events": 512,
+      "stage2_seconds": 0.035597078036516905,
+      "simd_seconds": 0.023372557945549488,
+      "cache_build_seconds": 0.024033202789723873,
+      "cache_hit_seconds": 0.011615762021392584,
+      "digest": "8680be9d1874418a499b3d155475c87e3b97b69e65727fac8a91c44deac28b3f",
+      "status": "PASS"
+    },
+    {
+      "batch": 35,
+      "events": 512,
+      "stage2_seconds": 0.04628879530355334,
+      "simd_seconds": 0.027803233359009027,
+      "cache_build_seconds": 0.02928625512868166,
+      "cache_hit_seconds": 0.010625167284160852,
+      "digest": "786bbd1933f3c7a79357aafadb5f9042fa8727cc420e540b795f54a3ac5ae4cc",
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "events": 512,
+      "stage2_seconds": 0.8798159430734813,
+      "simd_seconds": 0.7110907910391688,
+      "cache_build_seconds": 0.7122438731603324,
+      "cache_hit_seconds": 0.01323231728747487,
+      "digest": "a445c358a37edf84f991807004e2c62633ba07c5bca9c2020cd20172ac823083",
+      "status": "PASS"
+    },
+    {
+      "batch": 451,
+      "events": 512,
+      "stage2_seconds": 0.8832723461091518,
+      "simd_seconds": 0.7074614549055696,
+      "cache_build_seconds": 0.7253607707098126,
+      "cache_hit_seconds": 0.02583307307213545,
+      "digest": "6f75a4c619b36640779dc2941ba9c07846d900b54274836fcde866cc7e66c2d9",
+      "status": "PASS"
+    },
+    {
+      "batch": 452,
+      "events": 512,
+      "stage2_seconds": 0.8626604587770998,
+      "simd_seconds": 0.7003834061324596,
+      "cache_build_seconds": 0.7015557237900794,
+      "cache_hit_seconds": 0.012778811622411013,
+      "digest": "7c9bf24476fde1a3bc6454304815569724ec55b5651adbff2ceaeab21403b50d",
+      "status": "PASS"
+    },
+    {
+      "batch": 453,
+      "events": 512,
+      "stage2_seconds": 0.8614567518234253,
+      "simd_seconds": 0.6925103343091905,
+      "cache_build_seconds": 0.6976051260717213,
+      "cache_hit_seconds": 0.013610322959721088,
+      "digest": "32af714f398537a4d3469e082f915573361f05d93db95e0e5ceaa73bf4511b7b",
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "events": 512,
+      "stage2_seconds": 0.06339047895744443,
+      "simd_seconds": 0.02525385608896613,
+      "cache_build_seconds": 0.025940046180039644,
+      "cache_hit_seconds": 0.010466945823282003,
+      "digest": "09e267d387d1afa0adec359333723421b927da03e1df66c67dbb1b4aceb82d93",
+      "status": "PASS"
+    },
+    {
+      "batch": 12001,
+      "events": 512,
+      "stage2_seconds": 0.09900247305631638,
+      "simd_seconds": 0.02931963000446558,
+      "cache_build_seconds": 0.02463987097144127,
+      "cache_hit_seconds": 0.022199757397174835,
+      "digest": "3d86ab102ab47adfcfaab2a6e565678f3143a0b2ccffa26eb1f42191ea798d47",
+      "status": "PASS"
+    },
+    {
+      "batch": 12002,
+      "events": 512,
+      "stage2_seconds": 0.07313553895801306,
+      "simd_seconds": 0.02014261484146118,
+      "cache_build_seconds": 0.02020598016679287,
+      "cache_hit_seconds": 0.06322916131466627,
+      "digest": "641b50a5e5aab90b760d64675b75328da2be10bdebb75e1c172024f76206e718",
+      "status": "PASS"
+    },
+    {
+      "batch": 12003,
+      "events": 512,
+      "stage2_seconds": 0.040548184886574745,
+      "simd_seconds": 0.033387281000614166,
+      "cache_build_seconds": 0.010790889151394367,
+      "cache_hit_seconds": 0.010492372792214155,
+      "digest": "3cb9d9680d723add7878b99ec790b73dba0e0619124c3d6f441eb41dcd97b04f",
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "events": 512,
+      "stage2_seconds": 0.16135406820103526,
+      "simd_seconds": 0.11498293792828918,
+      "cache_build_seconds": 0.06399282300844789,
+      "cache_hit_seconds": 0.011531895026564598,
+      "digest": "cab021395e054b37865db838d6272c769d178686e1983e6503fb08009715f584",
+      "status": "PASS"
+    },
+    {
+      "batch": 23501,
+      "events": 512,
+      "stage2_seconds": 0.32669881312176585,
+      "simd_seconds": 0.2565952129662037,
+      "cache_build_seconds": 0.15198609186336398,
+      "cache_hit_seconds": 0.012999604921787977,
+      "digest": "13e1687de1da3721998a5ba0b24a3039d9ba87d6336c4e3d4a419753659a78ec",
+      "status": "PASS"
+    },
+    {
+      "batch": 23502,
+      "events": 512,
+      "stage2_seconds": 0.24965099804103374,
+      "simd_seconds": 0.05413140635937452,
+      "cache_build_seconds": 0.052027222234755754,
+      "cache_hit_seconds": 0.012300911825150251,
+      "digest": "d4ba16c2eb08a5790fac4a9d1710a65f0c28ba5dfb657231716d3f15c32d4966",
+      "status": "PASS"
+    },
+    {
+      "batch": 23503,
+      "events": 512,
+      "stage2_seconds": 0.08038646960631013,
+      "simd_seconds": 0.024404873605817556,
+      "cache_build_seconds": 0.02537179598584771,
+      "cache_hit_seconds": 0.012093157973140478,
+      "digest": "aca7105e1af7fd3fd2ae2dd0c0a93261261d30393597d885a12c41975d7e026f",
+      "status": "PASS"
+    }
+  ],
+  "points": [
+    [
+      32,
+      4
+    ],
+    [
+      450,
+      4
+    ],
+    [
+      12000,
+      4
+    ],
+    [
+      23500,
+      4
+    ]
+  ],
+  "cache_stats": {
+    "hits": 16,
+    "misses": 16,
+    "invalid": 0,
+    "writes": 16,
+    "capacity_fallback": 0,
+    "read_seconds": 0.007632486056536436,
+    "write_seconds": 0.4508721577003598,
+    "identity_build_seconds": 11.502207203768194
+  },
+  "wall_seconds": 196.74029427114874,
+  "peak_rss_kib": 18230504,
+  "scope": "real full512 batches candidate/feature/mask/history/RNG differential, function-level timing only; skipped prefix consumes every true event without model compute"
+}

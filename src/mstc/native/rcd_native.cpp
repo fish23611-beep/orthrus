@@ -31,6 +31,7 @@
 #include <mutex>
 #include <new>
 #include <thread>
+#include <stdexcept>
 #include <unordered_map>
 #include <vector>
 #ifdef __linux__
@@ -109,6 +110,9 @@ struct Blake2b {
         return digest;
     }
 };
+#include "rcd_blake2b4.h"
+std::atomic<uint64_t> vector_groups_total{0};
+
 struct Candidate {
     std::array<unsigned char,16> digest;
     int64_t node;
@@ -199,7 +203,23 @@ PyObject* rank_many_impl(PyObject*, PyObject* args) {
     Ref list(PyList_New(PySequence_Fast_GET_SIZE(seq.p)));
     if (!list.p) return nullptr;
     Blake2b base; base.update(prefix,length);
-    for (Py_ssize_t i=0;i<PySequence_Fast_GET_SIZE(seq.p);++i) {
+    const bool simd=use_avx2_hash();
+    const Py_ssize_t count=PySequence_Fast_GET_SIZE(seq.p);
+    Py_ssize_t i=0;
+    if (simd) for (;i+4<=count;i+=4) {
+        int64_t ids[4];std::array<unsigned char,16> digests[4];
+        for (size_t lane=0;lane<4;++lane) {
+            ids[lane]=PyLong_AsLongLong(PySequence_Fast_GET_ITEM(seq.p,i+lane));
+            if (ids[lane]==-1 && PyErr_Occurred()) return nullptr;
+        }
+        rank_four(base,ids,digests);
+        for (size_t lane=0;lane<4;++lane) {
+            PyObject* bytes=PyBytes_FromStringAndSize(reinterpret_cast<const char*>(digests[lane].data()),16);
+            if (!bytes) return nullptr;
+            PyList_SET_ITEM(list.p,i+lane,bytes);
+        }
+    }
+    for (;i<count;++i) {
         int64_t n=PyLong_AsLongLong(PySequence_Fast_GET_ITEM(seq.p,i));
         if (n == -1 && PyErr_Occurred()) return nullptr;
         auto d=base.rank(n);
@@ -540,6 +560,7 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
     collected.reserve(limit);
     const int64_t target_node = target;
     const int64_t opposite_node = opposite;
+    const bool simd_hash=use_avx2_hash();
     const size_t excluded_size = excluded_nodes.size();
     const int64_t* excluded_data = excluded_nodes.data();
 
@@ -576,6 +597,15 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
         auto shard_work = [&](size_t shard, size_t shards) {
             std::vector<RankedItem>& local = shard_heaps[shard];
             local.reserve(remaining + 1);
+            int64_t grouped_nodes[4];size_t grouped_count=0;uint64_t vector_groups=0;
+            auto flush_group = [&]() {
+                std::array<unsigned char,16> digests[4];
+                if (grouped_count==4) {rank_four(base,grouped_nodes,digests);if(base.used<=107)++vector_groups;}
+                else for (size_t lane=0;lane<grouped_count;++lane) digests[lane]=base.rank(grouped_nodes[lane]);
+                for (size_t lane=0;lane<grouped_count;++lane)
+                    offer(local,RankedItem{digests[lane],grouped_nodes[lane],distance},remaining);
+                grouped_count=0;
+            };
             size_t index = total * shard / shards;
             const size_t end = total * (shard + 1) / shards;
             size_t offset = 0;
@@ -604,6 +634,11 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
                         }
                     }
                     if (item.first_t >= timestamp) continue;
+                    if (simd_hash && !auditing) {
+                        grouped_nodes[grouped_count++]=node;
+                        if (grouped_count==4) flush_group();
+                        continue;
+                    }
                     RankedItem ranked{base.rank(node), node, distance};
                     if (auditing) {
                         PyObject* digest = PyBytes_FromStringAndSize(
@@ -622,6 +657,8 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
                 offset = span_end;
                 ++span_index;
             }
+            if (grouped_count) flush_group();
+            if (vector_groups)vector_groups_total.fetch_add(vector_groups,std::memory_order_relaxed);
         };
         if (worker_count <= 1) {
             shard_work(0, 1);
@@ -660,6 +697,10 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
     return list;
 }
 
+PyObject* hash_groups_impl(PyObject*,PyObject*) {return PyLong_FromUnsignedLongLong(vector_groups_total.load());}
+PyObject* hash_backend_impl(PyObject*,PyObject*) {
+    return PyUnicode_FromString(use_avx2_hash()?"avx2":"scalar");
+}
 PyObject* sampler_threads_impl(PyObject*, PyObject*) {
     return PyLong_FromSize_t(default_threads());
 }
@@ -668,10 +709,13 @@ template<PyObject* (*Fn)(PyObject*,PyObject*)>
 PyObject* checked(PyObject* self, PyObject* args) {
     try { return Fn(self,args); }
     catch (const std::bad_alloc&) { return PyErr_NoMemory(); }
+    catch (const std::exception& error) { PyErr_SetString(PyExc_RuntimeError,error.what()); return nullptr; }
     catch (...) { PyErr_SetString(PyExc_RuntimeError,"native sampler failure"); return nullptr; }
 }
 PyMethodDef methods[] = {
     {"select",checked<select_impl>,METH_VARARGS,"Exact filtering and BLAKE2b Top-K over ordered activity buckets."},
+    {"hash_vector_groups",checked<hash_groups_impl>,METH_NOARGS,"Actual four-way catalogue digest groups executed."},
+    {"hash_backend",checked<hash_backend_impl>,METH_NOARGS,"Report exact scalar or AVX2 digest backend."},
     {"rank_many",checked<rank_many_impl>,METH_VARARGS,"Audit BLAKE2b payloads for signed 64-bit IDs."},
     {"topk",checked<topk_impl>,METH_VARARGS,"Audit exact digest/node comparator."},
     {"catalogue_new",checked<catalogue_new_impl>,METH_NOARGS,"Create an empty exact candidate catalogue."},

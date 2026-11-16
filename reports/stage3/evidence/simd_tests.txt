@@ -1,0 +1,38 @@
+................F........................                                [100%]
+=================================== FAILURES ===================================
+________________________ test_invalid_backend_rejected _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cde68315900>
+
+    def test_invalid_backend_rejected(monkeypatch):
+        monkeypatch.setenv('MSTC_RCD_HASH_BACKEND','approximate')
+>       with pytest.raises(RuntimeError,match='must be scalar or avx2'):native.hash_backend()
+E       RuntimeError: native sampler failure
+
+tests/test_stage3_simd.py:43: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cde68315900>
+
+    def test_invalid_backend_rejected(monkeypatch):
+        monkeypatch.setenv('MSTC_RCD_HASH_BACKEND','approximate')
+>       with pytest.raises(RuntimeError,match='must be scalar or avx2'):native.hash_backend()
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'must be scalar or avx2'
+E        Input: 'native sampler failure'
+
+tests/test_stage3_simd.py:43: AssertionError
+=============================== warnings summary ===============================
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-cluster' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+../../envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4
+  /home/yby/mstc/envs/mstc-pids/lib/python3.10/site-packages/torch_geometric/__init__.py:4: DeprecationWarning: 'torch-spline-conv' is no longer necessary and is being ignored. Its functionality has been migrated to 'pyg-lib>=0.6.0'.
+    import torch_geometric.typing
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_stage3_simd.py::test_invalid_backend_rejected - AssertionEr...
+1 failed, 40 passed, 2 warnings in 4.84s

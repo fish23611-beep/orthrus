@@ -41,6 +41,7 @@ def main():
         output.replace(target)
     manifest = dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                     binary_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
+                    dependency_sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in source.parent.glob('rcd_*.h')},
                     python=sys.version, compiler=subprocess.check_output(compiler + ['--version'], text=True),
                     command=command, sanitize=args.sanitize)
     (target.parent / '_rcd_native.build.json').write_text(json.dumps(manifest, indent=2) + '\n')

@@ -174,3 +174,6 @@ artifacts/
 
 /src/mstc/_exact_rows.build.json
 /reports/stage2/runtime/
+
+# Stage3 generated builds, measurements and runtime caches
+reports/stage3/runtime/

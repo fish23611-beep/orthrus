@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "dataset": "THEIA_E5",
+  "reference": "ee7231a",
+  "rows": [
+    {
+      "batch": 32,
+      "repeat": 0,
+      "lookups": 28,
+      "historical_events": 3731,
+      "timings": {
+        "stage2": {
+          "seconds": 0.007004686631262302,
+          "cpu_seconds": 0.007004670999997131
+        },
+        "dense": {
+          "seconds": 0.0014433697797358036,
+          "cpu_seconds": 0.001442951000001358
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 32,
+      "repeat": 1,
+      "lookups": 28,
+      "historical_events": 3731,
+      "timings": {
+        "dense": {
+          "seconds": 0.0011129584163427353,
+          "cpu_seconds": 0.0011132140000000845
+        },
+        "stage2": {
+          "seconds": 0.007057850249111652,
+          "cpu_seconds": 0.007058630999999593
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 32,
+      "repeat": 2,
+      "lookups": 28,
+      "historical_events": 3731,
+      "timings": {
+        "stage2": {
+          "seconds": 0.010207259096205235,
+          "cpu_seconds": 0.010208157000000995
+        },
+        "dense": {
+          "seconds": 0.0012439931742846966,
+          "cpu_seconds": 0.001244097000004274
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 32,
+      "repeat": 3,
+      "lookups": 28,
+      "historical_events": 3731,
+      "timings": {
+        "dense": {
+          "seconds": 0.0010695820674300194,
+          "cpu_seconds": 0.001069939000004183
+        },
+        "stage2": {
+          "seconds": 0.010197678115218878,
+          "cpu_seconds": 0.010199167999999759
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "repeat": 0,
+      "lookups": 42,
+      "historical_events": 2544,
+      "timings": {
+        "stage2": {
+          "seconds": 0.00638815900310874,
+          "cpu_seconds": 0.006388651000001744
+        },
+        "dense": {
+          "seconds": 0.0014003552496433258,
+          "cpu_seconds": 0.0014006789999996272
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "repeat": 1,
+      "lookups": 42,
+      "historical_events": 2544,
+      "timings": {
+        "dense": {
+          "seconds": 0.001178609672933817,
+          "cpu_seconds": 0.0011789389999989908
+        },
+        "stage2": {
+          "seconds": 0.006455882918089628,
+          "cpu_seconds": 0.006457310999998356
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "repeat": 2,
+      "lookups": 42,
+      "historical_events": 2544,
+      "timings": {
+        "stage2": {
+          "seconds": 0.006429743953049183,
+          "cpu_seconds": 0.006431055999996715
+        },
+        "dense": {
+          "seconds": 0.001416333019733429,
+          "cpu_seconds": 0.0014164890000003538
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 450,
+      "repeat": 3,
+      "lookups": 42,
+      "historical_events": 2544,
+      "timings": {
+        "dense": {
+          "seconds": 0.0011514979414641857,
+          "cpu_seconds": 0.0011517829999974083
+        },
+        "stage2": {
+          "seconds": 0.006377953104674816,
+          "cpu_seconds": 0.0063790650000044025
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "repeat": 0,
+      "lookups": 42,
+      "historical_events": 17737,
+      "timings": {
+        "stage2": {
+          "seconds": 0.04767934279516339,
+          "cpu_seconds": 0.047679178999999294
+        },
+        "dense": {
+          "seconds": 0.008265397045761347,
+          "cpu_seconds": 0.00826652300000319
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "repeat": 1,
+      "lookups": 42,
+      "historical_events": 17737,
+      "timings": {
+        "dense": {
+          "seconds": 0.007691990118473768,
+          "cpu_seconds": 0.007692368999997257
+        },
+        "stage2": {
+          "seconds": 0.048265914898365736,
+          "cpu_seconds": 0.048266006000005746
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "repeat": 2,
+      "lookups": 42,
+      "historical_events": 17737,
+      "timings": {
+        "stage2": {
+          "seconds": 0.04907403513789177,
+          "cpu_seconds": 0.04907403199999294
+        },
+        "dense": {
+          "seconds": 0.0077203609980642796,
+          "cpu_seconds": 0.007721839000012665
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 12000,
+      "repeat": 3,
+      "lookups": 42,
+      "historical_events": 17737,
+      "timings": {
+        "dense": {
+          "seconds": 0.006685870699584484,
+          "cpu_seconds": 0.006687082999988547
+        },
+        "stage2": {
+          "seconds": 0.048591696191579103,
+          "cpu_seconds": 0.048591645000001904
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "repeat": 0,
+      "lookups": 42,
+      "historical_events": 9187,
+      "timings": {
+        "stage2": {
+          "seconds": 0.06607735203579068,
+          "cpu_seconds": 0.0660683870000014
+        },
+        "dense": {
+          "seconds": 0.0059639629907906055,
+          "cpu_seconds": 0.005964263999999275
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "repeat": 1,
+      "lookups": 42,
+      "historical_events": 9187,
+      "timings": {
+        "dense": {
+          "seconds": 0.005753207020461559,
+          "cpu_seconds": 0.005753921000007267
+        },
+        "stage2": {
+          "seconds": 0.05904763098806143,
+          "cpu_seconds": 0.059038754999988896
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "repeat": 2,
+      "lookups": 42,
+      "historical_events": 9187,
+      "timings": {
+        "stage2": {
+          "seconds": 0.058576168958097696,
+          "cpu_seconds": 0.0585749819999819
+        },
+        "dense": {
+          "seconds": 0.00439959391951561,
+          "cpu_seconds": 0.004399395999996614
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "batch": 23500,
+      "repeat": 3,
+      "lookups": 42,
+      "historical_events": 9187,
+      "timings": {
+        "dense": {
+          "seconds": 0.004739186726510525,
+          "cpu_seconds": 0.004739987999982986
+        },
+        "stage2": {
+          "seconds": 0.05804266408085823,
+          "cpu_seconds": 0.058038870000018505
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "dense_receipt": {
+    "enabled": true,
+    "bytes": 18198798786,
+    "build_seconds": 24.94153171684593,
+    "config_sha256": "34a5b2c7acaaf4a263c7ade22321b5a76b25e9a1bf15be1c0b7c7b2fd5edcdfe",
+    "layout": "parsed",
+    "rows": 16351122,
+    "scope": "original static adapter/validation once on all normal rows"
+  },
+  "peak_rss_kib": 39487800,
+  "wall_seconds": 112.29033874673769,
+  "scope": "function-level original parsing/validation on real causal sampled IDs, no model compute or formal training"
+}

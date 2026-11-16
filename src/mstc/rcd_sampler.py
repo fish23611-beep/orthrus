@@ -8,6 +8,7 @@ from functools import lru_cache
 import hashlib
 import heapq
 import math
+import os
 from time import perf_counter
 
 import torch
@@ -52,9 +53,13 @@ class RelationCandidateSampler:
         if version != SAMPLER_VERSION or strategy != "type_role_activity":
             raise ValueError("不支持的候选生成合同")
         self.seed, self.version, self.strategy = int(seed), version, strategy
+        self._candidate_cache = None
         self.reset_state()
 
     def reset_state(self):
+        from .candidate_cache import PREFIX_ROOT
+        self._cache_prefix = PREFIX_ROOT
+        self._cache_session = None
         self.nodes = {}
         self.pools = defaultdict(set)
         self.last_key = None
@@ -133,13 +138,27 @@ class RelationCandidateSampler:
         # Native dict lookup avoids a Python ChainMap call for every eligible
         # candidate. Only references are copied; entries/features stay COW.
         # The bounded transient table is released when this batch finishes.
-        pending.nodes = self.nodes.copy()
+        delta_state = catalogue is not None and os.environ.get('MSTC_RCD_DELTA_STATE','0') == '1'
         pending._node_updates = {}
+        pending.nodes = ChainMap(pending._node_updates,self.nodes) if delta_state else self.nodes.copy()
         pending.pools = ChainMap({}, self.pools)
         pending._activity_pools = ChainMap({}, self._activity_pools)
         pending._active_buckets = ChainMap({}, self._active_buckets)
         pending._roles_by_node = ChainMap({}, self._roles_by_node)
+        pending.pools._mstc_delta_sets = delta_state
+        pending._activity_pools._mstc_delta_sets = delta_state
         pending.positives = set(self.positives)
+        pending._cache_session = None
+        if self._candidate_cache is not None:
+            from .candidate_cache import batch_fingerprint, next_prefix
+            # Custom ranks/universe audit must execute every original candidate.
+            cacheable = (getattr(self._rank, '__func__', None) is _PYTHON_RANK
+                         and observer is None and self._catalogue_audit is None)
+            if cacheable:
+                pending._cache_session, pending._cache_prefix = self._candidate_cache.begin(
+                    self._cache_prefix, batch, k, self.version, self.seed)
+            else:
+                pending._cache_prefix = next_prefix(self._cache_prefix, batch_fingerprint(batch))
         try:
             candidates = pending.sample_batch(batch, k, observer=observer)
         except BaseException:
@@ -150,8 +169,9 @@ class RelationCandidateSampler:
 
     def commit_prepared(self, pending):
         self.nodes.update(pending._node_updates)
-        self.pools.update(pending.pools.maps[0])
-        self._activity_pools.update(pending._activity_pools.maps[0])
+        from .delta_set import commit_mapping
+        commit_mapping(self.pools,pending.pools.maps[0])
+        commit_mapping(self._activity_pools,pending._activity_pools.maps[0])
         self._active_buckets.update(pending._active_buckets.maps[0])
         self._roles_by_node.update(pending._roles_by_node.maps[0])
         self.last_key, self.positive_time = pending.last_key, pending.positive_time
@@ -161,6 +181,17 @@ class RelationCandidateSampler:
             native = self._catalogue_module
             if native is not None and native.catalogue_txn_open(catalogue):
                 native.catalogue_txn_commit(catalogue)
+        self._cache_prefix = pending._cache_prefix
+        if pending._cache_session is not None:
+            try:
+                pending._cache_session.commit()
+            except OSError as error:
+                # Optional cache I/O must never invalidate a completed model
+                # forward/history commit. A missing/corrupt record computes
+                # the original exact selection on its next use.
+                stats = self._candidate_cache.stats
+                stats['io_failures'] = stats.get('io_failures',0)+1
+                stats['last_io_error'] = str(error)
 
     def abort_prepared(self):
         """Discard an uncommitted transaction (diagnostics/tooling only)."""
@@ -204,6 +235,9 @@ class RelationCandidateSampler:
             self._begin_event(src, dst, rel, timestamp, eid)
             self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
             self.last_key = (timestamp, eid)
+        if self._candidate_cache is not None:
+            from .candidate_cache import batch_fingerprint, next_prefix
+            self._cache_prefix = next_prefix(self._cache_prefix, batch_fingerprint(batch))
 
     def _begin_event(self, src, dst, rel, timestamp, eid):
         if self.last_key is not None and (timestamp, eid) <= self.last_key:
@@ -219,7 +253,12 @@ class RelationCandidateSampler:
         if isinstance(mapping, ChainMap):
             own = mapping.maps[0]
             if key not in own:
-                own[key] = set(mapping.get(key, ()))
+                parent = mapping.get(key, ())
+                if getattr(mapping,'_mstc_delta_sets',False):
+                    from .delta_set import DeltaSet
+                    own[key] = DeltaSet(parent)
+                else:
+                    own[key] = set(parent)
             return own[key]
         if key not in mapping:
             mapping[key] = set()
@@ -341,8 +380,10 @@ class RelationCandidateSampler:
             excluded = {a if end == 0 else b for a,r,b in self.positives
                         if r == rel and (b == dst if end == 0 else a == src)}
             collisions += sum(node != target and node in pool for node in excluded)
-            selected = []
-            if target_count:
+            session = self._cache_session
+            cached = session.selection(i, self, eid) if session is not None else None
+            selected = cached if cached is not None else []
+            if target_count and cached is None:
                 pool_id = pool_ids.get(pool_key) if catalogue is not None else None
                 if pool_id is not None:
                     ranked = catalogue_select(
@@ -376,6 +417,8 @@ class RelationCandidateSampler:
                             selected.extend(heapq.nsmallest(remaining, eligible))
                         if len(selected) == k:
                             break
+            if session is not None:
+                session.record(i, selected)
             if not target_count:
                 reasons.append("cold_start_target")
             elif len(selected) == k:

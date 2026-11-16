@@ -2,6 +2,8 @@
 from collections import OrderedDict
 import hashlib
 import json
+import os
+from time import perf_counter
 from pathlib import Path
 
 import torch
@@ -154,9 +156,105 @@ class MappedHistory:
         self._row_cache = OrderedDict()
         self._row_cache_bytes = 0
         self._row_cache_limit = 32 * 1024 * 1024
+        self._dense = None
+        self.dense_receipt = dict(enabled=False, bytes=0, build_seconds=0.)
+        setting = os.environ.get('MSTC_HISTORY_DENSE', '0')
+        if setting not in ('0','1'):
+            raise ValueError('MSTC_HISTORY_DENSE must be 0 or 1')
+        if setting == '1' and cfg.dataset_view.mode == 'host_network_full':
+            self._build_dense_raw()
+
+    def _build_dense_raw(self):
+        """Compact raw TRAIN/VAL rows once, retaining original adaptation on reads.
+
+        No candidate/graph visibility is derived from this storage. The caller
+        supplies the same already-filtered historical IDs; unavailable rows
+        remain invalid. No model tensor, gradient or parameter is retained.
+        """
+        mark = perf_counter()
+        from .experiment_utils import stable_config_hash
+        parsed = os.environ.get('MSTC_HISTORY_DENSE_PARSE','0')
+        if parsed not in ('0','1'):raise ValueError('MSTC_HISTORY_DENSE_PARSE must be 0 or 1')
+        storage_key = '_dense_history_parsed' if parsed == '1' else '_dense_history_raw'
+        config_sha = stable_config_hash(self.cfg)
+        cap = int(os.environ.get('MSTC_HISTORY_DENSE_MAX_BYTES', str(24*1024**3)))
+        cached = getattr(self.source, storage_key, None)
+        if cached is not None and cached[1].get('config_sha256') == config_sha:
+            if cached[1]['bytes'] <= cap:
+                self._dense, self.dense_receipt = cached
+            else:self.dense_receipt.update(reason='capacity fallback',required_bytes=cached[1]['bytes'])
+            return
+        if not self.headers:return
+        first = self.source._raw(self.headers[0]['path'])
+        width = first.msg.shape[1]
+        count = max(h['global_offset']+h['selected_events'] for h in self.headers)
+        bytes_needed = count*(3*8+width*first.msg.element_size()+1)
+        cap = int(os.environ.get('MSTC_HISTORY_DENSE_MAX_BYTES', str(24*1024**3)))
+        if bytes_needed > cap:
+            self.dense_receipt.update(reason='capacity fallback',required_bytes=bytes_needed)
+            return
+        # Heterogeneous malformed source layouts keep their original lazy
+        # error boundary through the standard reader.
+        for h in self.headers:
+            raw = self.source._raw(h['path'])
+            if raw.msg.ndim != 2 or raw.msg.shape[1] != width or raw.msg.dtype != first.msg.dtype:
+                self.dense_receipt.update(reason='heterogeneous source fallback');return
+            if any(getattr(raw,k).dtype != torch.long for k in ('src','dst','t')):
+                self.dense_receipt.update(reason='source dtype fallback');return
+        raw = {k:torch.empty(count,dtype=torch.long) for k in ('src','dst','t')}
+        if parsed == '1':
+            sample = self.source.rows(self.headers[0],slice(0,1),self.cfg)
+            for field in ('x_src','x_dst','edge_type'):
+                value = getattr(sample,field)
+                raw[field] = torch.empty((count,value.size(1)),dtype=value.dtype)
+        else:raw['msg'] = torch.empty((count,width),dtype=first.msg.dtype)
+        raw['valid'] = torch.zeros(count,dtype=torch.bool)
+        for h in self.headers:
+            original = self.source._raw(h['path'])
+            left,n = h['global_offset'],h['selected_events']
+            if parsed == '1':
+                # Pure static parsing with the ORIGINAL production adapter and
+                # every validation check. Done once for all declared normal
+                # rows, never used for candidate/history visibility decisions.
+                for start in range(0,n,4096):
+                    stop = min(n,start+4096)
+                    data = self.source.rows(h,slice(start,stop),self.cfg)
+                    for field in ('src','dst','t','x_src','x_dst','edge_type'):
+                        raw[field][left+start:left+stop].copy_(getattr(data,field))
+            else:
+                for field in ('src','dst','t','msg'):
+                    raw[field][left:left+n].copy_(getattr(original,field)[:n])
+            raw['valid'][left:left+n] = True
+        self._dense = raw
+        self.dense_receipt = dict(enabled=True,bytes=sum(v.numel()*v.element_size() for v in raw.values()),
+                                  build_seconds=perf_counter()-mark,config_sha256=config_sha,
+                                  layout='parsed' if parsed == '1' else 'raw',rows=count,
+                                  scope='original static adapter/validation once on all normal rows' if parsed == '1' else 'raw normal data; original adapter per requested ID set')
+        setattr(self.source,storage_key,(self._dense,self.dense_receipt))
 
     def get_event_values(self, field, event_ids):
+        if self._dense is not None and field not in ('src','dst','t','msg','edge_type','x_src','x_dst'):
+            saved = self._dense
+            try:
+                self._dense = None
+                self._row_cache.clear();self._row_cache_bytes = 0
+                return self.get_event_values(field,event_ids)
+            finally:
+                self._dense = saved
+                self._row_cache.clear();self._row_cache_bytes = 0
         ids = event_ids.detach().cpu().contiguous()
+        if self._dense is not None and self.dense_receipt.get('layout') == 'parsed':
+            raw = self._dense
+            if not ids.numel():raise ValueError('empty historical lookup')
+            if (ids < 0).any():raise ValueError('unavailable historical event')
+            if (ids >= raw['valid'].numel()).any() or not raw['valid'][ids].all():
+                raise ValueError('historical event outside selected source')
+            if field == 'msg':
+                parts = [raw['x_src'].index_select(0,ids),raw['x_dst'].index_select(0,ids)]
+                if 'predict_edge_type' not in self.cfg.detection.gnn_training.decoder.used_methods:
+                    parts.append(raw['edge_type'].index_select(0,ids))
+                return torch.cat(parts,dim=-1)
+            return raw[field].index_select(0,ids)
         key = (ids.dtype, tuple(ids.shape), ids.numpy().tobytes())
         cached = self._row_cache.pop(key, None)
         if cached is not None:
@@ -183,6 +281,18 @@ class MappedHistory:
         return result
 
     def _select_rows(self, ids):
+        if self._dense is not None:
+            if not ids.numel():return []
+            raw = self._dense
+            if (ids < 0).any():raise ValueError('unavailable historical event')
+            if (ids >= raw['valid'].numel()).any() or not raw['valid'][ids].all():
+                raise ValueError('historical event outside selected source')
+            unique, inverse = torch.unique(ids, sorted=True, return_inverse=True)
+            data = TemporalData(**{k:raw[k].index_select(0,unique) for k in ('src','dst','t','msg')})
+            if (data.src < 0).any() or (data.dst < 0).any():raise ValueError('negative node identity')
+            data.global_event_index = unique.clone()
+            data = self.source.adapt(data,self.cfg)
+            return [(torch.arange(ids.numel()), data, inverse)]
         wi = torch.searchsorted(self.starts, ids, right=True)-1
         if (wi < 0).any():
             raise ValueError('unavailable historical event')

@@ -1,0 +1,77 @@
+{
+  "scope": "synthetic 100000-candidate function microbench; not end-to-end",
+  "rows": [
+    {
+      "threads": 1,
+      "backend": "scalar",
+      "mean": 0.01386585170403123,
+      "median": 0.0138376799877733
+    },
+    {
+      "threads": 1,
+      "backend": "avx2",
+      "mean": 0.0071004959754645824,
+      "median": 0.007093293825164437
+    },
+    {
+      "threads": 1,
+      "backend": "avx2",
+      "mean": 0.007091892650350928,
+      "median": 0.007095645647495985
+    },
+    {
+      "threads": 1,
+      "backend": "scalar",
+      "mean": 0.013839798048138618,
+      "median": 0.013815682381391525
+    },
+    {
+      "threads": 2,
+      "backend": "scalar",
+      "mean": 0.010971470316872001,
+      "median": 0.01094829267822206
+    },
+    {
+      "threads": 2,
+      "backend": "avx2",
+      "mean": 0.005577666126191616,
+      "median": 0.004786300007253885
+    },
+    {
+      "threads": 2,
+      "backend": "avx2",
+      "mean": 0.0073906862642616035,
+      "median": 0.00851178215816617
+    },
+    {
+      "threads": 2,
+      "backend": "scalar",
+      "mean": 0.007070817751809955,
+      "median": 0.007029244443401694
+    },
+    {
+      "threads": 8,
+      "backend": "scalar",
+      "mean": 0.0029148612171411513,
+      "median": 0.0028800859581679106
+    },
+    {
+      "threads": 8,
+      "backend": "avx2",
+      "mean": 0.002280823327600956,
+      "median": 0.0022926635574549437
+    },
+    {
+      "threads": 8,
+      "backend": "avx2",
+      "mean": 0.002285359846428037,
+      "median": 0.0022870709653943777
+    },
+    {
+      "threads": 8,
+      "backend": "scalar",
+      "mean": 0.002875144127756357,
+      "median": 0.002858678577467799
+    }
+  ]
+}
