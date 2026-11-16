@@ -232,6 +232,16 @@ if val:
 if val:
  e5doc+=table(['完整VAL路径','wall秒','events/s','CPU秒'],[['冻结原版',n(base['val_seconds']),n(base['events_per_second']),n(base['process_cpu_seconds'])],*[[key,n(val['variant_seconds'][key]),n(val['events']/val['variant_seconds'][key]),n(val['process_cpu_seconds'][key])] for key in ('build','hit')]])
  e5doc+=f"\n新版两模型共进程峰值RSS={n(val['peak_rss_kib']/1024**2)}GiB，Torch peak allocated={n(val['peak_cuda_bytes']/1024**3)}GiB；CPU秒为各自forward/聚合计时，不含共享data load。原版聚合/传输残差为{n(base['aggregate_and_transfer_residual_seconds'])}秒，包含原Loss D2H、CPU聚合与最终同步；forward内仍有隐式同步，不能重复相加。\n\n"
+if val:
+ e5doc+='\n新版完整VAL嵌套计时及缓存I/O：\n\n'
+ val_parts=[]
+ for key in ('build','hit'):
+  part_rows=[r for r in val['rows'] if r['variant']==key]
+  part={field:sum(r.get(field,0.) for r in part_rows) for field in ('prepare','encoder','history')}
+  cache=val['cache_stats'][key]
+  val_parts.append([key,n(part['prepare']),n(part['encoder']),n(part['history']),n(cache['read_seconds']),n(cache['write_seconds'])])
+ e5doc+=table(['路径','prepare秒','encode_readonly秒','history秒(嵌套)','cache读秒','cache写秒'],val_parts)
+ e5doc+='\n完整VAL缓存位于数据盘，首建持久化约920.65秒，是显著开销；TRAIN分层缓存位于本工作树，不能将两个文件系统的I/O速度混为一谈。cache写入发生在提交阶段，与上述prepare计时边界不同。history属于Encoder；读写计时也已在完整wall中，不能重复相加。迁移缓存到NVMe可能改善冷启动，但未经配对重测，未从7.97h ETA中扣除。\n\n'
 if components:
  e5doc+=table(['行数','投影基线ms','投影新版ms','倍数','累积基线ms','累积新版ms','倍数'],[[r['rows'],n(r['projection']['stage2_ms'],4),n(r['projection']['stage3_ms'],4),n(r['projection']['speedup']),n(r['accumulation']['stage2_ms'],4),n(r['accumulation']['stage3_ms'],4),n(r['accumulation']['speedup'])] for r in components['rows']])
  e5doc+='\n以上为真实模型维度下合成值的函数微基准，五次中位数，全部输出字节相等，不冒充真实TRAIN吞吐。\n\n'
