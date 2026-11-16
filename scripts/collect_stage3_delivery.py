@@ -29,7 +29,7 @@ def main():
         receipts[name]=dict(report=str(report),sha256=sha(report),launcher=str(launcher),
                             launcher_files={p.name:dict(sha256=sha(p),text=p.read_text()) for p in launcher.iterdir()
                                             if p.name in ('git','pid','python_pid','started_at','python_started_at','finished_at','exit_code','command.json')})
-        for filename in ('report.json','startup_identity.json','precision.json','kernel_tests.json','gpu_ablations.json','delta_ablation.json'):
+        for filename in ('report.json','startup_identity.json','precision.json','kernel_tests.json','gpu_ablations.json','delta_ablation.json','kernel_summary.json'):
             source=path/filename
             if source.exists():
                 destination=OUT/(name+('' if filename=='report.json' else '_'+source.stem)+'.json')

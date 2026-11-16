@@ -50,12 +50,22 @@ def main():
   stream=io.StringIO();pstats.Stats(profiler,stream=stream).sort_stats('cumulative').print_stats(90)
   (a.output/'cprofile.txt').write_text(stream.getvalue())
   (a.output/'torch_profile.txt').write_text(trace.key_averages().table(sort_by='self_cpu_time_total',row_limit=90))
+  (a.output/'torch_profile_cuda.txt').write_text(trace.key_averages().table(sort_by='self_cuda_time_total',row_limit=90))
   trace.export_chrome_trace(str(a.output/'trace.json'))
+  trace_events=json.loads((a.output/'trace.json').read_text())['traceEvents']
+  kernels=[event for event in trace_events if event.get('cat')=='kernel']
+  assert kernels,'CUDA kernel trace must contain actual device events'
+  kernel_groups={}
+  for event in kernels:
+   name=event['name'];kernel_groups[name]=kernel_groups.get(name,0.)+event.get('dur',0.)
+  write(a.output/'kernel_summary.json',dict(kernel_events=len(kernels),summed_kernel_microseconds=sum(kernel_groups.values()),
+        top=sorted(kernel_groups.items(),key=lambda item:item[1],reverse=True)[:20],
+        scope='instrumented single step; summed kernel duration is not wall time and is excluded from ETA'))
   from stage3_ablations import measure_gpu,measure_delta
   write(a.output/'gpu_ablations.json',measure_gpu(model))
   write(a.output/'delta_ablation.json',measure_delta(model,next(it)))
   write(a.output/'report.json',dict(status='PASS',batch=a.start_batch,events=int(b.num_events),profiled_wall_seconds=seconds,loss=loss,
-        cache_stats=cache.stats,scope='single real complete TRAIN step, cache-hit/static graph warmed; instrumented time excluded from speed/ETA',
+        cuda_kernel_events=len(kernels),cache_stats=cache.stats,scope='single real complete TRAIN step, cache-hit/static graph warmed; instrumented time excluded from speed/ETA',
         source_checkpoint=str(a.checkpoint),trace=str(a.output/'trace.json')))
 
 
