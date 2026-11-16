@@ -232,7 +232,7 @@ if delta:
  e5doc+=f"相同真实前缀/批的增量目录开关消融：基线中位数{n(delta['medians']['0']*1000,4)}ms，新版{n(delta['medians']['1']*1000,4)}ms，{n(delta['speedup'])}倍；{delta.get('cache_hits')}次均验证cache hit，候选相等且abort后状态未变。\n\n"
 if resources:
  e5doc+='### 资源与缓存落盘\n\n'
- e5doc+=table(['测量','峰值进程GPU MiB','采样RSS GiB','最大OS线程数'],[[k,n(v.get('peak_process_gpu_mib')),n(v.get('peak_rss_kib',0)/1024**2),v.get('max_os_threads')] for k,v in resources['measurements'].items() if k.endswith('_sampled')])
+ e5doc+=table(['测量','峰值进程GPU MiB','采样RSS GiB','最大OS线程数'],[[k,n(v.get('peak_process_gpu_mib')),n(v.get('peak_rss_kib',0)/1024**2),v.get('max_os_threads')] for k,v in resources['measurements'].items() if k.endswith('_sampled') and k!='e3_formal_sampled'])
  e5doc+='\n进程GPU显存为采样峰值，包括预留及图内存，与Torch peak allocated口径不同；没有因显存占用降低固定预算。OS线程数包含监控/CUDA线程，不能当作同时活跃核心数。\n\n'
  e5doc+=table(['连续版本','CPU占用(100%=1核)','P50ms','P90ms','P99ms'],[[k,n(v['process_cpu_percent']),n(v['p50_ms']),n(v['p90_ms']),n(v['p99_ms'])] for k,v in resources['measurements'].items() if k.startswith('sustained_') and 'process_cpu_percent' in v])
  e5doc+='\n'
