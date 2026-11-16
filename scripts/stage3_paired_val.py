@@ -26,7 +26,7 @@ def main():
  from mstc.paired_experiment import build,config_for,replay
  from mstc.candidate_cache import attach_candidate_cache
  from mstc.experiment_utils import stable_config_hash
- from p521_support import digest,rng_state,catalogue_state
+ from p521_support import digest,rng_state,restore_rng,catalogue_state
  source=PairedWindowSource('THEIA_E5');inventory=source.inventory()
  with patch('config._resolve_ground_truth_dir',return_value=str(a.output/'unused_labels')+'/'):
   cfg=config_for('THEIA_E5',a.output/'config','B',6,0)
@@ -46,7 +46,9 @@ def main():
   with torch.no_grad():
    for index in range(inventory['val']['batches']):
     mark=time.perf_counter();b=next(it);loaded=time.perf_counter()-mark;load_seconds+=loaded
+    input_rng=rng_state('cuda:0')
     for key,model in models.items():
+     restore_rng(input_rng)
      monitor.state=dict(variant=key,stage='VAL',batch=index);parts={};saved=[]
      for obj,name,label in [(model.candidate_sampler,'prepare_batch','prepare'),(model.encoder,'encode_readonly','encoder'),(fulls[key],'get_event_values','history')]:
       fn=getattr(obj,name);saved.append((obj,name,fn))
