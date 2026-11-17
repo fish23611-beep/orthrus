@@ -67,6 +67,15 @@ def main():
             control=json.loads((a.root/'long_compact_passive/result/report.json').read_text());control_keys={(b['window'],b['batch']) for b in control['batch_metrics']};selected=[b for b in final['batch_metrics'] if (b['window'],b['batch']) in control_keys]
             assert sum(b['events'] for b in selected)==control['events']
             summary['native_actual_pipeline_ablation']=dict(events=control['events'],control_seconds=control['measured_seconds'],rotate_seconds=sum(b['seconds'] for b in selected),speedup=control['measured_seconds']/sum(b['seconds'] for b in selected))
+    if 'long_rotate' in summary:
+        final=json.loads((a.root/'long_rotate/result/report.json').read_text())
+        baseline=json.loads((a.root/'long_baseline_r2/result/report.json').read_text())
+        base_keys={(b['window'],b['batch']) for b in baseline['batch_metrics'] if b['batch'] not in (2,100)}
+        clean_old=[b for b in baseline['batch_metrics'] if (b['window'],b['batch']) in base_keys];clean_new=[b for b in final['batch_metrics'] if (b['window'],b['batch']) in base_keys]
+        summary['exclude_profiled_matched']=dict(events=sum(b['events'] for b in clean_old),old_seconds=sum(b['seconds'] for b in clean_old),new_seconds=sum(b['seconds'] for b in clean_new),speedup=sum(b['seconds'] for b in clean_old)/sum(b['seconds'] for b in clean_new),excluded_indices_per_window=[2,100])
+        summary['uninstrumented_window_latencies']={}
+        for label,data in [('baseline',baseline),('rotate',final)]:
+            summary['uninstrumented_window_latencies'][label]=[{**{k:w[k] for k in ('window','events')},**{('p'+str(int(q*100))):float(np.quantile([b['seconds'] for b in data['batch_metrics'] if b['window']==w['window'] and b['batch'] not in(2,100)],q)) for q in (.5,.95,.99)}} for w in data['windows']]
     # Dataset workload evidence uses predictions/features only, never TEST labels.
     scored=a.root/('long_rotate' if 'long_rotate' in summary else 'long_compact_passive')/'result/event_predictions.csv'
     if scored.exists() and 'long_compact_passive' in summary:
