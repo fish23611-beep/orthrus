@@ -18,7 +18,23 @@ def backend():
     name = os.environ.get('MSTC_RCD_SAMPLER_BACKEND', 'python')
     if name not in ('python', 'native'):
         raise ValueError('MSTC_RCD_SAMPLER_BACKEND must be python or native')
-    return _extension() if name == 'native' else None
+    fixed=os.environ.get('MSTC_RCD_TEST_FIXED_TEAM','0')
+    if fixed not in ('0','1'):raise ValueError('MSTC_RCD_TEST_FIXED_TEAM must be 0 or 1')
+    return (_fixed_team_extension() if fixed=='1' else _extension()) if name == 'native' else None
+
+
+@lru_cache(maxsize=1)
+def _fixed_team_extension():
+    import importlib.util
+    from pathlib import Path
+    import sys
+    import sysconfig
+    path=Path(__file__).parent/'_test_fixed_team'/('_rcd_native'+sysconfig.get_config_var('EXT_SUFFIX'))
+    if not path.is_file():raise RuntimeError('build isolated TEST fixed-team binary explicitly first')
+    name='mstc._test_fixed_team._rcd_native'
+    spec=importlib.util.spec_from_file_location(name,path)
+    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);sys.modules[name]=module
+    return module
 
 
 def catalogue_backend():

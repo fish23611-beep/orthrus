@@ -164,6 +164,16 @@ class MappedHistory:
         if setting == '1' and cfg.dataset_view.mode == 'host_network_full':
             self._build_dense_raw()
 
+    @staticmethod
+    def _dense_digest(values):
+        """Content checksum for private static cache, bounded temporary memory."""
+        digest = hashlib.sha256()
+        for name, value in sorted(values.items()):
+            digest.update(str((name, str(value.dtype), tuple(value.shape))).encode())
+            for part in value.split(8192):
+                digest.update(memoryview(part.contiguous().numpy()))
+        return digest.hexdigest()
+
     def _build_dense_raw(self):
         """Compact raw TRAIN/VAL rows once, retaining original adaptation on reads.
 
@@ -177,10 +187,18 @@ class MappedHistory:
         if parsed not in ('0','1'):raise ValueError('MSTC_HISTORY_DENSE_PARSE must be 0 or 1')
         storage_key = '_dense_history_parsed' if parsed == '1' else '_dense_history_raw'
         config_sha = stable_config_hash(self.cfg)
+        # A source may acquire TEST headers after a normal-only cache was
+        # built. Bind this private in-memory cache to the exact static source
+        # manifest, selected ranges and file versions, not config alone.
+        identity = dict(schema='test-static-history-v2', config_sha256=config_sha,
+                        parsed=parsed, source=self.source.identity(), headers=self.headers)
+        source_sha = hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
         cap = int(os.environ.get('MSTC_HISTORY_DENSE_MAX_BYTES', str(24*1024**3)))
         cached = getattr(self.source, storage_key, None)
-        if cached is not None and cached[1].get('config_sha256') == config_sha:
+        if cached is not None and cached[1].get('source_identity_sha256') == source_sha:
             if cached[1]['bytes'] <= cap:
+                if self._dense_digest(cached[0]) != cached[1]['content_sha256']:
+                    raise ValueError('static dense history cache integrity mismatch')
                 self._dense, self.dense_receipt = cached
             else:self.dense_receipt.update(reason='capacity fallback',required_bytes=cached[1]['bytes'])
             return
@@ -228,8 +246,11 @@ class MappedHistory:
                     raw[field][left:left+n].copy_(getattr(original,field)[:n])
             raw['valid'][left:left+n] = True
         self._dense = raw
+        content_sha = self._dense_digest(raw)
         self.dense_receipt = dict(enabled=True,bytes=sum(v.numel()*v.element_size() for v in raw.values()),
                                   build_seconds=perf_counter()-mark,config_sha256=config_sha,
+                                  source_identity_sha256=source_sha,schema='test-static-history-v2',
+                                  content_sha256=content_sha,
                                   layout='parsed' if parsed == '1' else 'raw',rows=count,
                                   scope='original static adapter/validation once on all normal rows' if parsed == '1' else 'raw normal data; original adapter per requested ID set')
         setattr(self.source,storage_key,(self._dense,self.dense_receipt))

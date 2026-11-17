@@ -18,9 +18,13 @@ def main():
     parser.add_argument('--sanitize', action='store_true', help='UBSan validation build')
     parser.add_argument('--no-openmp', action='store_true',
                         help='compile the serial reduction only')
+    parser.add_argument('--test-fixed-team',action='store_true',help='isolated experimental TEST runtime binary')
     args = parser.parse_args()
     source = ROOT / 'src/mstc/native/rcd_native.cpp'
     target = ROOT / 'src/mstc' / ('_rcd_native' + sysconfig.get_config_var('EXT_SUFFIX'))
+    if args.test_fixed_team:
+        target=target.parent/'_test_fixed_team'/target.name
+        target.parent.mkdir(exist_ok=True)
     compiler = shlex.split(os.environ.get('CXX', 'g++'))
     flags = ['-std=c++17', '-O3', '-shared', '-fPIC', '-pthread', '-Wall', '-Wextra',
              '-Wno-missing-field-initializers', '-I' + sysconfig.get_path('include')]
@@ -34,6 +38,7 @@ def main():
             print('OpenMP unavailable; building the serial reduction only:\n' + probe.stderr)
     if args.sanitize:
         flags += ['-fsanitize=undefined', '-fno-sanitize-recover=undefined']
+    if args.test_fixed_team:flags += ['-DMSTC_TEST_FIXED_TEAM=1']
     with tempfile.TemporaryDirectory(prefix='e3b-build-', dir=target.parent) as temp:
         output = Path(temp) / target.name
         command = compiler + flags + [str(source), '-o', str(output)]

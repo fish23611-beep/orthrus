@@ -591,6 +591,13 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
         const bool auditing = audit != Py_None;
         size_t worker_count = std::min<size_t>(
             requested, std::max<size_t>(1, (total + (1u << 13) - 1) >> 13));
+#ifdef MSTC_TEST_FIXED_TEAM
+        // Experimental integer-only runtime policy: keep a stable OpenMP
+        // team across large queries instead of resizing it with each bucket.
+        // Each shard still enumerates every eligible node and merges using
+        // the identical total (digest,node) comparator.
+        if (worker_count > 1) worker_count = requested;
+#endif
         if (auditing) worker_count = 1;
         std::vector<std::vector<RankedItem>> shard_heaps(worker_count);
         std::atomic<bool> audit_failed{false};
