@@ -63,6 +63,10 @@
 
 事件 CSV 的 mtime 在约 17:05:26，proxy 在约 17:17:25，节点/事件指标在约 17:17；这与评分及后处理时间线相容，但不据此给缺失阶段编造精确耗时。
 
+## 环境记录的来源
+
+`environment.json` 是从旧 preflight 复制的冻结记录，其中 Git 为 `44cea4c`、sampler threads 为8，不能当成本次 worker 的真实启动环境。`startup_identity.json` 与 `launcher/environment.json` 确认实际 worker 是 `e998634`、sampler threads=16、fixed-team=1、physical GPU 1、float32 matmul highest、TF32 matmul=false。本文按后两者及启动命令判断实际路径。
+
 ## 冻结身份
 
 checkpoint：`c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8`。

@@ -17,10 +17,11 @@ GOLD=Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_opti
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
     p.add_argument('--windows',default='0,67,154');p.add_argument('--batches-per-window',type=int,default=400)
-    p.add_argument('--compact',action='store_true');p.add_argument('--profile-batches',action='store_true')
+    p.add_argument('--rotate',action='store_true');p.add_argument('--compact',action='store_true');p.add_argument('--profile-batches',action='store_true')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     selected=set(map(int,a.windows.split(',')))
     if not selected or len(selected)>8 or a.batches_per_window<=0: raise ValueError('bounded windows required')
+    if a.rotate:os.environ['MSTC_RCD_TEST_ROTATE_SHUFFLE']='1'
     import torch
     import numpy as np
     from mstc.evaluation_runtime import RuntimeProbe

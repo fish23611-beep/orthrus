@@ -19,11 +19,12 @@ def main():
     parser.add_argument('--no-openmp', action='store_true',
                         help='compile the serial reduction only')
     parser.add_argument('--test-fixed-team',action='store_true',help='isolated experimental TEST runtime binary')
+    parser.add_argument('--test-rotate-shuffle',action='store_true',help='isolated TEST fixed-team integer shuffle rotations')
     args = parser.parse_args()
     source = ROOT / 'src/mstc/native/rcd_native.cpp'
     target = ROOT / 'src/mstc' / ('_rcd_native' + sysconfig.get_config_var('EXT_SUFFIX'))
-    if args.test_fixed_team:
-        target=target.parent/'_test_fixed_team'/target.name
+    if args.test_fixed_team or args.test_rotate_shuffle:
+        target=target.parent/('_test_rotate' if args.test_rotate_shuffle else '_test_fixed_team')/target.name
         target.parent.mkdir(exist_ok=True)
     compiler = shlex.split(os.environ.get('CXX', 'g++'))
     flags = ['-std=c++17', '-O3', '-shared', '-fPIC', '-pthread', '-Wall', '-Wextra',
@@ -38,7 +39,8 @@ def main():
             print('OpenMP unavailable; building the serial reduction only:\n' + probe.stderr)
     if args.sanitize:
         flags += ['-fsanitize=undefined', '-fno-sanitize-recover=undefined']
-    if args.test_fixed_team:flags += ['-DMSTC_TEST_FIXED_TEAM=1']
+    if args.test_fixed_team or args.test_rotate_shuffle:flags += ['-DMSTC_TEST_FIXED_TEAM=1']
+    if args.test_rotate_shuffle:flags += ['-DMSTC_TEST_ROTATE_SHUFFLE=1']
     with tempfile.TemporaryDirectory(prefix='e3b-build-', dir=target.parent) as temp:
         output = Path(temp) / target.name
         command = compiler + flags + [str(source), '-o', str(output)]

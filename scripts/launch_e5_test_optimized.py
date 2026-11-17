@@ -104,6 +104,9 @@ def environment(out):
         MSTC_CANDIDATE_CACHE_DIR=str(out/'runtime_candidate_cache'))
     q=read(out/'optimization_qualification.json')
     env['MSTC_RCD_TEST_FIXED_TEAM']='1' if q.get('fixed_team') else '0'
+    env['MSTC_RCD_TEST_ROTATE_SHUFFLE']='1' if q.get('rotate_shuffle') else '0'
+    if q.get('openmp_wait_policy')=='passive':
+        env.update(OMP_WAIT_POLICY='PASSIVE',GOMP_SPINCOUNT='0')
     threads=q.get('sampler_threads',16)
     if threads not in (16,32):raise ValueError('unqualified sampler thread policy')
     env['MSTC_RCD_SAMPLER_THREADS']=str(threads)

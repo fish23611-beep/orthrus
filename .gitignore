@@ -179,3 +179,6 @@ artifacts/
 reports/stage3/runtime/
 
 src/mstc/_exact_accum_cuda.build.json
+
+# Isolated TEST-only shuffle sampler build
+/src/mstc/_test_rotate/
