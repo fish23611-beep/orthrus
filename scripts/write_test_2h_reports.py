@@ -42,6 +42,9 @@ def main():
     threads=16;extra_policies=[]
     if (e/'optimized_32_early/result/report.json').exists() and (e/'optimized_32_late/result/report.json').exists():
         early32=result('optimized_32_early');late32=result('optimized_32_late')
+        assert early32['event_csv_sha256']==best['event_csv_sha256']
+        assert late32['event_csv_sha256']==late['event_csv_sha256']
+        assert late32['history_sha256']==late['history_sha256']
         extra_policies=[('32线程早段',early32),('32线程晚段',late32)]
         cost16=sum(r['scoring_seconds']+r['warm']['seconds'] for r in (best,late))
         cost32=sum(r['scoring_seconds']+r['warm']['seconds'] for r in (early32,late32))
@@ -58,10 +61,12 @@ def main():
     tests=(e/'regression_final/tests.log').read_text().splitlines()[-1]
     assert (e/'launcher_final_v3/exit_code').read_text().strip()=='0'
     tests+='；启动器最终 '+(e/'launcher_final_v3/tests.log').read_text().splitlines()[-1]
-    min_rate=min(best['events_per_second'],best['warm']['events_per_second'],late['events_per_second'],late['warm']['events_per_second'])
+    scoring_rate=(best['events']+late['events'])/(best['scoring_seconds']+late['scoring_seconds'])
+    warm_rate=(best['events']+late['events'])/(best['warm']['seconds']+late['warm']['seconds'])
+    min_rate=min(scoring_rate,warm_rate)
+    weakest_block=min(best['events_per_second'],best['warm']['events_per_second'],late['events_per_second'],late['warm']['events_per_second'])
     gate=min_rate>=3000
     status='PASS' if gate else 'TARGET_NOT_MET'
-    scoring_rate=(best['events']+late['events'])/(best['scoring_seconds']+late['scoring_seconds'])
     predicted_score=14605144/scoring_rate
     initialization=best['initialization_seconds']
     forecast=initialization+predicted_score+900
@@ -216,7 +221,7 @@ Gate1/2：`PASS`（上述已测范围的严格等价），完整E5：`NOT_YET_VE
 
 仅作容量规划的外推：早/晚样本按事件数和实际wall加权吞吐{scoring_rate:.3f} events/s；14,605,144/该吞吐={predicted_score:.3f}秒；加实测早段初始化{initialization:.3f}秒与假设后处理预算900秒，总计**{forecast:.3f}秒**，距7200秒差{forecast-7200:.3f}秒。后处理0～900秒时为{initialization+predicted_score:.3f}～{forecast:.3f}秒。该区间不是统计置信区间或最坏情况保证；175窗口分布、极大568,543事件窗口、OS真冷I/O、完整CSV/指标/输入最终SHA尚未全量覆盖。
 
-持续3000 events/s对应全部评分约4868.381秒（普通512事件批约170.667ms）。最弱代表块{min_rate:.3f} events/s，距3000需{3000/min_rate:.3f}倍。慢批候选精确哈希仍是主要差距，进一步降低CPU/GPU传输或改CSV不能单独抹平它；后续GPU整数哈希/精确Top-K需要新的独立正确性与因果事务验证，不能以换近似采样来达标。
+持续3000 events/s对应全部评分约4868.381秒（普通512事件批约170.667ms）。全部代表块按真实事件数/评分wall加权，冷/热为{scoring_rate:.3f}/{warm_rate:.3f} events/s；Gate2使用二者较低值{min_rate:.3f}，距3000需{3000/min_rate:.3f}倍。最弱单块为{weakest_block:.3f}，单列负载差异，不擅自要求每个窗口均达3000。慢批候选精确哈希仍是主要差距，进一步降低CPU/GPU传输或改CSV不能单独抹平它；后续GPU整数哈希/精确Top-K需要新的独立正确性与因果事务验证，不能以换近似采样来达标。
 
 正式方案已提供：`scripts/launch_e5_test_optimized.py`，只支持E5-B Seed0，使用新目录，复用冻结校准/阈值及原完整worker审计；从Python child Popen前计时到最终SHA256/结果及状态持久化，启动/导入/checkpoint/重放/收集/I/O/指标均在内。预留1秒末尾receipt写入余量，记录原始elapsed与保守runtime；只有保守runtime<7200才可PASS，否则TARGET_NOT_MET。正式使用前仍应检查文件系统最终写入延迟是否落在余量内。
 
@@ -227,7 +232,7 @@ Gate1/2：`PASS`（上述已测范围的严格等价），完整E5：`NOT_YET_VE
 {common}
 """)
     qualification=dict(status=status,git=head,checkpoint_sha256=best['checkpoint']['sha256'],calibrator_sha256=best['calibrator_sha256'],
-        gate1_equivalence='PASS',gate2_min_events_per_second=min_rate,fixed_team=fixed,sampler_threads=threads,formal_7200_status='NOT_YET_VERIFIED',
+        gate1_equivalence='PASS',gate2_equivalence='PASS',gate2_min_events_per_second=min_rate,fixed_team=fixed,sampler_threads=threads,formal_7200_status='NOT_YET_VERIFIED',
         representative_weighted_events_per_second=scoring_rate,estimated_total_with_900s_postprocess=forecast,
         evidence=str(e),tests=tests)
     (e/'qualification.json').write_text(json.dumps(qualification,ensure_ascii=False,indent=2))

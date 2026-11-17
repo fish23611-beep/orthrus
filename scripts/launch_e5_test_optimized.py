@@ -67,7 +67,8 @@ def prepare(out,qualification):
         raise ValueError('Golden reference changed')
     if git('status','--porcelain'):raise ValueError('commit optimization and reports before preparation')
     q=read(qualification)
-    if q.get('status')!='PASS' or q.get('gate2_min_events_per_second',0)<3000:
+    if (q.get('status')!='PASS' or q.get('gate1_equivalence')!='PASS'
+            or q.get('gate2_equivalence')!='PASS' or q.get('gate2_min_events_per_second',0)<3000):
         raise ValueError('Gate 1/2 qualification not passed')
     if q.get('git')!=git('rev-parse','HEAD'):raise ValueError('qualification Git is stale')
     if q.get('checkpoint_sha256')!=CHECKPOINT or q.get('calibrator_sha256')!=CALIBRATOR:

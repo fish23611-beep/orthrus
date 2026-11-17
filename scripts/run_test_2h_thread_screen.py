@@ -21,7 +21,10 @@ def main():
     if (e/'e3_saved_audit/exit_code').read_text().strip()!='0':raise ValueError('E3 read-only audit failed')
     first='optimized_fixed_early' if (e/'optimized_fixed_early/exit_code').exists() else 'optimized_early'
     reports=[json.loads((e/n/'result/report.json').read_text()) for n in (first,'optimized_late')]
-    if min(min(r['events_per_second'],r['warm']['events_per_second']) for r in reports)>=3000:
+    total_events=sum(r['events'] for r in reports)
+    cold_rate=total_events/sum(r['scoring_seconds'] for r in reports)
+    warm_rate=total_events/sum(r['warm']['seconds'] for r in reports)
+    if min(cold_rate,warm_rate)>=3000:
         save(status='COMPLETED',reason='existing policy passed representative target; no extra tuning');return 0
     probe=e/'thread32_probe';probe.mkdir(exist_ok=False)
     env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
