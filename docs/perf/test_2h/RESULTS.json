@@ -1,0 +1,16 @@
+{
+  "status": "TARGET_NOT_MET",
+  "git": "8c6cdeda96f6adfc162ecbd7ccf5f0d0039e394b",
+  "checkpoint_sha256": "c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8",
+  "calibrator_sha256": "7f0447ae117acc620cbf5f487ba587f6bd347a569b0486d1c0437a392dee6595",
+  "gate1_equivalence": "PASS",
+  "gate2_equivalence": "PASS",
+  "gate2_min_events_per_second": 2631.868136242914,
+  "fixed_team": true,
+  "sampler_threads": 16,
+  "formal_7200_status": "NOT_YET_VERIFIED",
+  "representative_weighted_events_per_second": 2631.868136242914,
+  "estimated_total_with_900s_postprocess": 6719.479784344822,
+  "evidence": "/mnt/datadisk/yby/mstc/artifacts/test_performance_20261117",
+  "tests": "303 passed, 1 skipped, 2 warnings in 48.78s；启动器最终 10 passed in 0.34s；原CPU套件中唯一条件跳过的CUDA采样器已单独补跑 1 passed in 0.80s"
+}
