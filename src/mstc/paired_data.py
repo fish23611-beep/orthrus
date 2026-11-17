@@ -131,6 +131,24 @@ class PairedWindowSource(NormalWindowSource):
                 yield b
 
     def nodes(self):
+        # Exact sorted universe, with a bounded bitmap for ordinary numeric IDs.
+        # The old repeated union sorts the growing universe once per window.
+        upper = -1
+        lower = 0
+        for h in self.active:
+            raw = self._raw(h['path']); n = h['selected_events']
+            for values in (raw.src[:n], raw.dst[:n]):
+                if values.numel():
+                    upper = max(upper, int(values.max()))
+                    lower = min(lower, int(values.min()))
+        if lower >= 0 and upper < 64*1024**2:
+            seen = torch.zeros(upper+1, dtype=torch.bool)
+            for h in self.active:
+                raw = self._raw(h['path']); n = h['selected_events']
+                seen[raw.src[:n]] = True
+                seen[raw.dst[:n]] = True
+            return seen.nonzero().flatten()
+        # Sparse/invalid-ID inputs retain the original behavior and bounds.
         ids = torch.empty(0, dtype=torch.long)
         for h in self.active:
             raw = self._raw(h['path']); n = h['selected_events']

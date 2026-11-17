@@ -51,7 +51,7 @@ def catalogue(data, end=24, size=4):
 def test_branch_and_immutable_baseline():
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
-    assert git('branch', '--show-current') in ('feat/p5-17-mstc-rcd-v1', 'perf/p5-20-rcd-fast-training', 'perf/p5-21-rcd-long-history-v1', 'perf/mstc-rcd-ab-fast-v1', 'perf/e3b-native-sampler-v1', 'e5-test-seed0-20261117', 'perf/e5-test-2h-20261117')
+    assert git('branch', '--show-current') in ('feat/p5-17-mstc-rcd-v1', 'perf/p5-20-rcd-fast-training', 'perf/p5-21-rcd-long-history-v1', 'perf/mstc-rcd-ab-fast-v1', 'perf/e3b-native-sampler-v1', 'e5-test-seed0-20261117', 'perf/e5-test-2h-20261117', 'perf/e5-test-v2-20261117')
     if git('branch', '--show-current') == 'e5-test-seed0-20261117':
         subprocess.run(['git', 'merge-base', '--is-ancestor', '44cea4c0731e2ed1468fa84b2edf18e22b4ce298', 'HEAD'], cwd=ROOT, check=True)
     # P5-20 is an authorized descendant; the original P5-19 branch is retained.

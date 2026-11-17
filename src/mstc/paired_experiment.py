@@ -148,11 +148,18 @@ def replay(model, source, cfg, splits=('train',)):
 def score_batches(model, source, cfg, split, full, device, tracker=None):
     model.eval()
     with torch.no_grad():
+        from .evaluation_runtime import phase
         for batch in source.batches(split, cfg):
-            out = model(batch.to(device), full, inference=True)
-            out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
-            batch = batch.cpu()
-            yield _score_records(batch, out, tracker)
+            with phase('h2d'):
+                batch = batch.to(device)
+            with phase('forward_wall'):
+                out = model(batch, full, inference=True)
+            with phase('d2h_and_sync'):
+                out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
+                batch = batch.cpu()
+            with phase('score_collection'):
+                records = _score_records(batch, out, tracker)
+            yield records
 
 
 def _score_records(batch, out, tracker=None):

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Summarize recorded counters without attributing system-wide I/O/swap to one PID."""
+import argparse,json,os
+from pathlib import Path
+import numpy as np
+
+
+def resources(path):
+    rows=[json.loads(line) for line in path.read_text().splitlines()]
+    if len(rows)<2:return dict(samples=len(rows))
+    def memory(row,field):
+        return int(next(x.split()[1] for x in row['self_status'].splitlines() if x.startswith(field+':')))*1024
+    def ticks(row):
+        f=row['self_stat'].split(')',1)[1].split();return int(f[11])+int(f[12])
+    cpu=[];iowait=[];read_rates=[];write_rates=[];gpu=[];vram=[]
+    def disk(row):
+        for line in row['diskstats'].splitlines():
+            f=line.split()
+            if f[2]=='sda':return int(f[5])*512,int(f[9])*512
+        return (0,0)
+    for a,b in zip(rows,rows[1:]):
+        seconds=b['wall_time']-a['wall_time']
+        if seconds<=0:continue
+        cpu.append(100.*(ticks(b)-ticks(a))/os.sysconf('SC_CLK_TCK')/seconds)
+        ca=list(map(int,a['system_stat'].split()[1:9]));cb=list(map(int,b['system_stat'].split()[1:9]));total=sum(cb)-sum(ca)
+        if total>0:iowait.append(100.*(cb[4]-ca[4])/total)
+        da,db=disk(a),disk(b);read_rates.append((db[0]-da[0])/seconds);write_rates.append((db[1]-da[1])/seconds)
+    for r in rows:
+        try:
+            f=r['gpu'].split(',');gpu.append(float(f[1]));vram.append(float(f[3])*1024**2)
+        except (KeyError,ValueError,IndexError):pass
+    stats=lambda xs:dict(mean=float(np.mean(xs)),p50=float(np.quantile(xs,.5)),p95=float(np.quantile(xs,.95)),maximum=float(max(xs))) if xs else None
+    a,b=rows[0],rows[-1]
+    return dict(samples=len(rows),duration=b['wall_time']-a['wall_time'],rss_peak_bytes=max(memory(r,'VmRSS') for r in rows),task_swap_peak_bytes=max(memory(r,'VmSwap') for r in rows),cpu_percent_one_core_100=stats(cpu),gpu_system_util_percent=stats(gpu),gpu_system_memory_bytes=stats(vram),system_iowait_percent=stats(iowait),system_sda_read_bytes_per_second=stats(read_rates),system_sda_write_bytes_per_second=stats(write_rates),system_swap_in_pages=b['vmstat']['pswpin']-a['vmstat']['pswpin'],system_swap_out_pages=b['vmstat']['pswpout']-a['vmstat']['pswpout'],system_sda_read_bytes=disk(b)[0]-disk(a)[0],system_sda_write_bytes=disk(b)[1]-disk(a)[1],attribution='GPU/disk/iowait/swap counters are system/device-wide and include unrelated workloads; FUSE reads may be charged to daemon rather than worker')
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();summary={}
+    for job in ('long_baseline_r2','long_compact_passive','postprocess'):
+        root=a.root/job/'result'
+        if not (root/'report.json').exists():continue
+        result=json.loads((root/'report.json').read_text());entry=dict(report=str(root/'report.json'))
+        res=root/'profile/resources.jsonl'
+        if res.exists():entry['resources']=resources(res)
+        if 'batch_metrics' in result:
+            batch=result['batch_metrics'];entry.update(windows=result['windows'],events=result['events'],measured_seconds=result['measured_seconds'],events_per_second=result['events']/result['measured_seconds'],phase_seconds={k:sum(b['phases'].get(k,0.) for b in batch) for k in {k for b in batch for k in b['phases']}},gc_seconds_in_measured_batches=sum(b['gc_seconds'] for b in batch),initialization_seconds=result['initialization_seconds'])
+        summary[job]=entry
+    if 'long_baseline_r2' in summary and 'long_compact_passive' in summary:
+        old,new=summary['long_baseline_r2'],summary['long_compact_passive']
+        baseline=json.loads((a.root/'long_baseline_r2/result/report.json').read_text())
+        optimized=json.loads((a.root/'long_compact_passive/result/report.json').read_text())
+        keys={(b['window'],b['batch']) for b in baseline['batch_metrics']}
+        common=[b for b in optimized['batch_metrics'] if (b['window'],b['batch']) in keys]
+        assert sum(b['events'] for b in common)==baseline['events']
+        common_seconds=sum(b['seconds'] for b in common)
+        summary['measured_scoring_speedup']=old['measured_seconds']/common_seconds
+        summary['matched_events']=baseline['events'];summary['optimized_matched_seconds']=common_seconds
+        summary['same_window_speedups']=[dict(window=x['window'],events=x['events'],old_seconds=x['seconds'],new_seconds=sum(b['seconds'] for b in common if b['window']==x['window']),speedup=x['seconds']/sum(b['seconds'] for b in common if b['window']==x['window'])) for x in old['windows']]
+    (a.root/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
+
+if __name__=='__main__':main()

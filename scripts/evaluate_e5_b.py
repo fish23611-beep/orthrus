@@ -249,7 +249,7 @@ def instrument(source, cfg, out, progress):
             yield chunk
         require(count == expected, 'scoring event coverage')
         require(before == parameter_digests(model), 'model weights changed during inference')
-        progress.update(stage=split.upper()+'_SCORING_DONE',events=count,batches=i)
+        progress.update(stage=split.upper()+'_SCORING_DONE',events=count,batches=i,finished_scoring_at=now())
     pe.replay, pe.score_batches = replay, score
     import data_utils
     original_load = data_utils.load_training_checkpoint
@@ -364,21 +364,20 @@ def run_test(out,progress):
     nodes=source.nodes();(out/'evaluation').mkdir()
     progress.update(stage='PREPARE_TRAIN_VAL_REPLAY',test_read=True)
     instrument(source,cfg,out,progress)
-    pe.evaluate_profile(source,cfg,torch.device('cuda:0'),nodes,profile,out/'frozen/B',out/'evaluation')
+    from mstc.evaluation_runtime import phase, release_static_history
+    with phase('score_and_export',stage='evaluation'):
+        pe.evaluate_profile(source,cfg,torch.device('cuda:0'),nodes,profile,out/'frozen/B',out/'evaluation')
+    with phase('release_static_cache',stage='postprocess'):
+        release_static_history(source)
     progress.update(stage='FINAL_COVERAGE_AND_METRICS_AUDIT')
-    target=out/'evaluation/B';ys=[];pred=[];scores=[];observed=set();count=0
-    labels_set=set(labels['labels']);event_threshold=frozen['event_threshold'];ag=pe.TopNodes()
+    from mstc.evaluation_audit import audit_events
+    target=out/'evaluation/B'
+    labels_set=set(labels['labels']);event_threshold=frozen['event_threshold']
     start=data['inventory']['train']['events']+data['inventory']['val']['events']
-    with (target/'event_predictions.csv').open() as f,(target/'event_endpoint_proxy_predictions.csv').open('x',newline='') as g:
-        w=csv.writer(g);w.writerow(['event_index','y_true_endpoint_proxy','y_hat_event_aux','score_calibrated'])
-        for r in csv.DictReader(f):
-            idx=int(r['event_index']);s=int(r['srcnode']);d=int(r['dstnode']);v=float(r['score_calibrated'])
-            require(idx==start+count and math.isfinite(v),'event export coverage/order')
-            require(v==float(r['score_type_calibrated']) and r['score_mode']=='type','not type-only')
-            y=int(s in labels_set or d in labels_set);pr=int(v>event_threshold)
-            ys.append(y);pred.append(pr);scores.append(v);w.writerow([idx,y,pr,v]);ag.add(s,d,v)
-            count+=1;observed.update((s,d))
-    require(count==data['inventory']['test']['events'],'incomplete TEST coverage')
+    count=data['inventory']['test']['events']
+    with phase('independent_event_csv_audit_and_proxy_export',stage='postprocess'):
+        ys,pred,scores,observed,ag=audit_events(target,count=count,start=start,
+            labels=labels_set,threshold=event_threshold,top_nodes=pe.TopNodes)
     require(len(observed)==data['inventory']['test']['nodes'],'incomplete TEST node universe')
     rr=list(csv.DictReader((target/'node_predictions.csv').open()))
     require({int(r['node_id']) for r in rr}==observed,'node export coverage')
@@ -391,17 +390,19 @@ def run_test(out,progress):
     nm.update(confusion_matrix=[[nm['tn'],nm['fp']],[nm['fn'],nm['tp']]],
         confusion_matrix_order='rows=true[0,1], columns=predicted[0,1]',official_level='node',
         label_policy=PROTOCOL['labels']);write_json(target/'metrics.json',nm)
-    em=pe.finite_json(compute_classification_metrics(ys,pred,scores))
-    em.update(events=count,positives=sum(ys),threshold=event_threshold,official_event_ground_truth=False,label_policy=PROTOCOL['event_labels'])
+    with phase('endpoint_metrics',stage='postprocess'):
+        em=pe.finite_json(compute_classification_metrics(ys,pred,scores))
+    em.update(events=count,positives=int(np.sum(ys)),threshold=event_threshold,official_event_ground_truth=False,label_policy=PROTOCOL['event_labels'])
     write_json(target/'event_endpoint_proxy_metrics.json',em)
     write_json(out/'coverage.json',dict(status='PASS',expected_test_events=count,scored_test_events=count,
         event_coverage=1.,node_coverage=1.,test_nodes=len(observed),ground_truth_total=len(labels_set),
         ground_truth_in_test=len(observed&labels_set),ground_truth_outside_test=sorted(labels_set-observed),
         invalid_scores=0,dropped_events=0,node_aggregation_recomputed=True,metrics_recomputed=True))
     check_source=PairedWindowSource('THEIA_E5');check_frozen(out,cfg,check_source,ref)
-    verify_inputs(out,full_hash=True)
+    with phase('final_full_input_sha256',stage='final_audit'):
+        verify_inputs(out,full_hash=True)
     require(sha256(ref['path'])==EXPECTED_SHA,'checkpoint mutated')
-    progress.update(status='RUNNING',stage='EVALUATION_DONE_PENDING_WRAPPER_AUDIT',finished_scoring_at=now())
+    progress.update(status='RUNNING',stage='EVALUATION_DONE_PENDING_WRAPPER_AUDIT',finished_evaluation_at=now())
 
 
 def main():

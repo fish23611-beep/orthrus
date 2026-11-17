@@ -215,14 +215,16 @@ def verify_frozen(frozen, frozen_base, source_identity, contract=None):
 
 def evaluate_profile(source, cfg, device, nodes, profile, frozen_dir, dest):
     from data_utils import load_training_checkpoint
+    from .evaluation_runtime import phase
     check_ref(profile['checkpoint'])
     if sha256(profile['calibrator']) != profile['calibrator_sha256']:
         raise ValueError('frozen calibrator changed')
     for name in profile['names']:
         if sha256(frozen_dir/name/'node_threshold.json') != profile['threshold_sha256'][name]:
             raise ValueError('frozen threshold changed')
-    with open(profile['calibrator'],'rb') as handle:
-        calibration = pickle.load(handle)
+    from .inference_calibration import load_inference_calibrator
+    with phase('calibrator_load_compact', stage='initialization'):
+        calibration = load_inference_calibrator(profile['calibrator'])
     model = build(source,cfg,device,nodes)
     load_training_checkpoint(model,profile['checkpoint']['path'],restore_rng=False,map_location='cpu')
     replay_receipt = replay(model,source,cfg,('train','val'))
@@ -234,26 +236,38 @@ def evaluate_profile(source, cfg, device, nodes, profile, frozen_dir, dest):
         writers = {}
         for name in aggs:
             target=dest/name;target.mkdir()
-            handle=stack.enter_context((target/'event_predictions.csv').open('x',newline='',encoding='utf-8'))
+            handle=stack.enter_context((target/'event_predictions.csv').open('x',newline='',encoding='utf-8',buffering=4*1024**2))
             writers[name]=None,handle
         for chunk in score_batches(model,source,cfg,'test',MappedHistory(source,cfg),device,tracker):
-            for record in calibration.iter_combined(chunk):
-                diagnostics.add(record)
-                for name,agg in aggs.items():
-                    value=event_score(record,MODES[name]);agg.add(record['srcnode'],record['dstnode'],value)
-                    row=dict(record,score_mode=MODES[name],score_calibrated=value,
-                             relation_imputed=MODES[name]=='relation' and record['relation_imputed'],
-                             fusion_fallback=MODES[name]=='fusion' and record['fusion_fallback'])
-                    writer,handle=writers[name]
-                    if writer is None:
-                        writer=csv.DictWriter(handle,fieldnames=list(row));writer.writeheader();writers[name]=writer,handle
-                    writer.writerow(row)
+            with phase('relation_calibration'):
+                records = list(calibration.iter_combined(chunk))
+            with phase('diagnostics_top5'):
+                for record in records:
+                    diagnostics.add(record)
+                    for name,agg in aggs.items():
+                        agg.add(record['srcnode'],record['dstnode'],event_score(record,MODES[name]))
+            with phase('event_csv_write'):
+                for record in records:
+                    for name in aggs:
+                        value=event_score(record,MODES[name])
+                        row=dict(record,score_mode=MODES[name],score_calibrated=value,
+                                 relation_imputed=MODES[name]=='relation' and record['relation_imputed'],
+                                 fusion_fallback=MODES[name]=='fusion' and record['fusion_fallback'])
+                        writer,handle=writers[name]
+                        if writer is None:
+                            from .evaluation_audit import PositionalDictWriter
+                            writer=PositionalDictWriter(handle,fieldnames=list(row));writer.writeheader();writers[name]=writer,handle
+                        writer.writerow(row)
+        with phase('event_csv_flush',stage='export'):
+            for _,handle in writers.values():handle.flush()
     # Labels are first opened after predictions and thresholds have been fixed.
     with (source.manifest_path.parent/'ground_truth_nodes.pkl').open('rb') as handle:
         labels={int(x) for x in pickle.load(handle)}
-    all_rows={}
+    all_rows={};computed_metrics={}
     for name,agg in aggs.items():
-        scores=agg.scores();threshold=profile['thresholds'][name]
+        with phase('node_aggregation_finalize',stage='export'):
+            scores=agg.scores()
+        threshold=profile['thresholds'][name]
         if set(scores) != set(diagnostics.type_nodes.values):
             raise ValueError('node universe changed by score mode')
         evidence_scores=diagnostics.relation_nodes.scores()
@@ -262,9 +276,11 @@ def evaluate_profile(source, cfg, device, nodes, profile, frozen_dir, dest):
                  relation_evidence=n in diagnostics.valid_nodes,imputation_participated=n in diagnostics.missing_nodes,
                  cold_start=n in diagnostics.cold_nodes) for n,s in sorted(scores.items())]
         all_rows[name]=rr;target=dest/name
-        with (target/'node_predictions.csv').open('x',newline='',encoding='utf-8') as handle:
+        with phase('node_csv_export',stage='export'),(target/'node_predictions.csv').open('x',newline='',encoding='utf-8',buffering=4*1024**2) as handle:
             writer=csv.DictWriter(handle,fieldnames=list(rr[0]));writer.writeheader();writer.writerows(rr)
-        write_json(target/'metrics.json',dict(node_metrics(rr),test_status='EXPLORATORY_CONDITIONAL',
+        with phase('node_metrics',stage='export'):
+            computed_metrics[name]=node_metrics(rr)
+        write_json(target/'metrics.json',dict(computed_metrics[name],test_status='EXPLORATORY_CONDITIONAL',
                     ground_truth_nodes_total=len(labels),ground_truth_outside_test_universe=len(labels-set(scores))))
         resolved = dict(profile['config'], rcd=dict(profile['config']['rcd'],
                         score_mode=MODES[name], inference_only=name in ('C','D')))
@@ -275,8 +291,10 @@ def evaluate_profile(source, cfg, device, nodes, profile, frozen_dir, dest):
                     ground_truth_source=str(source.manifest_path.parent/'ground_truth_nodes.pkl'),
                     ground_truth_sha256=sha256(source.manifest_path.parent/'ground_truth_nodes.pkl')))
         write_json(target/'node_threshold.json',json.loads((frozen_dir/name/'node_threshold.json').read_text()))
+    with phase('diagnostics_summary',stage='export'):
+        summary=diagnostics.summary(all_rows)
     write_json(dest/('diagnostics_'+'_'.join(profile['names'])+'.json'),
-               dict(diagnostics.summary(all_rows),rcd_applicable=cfg.rcd.enabled))
+               dict(summary,rcd_applicable=cfg.rcd.enabled))
     if 'B' in all_rows and 'D' in all_rows:
         b={r['node_id']:r for r in all_rows['B']};d={r['node_id']:r for r in all_rows['D']}
         new=[n for n in d if d[n]['y_hat'] and not b[n]['y_hat']]
@@ -292,4 +310,4 @@ def evaluate_profile(source, cfg, device, nodes, profile, frozen_dir, dest):
                 b_margin=b[n]['score']-profile['thresholds']['B'],d_margin=d[n]['score']-profile['thresholds']['D']) for n in new+lost],
             ranking_spearman=finite_json(float(spearmanr([b[n]['score'] for n in b],[d[n]['score'] for n in b]).statistic))
                 if len(b)>1 and len({r['score'] for r in b.values()})>1 and len({r['score'] for r in d.values()})>1 else None))
-    return {name:node_metrics(rr) for name,rr in all_rows.items()}
+    return computed_metrics

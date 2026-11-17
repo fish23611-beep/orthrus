@@ -18,11 +18,11 @@ def compute_classification_metrics(
     y_true: Iterable[int], y_pred: Iterable[int], scores: Iterable[float] | None = None,
 ) -> dict[str, float | int]:
     """Compute binary classification metrics, using NaN for undefined values."""
-    truth = np.asarray(list(y_true), dtype=int)
-    prediction = np.asarray(list(y_pred), dtype=int)
+    truth = np.asarray(y_true if isinstance(y_true, np.ndarray) else list(y_true), dtype=int)
+    prediction = np.asarray(y_pred if isinstance(y_pred, np.ndarray) else list(y_pred), dtype=int)
     if truth.size != prediction.size:
         raise ValueError("y_true and y_pred must have the same length")
-    score_values = list(scores) if scores is not None else None
+    score_values = (scores if isinstance(scores, np.ndarray) else list(scores)) if scores is not None else None
     if score_values is not None and len(score_values) != truth.size:
         raise ValueError("scores and y_true must have the same length")
     score_array = np.asarray(score_values, dtype=float) if score_values is not None else None

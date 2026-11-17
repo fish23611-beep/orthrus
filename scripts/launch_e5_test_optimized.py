@@ -54,7 +54,7 @@ def pathsafe(out):
 
 
 def protected(out):
-    roots=(BASE,BASE.parent/'E3_TEST_B_seed0_v1',BASE.parent/'E5_formal_seed0_v1',GOLDEN,
+    roots=(BASE,BASE.parent/'E5_TEST_B_seed0_optimized_v1',BASE.parent/'E3_TEST_B_seed0_v1',BASE.parent/'E5_formal_seed0_v1',GOLDEN,
            Path('/home/yby/mstc/code/orthrus-e3-eval-20261116'),
            Path('/home/yby/mstc/code/orthrus-stage3-e5-release-20261116'))
     if any(out==p or p in out.parents or out in p.parents for p in roots):
@@ -128,7 +128,12 @@ def worker(out):
         # files, then separately verify the optimized source seal in wrapper.
         with patch.object(legacy,'ROOT',GOLDEN):return original(dest)
     legacy.training_identity=audited_training_identity
-    legacy.run_test(out,legacy.Progress(out,'run'))
+    from mstc.evaluation_runtime import RuntimeProbe,install
+    from mstc import paired_evaluation
+    probe=RuntimeProbe(out/'runtime_profile');probe.start_monitor()
+    install(probe,paired_evaluation,legacy)
+    try: legacy.run_test(out,legacy.Progress(out,'run'))
+    finally: probe.close()
     return 0
 
 
