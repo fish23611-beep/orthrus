@@ -36,7 +36,7 @@ def resources(path):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);a=p.parse_args();summary={}
-    for job in ('long_baseline_r2','long_compact_passive','postprocess'):
+    for job in ('long_baseline_r2','long_compact_passive','long_rotate','postprocess'):
         root=a.root/job/'result'
         if not (root/'report.json').exists():continue
         result=json.loads((root/'report.json').read_text());entry=dict(report=str(root/'report.json'))
@@ -56,8 +56,19 @@ def main():
         summary['measured_scoring_speedup']=old['measured_seconds']/common_seconds
         summary['matched_events']=baseline['events'];summary['optimized_matched_seconds']=common_seconds
         summary['same_window_speedups']=[dict(window=x['window'],events=x['events'],old_seconds=x['seconds'],new_seconds=sum(b['seconds'] for b in common if b['window']==x['window']),speedup=x['seconds']/sum(b['seconds'] for b in common if b['window']==x['window'])) for x in old['windows']]
+    if 'long_rotate' in summary and 'long_baseline_r2' in summary:
+        baseline=json.loads((a.root/'long_baseline_r2/result/report.json').read_text());final=json.loads((a.root/'long_rotate/result/report.json').read_text())
+        keys={(b['window'],b['batch']) for b in baseline['batch_metrics']};common=[b for b in final['batch_metrics'] if (b['window'],b['batch']) in keys]
+        assert sum(b['events'] for b in common)==baseline['events']
+        summary['final_matched_speedup']=baseline['measured_seconds']/sum(b['seconds'] for b in common)
+        summary['final_optimized_matched_seconds']=sum(b['seconds'] for b in common)
+        summary['final_same_window_speedups']=[dict(window=w['window'],events=w['events'],old_seconds=w['seconds'],new_seconds=sum(b['seconds'] for b in common if b['window']==w['window']),speedup=w['seconds']/sum(b['seconds'] for b in common if b['window']==w['window'])) for w in baseline['windows']]
+        if 'long_compact_passive' in summary:
+            control=json.loads((a.root/'long_compact_passive/result/report.json').read_text());control_keys={(b['window'],b['batch']) for b in control['batch_metrics']};selected=[b for b in final['batch_metrics'] if (b['window'],b['batch']) in control_keys]
+            assert sum(b['events'] for b in selected)==control['events']
+            summary['native_actual_pipeline_ablation']=dict(events=control['events'],control_seconds=control['measured_seconds'],rotate_seconds=sum(b['seconds'] for b in selected),speedup=control['measured_seconds']/sum(b['seconds'] for b in selected))
     # Dataset workload evidence uses predictions/features only, never TEST labels.
-    scored=a.root/'long_compact_passive/result/event_predictions.csv'
+    scored=a.root/('long_rotate' if 'long_rotate' in summary else 'long_compact_passive')/'result/event_predictions.csv'
     if scored.exists() and 'long_compact_passive' in summary:
         import csv,bisect,collections
         audit=json.loads(Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1/acceptance/data_audit.json').read_text())

@@ -19,6 +19,7 @@ def main():
     p.add_argument('--windows',default='0,67,154');p.add_argument('--batches-per-window',type=int,default=400)
     p.add_argument('--rotate',action='store_true');p.add_argument('--compact',action='store_true');p.add_argument('--profile-batches',action='store_true')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
+    if a.rotate and a.windows=='0,67,154':a.windows='0,67,154,164'
     selected=set(map(int,a.windows.split(',')))
     if not selected or len(selected)>8 or a.batches_per_window<=0: raise ValueError('bounded windows required')
     if a.rotate:os.environ['MSTC_RCD_TEST_ROTATE_SHUFFLE']='1'
@@ -150,7 +151,9 @@ def main():
         if a.profile_batches:
             cpu_profile.dump_stats(str(a.output/'cpu_profile.pstats'))
             with (a.output/'cpu_profile.txt').open('w') as handle:pstats.Stats(cpu_profile,stream=handle).sort_stats('cumtime').print_stats(70)
-        report=dict(status='PASS',kernel_profile=kernel_profile,golden_event_fields_exact=True,formal_full_run=False,initialization_seconds=initialization,replay=replay,windows=windows,events=events,prefix_events=prefix,prefix_seconds=prefix_seconds,measured_seconds=sum(x['seconds'] for x in metrics),wall_seconds=time.perf_counter()-started,batch_metrics=metrics,dense_receipt=full.dense_receipt,gpu_peak_bytes=torch.cuda.max_memory_allocated(),gpu_reserved_bytes=torch.cuda.max_memory_reserved(),rss_peak_kib=__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss,gc_seconds=dict(probe.gc_seconds),timings=dict(probe.totals),event_csv_sha256=sha256(a.output/'event_predictions.csv'),node_scores_sha256=hashlib.sha256(json.dumps(sorted(node_scores.items())).encode()).hexdigest(),environment={k:v for k,v in os.environ.items() if k.startswith(('MSTC_','CUDA_','GOMP_','OMP_','MKL_','OPENBLAS_'))})
+        native=model.candidate_sampler._catalogue_module
+        native_identity=dict(path=native.__file__,sha256=sha256(native.__file__),hash_vector_groups=native.hash_vector_groups()) if native is not None else None
+        report=dict(status='PASS',sampler_native_binary=native_identity,kernel_profile=kernel_profile,golden_event_fields_exact=True,formal_full_run=False,initialization_seconds=initialization,replay=replay,windows=windows,events=events,prefix_events=prefix,prefix_seconds=prefix_seconds,measured_seconds=sum(x['seconds'] for x in metrics),wall_seconds=time.perf_counter()-started,batch_metrics=metrics,dense_receipt=full.dense_receipt,gpu_peak_bytes=torch.cuda.max_memory_allocated(),gpu_reserved_bytes=torch.cuda.max_memory_reserved(),rss_peak_kib=__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss,gc_seconds=dict(probe.gc_seconds),timings=dict(probe.totals),event_csv_sha256=sha256(a.output/'event_predictions.csv'),node_scores_sha256=hashlib.sha256(json.dumps(sorted(node_scores.items())).encode()).hexdigest(),environment={k:v for k,v in os.environ.items() if k.startswith(('MSTC_','CUDA_','GOMP_','OMP_','MKL_','OPENBLAS_'))})
         (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ('batch_metrics','environment','timings')}),flush=True)
     finally:output.close();g.close();probe.close()
 

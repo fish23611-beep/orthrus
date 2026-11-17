@@ -63,6 +63,14 @@
 
 事件 CSV 的 mtime 在约 17:05:26，proxy 在约 17:17:25，节点/事件指标在约 17:17；这与评分及后处理时间线相容，但不据此给缺失阶段编造精确耗时。
 
+## 本轮代表负载的实际定位（不回填旧运行的未知阶段）
+
+新增原版有界实测在完整正确历史和增长的聚合状态上评分 504699 条事件，合计 526.320 秒。候选 prepare/query 356.686 秒（67.77%），encoder 其他 CPU/CUDA launch 76.751 秒，feature assembly 46.085 秒；HistoryStore.query 仅2.334秒（0.44%），关系校准3.752秒（0.71%），CSV 写入16.033秒（3.05%）。嵌套作用域为 exclusive wall，避免重复相加。
+
+候选查询在窗口0/67/154各占59.421/193.809/103.456秒；HistoryStore.query各占0.472/1.125/0.737秒。当前没有邻居查询随历史长度失控的证据。早、中、晚吞吐并不单调，候选池/有效负例分布和窗口几何必须纳入分析。
+
+此轮 worker 自身 VmSwap 峰值0；不能把同时观察到的系统 swap I/O 归到该进程。GC 各代合计约50.97秒（包括初始化和前缀准备），测量批次包围区间记录约15.66秒；它不是本轮67.77%主热点的替代解释。旧进程是否换页/GC退化仍然未知。
+
 ## 环境记录的来源
 
 `environment.json` 是从旧 preflight 复制的冻结记录，其中 Git 为 `44cea4c`、sampler threads 为8，不能当成本次 worker 的真实启动环境。`startup_identity.json` 与 `launcher/environment.json` 确认实际 worker 是 `e998634`、sampler threads=16、fixed-team=1、physical GPU 1、float32 matmul highest、TF32 matmul=false。本文按后两者及启动命令判断实际路径。
