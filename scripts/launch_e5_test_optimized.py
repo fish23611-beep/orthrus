@@ -80,7 +80,7 @@ def prepare(out,qualification):
     for rel,digest in old['sealed_artifacts'].items():
         src=BASE/rel
         if sha(src)!=digest:raise ValueError('original sealed artifact changed: '+rel)
-        dst=out/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
+        dst=out/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
     save(out/'optimization_qualification.json',q)
     files=git('ls-files').splitlines()
     files += [str(p.relative_to(ROOT)) for pattern in ('*.so','*.build.json') for p in (ROOT/'src/mstc').rglob(pattern)]
