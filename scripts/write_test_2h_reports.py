@@ -135,6 +135,13 @@ checkpoint SHA256：`{best['checkpoint']['sha256']}`。
         rows.append(f'|13 其他/trace/循环/等待|{residual:.6f}|按整段残差|{quantiles}|')
         return '|阶段（CPU wall，自耗时）|累计秒|占batch wall|每批P50 ms|P95 ms|P99 ms|\n|---|---:|---:|---:|---:|---:|\n'+'\n'.join(rows)
     fast=trace_summary(e/'dense_profile/result/trace_3.json');slow=trace_summary(e/'dense_profile/result/trace_21.json')
+    latency='|无PyTorch/cProfile插桩，512事件完整微批|批数|P50 ms|P95 ms|P99 ms|\n|---|---:|---:|---:|---:|\n'
+    for label,r in [('Golden早段',base),('第一轮早段',first),('最终早段',best),('最终晚段',late)]:
+        values=sorted(b['batch_wall'] for b in r['batch_metrics'] if b['events']==512)
+        def q(p):
+            x=(len(values)-1)*p;i=int(x);j=min(i+1,len(values)-1)
+            return (values[i]+(values[j]-values[i])*(x-i))*1000
+        latency+=f'|{label}|{len(values)}|{q(.5):.3f}|{q(.95):.3f}|{q(.99):.3f}|\n'
     write('TEST_HOTSPOT_AUDIT.md',f"""# TEST 性能热点审计
 
 先只读检查 E3/E5 worker、launcher、paired_evaluation→paired_experiment.score_batches→MSTCRCDOrthrus.forward→candidate_sampler / encoder / history / MappedHistory，完成 Golden profile 后才修改独立树。
@@ -150,6 +157,10 @@ Golden 24批（含profile开销）：
 稠密缓存对照24批（含profile开销）：
 
 {phase_table(dense)}
+
+用于Gate1延迟参考的常规完整微批（含准备、收集、校准及CSV）如下，不能把前述含trace停止/导出的P95当生产延迟：
+
+{latency}
 
 注意：表中 self 与 `.inclusive` 未重复相加；历史行适配归到2而不是当成当前batch准备。Golden补采通过私有进程内Tensor.to/cpu/item等价包装，将模型内部的传输也归入6/9/13a；稠密首轮profile仍仅对外层batch传输单列，内部传输包含在装配/forward wall，不能把这两表的6/9当成独立加速倍数。全模型GPU传输/同步另有trace证据。13残差累计包含profiler停止/导出；分位数按逐批wall扣除全部互斥阶段的残差计算，batch外导出不能伪造成逐批分位数。无法将CPU等待和GPU设备时间相加。源码已有mmap缓存，所测评分段反序列化0不表示初始化I/O为0。
 
