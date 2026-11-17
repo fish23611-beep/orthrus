@@ -6,6 +6,7 @@ retains the frozen evaluator and all independent coverage/metric/input audits.
 Only the static-history cache implementation and runtime resource policy differ.
 """
 import argparse
+from datetime import datetime, timezone
 import fcntl
 import hashlib
 import json
@@ -183,7 +184,8 @@ def wrapper(out):
                 ('status.json','progress.jsonl','result_sha256.json','final_audit.json','wrapper.log','run.lock')}
         save(out/'result_sha256.json',hashes)
         save(launch/'final_audit.json',dict(status='PASS',worker_exit_code=0,result_sha256=sha(out/'result_sha256.json')))
-        state.update(status='COMPLETED',stage='FINAL_AUDIT_PASS',exit_code=0)
+        state.update(status='COMPLETED',stage='FINAL_AUDIT_PASS',exit_code=0,
+                     updated_at=datetime.now(timezone.utc).isoformat())
         save(out/'status.json',state)
         # Include final-audit/status persistence. Reserve one conservative
         # second for the final timing receipt/exit persistence below.

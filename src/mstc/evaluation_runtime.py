@@ -90,6 +90,10 @@ def release_static_history(source):
             released += cached[1]['bytes'];delattr(source,name)
     source.raw_cache.clear()
     gc.collect()
+    # Release only this process's unused allocator cache after the last score.
+    import sys
+    torch=sys.modules.get('torch')
+    if torch is not None and torch.cuda.is_initialized():torch.cuda.empty_cache()
     return released
 
 
