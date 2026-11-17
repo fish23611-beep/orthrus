@@ -111,7 +111,9 @@ def main():
         # TEST calibration equivalence for every saved event, preserving all exported fields.
         with probe.phase('compact_calibrator_load',stage='calibration_equivalence'):cal=load_inference_calibrator(frozen['profiles']['B']['calibrator'])
         calibrated_fields=('score_type_calibrated','score_relation_calibrated','relation_calibration_valid','calibration_level','relation_calibration_level','score_relation_imputed','score_fusion')
-        n=0
+        n=0;calibration_agg=TopNodes()
+        from mstc.paired_evaluation import Diagnostics,write_json
+        diagnostics=Diagnostics()
         with probe.phase('all_event_calibration_equivalence',stage='calibration_equivalence'),(GOLD/'evaluation/B/event_predictions.csv').open(newline='',buffering=4*1024**2) as handle:
             reader=csv.DictReader(handle)
             while True:
@@ -120,13 +122,24 @@ def main():
                 records=[]
                 for row in raw:
                     r={k:int(row[k]) for k in ('event_index','srcnode','dstnode','src_type','dst_type','edge_type_index','candidate_count')}
-                    r.update(loss_type=float(row['loss_type']),score_relation=float(row['score_relation']) if row['score_relation'] else None,relation_valid=row['relation_valid']=='True');records.append(r)
+                    r.update(loss_type=float(row['loss_type']),score_relation=float(row['score_relation']) if row['score_relation'] else None,relation_valid=row['relation_valid']=='True',cold_start_src=row['cold_start_src']=='True',cold_start_dst=row['cold_start_dst']=='True',first_relation=row['first_relation']=='True');records.append(r)
                 for record,expected in zip(cal.iter_combined(records),raw):
                     for k in calibrated_fields:
                         assert ('' if record[k] is None else str(record[k]))==expected[k],(n,k,record[k],expected[k])
+                    diagnostics.add(record);calibration_agg.add(record['srcnode'],record['dstnode'],record['score_type_calibrated'])
                     n+=1
                 if n%512000==0:print(json.dumps(dict(stage='calibration_exact',events=n)),flush=True)
-        report=dict(status='PASS',mode='saved-result CPU audit only; no model scoring',all_event_calibration_exact=n,all_node_scores_ranks_metrics_exact=True,endpoint_csv_sha256_exact=endpoint_sha,paired=timings,timings=dict(probe.totals),seconds=time.perf_counter()-started)
+        with probe.phase('full_node_csv_and_diagnostics_equivalence',stage='saved_result_audit'):
+            ns=calibration_agg.scores();supported=diagnostics.relation_nodes.scores();threshold=frozen['profiles']['B']['thresholds']['B']
+            rr=[dict(node_id=n,score=s,y_hat=int(s>threshold),y_true=int(n in labels),relation_valid_only_score=supported.get(n),relation_evidence=n in diagnostics.valid_nodes,imputation_participated=n in diagnostics.missing_nodes,cold_start=n in diagnostics.cold_nodes) for n,s in sorted(ns.items())]
+            with (target/'node_predictions.csv').open('x',newline='',encoding='utf-8',buffering=4*1024**2) as handle:
+                writer=csv.DictWriter(handle,fieldnames=list(rr[0]));writer.writeheader();writer.writerows(rr)
+            node_csv_sha=sha256(target/'node_predictions.csv');assert node_csv_sha==sha256(GOLD/'evaluation/B/node_predictions.csv')
+            diag=dict(diagnostics.summary({'B':rr}),rcd_applicable=True)
+            assert diag==json.loads((GOLD/'evaluation/diagnostics_B.json').read_text())
+            write_json(target/'diagnostics_B.json',diag)
+            assert sha256(target/'diagnostics_B.json')==sha256(GOLD/'evaluation/diagnostics_B.json')
+        report=dict(status='PASS',mode='saved-result CPU audit only; no model scoring',all_event_calibration_exact=n,node_csv_sha256_exact=node_csv_sha,diagnostics_json_exact=True,all_node_scores_ranks_metrics_exact=True,endpoint_csv_sha256_exact=endpoint_sha,paired=timings,timings=dict(probe.totals),seconds=time.perf_counter()-started)
         (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report),flush=True)
     finally:probe.close()
 
