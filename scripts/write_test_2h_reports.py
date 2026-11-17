@@ -35,7 +35,8 @@ def main():
     def result(name):
         assert (e/name/'exit_code').read_text().strip()=='0',name
         return read(e/name/'result/report.json')
-    pilot=result('baseline_profile_v3');dense=result('dense_profile');first=result('optimized_early')
+    pilot=result('baseline_profile_final' if (e/'baseline_profile_final/exit_code').exists() else 'baseline_profile_v3')
+    dense=result('dense_profile');first=result('optimized_early')
     base=result('baseline_early');late=result('optimized_late')
     fixed=(e/'optimized_fixed_early/result/report.json').exists()
     best=result('optimized_fixed_early') if fixed else first
@@ -70,6 +71,7 @@ def main():
     predicted_score=14605144/scoring_rate
     initialization=best['initialization_seconds']
     forecast=initialization+predicted_score+900
+    forecast_relation=('低于' if forecast<7200 else '高于')+f'7200秒上限{abs(forecast-7200):.3f}秒'
     speed=best['events_per_second']/base['events_per_second']
     cold_rows=''
     for name,r in [('Golden，同窗口',base),('缓存+16线程，第一轮',first),('最终候选，早段',best),('最终候选，晚段',late)]+extra_policies:
@@ -90,6 +92,11 @@ checkpoint SHA256：`{best['checkpoint']['sha256']}`。
 """
     o.mkdir(parents=True,exist_ok=True)
     def write(name,text): (o/name).write_text(text.strip()+'\n')
+    coverage_table=''
+    if (e/'representative_window_stats.json').exists():
+        coverage_table='|窗口|事件数|原175窗口规模分位|不同端点节点|端点复用率|最大单节点端点出现次数|\n|---|---:|---:|---:|---:|---:|\n'
+        for r in read(e/'representative_window_stats.json'):
+            coverage_table+=f"|{r['window']}|{r['events']:,}|{r['size_percentile']:.2f}%|{r['unique_nodes']:,}|{r['endpoint_reuse_fraction']*100:.3f}%|{r['largest_endpoint_frequency']:,}|\n"
     write('TEST_PERFORMANCE_BASELINE.md',f"""# TEST 原始性能基线
 
 {identity}
@@ -102,18 +109,30 @@ checkpoint SHA256：`{best['checkpoint']['sha256']}`。
 无 profiler、同一完整连续窗口对照如下。早段窗口为 0/1/2，146,467 / 38,903 / 50,057 事件；同时覆盖重复端点密集段与窗口切换。晚段为113/114/115，起点前额外完整重放 {late['prefix_events']:,} 个 TEST 前缀事件，以保留大历史状态。它们是有界 benchmark，不能替代全量正式评估。
 
 {table}
+
+{coverage_table}
+
+复用率定义为1-unique(src∪dst)/(2N)，不使用标签。窗口0位于原窗口大小约P85，1/2端点复用率超过95%，115接近最小窗口；晚段在25,997,861条完整先行真实事件上下文后开始，覆盖大小窗口、重复节点、跨窗口及大历史。极端最大568,543事件窗口未做完整forward，因此不把这些代表样本当全量压力保证。
 “冷”指新 worker 内静态缓存/CUDA graph 尚未复用；“热”在同一进程保留不可变缓存和 graph，先 reset 并完整重建相同起始历史后评分。OS page cache 未全局清空，不声称是冷磁盘实验；没有只展示最快窗口。重放、缓存构建和校准器加载成本单列，不计作评分吞吐分母；完整耗时预测必须再加回。
 
 {common}
 """)
-    stages=[('01_deserialize','1 数据加载/反序列化'),('02_batch_prepare','2 Python准备及历史行适配'),('03_history_query','3 历史查询'),('04_neighbor_sampling','4a 邻居采样'),('04_rcd_sampling','4b RCD候选排名'),('05_feature_index','5a 特征索引'),('05_graph_scan','5b 图记录扫描'),('05_feature_assembly','5c 特征组装'),('06_h2d','6 显式batch CPU→GPU'),('07_gnn_forward','7a GNN forward'),('07_encoder_other','7b 编码其余/冷graph'),('07_model_other','7c 模型其他'),('08_type_loss','8 Type loss'),('09_d2h','9 结果GPU→CPU'),('10_score_collection','10 分数收集'),('11_calibration_aggregation_csv','11 校准/聚合/CSV'),('12_history_update','12a 历史更新'),('12_catalogue_commit','12b 目录提交')]
+    stages=[('01_deserialize','1 数据加载/反序列化'),('02_batch_prepare','2 Python准备及历史行适配'),('03_history_query','3 历史查询'),('04_neighbor_sampling','4a 邻居采样'),('04_rcd_sampling','4b RCD候选排名'),('05_feature_index','5a 特征索引'),('05_graph_scan','5b 图记录扫描'),('05_feature_assembly','5c 特征组装'),('06_h2d','6 CPU→GPU'),('07_gnn_forward','7a GNN forward'),('07_encoder_other','7b 编码其余/冷graph'),('07_model_other','7c 模型其他'),('08_type_loss','8 Type loss'),('09_d2h','9 GPU→CPU'),('10_score_collection','10 分数收集'),('11_calibration_aggregation_csv','11 校准/聚合/CSV'),('12_history_update','12a 历史更新'),('12_catalogue_commit','12b 目录提交'),('13_gpu_scalar_sync','13a 显式GPU标量同步')]
     def phase_table(r):
         total=r['timings']['batch_wall']['seconds'];rows=[]
         for key,title in stages:
             v=r['timings'].get(key,dict(seconds=0,p50=0,p95=0,p99=0))
             rows.append(f"|{title}|{v['seconds']:.6f}|{v['seconds']/total*100:.2f}%|{v['p50']*1000:.3f}|{v['p95']*1000:.3f}|{v['p99']*1000:.3f}|")
         residual=max(0,r['scoring_seconds']-sum(v['seconds'] for k,v in r['timings'].items() if k!='batch_wall' and not k.endswith('.inclusive')))
-        rows.append(f'|13 其他/trace/循环/等待|{residual:.6f}|按整段残差|未逐项隔离|未逐项隔离|未逐项隔离|')
+        raw=r.get('batch_metrics',[])
+        if raw:
+            values=sorted(max(0,b['batch_wall']-sum(v for k,v in b.items() if k not in ('batch','events','batch_wall') and not k.endswith('.inclusive'))) for b in raw)
+            def percentile(q):
+                x=(len(values)-1)*q;i=int(x);j=min(i+1,len(values)-1)
+                return values[i]+(values[j]-values[i])*(x-i)
+            quantiles='|'.join(f'{percentile(q)*1000:.3f}' for q in (.5,.95,.99))
+        else:quantiles='未记录逐批残差|未记录逐批残差|未记录逐批残差'
+        rows.append(f'|13 其他/trace/循环/等待|{residual:.6f}|按整段残差|{quantiles}|')
         return '|阶段（CPU wall，自耗时）|累计秒|占batch wall|每批P50 ms|P95 ms|P99 ms|\n|---|---:|---:|---:|---:|---:|\n'+'\n'.join(rows)
     fast=trace_summary(e/'dense_profile/result/trace_3.json');slow=trace_summary(e/'dense_profile/result/trace_21.json')
     write('TEST_HOTSPOT_AUDIT.md',f"""# TEST 性能热点审计
@@ -132,7 +151,7 @@ Golden 24批（含profile开销）：
 
 {phase_table(dense)}
 
-注意：表中 self 与 `.inclusive` 未重复相加；历史行适配归到2而不是当成当前batch准备。阶段6仅显式输入batch传输，模型内部传输仍在组装/forward wall内；全模型传输及同步由trace单列。13是整段残差，包含profiler停止/导出，P50/P95/P99未被伪造。无法将CPU等待和GPU设备时间相加。源码已有mmap缓存，所测评分段反序列化0不表示初始化I/O为0。
+注意：表中 self 与 `.inclusive` 未重复相加；历史行适配归到2而不是当成当前batch准备。Golden补采通过私有进程内Tensor.to/cpu/item等价包装，将模型内部的传输也归入6/9/13a；稠密首轮profile仍仅对外层batch传输单列，内部传输包含在装配/forward wall，不能把这两表的6/9当成独立加速倍数。全模型GPU传输/同步另有trace证据。13残差累计包含profiler停止/导出；分位数按逐批wall扣除全部互斥阶段的残差计算，batch外导出不能伪造成逐批分位数。无法将CPU等待和GPU设备时间相加。源码已有mmap缓存，所测评分段反序列化0不表示初始化I/O为0。
 
 快批 trace：`{json.dumps(fast,ensure_ascii=False)}`；纯关系2慢批：`{json.dumps(slow,ensure_ascii=False)}`。单位ms，GPU busy为kernel/copy/memset区间并集，排除嵌套GPU annotation。慢批 CPU 约700ms，其中候选准备约570ms；GPU工作只占很短区间，且在候选准备后才启动。cProfile 慢/快混合4批里 catalogue_select累计1.383秒，不能用最初两条快trace解释所有微批。
 
@@ -147,6 +166,14 @@ Golden RSS峰值 {pilot['rss_peak_kib']/1024**2:.3f}GiB / GPU分配峰值 {pilot
         left=statistics.median(r['variants']['frozen']['seconds'][1:]);right=statistics.median(r['variants']['fixed_team']['seconds'][1:])
         candidate_rows.append(f"|{r['batch']}|{left:.6f}|{right:.6f}|{left/right:.3f}|")
     native_table='|真实TEST微批（零基）|原团队16线程秒|固定团队16线程秒|局部倍数|\n|---|---:|---:|---:|\n'+'\n'.join(candidate_rows)
+    thread_note=''
+    if (e/'thread32_probe/result/report.json').exists():
+        screen=read(e/'thread_screen_status.json');probe32=result('thread32_probe')
+        rows=[]
+        for r in probe32['trials']:
+            values=r['variants']['fixed_team']['seconds']
+            rows.append(f"|{r['batch']}|{', '.join(f'{x:.6f}' for x in values)}|{statistics.median(values[1:]):.6f}|")
+        thread_note='\n最后检查32线程，全部候选摘要仍精确一致。相对16线程，三个上下文累计候选速度比为'+fmt(screen.get('candidate_speedup',0))+'，未达到预声明1.1倍门槛，因此没有选择最快的0.285秒单点，也没有启动32线程整窗口。完整四次耗时（含首次构建）如下：\n\n|微批|32线程固定团队四次秒|后三次中位秒|\n|---|---|---:|\n'+'\n'.join(rows)+'\n'
     write('TEST_OPTIMIZATION_PLAN.md',f"""# TEST 优化方案与收益预算
 
 目标为全流程＜7200秒，内部初始化/replay≤600、评分≤5400、后处理≤900，总目标≤6900；持续完整评分≥3000 events/s。706→3000需要约4.249倍，不预设一定可达。
@@ -159,9 +186,11 @@ Golden RSS峰值 {pilot['rss_peak_kib']/1024**2:.3f}GiB / GPU分配峰值 {pilot
 
 {native_table}
 
+{thread_note}
+
 预声明筛选：已知热点≥1.2倍、三个上下文累计候选时间≥1.1倍、任一上下文退化不超过10%，且输出/特征/原因摘要严格相同。固定团队{'通过筛选并完成整窗口' if fixed else '未选入最终候选'}。所有浮点模型算子不改；审计callback仍强制串行枚举原顺序。
 
-第三轮候选及上限：CPU哈希在慢批仍有明显下界；进一步考虑混合CPU调度、GPU整数BLAKE2b及精确Top-K、受控输入准备重叠。GPU方案须处理逐事件目录可见性、桶移动/事务回滚、byte序和摘要比较，不能先采未来目录；这是新的专项实现与差分验证成本，未把它当作已实现收益。只优化CSV/同步无法单独消除约80%的慢批候选成本。原始训练协议与全部输出保持。
+第三轮候选及上限：CPU哈希在慢批仍有明显下界；进一步考虑混合CPU调度、GPU整数BLAKE2b及精确Top-K、受控输入准备重叠。GPU方案须处理逐事件目录可见性、桶移动/事务回滚、byte序和摘要比较，不能先采未来目录；工程估计原型3～5天、再2～3天进行因果/事务/位级差分和持续基准，仍不保证两小时。未把这些估计当作已实现收益。只优化CSV/同步无法单独消除约80%的慢批候选成本。原始训练协议与全部输出保持。
 
 {common}
 """)
@@ -197,7 +226,7 @@ CPU回归显式比较E3/E5所有静态读取字段、重复/乱序ID、返回值
 
 E3已有正式结果：只读验证原result_sha256清单，重算全部4,977,126保存事件的src/dst Top-5，逐节点精确对比699,295节点分数/阈值预测，重新计算原指标并完全一致；耗时{e3['seconds']:.3f}秒。没有把它表述为一次新的全量E3模型推理，新增实现全量E3 forward未重跑。E3/E5合成真实格式链路均有分数/索引精确差分。
 
-E5全量覆盖协议：原source.open_test仍固定175窗口、14,605,144事件、28,609微批；所有bench source.nodes使用完整宇宙，缩短的只有获准的Gate1/2目标评分范围。正式新launcher仍调用原worker的独立全事件顺序/Top-5/阈值/节点宇宙/指标复算及最终原始输入SHA审计；未执行全量，因此不能声称这些运行时覆盖断言本轮已全量通过。TEST标签在性能benchmark/probe中由audit hook禁止打开；E3结果指标检查在优化策略选定后独立完成，不用于优化选择。
+E5全量覆盖协议：原source.open_test仍固定175窗口、14,605,144事件、28,609微批；所有bench source.nodes使用完整宇宙，缩短的只有获准的Gate1/2目标评分范围。正式新launcher仍调用原worker的独立全事件顺序/Top-5/阈值/节点宇宙/指标复算及最终原始输入SHA审计；未执行全量，因此不能声称这些运行时覆盖断言本轮已全量通过。TEST标签在性能benchmark/probe中由audit hook禁止打开；E3指标检查是独立结果复核，不向优化选择提供标签/指标，线程策略只由运行时间和严格输出差分选择。
 
 Gate1/2：`PASS`（上述已测范围的严格等价），完整E5：`NOT_YET_VERIFIED`。无浮点容差放宽、无模型/精度/batch/阈值改动。
 """)
@@ -219,7 +248,7 @@ Gate1/2：`PASS`（上述已测范围的严格等价），完整E5：`NOT_YET_VE
 |进入完整正式验收性能条件|{'已通过本轮代表窗口性能门槛，仍须用户授权' if gate else '未通过；不得以此结果启动正式验收'}|
 |完整7200秒验收|NOT_YET_VERIFIED|
 
-仅作容量规划的外推：早/晚样本按事件数和实际wall加权吞吐{scoring_rate:.3f} events/s；14,605,144/该吞吐={predicted_score:.3f}秒；加实测早段初始化{initialization:.3f}秒与假设后处理预算900秒，总计**{forecast:.3f}秒**，距7200秒差{forecast-7200:.3f}秒。后处理0～900秒时为{initialization+predicted_score:.3f}～{forecast:.3f}秒。该区间不是统计置信区间或最坏情况保证；175窗口分布、极大568,543事件窗口、OS真冷I/O、完整CSV/指标/输入最终SHA尚未全量覆盖。
+仅作容量规划的外推：早/晚样本按事件数和实际wall加权吞吐{scoring_rate:.3f} events/s；14,605,144/该吞吐={predicted_score:.3f}秒；加实测早段初始化{initialization:.3f}秒与假设后处理预算900秒，总计**{forecast:.3f}秒**，{forecast_relation}。后处理0～900秒时为{initialization+predicted_score:.3f}～{forecast:.3f}秒。该区间不是统计置信区间或最坏情况保证；样本只占全量事件{(best['events']+late['events'])/14605144*100:.3f}%，175窗口分布、极大568,543事件窗口、OS真冷I/O、完整CSV/指标/输入最终SHA尚未全量覆盖。总预测即使低于7200，也不等于通过预算门槛；预测评分相对5400秒预算差{predicted_score-5400:.3f}秒，完整目标仍只可标记NOT_YET_VERIFIED。
 
 持续3000 events/s对应全部评分约4868.381秒（普通512事件批约170.667ms）。全部代表块按真实事件数/评分wall加权，冷/热为{scoring_rate:.3f}/{warm_rate:.3f} events/s；Gate2使用二者较低值{min_rate:.3f}，距3000需{3000/min_rate:.3f}倍。最弱单块为{weakest_block:.3f}，单列负载差异，不擅自要求每个窗口均达3000。慢批候选精确哈希仍是主要差距，进一步降低CPU/GPU传输或改CSV不能单独抹平它；后续GPU整数哈希/精确Top-K需要新的独立正确性与因果事务验证，不能以换近似采样来达标。
 

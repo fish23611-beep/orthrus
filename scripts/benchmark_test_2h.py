@@ -132,6 +132,31 @@ def main():
     wrap(model.encoder, 'encode_readonly', '07_encoder_other')
     wrap(model.encoder, 'commit_history', '12_history_update')
     wrap(model.edge_decoder, 'loss', '08_type_loss')
+    if a.profile:
+        # Private profiling process only. Attribute transfers inside encoder /
+        # sampler as well as the outer batch copies, preserving original calls.
+        tensor_to,tensor_cpu,tensor_item=torch.Tensor.to,torch.Tensor.cpu,torch.Tensor.item
+        def traced_to(value,*args,**kw):
+            target=kw.get('device')
+            if target is None and args:
+                if isinstance(args[0],(str,torch.device)):target=args[0]
+                elif isinstance(args[0],torch.Tensor):target=args[0].device
+            if target is not None:
+                target=torch.device(target)
+                if value.device.type=='cpu' and target.type=='cuda':
+                    with phase('06_h2d'):return tensor_to(value,*args,**kw)
+                if value.device.type=='cuda' and target.type=='cpu':
+                    with phase('09_d2h'):return tensor_to(value,*args,**kw)
+            return tensor_to(value,*args,**kw)
+        def traced_cpu(value,*args,**kw):
+            if value.device.type=='cuda':
+                with phase('09_d2h'):return tensor_cpu(value,*args,**kw)
+            return tensor_cpu(value,*args,**kw)
+        def traced_item(value,*args,**kw):
+            if value.device.type=='cuda':
+                with phase('13_gpu_scalar_sync'):return tensor_item(value,*args,**kw)
+            return tensor_item(value,*args,**kw)
+        torch.Tensor.to=traced_to;torch.Tensor.cpu=traced_cpu;torch.Tensor.item=traced_item
     agg = pe.TopNodes(); diag = pe.Diagnostics()
     batches = events = 0
     digests = []
@@ -235,6 +260,7 @@ def main():
         calibration_load_seconds=calibration_load, dense_receipt=full.dense_receipt,
         events=events,batches=batches,windows=windows,scoring_seconds=scoring_seconds,
         events_per_second=events/scoring_seconds, instrumented=a.profile,
+        transfer_profile_scope='all Python Tensor.to/cpu and GPU item' if a.profile else 'outer batch transfers; nested copies included in model scopes',
         timings=stats,batch_metrics=batch_metrics,sampler_trials=sampler_trials, rss_peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         gpu_peak_bytes=torch.cuda.max_memory_allocated(), history_sha256=state_hash,
         node_scores_sha256=hashlib.sha256(json.dumps(sorted(agg.scores().items())).encode()).hexdigest(),
