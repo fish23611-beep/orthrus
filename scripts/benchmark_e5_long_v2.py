@@ -124,7 +124,7 @@ def main():
                                 delta={k:[actual.get(k),reference.get(k)] for k in set(actual)|set(reference) if actual.get(k)!=reference.get(k)}
                                 raise AssertionError((row['event_index'],delta))
                     events+=b.num_events;measured_events+=b.num_events;latencies.append(elapsed)
-                    metrics.append(dict(window=h['index'],batch=bi,events=b.num_events,seconds=elapsed,cuda_interval_ms=cuda_start.elapsed_time(cuda_end),gc_seconds=sum(probe.gc_seconds.values())-gc_before,phases=phases))
+                    metrics.append(dict(model_wall={k:float(model.last_rcd_diagnostics.get(k,0.)) for k in ('positive_encoder_seconds','candidate_encoder_seconds','compatibility_head_seconds','info_nce_seconds')},effective_candidates=sum(r['candidate_count'] for r in records),valid_relations=sum(r['relation_valid'] for r in records),window=h['index'],batch=bi,events=b.num_events,seconds=elapsed,cuda_interval_ms=cuda_start.elapsed_time(cuda_end),gc_seconds=sum(probe.gc_seconds.values())-gc_before,phases=phases))
                     if len(latencies)%100==0:
                         probe.emit('throughput',window=h['index'],batches=len(latencies),events=measured_events,measured_seconds=sum(latencies),p50=float(np.quantile(latencies,.5)),p95=float(np.quantile(latencies,.95)),p99=float(np.quantile(latencies,.99)))
                         print(json.dumps(dict(stage='scoring',window=h['index'],batches=len(latencies),events=measured_events,seconds=sum(latencies))),flush=True)

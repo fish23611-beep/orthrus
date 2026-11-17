@@ -56,6 +56,17 @@ def main():
         summary['measured_scoring_speedup']=old['measured_seconds']/common_seconds
         summary['matched_events']=baseline['events'];summary['optimized_matched_seconds']=common_seconds
         summary['same_window_speedups']=[dict(window=x['window'],events=x['events'],old_seconds=x['seconds'],new_seconds=sum(b['seconds'] for b in common if b['window']==x['window']),speedup=x['seconds']/sum(b['seconds'] for b in common if b['window']==x['window'])) for x in old['windows']]
+    # Dataset workload evidence uses predictions/features only, never TEST labels.
+    scored=a.root/'long_compact_passive/result/event_predictions.csv'
+    if scored.exists() and 'long_compact_passive' in summary:
+        import csv,bisect,collections
+        audit=json.loads(Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1/acceptance/data_audit.json').read_text())
+        headers=[h for h in audit['windows'] if h['split']=='test'];starts=[h['global_offset'] for h in headers];stats=collections.defaultdict(collections.Counter)
+        with scored.open(newline='') as handle:
+            for row in csv.DictReader(handle):
+                index=headers[bisect.bisect_right(starts,int(row['event_index']))-1]['index'];x=stats[index]
+                x['events']+=1;x['valid_relation']+=int(row['relation_valid']=='True');x['candidate_slots']+=int(row['candidate_count']);x['cold_start_events']+=int(row['cold_start']=='True');x['first_relation_events']+=int(row['first_relation']=='True')
+        summary['workload_stats']={str(k):dict(v,valid_relation_ratio=v['valid_relation']/v['events'],mean_effective_candidates=v['candidate_slots']/v['events'],cold_start_fraction=v['cold_start_events']/v['events']) for k,v in stats.items()}
     (a.root/'summary.json').write_text(json.dumps(summary,indent=2));print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':main()
