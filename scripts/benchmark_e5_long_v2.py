@@ -133,10 +133,23 @@ def main():
                     windows.append(result);probe.emit('window',**result);print(json.dumps(result),flush=True)
         with probe.phase('csv_close',stage='export'):output.close()
         with probe.phase('top5_finalize',stage='export'):node_scores=agg.scores()
+        kernel_profile=None
+        if a.profile_batches and max(selected)+1<len(headers):
+            # A separate next chronological microbatch, outside ALL reported throughput.
+            # This uses the full real prefix and commits in the original order.
+            header=headers[max(selected)+1]
+            b=source.rows(header,slice(0,min(512,header['events'])),cfg);b.edge_index=torch.stack((b.src,b.dst))
+            with torch.no_grad(),torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA]) as prof:
+                out=model(b.to('cuda:0'),full,inference=True)
+                out={k:v.detach().cpu() for k,v in out.items() if isinstance(v,torch.Tensor)}
+            prof.export_chrome_trace(str(a.output/'cuda_trace.json'))
+            (a.output/'cuda_operators.txt').write_text(prof.key_averages().table(sort_by='self_cpu_time_total',row_limit=80))
+            kernels=[e for e in prof.events() if str(e.device_type).endswith('CUDA')]
+            kernel_profile=dict(events=b.num_events,window=header['index'],outside_throughput=True,cuda_kernel_count=len(kernels),cuda_kernel_sum_microseconds=sum(e.time_range.elapsed_us() for e in kernels))
         if a.profile_batches:
             cpu_profile.dump_stats(str(a.output/'cpu_profile.pstats'))
             with (a.output/'cpu_profile.txt').open('w') as handle:pstats.Stats(cpu_profile,stream=handle).sort_stats('cumtime').print_stats(70)
-        report=dict(status='PASS',golden_event_fields_exact=True,formal_full_run=False,initialization_seconds=initialization,replay=replay,windows=windows,events=events,prefix_events=prefix,prefix_seconds=prefix_seconds,measured_seconds=sum(x['seconds'] for x in metrics),wall_seconds=time.perf_counter()-started,batch_metrics=metrics,dense_receipt=full.dense_receipt,gpu_peak_bytes=torch.cuda.max_memory_allocated(),gpu_reserved_bytes=torch.cuda.max_memory_reserved(),rss_peak_kib=__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss,gc_seconds=dict(probe.gc_seconds),timings=dict(probe.totals),event_csv_sha256=sha256(a.output/'event_predictions.csv'),node_scores_sha256=hashlib.sha256(json.dumps(sorted(node_scores.items())).encode()).hexdigest(),environment={k:v for k,v in os.environ.items() if k.startswith(('MSTC_','CUDA_','GOMP_','OMP_','MKL_','OPENBLAS_'))})
+        report=dict(status='PASS',kernel_profile=kernel_profile,golden_event_fields_exact=True,formal_full_run=False,initialization_seconds=initialization,replay=replay,windows=windows,events=events,prefix_events=prefix,prefix_seconds=prefix_seconds,measured_seconds=sum(x['seconds'] for x in metrics),wall_seconds=time.perf_counter()-started,batch_metrics=metrics,dense_receipt=full.dense_receipt,gpu_peak_bytes=torch.cuda.max_memory_allocated(),gpu_reserved_bytes=torch.cuda.max_memory_reserved(),rss_peak_kib=__import__('resource').getrusage(__import__('resource').RUSAGE_SELF).ru_maxrss,gc_seconds=dict(probe.gc_seconds),timings=dict(probe.totals),event_csv_sha256=sha256(a.output/'event_predictions.csv'),node_scores_sha256=hashlib.sha256(json.dumps(sorted(node_scores.items())).encode()).hexdigest(),environment={k:v for k,v in os.environ.items() if k.startswith(('MSTC_','CUDA_','GOMP_','OMP_','MKL_','OPENBLAS_'))})
         (a.output/'report.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ('batch_metrics','environment','timings')}),flush=True)
     finally:output.close();g.close();probe.close()
 

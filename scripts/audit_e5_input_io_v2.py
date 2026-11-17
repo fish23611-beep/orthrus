@@ -4,7 +4,7 @@ import argparse,hashlib,json,time
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
 gold=Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1')
-data=json.loads((gold/'acceptance/data_audit.json').read_text());records=data['windows']+[data['manifest'],data['statistics']]
+data=json.loads((gold/'acceptance/data_audit.json').read_text());labels=json.loads((gold/'acceptance/label_audit.json').read_text());records=data['windows']+[data['manifest'],data['statistics']]+labels['sources']
 started=time.perf_counter();rows=[]
 with (a.output/'files.jsonl').open('x') as log:
  for record in records:

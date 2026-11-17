@@ -134,3 +134,22 @@ def test_node_universe_bitmap_and_sparse_fallback_exact(values):
     source=object.__new__(PairedWindowSource);source.active=[dict(path='fixture',selected_events=len(src))]
     source._raw=lambda path:SimpleNamespace(src=src,dst=dst)
     assert torch.equal(source.nodes(),torch.unique(torch.cat((src,dst)),sorted=True))
+
+
+def test_installed_probe_counts_causal_batches_and_clears_active(tmp_path):
+    from types import SimpleNamespace
+    from mstc import evaluation_runtime as runtime
+    probe=runtime.RuntimeProbe(tmp_path/'installed')
+    source=SimpleNamespace(rows=lambda *args:None,_open=lambda *args:None,active=[dict(split='test',index=0,global_offset=20),dict(split='test',index=1,global_offset=22)])
+    class HistoryCategories:
+        def replay(self,*args):return None
+    def noop(*args,**kwargs):return None
+    sampler=SimpleNamespace(prepare_batch=noop,commit_prepared=noop)
+    encoder=SimpleNamespace(neighbor_loader=SimpleNamespace(history_store=SimpleNamespace(query=noop)),commit_history=noop,_prepare_scale=noop,encode_readonly=noop)
+    pe=SimpleNamespace(build=lambda *args:SimpleNamespace(candidate_sampler=sampler,encoder=encoder),MappedHistory=noop,replay=noop,HistoryCategories=HistoryCategories,score_batches=lambda *args:iter([[dict(event_index=20)],[dict(event_index=21)],[dict(event_index=22)]]))
+    legacy=SimpleNamespace(verify_inputs=noop,check_frozen=noop,training_identity=noop)
+    runtime.install(probe,pe,legacy)
+    pe.build(source);pe.HistoryCategories().replay(source);assert len(list(pe.score_batches(None,source)))==3
+    probe.close();assert runtime._ACTIVE is None
+    rows=[json.loads(line) for line in (tmp_path/'installed/phases.jsonl').read_text().splitlines()]
+    assert [(r['window'],r['events']) for r in rows if r['kind']=='window']==[(0,2),(1,1)]

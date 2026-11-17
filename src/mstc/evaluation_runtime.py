@@ -66,6 +66,8 @@ class RuntimeProbe:
         self.thread = threading.Thread(target=monitor, daemon=True); self.thread.start()
 
     def close(self):
+        global _ACTIVE
+        if _ACTIVE is self:_ACTIVE=None
         self.stop.set()
         if self.thread: self.thread.join(timeout=3.)
         gc.callbacks.remove(self.gc_callback)
@@ -97,6 +99,9 @@ def install(probe, pe, legacy):
     _ACTIVE = probe
     build = pe.build
     def measured_build(*args,**kwargs):
+        source=args[0]
+        probe.wrap(source,'rows','cpu_batch_prepare')
+        probe.wrap(source,'_open','source_deserialize')
         with probe.phase('model_build'): model = build(*args,**kwargs)
         for obj,method,name in ((model.candidate_sampler,'prepare_batch','candidate_query'),
             (model.candidate_sampler,'commit_prepared','candidate_commit'),
@@ -107,6 +112,11 @@ def install(probe, pe, legacy):
             probe.wrap(obj,method,name)
         return model
     pe.build = measured_build
+    mapped_history=pe.MappedHistory
+    def measured_history(*args,**kwargs):
+        with probe.phase('static_history_build',stage='initialization'):
+            return mapped_history(*args,**kwargs)
+    pe.MappedHistory=measured_history
     probe.wrap(pe,'replay','train_val_replay')
     probe.wrap(pe.HistoryCategories,'replay','category_replay')
     probe.wrap(legacy,'verify_inputs','input_identity_audit')
