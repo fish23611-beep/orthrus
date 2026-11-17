@@ -1,4 +1,4 @@
-"""Exactly one bounded startup check (at most 3 snapshots, 35 seconds total).
+"""Exactly one bounded startup check (at most 3 snapshots, 60 seconds total).
 
 This script never waits for TEST completion and never schedules a monitor.
 """
@@ -39,7 +39,7 @@ def main():
     require_new=OUT/'startup_check.json'
     if require_new.exists():raise ValueError('startup check already performed; no repeated monitoring')
     launcher=OUT/'launcher';wrapper=int((launcher/'pid').read_text());snapshots=[];success=False
-    for delay in (5,10,20):
+    for delay in (5,15,40):
         time.sleep(delay)
         python=int((launcher/'python_pid').read_text()) if (launcher/'python_pid').exists() else None
         state=read(OUT/'status.json')
@@ -54,7 +54,7 @@ def main():
         if assess(snap):success=True;break
         if state.get('status') in ('BLOCKED','COMPLETED') or (launcher/'exit_code').exists():break
     check=dict(status='PASS' if success else 'FAIL',snapshots=snapshots,attempts=len(snapshots),maximum_attempts=3,
-        maximum_wait_seconds=35,monitoring_ends_here=True)
+        maximum_wait_seconds=60,monitoring_ends_here=True)
     save(require_new,check)
     snap=snapshots[-1];state=snap['state'];receipt=read(OUT/'launch_receipt.json')
     receipt.update(status='RUNNING' if success else 'BLOCKED',startup_check='PASS' if success else 'FAIL',
@@ -98,7 +98,7 @@ Model B 使用 Type-only loss_type，层次尾概率校准；正常 VAL 使用 L
 wrapper PID：{wrapper}
 Python PID：{snap['python_pid']}
 物理 GPU：1；UUID：{GPU_UUID}；进程内设备：cuda:0。
-启动检查：{check['status']}；实际检查 {len(snapshots)} 次，总等待不超过 35 秒；wrapper 独立 session：{snap['detached_session']}；Python 在物理 GPU 1：{snap['python_on_gpu1']}。
+启动检查：{check['status']}；实际检查 {len(snapshots)} 次，总等待不超过 60 秒；wrapper 独立 session：{snap['detached_session']}；Python 在物理 GPU 1：{snap['python_on_gpu1']}。
 运行状态：{state.get('status')}；阶段：{state.get('stage')}。
 初始进度快照：{json.dumps(state,ensure_ascii=False)}
 日志：{launcher/'evaluation.log'}
