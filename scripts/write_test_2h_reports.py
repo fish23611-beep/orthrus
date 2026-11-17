@@ -62,6 +62,9 @@ def main():
     tests=(e/'regression_final/tests.log').read_text().splitlines()[-1]
     assert (e/'launcher_final_v3/exit_code').read_text().strip()=='0'
     tests+='；启动器最终 '+(e/'launcher_final_v3/tests.log').read_text().splitlines()[-1]
+    if (e/'cuda_sampler_regression_v2/exit_code').exists():
+        assert (e/'cuda_sampler_regression_v2/exit_code').read_text().strip()=='0'
+        tests+='；原CPU套件中唯一条件跳过的CUDA采样器已单独补跑 '+(e/'cuda_sampler_regression_v2/tests.log').read_text().splitlines()[-1]
     scoring_rate=(best['events']+late['events'])/(best['scoring_seconds']+late['scoring_seconds'])
     warm_rate=(best['events']+late['events'])/(best['warm']['seconds']+late['warm']['seconds'])
     min_rate=min(scoring_rate,warm_rate)
