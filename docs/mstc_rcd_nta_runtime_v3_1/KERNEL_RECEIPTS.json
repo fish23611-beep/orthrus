@@ -1,0 +1,839 @@
+{
+  "release-trace-THEIA_E3-t2-1": {
+    "kernel_count": 24100,
+    "kernel_union_seconds": 0.0401584208984375,
+    "kernel_sum_seconds": 0.0401584208984375,
+    "gpu_copy_seconds": 0.009837001000000456,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.369568122,
+        "aligned_kernel_seconds": 0.01283002001953125,
+        "kernel_wall_fraction": 0.034716251905328704
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000529716,
+        "aligned_kernel_seconds": 1.27978515625e-06,
+        "kernel_wall_fraction": 0.0024159835765768826
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.293225189,
+        "aligned_kernel_seconds": 0.02716092578125,
+        "kernel_wall_fraction": 0.09262821476517148
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.00173399,
+        "aligned_kernel_seconds": 0.0001622275390625,
+        "kernel_wall_fraction": 0.09355736714888782
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 3.5206e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "DtoD": {
+        "count": 8403,
+        "seconds": 0.009297550000000081,
+        "bytes": 1703033560
+      },
+      "DtoH": {
+        "count": 14,
+        "seconds": 1.3568000000000003e-05,
+        "bytes": 120
+      },
+      "HtoD": {
+        "count": 107,
+        "seconds": 0.000525883,
+        "bytes": 9933952
+      }
+    },
+    "launch_queue_median_seconds": 3.22705078125e-06,
+    "launch_queue_max_seconds": 0.002539001953125,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.021563381999999968,
+      "cudaDeviceSynchronize": 1.015e-05,
+      "cudaStreamSynchronize": 0.003290008
+    }
+  },
+  "release-trace-THEIA_E5-t8-1": {
+    "kernel_count": 4230,
+    "kernel_union_seconds": 0.01596759130859375,
+    "kernel_sum_seconds": 0.01596759130859375,
+    "gpu_copy_seconds": 0.0006460380000000003,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.5709644030000001,
+        "aligned_kernel_seconds": 0.0070722392578125,
+        "kernel_wall_fraction": 0.012386480173988183
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.00036741300000000003,
+        "aligned_kernel_seconds": 1.31201171875e-06,
+        "kernel_wall_fraction": 0.00357094528160408
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.025979261,
+        "aligned_kernel_seconds": 0.00872825732421875,
+        "kernel_wall_fraction": 0.3359701926940397
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.00134174,
+        "aligned_kernel_seconds": 0.000161720703125,
+        "kernel_wall_fraction": 0.12053058202408812
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 3.0907e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "HtoD": {
+        "count": 85,
+        "seconds": 0.00042872900000000003,
+        "bytes": 8765688
+      },
+      "DtoD": {
+        "count": 189,
+        "seconds": 0.0002080930000000004,
+        "bytes": 40171452
+      },
+      "DtoH": {
+        "count": 10,
+        "seconds": 9.216e-06,
+        "bytes": 88
+      }
+    },
+    "launch_queue_median_seconds": 3.40283203125e-06,
+    "launch_queue_max_seconds": 0.00163168701171875,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0012765809999999997,
+      "cudaStreamSynchronize": 0.002258664,
+      "cudaDeviceSynchronize": 6.933e-06
+    }
+  },
+  "trace-pair-1-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01055031396484375,
+    "kernel_sum_seconds": 0.01055031396484375,
+    "gpu_copy_seconds": 0.0019230059999999604,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.0005846240000000002,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.000102107,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012362750000000072,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.32421875e-06,
+    "launch_queue_max_seconds": 0.00208602099609375,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0042488450000000046,
+      "cudaStreamSynchronize": 0.003048585000000001,
+      "cudaDeviceSynchronize": 4.837e-06
+    }
+  },
+  "trace-pair-1-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.01050759375,
+    "kernel_sum_seconds": 0.01050759375,
+    "gpu_copy_seconds": 0.0018046229999999555,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.0005460340000000001,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.731e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.001241279000000008,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.35595703125e-06,
+    "launch_queue_max_seconds": 0.0032496552734375,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.003685087999999998,
+      "cudaStreamSynchronize": 0.004194392,
+      "cudaDeviceSynchronize": 4.366e-06
+    }
+  },
+  "trace-pair-2-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01053736279296875,
+    "kernel_sum_seconds": 0.01053736279296875,
+    "gpu_copy_seconds": 0.0019176919999999602,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.0005788369999999999,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.00010249200000000001,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012363630000000072,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.365478515625e-06,
+    "launch_queue_max_seconds": 0.003211291015625,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0043846489999999965,
+      "cudaStreamSynchronize": 0.004212272999999998,
+      "cudaDeviceSynchronize": 4.49e-06
+    }
+  },
+  "trace-pair-2-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.0105114716796875,
+    "kernel_sum_seconds": 0.0105114716796875,
+    "gpu_copy_seconds": 0.0018054969999999543,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.0005467380000000001,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7086000000000002e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.001241673000000009,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.343994140625e-06,
+    "launch_queue_max_seconds": 0.00323565869140625,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0037893059999999966,
+      "cudaStreamSynchronize": 0.00421251,
+      "cudaDeviceSynchronize": 4.001e-06
+    }
+  },
+  "trace-pair-3-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01053807861328125,
+    "kernel_sum_seconds": 0.01053807861328125,
+    "gpu_copy_seconds": 0.001926174999999959,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.000587377,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.000102109,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012366890000000078,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.340576171875e-06,
+    "launch_queue_max_seconds": 0.0032479560546875,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.004178932000000002,
+      "cudaStreamSynchronize": 0.0043032389999999995,
+      "cudaDeviceSynchronize": 4.433e-06
+    }
+  },
+  "trace-pair-3-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.0105056884765625,
+    "kernel_sum_seconds": 0.0105056884765625,
+    "gpu_copy_seconds": 0.0018053529999999542,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.000546359,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7086e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012419080000000077,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.31689453125e-06,
+    "launch_queue_max_seconds": 0.0032172373046875,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0037229710000000016,
+      "cudaStreamSynchronize": 0.004109479,
+      "cudaDeviceSynchronize": 1.0068e-05
+    }
+  },
+  "trace-pair-4-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01054410498046875,
+    "kernel_sum_seconds": 0.01054410498046875,
+    "gpu_copy_seconds": 0.0019197049999999617,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.0005816270000000003,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.00010230299999999997,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012357750000000069,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.326416015625e-06,
+    "launch_queue_max_seconds": 0.00325790869140625,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.004232100999999989,
+      "cudaStreamSynchronize": 0.004370700000000002,
+      "cudaDeviceSynchronize": 4.31e-06
+    }
+  },
+  "trace-pair-4-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.0105076484375,
+    "kernel_sum_seconds": 0.0105076484375,
+    "gpu_copy_seconds": 0.0018040659999999538,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.0005450170000000001,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7025e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.001242024000000008,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.3388671875e-06,
+    "launch_queue_max_seconds": 0.00323819921875,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.003715001000000009,
+      "cudaStreamSynchronize": 0.004160167,
+      "cudaDeviceSynchronize": 4.552e-06
+    }
+  },
+  "trace-pair-5-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01053572412109375,
+    "kernel_sum_seconds": 0.01053572412109375,
+    "gpu_copy_seconds": 0.00192264499999996,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.000583991,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.00010219999999999999,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012364540000000075,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.330078125e-06,
+    "launch_queue_max_seconds": 0.0032219111328125,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.004390987999999996,
+      "cudaStreamSynchronize": 0.004203195999999998,
+      "cudaDeviceSynchronize": 6.938e-06
+    }
+  },
+  "trace-pair-5-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.010514345703125,
+    "kernel_sum_seconds": 0.010514345703125,
+    "gpu_copy_seconds": 0.0018034019999999542,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.000544025,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7346e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012420310000000074,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.397216796875e-06,
+    "launch_queue_max_seconds": 0.003227251953125,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0038276150000000086,
+      "cudaStreamSynchronize": 0.004109454000000001,
+      "cudaDeviceSynchronize": 5.045000000000001e-06
+    }
+  },
+  "training-trace-THEIA_E3-t1-1": {
+    "kernel_count": 24100,
+    "kernel_union_seconds": 0.040167947265625,
+    "kernel_sum_seconds": 0.040167947265625,
+    "gpu_copy_seconds": 0.009801518000000483,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.446009141,
+        "aligned_kernel_seconds": 0.01283852392578125,
+        "kernel_wall_fraction": 0.02878533811436221
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000628122,
+        "aligned_kernel_seconds": 1.28076171875e-06,
+        "kernel_wall_fraction": 0.00203903337050764
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.287984728,
+        "aligned_kernel_seconds": 0.02716167724609375,
+        "kernel_wall_fraction": 0.09431638071479176
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.0013795119999999998,
+        "aligned_kernel_seconds": 0.00016249755859375,
+        "kernel_wall_fraction": 0.1177935085695159
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.84e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "DtoD": {
+        "count": 8403,
+        "seconds": 0.009297862000000033,
+        "bytes": 1703033560
+      },
+      "DtoH": {
+        "count": 14,
+        "seconds": 1.3697000000000001e-05,
+        "bytes": 120
+      },
+      "HtoD": {
+        "count": 107,
+        "seconds": 0.000489959,
+        "bytes": 9933952
+      }
+    },
+    "launch_queue_median_seconds": 3.18017578125e-06,
+    "launch_queue_max_seconds": 0.00254060693359375,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.020954550000000027,
+      "cudaDeviceSynchronize": 6.067e-06,
+      "cudaStreamSynchronize": 0.003327236
+    }
+  },
+  "training-trace-THEIA_E3-t4-1": {
+    "kernel_count": 24100,
+    "kernel_union_seconds": 0.040169845703125,
+    "kernel_sum_seconds": 0.040169845703125,
+    "gpu_copy_seconds": 0.009802832000000483,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.380356744,
+        "aligned_kernel_seconds": 0.01283790283203125,
+        "kernel_wall_fraction": 0.033752268191756446
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000631941,
+        "aligned_kernel_seconds": 1.27978515625e-06,
+        "kernel_wall_fraction": 0.0020251655712321243
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.286041362,
+        "aligned_kernel_seconds": 0.027164591796875,
+        "kernel_wall_fraction": 0.09496735579407219
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.0013416489999999999,
+        "aligned_kernel_seconds": 0.0001620390625,
+        "kernel_wall_fraction": 0.12077604686471649
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.8737e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "DtoD": {
+        "count": 8403,
+        "seconds": 0.009296489000000078,
+        "bytes": 1703033560
+      },
+      "DtoH": {
+        "count": 14,
+        "seconds": 1.3821e-05,
+        "bytes": 120
+      },
+      "HtoD": {
+        "count": 107,
+        "seconds": 0.000492522,
+        "bytes": 9933952
+      }
+    },
+    "launch_queue_median_seconds": 3.1689453125e-06,
+    "launch_queue_max_seconds": 0.0025025,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.020515662999999924,
+      "cudaDeviceSynchronize": 6.306e-06,
+      "cudaStreamSynchronize": 0.0032902180000000014
+    }
+  },
+  "training-trace-THEIA_E5-t1-1": {
+    "kernel_count": 4230,
+    "kernel_union_seconds": 0.015946416015625,
+    "kernel_sum_seconds": 0.015946416015625,
+    "gpu_copy_seconds": 0.0006468679999999993,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 2.2195113859999998,
+        "aligned_kernel_seconds": 0.00706681591796875,
+        "kernel_wall_fraction": 0.003183951189682588
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000409651,
+        "aligned_kernel_seconds": 1.31103515625e-06,
+        "kernel_wall_fraction": 0.003200370940752006
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.025852283,
+        "aligned_kernel_seconds": 0.00871196044921875,
+        "kernel_wall_fraction": 0.3369899845680457
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.001134558,
+        "aligned_kernel_seconds": 0.0001623916015625,
+        "kernel_wall_fraction": 0.14313204046201253
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.7094000000000002e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "HtoD": {
+        "count": 85,
+        "seconds": 0.0004291340000000001,
+        "bytes": 8765688
+      },
+      "DtoD": {
+        "count": 189,
+        "seconds": 0.00020842200000000037,
+        "bytes": 40171452
+      },
+      "DtoH": {
+        "count": 10,
+        "seconds": 9.312e-06,
+        "bytes": 88
+      }
+    },
+    "launch_queue_median_seconds": 3.37109375e-06,
+    "launch_queue_max_seconds": 0.00162563720703125,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0012813519999999997,
+      "cudaStreamSynchronize": 0.002302346,
+      "cudaDeviceSynchronize": 7.078e-06
+    }
+  },
+  "training-trace-THEIA_E5-t4-1": {
+    "kernel_count": 4230,
+    "kernel_union_seconds": 0.01595638818359375,
+    "kernel_sum_seconds": 0.01595638818359375,
+    "gpu_copy_seconds": 0.0006541299999999995,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.640364406,
+        "aligned_kernel_seconds": 0.0070643271484375,
+        "kernel_wall_fraction": 0.011031729874813654
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000394765,
+        "aligned_kernel_seconds": 1.31201171875e-06,
+        "kernel_wall_fraction": 0.0033235259426494246
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.025592005,
+        "aligned_kernel_seconds": 0.00872432177734375,
+        "kernel_wall_fraction": 0.34090028418421103
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.001228086,
+        "aligned_kernel_seconds": 0.00016239501953125,
+        "kernel_wall_fraction": 0.132234240542804
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.772e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ],
+    "copies": {
+      "HtoD": {
+        "count": 85,
+        "seconds": 0.00043619999999999987,
+        "bytes": 8765688
+      },
+      "DtoD": {
+        "count": 189,
+        "seconds": 0.0002085210000000003,
+        "bytes": 40171452
+      },
+      "DtoH": {
+        "count": 10,
+        "seconds": 9.409000000000001e-06,
+        "bytes": 88
+      }
+    },
+    "launch_queue_median_seconds": 3.37109375e-06,
+    "launch_queue_max_seconds": 0.00162919580078125,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.001303221999999999,
+      "cudaStreamSynchronize": 0.0022878480000000003,
+      "cudaDeviceSynchronize": 5.965e-06
+    }
+  },
+  "v3-reference-THEIA_E5-1": {
+    "kernel_count": 2489,
+    "kernel_union_seconds": 0.01077558447265625,
+    "kernel_sum_seconds": 0.01077558447265625,
+    "gpu_copy_seconds": 0.0009277999999999962,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.0007218799999999999,
+        "bytes": 15140928
+      },
+      "DtoD": {
+        "count": 186,
+        "seconds": 0.0001850230000000004,
+        "bytes": 631152
+      },
+      "DtoH": {
+        "count": 22,
+        "seconds": 2.0896999999999997e-05,
+        "bytes": 25696
+      }
+    },
+    "launch_queue_median_seconds": 3.3671875e-06,
+    "launch_queue_max_seconds": 0.001549515625,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0015300140000000018,
+      "cudaStreamSynchronize": 0.0037783090000000005,
+      "cudaDeviceSynchronize": 4.523e-06
+    }
+  },
+  "val-diag-E3-v2-1": {
+    "kernel_count": 2922,
+    "kernel_union_seconds": 0.01054217431640625,
+    "kernel_sum_seconds": 0.01054217431640625,
+    "gpu_copy_seconds": 0.0019215769999999602,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 113,
+        "seconds": 0.0005834340000000001,
+        "bytes": 12057868
+      },
+      "DtoH": {
+        "count": 82,
+        "seconds": 0.00010198,
+        "bytes": 936944
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012361630000000082,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.3779296875e-06,
+    "launch_queue_max_seconds": 0.0032535419921875,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.004209074999999998,
+      "cudaStreamSynchronize": 0.004314975999999999,
+      "cudaDeviceSynchronize": 4.702e-06
+    }
+  },
+  "val-diag-E3-v3-1": {
+    "kernel_count": 2892,
+    "kernel_union_seconds": 0.01051537353515625,
+    "kernel_sum_seconds": 0.01051537353515625,
+    "gpu_copy_seconds": 0.0018049729999999545,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 91,
+        "seconds": 0.0005461960000000002,
+        "bytes": 11438644
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7312e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012414650000000078,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.3271484375e-06,
+    "launch_queue_max_seconds": 0.00324056396484375,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0037318150000000003,
+      "cudaStreamSynchronize": 0.004207510999999999,
+      "cudaDeviceSynchronize": 4.699e-06
+    }
+  },
+  "val-diag-THEIA_E3-t1-1": {
+    "kernel_count": 2884,
+    "kernel_union_seconds": 0.01049668896484375,
+    "kernel_sum_seconds": 0.01049668896484375,
+    "gpu_copy_seconds": 0.0017876649999999784,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 84,
+        "seconds": 0.0005424410000000001,
+        "bytes": 11360244
+      },
+      "DtoH": {
+        "count": 18,
+        "seconds": 1.7346000000000003e-05,
+        "bytes": 25664
+      },
+      "DtoD": {
+        "count": 1246,
+        "seconds": 0.0012278780000000065,
+        "bytes": 923222
+      }
+    },
+    "launch_queue_median_seconds": 3.32958984375e-06,
+    "launch_queue_max_seconds": 0.0032503837890625,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.003830569999999996,
+      "cudaStreamSynchronize": 0.0041801630000000015,
+      "cudaDeviceSynchronize": 4.107e-06
+    }
+  },
+  "val-diag-THEIA_E5-t1-1": {
+    "kernel_count": 2481,
+    "kernel_union_seconds": 0.01076143798828125,
+    "kernel_sum_seconds": 0.01076143798828125,
+    "gpu_copy_seconds": 0.0009168319999999958,
+    "phases": [],
+    "copies": {
+      "HtoD": {
+        "count": 106,
+        "seconds": 0.000710536,
+        "bytes": 15059008
+      },
+      "DtoD": {
+        "count": 186,
+        "seconds": 0.00018562400000000042,
+        "bytes": 631152
+      },
+      "DtoH": {
+        "count": 22,
+        "seconds": 2.0672e-05,
+        "bytes": 25696
+      }
+    },
+    "launch_queue_median_seconds": 3.3740234375e-06,
+    "launch_queue_max_seconds": 0.00156287109375,
+    "runtime_calls_seconds": {
+      "cudaMemcpyAsync": 0.0014824379999999996,
+      "cudaStreamSynchronize": 0.003790777,
+      "cudaDeviceSynchronize": 4.359e-06
+    }
+  }
+}

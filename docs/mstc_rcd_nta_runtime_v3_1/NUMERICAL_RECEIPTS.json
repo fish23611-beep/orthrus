@@ -1,0 +1,1411 @@
+{
+  "native-repeat": {
+    "512": true,
+    "8192": true,
+    "32768": true,
+    "65536": true,
+    "100000": true
+  },
+  "train-THEIA_E3-t1": {
+    "batches": {
+      "18": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "19": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1199": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1200": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3100": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3101": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3500": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3501": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E3-t1": {
+    "left": "val-THEIA_E3-t1-2",
+    "right": "val-THEIA_E3-t1-2",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E3-t2": {
+    "batches": {
+      "18": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "19": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1199": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1200": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3100": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3101": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3500": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3501": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E3-t2": {
+    "left": "val-THEIA_E3-t1-2",
+    "right": "val-THEIA_E3-t2-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E3-t4": {
+    "batches": {
+      "18": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "19": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1199": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1200": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3100": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3101": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3500": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3501": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E3-t4": {
+    "left": "val-THEIA_E3-t1-2",
+    "right": "val-THEIA_E3-t4-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E3-t8": {
+    "batches": {
+      "18": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "19": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1199": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1200": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3100": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3101": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3500": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "3501": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E3-t8": {
+    "left": "val-THEIA_E3-t1-2",
+    "right": "val-THEIA_E3-t8-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "v3-to-v31-THEIA_E3": {
+    "left": "pair-1-v3-1",
+    "right": "val-THEIA_E3-t1-2",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "v3-to-release-THEIA_E3": {
+    "left": "pair-1-v3-1",
+    "right": "release-val-THEIA_E3-t2-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "historical-replay-THEIA_E3": {
+    "source_id": true,
+    "boundary": true,
+    "next_score": false,
+    "after_next": true
+  },
+  "replay-THEIA_E3": {
+    "source_id": true,
+    "boundary": true,
+    "next_score": true,
+    "after_next": true
+  },
+  "launcher-THEIA_E3": {
+    "complete": true,
+    "normal_only": true,
+    "native": true,
+    "threads": true
+  },
+  "train-THEIA_E5-t1": {
+    "batches": {
+      "64": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "65": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "350": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "351": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "449": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "450": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "650": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "651": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1600": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1601": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E5-t1": {
+    "left": "val-THEIA_E5-t1-1",
+    "right": "val-THEIA_E5-t1-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E5-t2": {
+    "batches": {
+      "64": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "65": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "350": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "351": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "449": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "450": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "650": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "651": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1600": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1601": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E5-t2": {
+    "left": "val-THEIA_E5-t1-1",
+    "right": "val-THEIA_E5-t2-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E5-t4": {
+    "batches": {
+      "64": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "65": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "350": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "351": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "449": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "450": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "650": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "651": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1600": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1601": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E5-t4": {
+    "left": "val-THEIA_E5-t1-1",
+    "right": "val-THEIA_E5-t4-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "train-THEIA_E5-t8": {
+    "batches": {
+      "64": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "65": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "350": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "351": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "449": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "450": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "650": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "651": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1600": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      },
+      "1601": {
+        "calls": true,
+        "outputs": true,
+        "gradients": true,
+        "parameters": true,
+        "adam": true,
+        "tail": true,
+        "rng": true
+      }
+    },
+    "final": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "exact": true
+  },
+  "val-THEIA_E5-t8": {
+    "left": "val-THEIA_E5-t1-1",
+    "right": "val-THEIA_E5-t8-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "v3-to-v31-THEIA_E5": {
+    "left": "v3-reference-THEIA_E5-1",
+    "right": "val-THEIA_E5-t1-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "v3-to-release-THEIA_E5": {
+    "left": "v3-reference-THEIA_E5-1",
+    "right": "release-val-THEIA_E5-t8-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "historical-replay-THEIA_E5": {
+    "source_id": true,
+    "boundary": true,
+    "next_score": false,
+    "after_next": true
+  },
+  "replay-THEIA_E5": {
+    "source_id": true,
+    "boundary": true,
+    "next_score": true,
+    "after_next": true
+  },
+  "launcher-THEIA_E5": {
+    "complete": true,
+    "normal_only": true,
+    "native": true,
+    "threads": true
+  },
+  "pair-1": {
+    "left": "pair-1-v2-1",
+    "right": "pair-1-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "trace-pair-1": {
+    "left": "trace-pair-1-v2-1",
+    "right": "trace-pair-1-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false,
+    "diagnostic_hashes": {
+      "history_query": true,
+      "history_scan": true,
+      "candidates": true,
+      "relation_evidence": true
+    },
+    "native_calls": {
+      "trace-pair-1-v2-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      },
+      "trace-pair-1-v3-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      }
+    }
+  },
+  "pair-2": {
+    "left": "pair-2-v2-1",
+    "right": "pair-2-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "trace-pair-2": {
+    "left": "trace-pair-2-v2-1",
+    "right": "trace-pair-2-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false,
+    "diagnostic_hashes": {
+      "history_query": true,
+      "history_scan": true,
+      "candidates": true,
+      "relation_evidence": true
+    },
+    "native_calls": {
+      "trace-pair-2-v2-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      },
+      "trace-pair-2-v3-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      }
+    }
+  },
+  "pair-3": {
+    "left": "pair-3-v2-1",
+    "right": "pair-3-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "trace-pair-3": {
+    "left": "trace-pair-3-v2-1",
+    "right": "trace-pair-3-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false,
+    "diagnostic_hashes": {
+      "history_query": true,
+      "history_scan": true,
+      "candidates": true,
+      "relation_evidence": true
+    },
+    "native_calls": {
+      "trace-pair-3-v2-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      },
+      "trace-pair-3-v3-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      }
+    }
+  },
+  "pair-4": {
+    "left": "pair-4-v2-1",
+    "right": "pair-4-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "trace-pair-4": {
+    "left": "trace-pair-4-v2-1",
+    "right": "trace-pair-4-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false,
+    "diagnostic_hashes": {
+      "history_query": true,
+      "history_scan": true,
+      "candidates": true,
+      "relation_evidence": true
+    },
+    "native_calls": {
+      "trace-pair-4-v2-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      },
+      "trace-pair-4-v3-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      }
+    }
+  },
+  "pair-5": {
+    "left": "pair-5-v2-1",
+    "right": "pair-5-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false
+  },
+  "trace-pair-5": {
+    "left": "trace-pair-5-v2-1",
+    "right": "trace-pair-5-v3-1",
+    "same_plan": true,
+    "event_order": true,
+    "records": true,
+    "raw_scores_and_thresholds": true,
+    "export": true,
+    "val_objective": true,
+    "normal_arrays": {
+      "S0": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      },
+      "S1": {
+        "loo": true,
+        "ceiling": true,
+        "top5_event_ids": true,
+        "reference": true
+      }
+    },
+    "test_opened": false,
+    "diagnostic_hashes": {
+      "history_query": true,
+      "history_scan": true,
+      "candidates": true,
+      "relation_evidence": true
+    },
+    "native_calls": {
+      "trace-pair-5-v2-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      },
+      "trace-pair-5-v3-1": {
+        "native_queries": 3795,
+        "python_rank_calls": 0
+      }
+    }
+  }
+}

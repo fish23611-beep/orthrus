@@ -16,7 +16,11 @@ profile() {
     done
     (( code == 0 )) || status=$code
 }
-for i in {1..5}; do
+# Matrix ends with the first matched window-5 Kineto pair.
+start=1
+if [[ $(cat "$run/progress/val-diag-E3-v2-1/exit" 2>/dev/null) == 0 &&
+      $(cat "$run/progress/val-diag-E3-v3-1/exit" 2>/dev/null) == 0 ]]; then start=2; fi
+for ((i=start; i<=5; i++)); do
     versions=(v2 v3)
     (( i % 2 )) || versions=(v3 v2)
     for ver in "${versions[@]}"; do

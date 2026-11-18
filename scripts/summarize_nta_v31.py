@@ -56,7 +56,7 @@ def main():
     run, dest = args.run, args.output
     dest.mkdir(parents=True)
     paths, receipts, exact, kernels = {}, {}, {}, {}
-    scored, batches = [], []
+    scored, batches, val_totals = [], [], []
     host = {}
     host_path = run/'evidence'/'host-samples.csv'
     if host_path.is_file():
@@ -85,7 +85,27 @@ def main():
         gpu = gpu_utilization(run/'gpu_telemetry'/f'{name}.csv')
         if (folder/'result.json').exists():
             result = read_json(folder/'result.json')
+            if name == 'native-repeat':
+                digests = {}
+                for series in result['rows']:
+                    digests.setdefault(series['pool'], set()).update(x['digest'] for x in series['samples'])
+                exact[name] = {size: len(values)==1 for size, values in digests.items()}
+            if 'history_replay' not in result:
+                continue
             resources = read_json(folder/'latency.json')
+            event_count = sum(r['events'] for r in resources)
+            phases = result['timings']
+            val_totals.append(dict(case=name, dataset=result['dataset'], threads=result['native_threads'],
+                                   revision=result['runtime'], source_id=result['plan']['source'],
+                                   checkpoint=result['plan']['checkpoint']['sha256'],
+                                   events=event_count, peak_rss_mib=result['peak_rss_mib'], score_seconds=phases['event_scoring'],
+                                   score_events_per_second=event_count/phases['event_scoring'],
+                                   score_cpu_seconds=result['cpu_seconds']['event_scoring'],
+                                   val_pure_seconds=phases['val_pure'], replay_seconds=phases['train_replay'],
+                                   inference_exported_seconds=phases['inference_warm_exported'],
+                                   cold_proxy_seconds=phases['normal_proxy_cold'],
+                                   freeze_seconds=phases['freeze_cold'], freeze_reused_raw_seconds=phases['freeze_reused_raw'],
+                                   monitor=str(run/'gpu_telemetry'/f'{name}.pmon'), **gpu))
             if len(resources) != len(result['batches']):
                 raise ValueError(f'incomplete score trace: {name}')
             for probe, batch in zip(resources, result['batches']):
@@ -134,17 +154,42 @@ def main():
         frozen = paths.get('pair-1-v3') if ds.endswith('E3') else paths.get('v3-reference-THEIA_E5')
         if normal and frozen:
             exact[f'v3-to-v31-{ds}'] = compare(frozen, normal)
+        selected = 2 if ds.endswith('E3') else 8
+        confirmed = paths.get(f'release-val-{ds}-t{selected}')
+        if frozen and confirmed:
+            exact[f'v3-to-release-{ds}'] = compare(frozen, confirmed)
+        replay = paths.get(f'replay-{ds}')
+        if replay:
+            result = read_json(replay/'result.json')
+            v3 = Path('/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_20261118/run-20261118-1bYtqP')
+            base = read_json(v3/'numerical_equivalence'/f'replay-{ds}-v3-exact'/'result.json')
+            keys = ('source_id','boundary','next_score','after_next')
+            exact[f'historical-replay-{ds}'] = {key: result[key]==base[key] for key in keys}
+            control = paths.get(f'replay-control-{ds}')
+            if control:
+                fresh = read_json(control/'result.json')
+                exact[f'replay-{ds}'] = {key: result[key]==fresh[key] for key in keys}
+        smoke = run/'benchmarks'/f'launcher-smoke-{ds}'
+        if (smoke/'experiment_contract.json').exists():
+            contract = read_json(smoke/'experiment_contract.json')
+            state = read_json(smoke/'status.json')
+            exact[f'launcher-{ds}'] = dict(
+                complete=state['stage']=='COMPLETE', normal_only=not state['test_read'],
+                native=contract['sampler_backend']=='native',
+                threads=contract['sampler_runtime']['threads']==selected)
     for i in range(1,6):
         a, b = (paths.get(f'pair-{i}-v{v}') for v in (2,3))
         if a and b:
             exact[f'pair-{i}'] = compare(a,b)
         trace_a, trace_b = (paths.get(f'trace-pair-{i}-v{v}') for v in (2,3))
+        if i == 1 and not (trace_a and trace_b):
+            trace_a, trace_b = (paths.get(f'val-diag-E3-v{v}') for v in (2,3))
         if trace_a and trace_b:
             exact[f'trace-pair-{i}'] = compare(trace_a, trace_b)
     for f in sorted((run/'progress').glob('*.exit')):
         receipts[f.stem] = int(f.read_text())
     for name, rows in (('E3_E5_TRAIN_LONG_HISTORY_BENCHMARK.csv',batches),
-                       ('VAL_INFERENCE_PAIRED_BENCHMARK.csv',scored),('MEMORY_SAMPLES.csv',memory)):
+                       ('VAL_INFERENCE_PAIRED_BENCHMARK.csv',scored),('VAL_CASE_TOTALS.csv',val_totals),('MEMORY_SAMPLES.csv',memory)):
         write_csv(dest/name, rows)
     for name, obj in (('NUMERICAL_RECEIPTS.json',exact),('KERNEL_RECEIPTS.json',kernels),('EXIT_CODES.json',receipts)):
         (dest/name).write_text(json.dumps(obj, ensure_ascii=False, indent=2)+'\n')

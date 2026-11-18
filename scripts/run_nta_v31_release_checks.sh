@@ -11,6 +11,7 @@ bounded() {
     local label=$1 runtime=$2 device=$3 threads=$4 driver=$5 code=75
     shift 5
     for attempt in 1 2 3; do
+        [[ ! -e "$run/progress/$label-$attempt" ]] || continue
         MSTC_RCD_SAMPLER_THREADS=$threads NTA_V3_TIMEOUT=420s bash "$runner" "$run" "$label-$attempt" \
             "$runtime" "$device" "$tree/scripts/$driver" "$@"
         code=$?
@@ -19,9 +20,11 @@ bounded() {
     (( code == 0 )) || status=$code
 }
 
+# The first t1 admission used a revision that changed during process startup.
+bounded val-THEIA_E3-t1 "$tree" cuda 1 benchmark_nta_v31_val.py --dataset THEIA_E3 --repeat release-serial-reference
 for dataset in THEIA_E3 THEIA_E5; do
-    if [[ $dataset == THEIA_E3 ]]; then points=(18 1199 3100 3500); threads=2
-    else points=(64 350 449 650 1600); threads=8; fi
+    if [[ $dataset == THEIA_E3 ]]; then points=(18 1199 3100 3500); threads=2; kernel=1199
+    else points=(64 350 449 650 1600); threads=8; kernel=650; fi
     for mode in selected frozen-v3 serial; do
         runtime=$tree
         workers=$threads
@@ -30,6 +33,8 @@ for dataset in THEIA_E3 THEIA_E5; do
         bounded "release-train-$dataset-$mode" "$runtime" cuda "$workers" benchmark_nta_runtime_v2.py \
             --dataset "$dataset" --width 2 --points "${points[@]}"
     done
+    NTA_V3_OUTPUT_KIND=profiler bounded "release-trace-$dataset-t$threads" "$tree" cuda "$threads" \
+        benchmark_nta_runtime_v2.py --dataset "$dataset" --width 1 --points "${points[@]}" --profile --kernel-point "$kernel"
     bounded "release-val-$dataset-t$threads" "$tree" cuda "$threads" benchmark_nta_v31_val.py \
         --dataset "$dataset" --repeat "release-t$threads"
 done
