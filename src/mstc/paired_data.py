@@ -22,12 +22,13 @@ def sha256(path):
 
 
 class PairedWindowSource(NormalWindowSource):
-    def __init__(self, dataset, root=None, *, max_events=None):
+    def __init__(self, dataset, root=None, *, max_events=None, max_windows=None):
         super().__init__(dataset, root)
         manifest = json.loads(self.manifest_path.read_text())
         if manifest.get('test_files') != TEST_FILES[dataset]:
             raise ValueError('TEST split contract mismatch (manifest only)')
         self.max_events = max_events  # CPU dry-run only; never a formal budget.
+        self.max_windows = max_windows
         self.test_opened = False
         self.raw_cache = OrderedDict()
         self._cap_headers()
@@ -46,6 +47,8 @@ class PairedWindowSource(NormalWindowSource):
         left = {}
         self.active = []
         for h in self.headers:
+            if self.max_windows is not None and h['index'] >= self.max_windows:
+                continue
             n = h['events']
             if self.max_events is not None:
                 left.setdefault(h['split'], self.max_events)
@@ -67,7 +70,8 @@ class PairedWindowSource(NormalWindowSource):
                     manifest_sha256=sha256(self.manifest_path), statistics_sha256=sha256(self.statistics_path),
                     files=[dict(h, bytes=Path(h['path']).stat().st_size,
                                 mtime_ns=Path(h['path']).stat().st_mtime_ns) for h in self.headers],
-                    dry_run_max_events=self.max_events)
+                    dry_run_max_events=self.max_events,
+                    **({'dry_run_max_windows': self.max_windows} if self.max_windows is not None else {}))
 
     def open_test(self, frozen):
         if not frozen or frozen.get('stage') != 'FROZEN_EVALUATION' or not frozen.get('profiles'):

@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Run bounded normal verification, formal normal training or frozen TEST scoring."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import socket
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'src'))
+
+import torch
+
+from mstc.experiment_utils import sanitized_config, stable_config_hash
+from mstc.nta_experiment import (OVERLAY, configurations, distribution, evaluate, formal_model_b,
+                                freeze_profile, read_json)
+from mstc.paired_data import PairedWindowSource, sha256
+from mstc.paired_experiment import build, git_commit, now, parameter_digests, train_model, write_json
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('phase', choices=('preflight', 'smoke', 'train', 'evaluate'))
+    parser.add_argument('--dataset', choices=('THEIA_E3', 'THEIA_E5'), required=True)
+    parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--epochs', type=int)
+    parser.add_argument('--max-events', type=int)
+    parser.add_argument('--max-windows', type=int)
+    parser.add_argument('--frozen-run', type=Path)
+    parser.add_argument('--resume-run', type=Path)
+    parser.add_argument('--paired-control', action='store_true', help='retrain vanilla B on the same smoke prefix')
+    args = parser.parse_args()
+    if args.device == 'cuda':
+        os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+    if args.phase == 'smoke':
+        args.epochs = args.epochs if args.epochs is not None else 2
+        args.max_events = args.max_events if args.max_events is not None else 4096
+        args.max_windows = args.max_windows if args.max_windows is not None else 2
+        if not (1 <= args.epochs <= 3 and 1 <= args.max_events <= 65536 and 1 <= args.max_windows <= 2):
+            parser.error('smoke limits: 1–3 epochs, at most 65,536 events per split, at most two windows per split')
+    elif any(x is not None for x in (args.epochs, args.max_events, args.max_windows)) or args.paired_control:
+        parser.error('bounded settings are only available in smoke')
+    else:
+        args.epochs = 6
+    if (args.phase == 'evaluate') != bool(args.frozen_run):
+        parser.error('evaluate requires --frozen-run from completed train')
+    if args.resume_run and args.phase not in ('train', 'smoke'):
+        parser.error('--resume-run is for training')
+    args.output = args.output.resolve()
+    return args
+
+
+def code_identity():
+    roots = ('src', 'config/experiments')
+    paths = [p for path in roots for p in (ROOT / path).rglob('*')
+             if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
+    paths.extend((OVERLAY, Path(__file__).resolve()))
+    return {str(p.relative_to(ROOT)): sha256(p) for p in sorted(set(paths))}
+
+
+def memory(device):
+    values = {'peak_rss_mib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
+    if device.type == 'cuda' and torch.cuda.is_available():
+        values.update(peak_cuda_allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
+                      peak_cuda_reserved_mib=torch.cuda.max_memory_reserved() / 2**20,
+                      cuda_device=torch.cuda.get_device_name(device),
+                      **dict(zip(('cuda_free_mib', 'cuda_total_mib'),
+                                 (n // 2**20 for n in torch.cuda.mem_get_info(device)))))
+    return values
+
+
+def gradient_audit(model, batch, out, epoch, batch_number, destination):
+    groups = {'encoder': [], 'edge_decoder': [], 'rcd_head': []}
+    for name, parameter in model.named_parameters():
+        prefix = name.split('.')[0]
+        if prefix in groups and parameter.requires_grad:
+            groups[prefix].append(parameter)
+    parameters = [p for values in groups.values() for p in values]
+
+    def norms(grads):
+        norms_by_group, start = {}, 0
+        for name, values in groups.items():
+            subset = grads[start:start + len(values)]
+            norms_by_group[name] = sum(float(x.detach().double().square().sum())
+                                       for x in subset if x is not None) ** .5
+            start += len(values)
+        return norms_by_group
+
+    base_grad = torch.autograd.grad(out['loss_joint'], parameters, retain_graph=True, allow_unused=True)
+    targets = [*parameters, out['score_nta']]
+    tail_grad = torch.autograd.grad(out['loss_node_tail'], targets, retain_graph=True, allow_unused=True)
+    sensitivity = tail_grad[-1].detach()
+    # Pre-step count comes from the per-node causal state for either endpoint.
+    stats = out['node_tail_stats']
+    prior = stats['prior'][torch.searchsorted(stats['nodes'], batch.edge_index)]
+    max_prior = prior.amax(dim=0)
+    cohorts = {}
+    for name, mask in [('both_new', max_prior == 0), ('prior_1_4', (max_prior > 0) & (max_prior < 5)),
+                       ('prior_5_19', (max_prior >= 5) & (max_prior < 20)), ('prior_20_plus', max_prior >= 20)]:
+        selected = sensitivity[mask]
+        cohorts[name] = dict(events=int(mask.sum()), nonzero=int(selected.count_nonzero()),
+                             grad_abs_sum=float(selected.abs().sum()),
+                             distribution=distribution(selected.cpu().numpy()))
+    row = dict(epoch=epoch, batch=batch_number + 1, loss_base=float(out['loss_joint'].detach()),
+               loss_tail=float(out['loss_node_tail'].detach()), base_gradient=norms(base_grad),
+               tail_gradient=norms(tail_grad[:-1]), sensitivity_by_prior_activity=cohorts,
+               node_visit_weight=distribution(stats['weight'].cpu().numpy()))
+    with destination.open('a', encoding='utf-8') as handle:
+        handle.write(json.dumps(row, allow_nan=False) + '\n')
+
+
+def main():
+    args = parse_args()
+    args.output.mkdir(parents=True)
+    device = torch.device('cuda:0' if args.device == 'cuda' else 'cpu')
+    progress = dict(stage='START', pid=os.getpid(), host=socket.gethostname(),
+                    dataset=args.dataset, phase=args.phase, git_commit=git_commit(), test_read=False,
+                    gpu=os.environ.get('CUDA_VISIBLE_DEVICES'), device=str(device), started_at=now())
+
+    def status(**changes):
+        progress.update(changes, updated_at=now(), **memory(device))
+        write_json(args.output / 'status.json', progress)
+        with (args.output / 'progress.jsonl').open('a', encoding='utf-8') as handle:
+            handle.write(json.dumps(progress, allow_nan=False) + '\n')
+
+    try:
+        if device.type == 'cuda':
+            torch.backends.cuda.matmul.allow_tf32 = False
+            torch.backends.cudnn.allow_tf32 = False
+        torch.set_default_dtype(torch.float32)
+        torch.set_num_threads(1)
+        status()
+        bounded = args.phase == 'smoke'
+        source = PairedWindowSource(args.dataset, max_events=args.max_events, max_windows=args.max_windows)
+        base, nta = configurations(args.dataset, args.output, args.epochs)
+        model_b = formal_model_b(source, base, bounded=bounded)
+        status(stage='NORMAL_PREFLIGHT')
+        nodes = source.nodes()
+        initial = build(source, nta, device, nodes)
+        shared = parameter_digests(initial, shared_only=True)
+        initial_full = parameter_digests(initial)
+        del initial
+        if shared != model_b['initial_shared_parameters'] or not bounded and source.order_hash() != model_b['train_order_sha256']:
+            raise ValueError('formal Model B initialization or TRAIN event order changed')
+        native = build(source, base, device, nodes)
+        if parameter_digests(native) != initial_full:
+            raise ValueError('NTA and Model B require identical initial weights')
+        del native
+        contract = dict(version=nta.nta.version, dataset=args.dataset, seed=0,
+                        source_identity=source.identity(), code_sha256=code_identity(),
+                        initial_shared_parameters=shared, initial_parameters=initial_full,
+                        train_order_sha256=source.order_hash(), model_b=model_b,
+                        bounded=bounded, paired_control=args.paired_control, float_dtype=str(torch.get_default_dtype()), device=str(device),
+                        config_hash=stable_config_hash(nta), config=sanitized_config(nta),
+                        profiles={'M0': 'B / S0 archived', 'M0_S1': 'B / S1',
+                                  'M1': 'NTA / S0', 'M2': 'NTA / S1'},
+                        torch_version=str(torch.__version__), cuda_version=torch.version.cuda)
+        write_json(args.output / 'experiment_contract.json', contract)
+        write_json(args.output / 'inventory.json', source.inventory())
+        status(normal_nodes=int(nodes.numel()),
+               selected_normal_events={s: sum(h['selected_events'] for h in source.active if h['split'] == s)
+                                       for s in ('train', 'val')},
+               selected_normal_windows={s: sum(h['split'] == s for h in source.active) for s in ('train', 'val')})
+        if args.phase == 'preflight':
+            status(stage='COMPLETE', free_output_bytes=shutil.disk_usage(args.output).free)
+            return
+        if args.phase == 'evaluate':
+            expected = read_json(args.frozen_run / 'experiment_contract.json')
+            if expected != contract:
+                raise ValueError('evaluation must match the frozen run code, source and configuration')
+            frozen = read_json(args.frozen_run / 'frozen_evaluation.json')
+            if frozen['contract_sha256'] != sha256(args.frozen_run / 'experiment_contract.json') or frozen['model_b'] != model_b:
+                raise ValueError('normal freeze does not match the experiment contract')
+            evaluate(source, base, nta, device, args.frozen_run / 'frozen', frozen, args.output, status)
+        else:
+            if args.resume_run and read_json(args.resume_run / 'experiment_contract.json') != contract:
+                raise ValueError('resume must match the prior normal-only experiment contract')
+            def monitor(model, batch, result, epoch, number):
+                gradient_audit(model, batch, result, epoch, number, args.output / 'gradient_audit.jsonl')
+
+            trial = train_model(source, args.output, 'M1', nta, device, nodes, contract, status,
+                                resume=args.resume_run, monitor=monitor if bounded else None)
+
+            def normal_profile(model, cfg, ref, modes):
+                status(stage='FREEZE_NORMAL_VAL', model=model, batch=0)
+                return freeze_profile(source, cfg, device, nodes, ref, nta.nta.scoring,
+                                      args.output / 'frozen' / model, modes, status, audit=bounded)
+
+            profiles = {'M1': normal_profile('M1', nta, trial['selection']['primary'], ('S0', 'S1'))}
+            if bounded and args.paired_control:
+                control = train_model(source, args.output, 'B', base, device, nodes, contract, status,
+                                      resume=args.resume_run)
+                profiles['short_B'] = normal_profile('short_B', base, control['selection']['primary'], ('S0', 'S1'))
+            if not bounded:
+                profiles['M0'] = normal_profile('M0', base, model_b['checkpoint'], ('S1',))
+            write_json(args.output / ('smoke_profiles.json' if bounded else 'frozen_evaluation.json'),
+                       dict(stage='NORMAL_SMOKE_ONLY' if bounded else 'FROZEN_EVALUATION',
+                            profiles=profiles, model_b=model_b, source_identity=source.identity(),
+                            contract_sha256=sha256(args.output / 'experiment_contract.json'),
+                            test_read=source.test_opened, frozen_at=now()))
+        status(stage='COMPLETE')
+    except Exception as error:
+        status(stage='FAILED', error=repr(error))
+        raise
+
+
+if __name__ == '__main__':
+    main()

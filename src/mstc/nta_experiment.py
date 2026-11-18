@@ -1,0 +1,413 @@
+"""Frozen normal-VAL calibration, scoring and diagnostics for the NTA ablation."""
+
+from collections import Counter
+import csv
+import gzip
+import heapq
+import json
+import math
+from pathlib import Path
+import pickle
+import resource
+from time import perf_counter
+
+import numpy as np
+import torch
+from yacs.config import CfgNode
+
+from .calibration import HierarchicalRelationCalibrator
+from .experiment_utils import sanitized_config
+from .paired_data import MappedHistory, sha256
+from .paired_evaluation import KS, TopNodes, node_metrics
+from .paired_experiment import build, check_ref, config_for, replay, score_batches, write_json
+
+ROOT = Path(__file__).resolve().parents[2]
+OVERLAY = ROOT / 'config/experiments/mstc_rcd_nta.yml'
+FIELDS = {'S0': 'loss_type', 'S1': 'score_nta'}
+VAL_DTYPE = [(name, 'i8') for name in ('event_index', 'srcnode', 'dstnode')] + [
+    ('src_type', 'i2'), ('dst_type', 'i2'), ('edge_type_index', 'i2'),
+    ('loss_type', 'f4'), ('score_nta', 'f4'), ('nta_relation_evidence', 'f4'),
+    ('nta_candidate_count', 'i1'), ('nta_cold', '?'),
+]
+ACTIVITY_BINS = ((1, 1), (2, 4), (5, 19), (20, 99), (100, None))
+BASE = Path('/mnt/datadisk/yby/mstc/artifacts/stage3_20261116')
+RUNS = {
+    'THEIA_E3': ('E3_formal_v2', 'E3_TEST_B_seed0_v1'),
+    'THEIA_E5': ('E5_formal_seed0_v1', 'E5_TEST_B_seed0_optimized_v1'),
+}
+
+
+def read_json(path):
+    return json.loads(Path(path).read_text())
+
+
+def configurations(dataset, output, epochs):
+    options = CfgNode.load_cfg(OVERLAY.read_text())
+    if options.version != 'rcd_nta_v1' or options.base_config != 'mstc_rcd_aux.yml':
+        raise ValueError('unexpected NTA overlay identity')
+    base = config_for(dataset, output, 'B', epochs)
+    if options.node_tail.topk != base.node_aggregation.topk:
+        raise ValueError('NTA Top-k must match node scoring')
+    nta = base.clone()
+    nta.nta = options
+    nta.experiment_identity.semantics_version = options.version
+    return base, nta
+
+
+def formal_model_b(source, base, *, bounded=False):
+    train, evaluation = RUNS[source.dataset]
+    original_train = BASE / train / source.dataset / 'seed_0'
+    official = read_json(original_train / 'experiment_contract.json')
+    identity = dict(source.identity())
+    identity['dry_run_max_events'] = None
+    identity.pop('dry_run_max_windows', None)
+    if identity != official['source_identity']:
+        raise ValueError('source differs from formal Model B normal data')
+    resolved = sanitized_config(base)
+    expected = official['resolved']['B']
+    gnn = dict(resolved['detection']['gnn_training'])
+    if bounded:
+        gnn['num_epochs'] = official['epochs']
+    for key in ('rcd', 'calibration', 'node_aggregation', 'node_threshold', 'dataset_view'):
+        if resolved[key] != expected[key]:
+            raise ValueError(f'formal Model B configuration mismatch for {key}')
+    if gnn != expected['detection']['gnn_training']:
+        raise ValueError('formal Model B training budget or settings changed')
+    checkpoint = read_json(original_train / 'B/training_manifest.json')['selection']['primary']
+    historical = BASE / evaluation
+    frozen = read_json(historical / 'frozen_evaluation.json')
+    if checkpoint != frozen['primary_b_checkpoint']:
+        raise ValueError('archived evaluation does not match the formal Model B checkpoint')
+    check_ref(checkpoint)
+    return dict(checkpoint=checkpoint, historical=str(historical),
+                frozen_sha256=sha256(historical / 'frozen_evaluation.json'),
+                original_contract_sha256=sha256(original_train / 'experiment_contract.json'),
+                train_order_sha256=official['train_order_sha256'],
+                initial_shared_parameters=official['initial_shared_parameters'])
+
+
+def load_profile_model(source, cfg, device, nodes, checkpoint):
+    from data_utils import load_training_checkpoint
+
+    check_ref(checkpoint)
+    model = build(source, cfg, device, nodes)
+    receipt = load_training_checkpoint(model, checkpoint['path'], restore_rng=False, map_location='cpu')
+    if not receipt['complete'] or receipt['epoch'] != checkpoint['epoch']:
+        raise ValueError('structured checkpoint does not match its epoch receipt')
+    return model
+
+
+def stream_events(model, source, cfg, split, device, scoring, status):
+    for batch_number, chunk in enumerate(
+        score_batches(model, source, cfg, split, MappedHistory(source, cfg), device,
+                      nta_scoring=scoring), 1
+    ):
+        yield from chunk
+        if batch_number % 100 == 0:
+            status(batch=batch_number, last_event_index=chunk[-1]['event_index'])
+
+
+def record_view(record, field):
+    return dict(score_raw=record[field], src_type=record['src_type'], dst_type=record['dst_type'],
+                edge_type_index=record['edge_type_index'])
+
+
+def calibrated_score(calibrator, record, field, *, validation_index=None):
+    event = calibrator._normalise_event(record_view(record, field))
+    if validation_index is not None and event != calibrator._fit_events[validation_index]:
+        raise ValueError('normal VAL LOO reference order changed')
+    p, level = calibrator._transform_event(event, leave_one_out=validation_index is not None)
+    return float(-math.log(max(p, calibrator.epsilon))), p, level
+
+
+def distribution(values):
+    x = np.asarray(values, dtype=np.float64)
+    if not x.size:
+        return None
+    return dict(count=int(x.size), mean=float(x.mean()), std=float(x.std()),
+                distinct=int(np.unique(x).size), zero_fraction=float((x == 0).mean()),
+                quantiles={str(q): float(v) for q, v in zip(
+                    (0, .5, .9, .99, .999, 1), np.quantile(x, (0, .5, .9, .99, .999, 1)))})
+
+
+def activity_group(count):
+    return next(f'{lo}-{hi}' if hi not in (lo, None) else str(lo) if hi == lo else f'{lo}+'
+                for lo, hi in ACTIVITY_BINS if hi is None or count <= hi)
+
+
+class ContributionIds:
+    """Only used in bounded runs to measure the overlap of raw and calibrated Top-5."""
+
+    def __init__(self):
+        self.heaps = {}
+
+    def add(self, record, score):
+        for side, field in enumerate(('srcnode', 'dstnode')):
+            heap = self.heaps.setdefault(int(record[field]), [])
+            item = (score, -2 * int(record['event_index']) - side)
+            if len(heap) < 5:
+                heapq.heappush(heap, item)
+            elif item > heap[0]:
+                heapq.heapreplace(heap, item)
+
+    def overlap(self, other):
+        return [len({i for _, i in heap} & {i for _, i in other.heaps[n]}) / len(heap)
+                for n, heap in self.heaps.items()]
+
+
+def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes, status, *, audit=False):
+    dest.mkdir(parents=True)
+    model = load_profile_model(source, cfg, device, nodes, checkpoint)
+    warmup = replay(model, source, cfg)
+    size = sum(h['selected_events'] for h in source.active if h['split'] == 'val')
+    raw = np.lib.format.open_memmap(dest / 'normal_val_raw.npy', mode='w+', dtype=VAL_DTYPE, shape=(size,))
+    written = 0
+    for record in stream_events(model, source, cfg, 'val', device, scoring, status):
+        raw[written] = tuple(record[key] for key in raw.dtype.names)
+        written += 1
+    if written != size or not written:
+        raise ValueError('incomplete normal VAL scoring stream')
+    raw.flush()
+    del model
+
+    files = {}
+    for mode in modes:
+        field = FIELDS[mode]
+        calibrator = HierarchicalRelationCalibrator(
+            **{k: cfg.calibration[k] for k in ('method', 'epsilon', 'min_triplet_samples', 'min_type_pair_samples')}
+        ).fit(record_view(row, field) for row in raw)
+        agg = TopNodes()
+        raw_top = TopNodes() if audit else None
+        raw_ids, cal_ids = (ContributionIds(), ContributionIds()) if audit else (None, None)
+        counts = Counter()
+        event_scores = np.empty(written, dtype=np.float64)
+        above_reference = 0
+        for index, row in enumerate(raw):
+            score, p, _ = calibrated_score(calibrator, row, field, validation_index=index)
+            endpoints = (int(row['srcnode']), int(row['dstnode']))
+            agg.add(*endpoints, score)
+            event_scores[index] = score
+            above_reference += p == 1. / calibrator._select_reference(
+                calibrator._fit_events[index], leave_one_out=True
+            )[0].size
+            counts.update(endpoints)
+            if audit:
+                raw_top.add(*endpoints, float(row[field]))
+                raw_ids.add(row, float(row[field]))
+                cal_ids.add(row, score)
+        scores = agg.scores()
+        threshold = float(np.quantile(list(scores.values()), .999))
+        artifact = dest / mode
+        artifact.mkdir()
+        # LOO is complete. Query inference only needs the sorted reference groups.
+        calibrator._fit_events = ()
+        with (artifact / 'calibrator.pkl').open('xb') as handle:
+            pickle.dump(calibrator, handle, protocol=pickle.HIGHEST_PROTOCOL)
+        write_json(artifact / 'node_threshold.json', dict(threshold=threshold, mode=mode,
+                   quantile=.999, reference='normal VAL event LOO', nodes=len(scores), events=written))
+        report = dict(raw_event=distribution(raw[field]), calibrated_event=distribution(event_scores),
+                      calibrated_node_top5=distribution(list(scores.values())),
+                      calibrated_at_tail_ceiling=float(above_reference / written),
+                      relation_coverage=float((raw['nta_candidate_count'] > 0).mean()),
+                      relation_saturation=float((raw['nta_relation_evidence'] == 1).mean()),
+                      cold_fraction=float(raw['nta_cold'].mean()),
+                      candidate_counts=dict(Counter(map(int, raw['nta_candidate_count']))),
+                      val_alerts=sum(s > threshold for s in scores.values()))
+        if audit:
+            raw_scores = raw_top.scores()
+            by_event = dict(zip(raw['event_index'].tolist(), event_scores.tolist()))
+            deficit = [
+                max(0., scores[node] - math.fsum(by_event[(-i) // 2] for _, i in heap) / len(heap))
+                for node, heap in raw_ids.heaps.items()
+            ]
+            report.update(raw_node_top5=distribution(list(raw_scores.values())),
+                          raw_calibrated_support_overlap=distribution(raw_ids.overlap(cal_ids)),
+                          raw_support_calibrated_deficit=distribution(deficit),
+                          activity={activity_group(lo): distribution(
+                              [score for n, score in scores.items() if lo <= counts[n] and (hi is None or counts[n] <= hi)]
+                          ) for lo, hi in ACTIVITY_BINS})
+        write_json(artifact / 'normal_val_audit.json', report)
+        files[mode] = dict(threshold=threshold,
+                           calibrator_sha256=sha256(artifact / 'calibrator.pkl'),
+                           threshold_sha256=sha256(artifact / 'node_threshold.json'))
+    profile = dict(checkpoint=checkpoint, modes=files, normal_replay=warmup,
+                   val_events=written, raw_val_sha256=sha256(dest / 'normal_val_raw.npy'))
+    write_json(dest / 'profile.json', profile)
+    return profile
+
+
+def verify_profiles(frozen, frozen_dir, source):
+    if (frozen['stage'] != 'FROZEN_EVALUATION' or frozen['source_identity'] != source.identity()
+            or frozen['profiles'].keys() != {'M0', 'M1'}):
+        raise ValueError('full TEST requires the frozen normal-only run')
+    for model, profile in frozen['profiles'].items():
+        check_ref(profile['checkpoint'])
+        if profile['modes'].keys() != ({'S1'} if model == 'M0' else {'S0', 'S1'}):
+            raise ValueError('frozen ablation profiles changed')
+        for mode, values in profile['modes'].items():
+            root = frozen_dir / model / mode
+            if (sha256(root / 'calibrator.pkl') != values['calibrator_sha256']
+                    or sha256(root / 'node_threshold.json') != values['threshold_sha256']
+                    or read_json(root / 'node_threshold.json')['threshold'] != values['threshold']):
+                raise ValueError('frozen normal-VAL calibration changed')
+
+
+def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile, dest, names, status):
+    from contextlib import ExitStack
+
+    started = perf_counter()
+    if device.type == 'cuda':
+        torch.cuda.reset_peak_memory_stats(device)
+    model = load_profile_model(source, cfg, device, nodes, profile['checkpoint'])
+    warmup = replay(model, source, cfg, ('train', 'val'))
+    aggs = {mode: TopNodes() for mode in profile['modes']}
+    calibrators, counts = {}, Counter()
+    with ExitStack() as stack:
+        writers = {}
+        for mode in aggs:
+            artifact = dest / names[mode]
+            artifact.mkdir()
+            with (frozen_dir / mode / 'calibrator.pkl').open('rb') as handle:
+                calibrators[mode] = pickle.load(handle)
+            writers[mode] = stack.enter_context(
+                gzip.open(artifact / 'event_predictions.csv.gz', 'xt', newline='', encoding='utf-8')
+            )
+            write_json(artifact / 'node_threshold.json', read_json(frozen_dir / mode / 'node_threshold.json'))
+            write_json(artifact / 'checkpoint_manifest.json', dict(profile['checkpoint'], replay=warmup,
+                       **profile['modes'][mode], config=sanitized_config(cfg), event_score_mode=mode))
+        n = 0
+        for record in stream_events(model, source, cfg, 'test', device, scoring, status):
+            endpoints = (record['srcnode'], record['dstnode'])
+            counts.update(endpoints)
+            for mode, agg in aggs.items():
+                score, p, level = calibrated_score(calibrators[mode], record, FIELDS[mode])
+                agg.add(*endpoints, score)
+                row = dict(record, score_raw=record[FIELDS[mode]], score_calibrated=score,
+                           score_mode=mode, empirical_p=p, calibration_level=level)
+                if not n:
+                    writer = csv.DictWriter(writers[mode], fieldnames=list(row))
+                    writer.writeheader()
+                    writers[mode] = writer
+                writers[mode].writerow(row)
+            n += 1
+    if n != sum(h['events'] for h in source.headers if h['split'] == 'test'):
+        raise ValueError('incomplete TEST scoring stream')
+    telemetry = dict(scored_events=n, seconds=perf_counter() - started, replay=warmup,
+                     peak_process_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    if device.type == 'cuda':
+        telemetry.update(peak_cuda_allocated_mib=torch.cuda.max_memory_allocated(device) / 2**20,
+                         peak_cuda_reserved_mib=torch.cuda.max_memory_reserved(device) / 2**20)
+    return {names[m]: agg.scores() for m, agg in aggs.items()}, counts, telemetry
+
+
+def summarize_nodes(rows, counts):
+    result = node_metrics(rows)
+    ordered = sorted(rows, key=lambda r: (-r['score'], r['node_id']))
+    prevalence = result['positives'] / len(rows)
+    result['ap_lift'] = result['ap'] / prevalence if prevalence and result['ap'] is not None else None
+    result['precision_at_k'] = {str(k): sum(r['y_true'] for r in ordered[:k]) / min(k, len(rows)) for k in KS}
+    result['negative_occupancy_at_k'] = {str(k): sum(not r['y_true'] for r in ordered[:k]) for k in KS}
+    groups = {activity_group(lo): Counter() for lo, _ in ACTIVITY_BINS}
+    for row in rows:
+        if not row['y_true']:
+            group = groups[activity_group(counts[row['node_id']])]
+            group['negatives'] += 1
+            group['fp'] += row['y_hat']
+    result['normal_activity'] = {k: dict(negatives=x['negatives'], fp=x['fp'],
+                                 fpr=x['fp'] / x['negatives'] if x['negatives'] else None)
+                                 for k, x in groups.items()}
+    return result
+
+
+def archived_results(model_b, counts, labels, destination):
+    root = Path(model_b['historical'])
+    artifacts = read_json(root / 'result_sha256.json')
+    paths = ['evaluation/B/' + name for name in ('node_predictions.csv', 'metrics.json', 'node_threshold.json')]
+    for path in paths:
+        if sha256(root / path) != artifacts[path]:
+            raise ValueError(f'archived Model B artifact changed: {path}')
+    with (root / paths[0]).open(newline='', encoding='utf-8') as handle:
+        rows = [dict(node_id=int(r['node_id']), score=float(r['score']),
+                     y_hat=int(r['y_hat']), y_true=int(r['y_true'])) for r in csv.DictReader(handle)]
+    if len(rows) != len(counts) or {r['node_id'] for r in rows} != counts.keys():
+        raise ValueError('TEST node universe differs from the archived baseline')
+    if any(r['y_true'] != int(r['node_id'] in labels) for r in rows):
+        raise ValueError('TEST label mapping differs from the archived baseline')
+    metrics = read_json(root / paths[1])
+    recomputed = summarize_nodes(rows, counts)
+    for key in ('tp', 'fp', 'tn', 'fn', 'ap', 'auroc', 'mcc'):
+        if not math.isclose(recomputed[key], metrics[key], rel_tol=1e-12, abs_tol=1e-12):
+            raise ValueError(f'archived Model B metric mismatch: {key}')
+    destination.mkdir()
+    write_json(destination / 'checkpoint_manifest.json', dict(model_b, published_artifacts={
+        p: artifacts[p] for p in paths
+    }))
+    write_json(destination / 'node_threshold.json', read_json(root / paths[2]))
+    return dict(recomputed, **metrics, provenance='archived Model B official scores')
+
+
+def verify_test_windows(source, model_b, status):
+    root = Path(model_b['historical'])
+    if source.dataset == 'THEIA_E3':
+        receipt = 'test_source_sha256.json'
+    else:
+        receipt = 'acceptance/data_audit.json'
+    if sha256(root / receipt) != read_json(root / 'result_sha256.json')[receipt]:
+        raise ValueError('archived TEST source receipt changed')
+    saved = read_json(root / receipt)
+    expected = saved if source.dataset == 'THEIA_E3' else {
+        h['path']: h['sha256'] for h in saved['windows'] if h['split'] == 'test'
+    }
+    actual = {str(p) for p in source.paths['test']}
+    if actual != expected.keys():
+        raise ValueError('TEST windows differ from the archived Model B evaluation')
+    for index, path in enumerate(sorted(actual), 1):
+        if sha256(path) != expected[path]:
+            raise ValueError(f'TEST input bytes changed: {path}')
+        if index % 20 == 0:
+            status(window=index, test_windows=len(actual))
+
+
+def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
+    verify_profiles(frozen, frozen_path, source)
+    status(stage='VERIFY_TEST_WINDOWS', test_read=True)
+    source.open_test(frozen)
+    verify_test_windows(source, frozen['model_b'], status)
+    nodes = source.nodes()
+    scores, counts, runtime = {}, {}, {}
+    for name, cfg, mapping in [('M0', base, {'S1': 'M0_S1'}), ('M1', nta, {'S0': 'M1', 'S1': 'M2'})]:
+        status(stage='TEST_SCORES', model=name, test_read=True)
+        values, observed, telemetry = score_test_profile(
+            source, cfg, device, nodes, nta.nta.scoring, frozen_path / name,
+            frozen['profiles'][name], dest, mapping, status
+        )
+        if counts and counts != observed:
+            raise ValueError('candidate profiles scored different TEST endpoint streams')
+        counts = observed
+        scores.update(values)
+        runtime[name] = telemetry
+    # The single label read occurs after every experimental score stream has closed.
+    status(stage='TEST_METRICS')
+    label_file = source.manifest_path.parent / 'ground_truth_nodes.pkl'
+    with label_file.open('rb') as handle:
+        labels = {int(node) for node in pickle.load(handle)}
+    model_b = frozen['model_b']
+    results = {'M0': archived_results(model_b, counts, labels, dest / 'M0')}
+    thresholds = {candidate: frozen['profiles'][model]['modes'][mode]['threshold']
+                  for candidate, model, mode in [('M0_S1', 'M0', 'S1'), ('M1', 'M1', 'S0'), ('M2', 'M1', 'S1')]}
+    for name, values in scores.items():
+        if values.keys() != counts.keys():
+            raise ValueError('score mode changed the observed node universe')
+        threshold = thresholds[name]
+        rows = [dict(node_id=n, score=s, y_hat=int(s > threshold), y_true=int(n in labels),
+                     endpoint_contributions=counts[n]) for n, s in sorted(values.items())]
+        with gzip.open(dest / name / 'node_predictions.csv.gz', 'xt', newline='', encoding='utf-8') as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        results[name] = dict(summarize_nodes(rows, counts), ground_truth_nodes_total=len(labels),
+                             ground_truth_outside_test_universe=len(labels - values.keys()), threshold=threshold)
+    for name, result in results.items():
+        write_json(dest / name / 'metrics.json', dict(result, test_status='EXPLORATORY_CONDITIONAL'))
+    write_json(dest / 'evaluation_summary.json', dict(test_status='EXPLORATORY_CONDITIONAL',
+               scores=results, runtime=runtime, ground_truth_sha256=sha256(label_file)))

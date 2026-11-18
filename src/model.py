@@ -238,7 +238,8 @@ class MSTCOrthrus(nn.Module):
 class MSTCRCDOrthrus(MSTCOrthrus):
     """RCD v1：Type CE + beta*InfoNCE；B/C/D 共享全部参数。"""
 
-    def __init__(self, encoder, edge_decoder, rcd, graph_reindexer=None):
+    def __init__(self, encoder, edge_decoder, rcd, graph_reindexer=None, *,
+                 node_tail=None, nta=None):
         from mstc.rcd_sampler import RelationCandidateSampler
         from mstc.rcd_head import RelationCompatibilityHead
         import math
@@ -259,21 +260,32 @@ class MSTCRCDOrthrus(MSTCOrthrus):
             torch.random.default_generator.manual_seed(rcd.seed)
             self.rcd_head = RelationCompatibilityHead(encoder.node_out_dim)
         self.last_rcd_diagnostics = {}
+        self.node_tail = node_tail
+        self.nta_config = nta
 
     def reset_state(self):
         super().reset_state()
         self.candidate_sampler.reset_state()
+        if self.node_tail is not None:
+            self.node_tail.reset_state()
 
     def checkpoint_identity(self):
         fields = ("beta", "temperature", "k_train", "k_eval", "seed", "sampler_strategy",
                   "sampler_version", "checkpoint_group")
-        return dict(semantics_version="rcd_v1", **{k: getattr(self.rcd_config, k) for k in fields})
+        identity = dict(semantics_version="rcd_v1", **{k: getattr(self.rcd_config, k) for k in fields})
+        if self.node_tail is not None:
+            identity.update(semantics_version=self.nta_config.version,
+                            node_tail=dict(self.nta_config.node_tail),
+                            scoring=dict(self.nta_config.scoring),
+                            batch_size=self.node_tail.batch_size)
+        return identity
 
-    def forward(self, batch, full_data, inference=False, return_event_losses=False):
+    def forward(self, batch, full_data, inference=False, return_event_losses=False,
+                nta_scoring=None):
         from mstc.rcd_loss import contrastive_loss
         from time import perf_counter
 
-        if return_event_losses and not inference:
+        if return_event_losses and not inference and self.node_tail is None:
             raise ValueError("RCD v1 不支持加权事件损失；必须使用 event_mean")
         cfg = self.rcd_config
         candidates, pending_catalogue = self.candidate_sampler.prepare_batch(
@@ -323,6 +335,30 @@ class MSTCRCDOrthrus(MSTCOrthrus):
             joint_event = loss_type + cfg.beta * rel_score
             joint = loss_type.mean() + cfg.beta * loss_rcd
             edge_logits = self.edge_decoder.logits(h_src, h_dst) if inference else None
+            scoring = self.nta_config.scoring if self.nta_config is not None else nta_scoring
+            extra = {}
+            objective = joint
+            if scoring is not None:
+                from mstc.node_tail import aligned_event_score
+
+                # The committed catalogue is still at the microbatch start.
+                catalogue = self.candidate_sampler.nodes
+                warm = torch.tensor(
+                    [src in catalogue and dst in catalogue for src, dst in batch.edge_index.cpu().T.tolist()],
+                    device=device, dtype=torch.bool,
+                ) if scoring.require_warm_endpoints else torch.ones(n, device=device, dtype=torch.bool)
+                aligned, evidence, count = aligned_event_score(
+                    loss_type, positive, negative, mask, warm, cfg.temperature, scoring.relation_weight
+                )
+                if inference:
+                    extra = dict(score_nta=aligned, nta_relation_evidence=evidence,
+                                 nta_candidate_count=count, nta_cold=~warm)
+                elif self.node_tail is not None:
+                    tail, stats = self.node_tail(aligned, batch.edge_index)
+                    objective = joint + self.nta_config.node_tail.coefficient * tail
+                    extra = dict(loss_node_tail=tail, node_tail_stats=stats)
+                    if return_event_losses:
+                        extra["score_nta"] = aligned
         # 统一历史提交在所有正负评分和损失计算之后；无过期表示缓存。
         self.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
         self.candidate_sampler.commit_prepared(pending_catalogue)
@@ -332,10 +368,10 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                                          candidate_encoder_seconds=encoder_seconds-positive_encoder_seconds,
                                          compatibility_head_seconds=compatibility_head_seconds,
                                          info_nce_seconds=info_nce_seconds)
-        result = dict(loss=joint, loss_type=loss_type.mean(), loss_rcd=loss_rcd,
+        result = dict(loss=objective, loss_type=loss_type.mean(), loss_rcd=loss_rcd,
                       loss_joint=joint, rcd_valid_ratio=valid.float().mean(),
                       loss_time=joint * 0., loss_time_src=joint * 0., loss_time_dst=joint * 0.,
-                      rcd_diagnostics=self.last_rcd_diagnostics)
+                      rcd_diagnostics=self.last_rcd_diagnostics, **extra)
         if inference:
             empty = h_src.new_empty((n, 0))
             # 缺失关系证据为 NaN + false，不能充当零异常；score_raw 保留 Type 原值，后处理再选模式。

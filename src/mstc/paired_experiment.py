@@ -48,7 +48,7 @@ def config_for(dataset, output, model, epochs, seed=0):
 
 
 def require_training(model):
-    if model not in ('A', 'B'):
+    if model not in ('A', 'B', 'M1'):
         raise ValueError('C/D refuse independent training; reuse frozen B checkpoint')
 
 
@@ -143,17 +143,20 @@ def replay(model, source, cfg, splits=('train',)):
     return dict(events=events, seconds=perf_counter()-started)
 
 
-def score_batches(model, source, cfg, split, full, device, tracker=None):
+def score_batches(model, source, cfg, split, full, device, tracker=None, *, nta_scoring=None):
     model.eval()
     with torch.no_grad():
         for batch in source.batches(split, cfg):
-            out = model(batch.to(device), full, inference=True)
+            kwargs = {'nta_scoring': nta_scoring} if nta_scoring is not None else {}
+            out = model(batch.to(device), full, inference=True, **kwargs)
             out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
             batch = batch.cpu()
             n = batch.num_events
             records = []
             for i in range(n):
                 valid = bool(out['relation_valid'][i]) if 'relation_valid' in out else False
+                if nta_scoring is not None and valid:
+                    valid = math.isfinite(float(out['score_relation'][i]))
                 r = dict(event_index=int(batch.global_event_index[i]), time=int(batch.t[i]),
                          srcnode=int(batch.src[i]), dstnode=int(batch.dst[i]),
                          src_type=int(batch.src_type[i]), dst_type=int(batch.dst_type[i]),
@@ -165,6 +168,11 @@ def score_batches(model, source, cfg, split, full, device, tracker=None):
                 r['loss_joint']=r['loss_type']+.1*r['loss_rcd'] if valid else r['loss_type']
                 if not math.isfinite(r['loss_type']) or (valid and not math.isfinite(r['score_relation'])):
                     raise ValueError('nonfinite scores')
+                if nta_scoring is not None:
+                    r.update(score_nta=float(out['score_nta'][i]),
+                             nta_relation_evidence=float(out['nta_relation_evidence'][i]),
+                             nta_candidate_count=int(out['nta_candidate_count'][i]),
+                             nta_cold=bool(out['nta_cold'][i]))
                 if tracker is not None:
                     r.update(tracker.observe(r['srcnode'], r['edge_type_index'], r['dstnode']))
                 records.append(r)
@@ -191,7 +199,7 @@ def select_references(rows, model):
     # Stable chronological order: earliest epoch wins ties, independent of filesystem ordering.
     ordered = sorted(rows, key=lambda r:r['epoch'])
     refs = {k:min(ordered, key=lambda r:r[k])['checkpoint'] for k in ('val_type_ce','val_joint_loss')}
-    return dict(primary=refs[SELECTION[model]], **refs)
+    return dict(primary=refs[SELECTION.get(model, 'val_joint_loss')], **refs)
 
 
 def check_ref(ref):
@@ -199,7 +207,8 @@ def check_ref(ref):
         raise ValueError('checkpoint hash mismatch')
 
 
-def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None):
+def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None,
+                monitor=None):
     from data_utils import save_training_checkpoint, load_training_checkpoint
     require_training(model_name)
     dest = output/model_name; dest.mkdir()
@@ -215,7 +224,10 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
     if resume:
         manifest_path = Path(resume)/model_name/'training_manifest.json'
         if manifest_path.exists():
-            rows = json.loads(manifest_path.read_text())['epochs']
+            prior = json.loads(manifest_path.read_text())
+            if prior['model'] != model_name or prior['train_order_sha256'] != source.order_hash():
+                raise ValueError('resume model/train order changed')
+            rows = prior['epochs']
         # No completed epoch receipt (including an unstarted B): restart this model
         # in the new destination; never consume orphan/partial checkpoint files.
         if [r['epoch'] for r in rows] != list(range(1,len(rows)+1)) or len(rows) > cfg.detection.gnn_training.num_epochs:
@@ -223,16 +235,25 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         for row in rows:
             check_ref(row['checkpoint'])
         if rows:
-            load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
-                                     cfg=cfg, map_location='cpu', restore_rng=True)
+            restored = load_training_checkpoint(model, rows[-1]['checkpoint']['path'], optimizer=optimizer,
+                                                cfg=cfg, map_location='cpu', restore_rng=True)
+            if not restored['complete'] or restored['epoch'] != rows[-1]['epoch']:
+                raise ValueError('resume requires a complete checkpoint for the last epoch')
     # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
     for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
         started = perf_counter(); model.reset_state(); model.train()
         status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
         batches = events = 0; total = 0.
+        node_tail_total = 0.
         for batch in source.batches('train', cfg):
             optimizer.zero_grad(set_to_none=True)
-            result = model(batch.to(device), full)
+            batch = batch.to(device)
+            audit = monitor is not None and model_name == 'M1' and batches < 8
+            result = model(batch, full, return_event_losses=True) if audit else model(batch, full)
+            if audit:
+                monitor(model, batch, result, epoch, batches)
+            if model_name == 'M1':
+                node_tail_total += float(result['loss_node_tail'].detach())
             loss = result['loss']
             if not torch.isfinite(loss):
                 raise ValueError('nonfinite training loss')
@@ -246,7 +267,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         metrics = val_objective(score_batches(model, source, cfg, 'val', full, device))
         if model_name == 'A':
             metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
-        metrics['val_joint_applicable'] = model_name == 'B'
+        metrics['val_joint_applicable'] = model_name in ('B', 'M1')
         checkpoint_dir = dest/f'epoch_{epoch:03d}'; checkpoint_dir.mkdir()
         save_training_checkpoint(model, optimizer, epoch, str(checkpoint_dir), cfg=cfg)
         checkpoint = checkpoint_dir/'checkpoint.pt'
@@ -255,6 +276,8 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                    replay=replay_receipt, epoch_seconds=perf_counter()-started,
                    checkpoint=dict(path=str(checkpoint.resolve()),sha256=sha256(checkpoint),epoch=epoch,
                                    model=model_name,config_hash=stable_config_hash(cfg)))
+        if model_name == 'M1':
+            row['train_mean_node_tail'] = node_tail_total / batches
         rows.append(row)
         receipt = dict(model=model_name, epochs=rows, selection=select_references(rows, model_name),
                        complete=epoch == cfg.detection.gnn_training.num_epochs,

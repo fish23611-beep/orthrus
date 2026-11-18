@@ -1,0 +1,11 @@
+# Overlay loaded by scripts/run_mstc_rcd_nta.py on the frozen Model B config.
+version: rcd_nta_v1
+base_config: mstc_rcd_aux.yml
+node_tail:
+  coefficient: 0.1
+  margin: 1.0
+  softness: 0.25
+  topk: 5
+scoring:
+  relation_weight: 0.1
+  require_warm_endpoints: true

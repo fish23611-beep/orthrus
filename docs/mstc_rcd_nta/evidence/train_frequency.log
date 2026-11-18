@@ -1,0 +1,2 @@
+{"dataset": "E3", "events": 4063357, "nodes": 410023, "singletons": 48834, "top_1pct_nodes": 4101, "top_1pct_endpoint_fraction": 0.6275344499634169, "max_node_endpoint_contributions": 132921, "q": {"0.5": 3.0, "0.9": 15.0, "0.99": 181.0, "0.999": 2048.9340000000084}}
+{"dataset": "E5", "events": 12385364, "nodes": 745773, "singletons": 203943, "top_1pct_nodes": 7458, "top_1pct_endpoint_fraction": 0.6768841432516638, "max_node_endpoint_contributions": 522878, "q": {"0.5": 6.0, "0.9": 33.0, "0.99": 122.0, "0.999": 2492.5760000001173}}
