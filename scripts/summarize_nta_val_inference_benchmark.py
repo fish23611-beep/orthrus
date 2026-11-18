@@ -21,6 +21,7 @@ def read_run(path):
     result = json.loads((path/'result.json').read_text())
     if result['status'] == 'PASS':
         wall = result['timings']
+        wall['probe_elapsed'] = result['elapsed']
         wall['inference_cold_no_val_capture'] = sum(wall[name] for name in (
             'source_preflight', 'checkpoint_load', 'train_replay', 'val_skipped_history',
             'val_skipped_input', 'inference_warm_exported'
@@ -153,6 +154,16 @@ def main():
         for mode in FIELDS:
             details.append(dict(case=name, mode=mode, dataset=run['dataset'], status=run['status'],
                                 **run['frozen']['performance'][mode]))
+    for case, dataset, device, status in (
+        ('e3-pilot','THEIA_E3','cpu','PILOT_EXPORT_PATH_FAILURE_FIXED'),
+        ('gpu-detached-probe','THEIA_E3','cuda','NO_EXIT_RECEIPT_EXCLUDED'),
+    ):
+        log = args.runs/(case+'.log') if device=='cpu' else args.runs/case
+        receipt = args.runs/(case+'.exit')
+        if log.exists():
+            rows.append(dict(case=case, dataset=dataset, device=device, stage='pilot', status=status,
+                             exit_code=int(receipt.read_text()) if receipt.exists() else None,
+                             artifact=str(log)))
     blocked = args.runs/'gpu-admission'/'result.json'
     if blocked.exists():
         rows.append(dict(dataset='THEIA_E3', device='cuda', stage='initial_gpu_admission',
