@@ -1,9 +1,11 @@
 """Run the frozen normal VAL workload with per-batch host and stream accounting."""
+from contextlib import ExitStack
 import json
 import os
 from pathlib import Path
 import resource
 import sys
+from unittest.mock import patch
 from time import perf_counter, thread_time, time_ns
 
 import torch
@@ -31,39 +33,61 @@ def main():
     original = paired.score_nta_records
     synchronize = torch.cuda.synchronize
     native = backend()
-    ranking = native.catalogue_select
     receipt = Path(native.__file__).with_name('_rcd_native.build.json')
     revision = paired.git_commit()
     if revision not in protocol.BINARIES:
         protocol.BINARIES[revision] = json.loads(receipt.read_text())['binary_sha256']
     rows = []
-    native_seconds = 0.0
-
-    def rank(*args, **kwargs):
-        nonlocal native_seconds
-        started = perf_counter()
-        try:
-            return ranking(*args, **kwargs)
-        finally:
-            native_seconds += perf_counter() - started
-
     def score(model, batch, history, device, scoring, *, strict=False):
-        nonlocal native_seconds
+        native_seconds = 0.0
+        ranking = native.catalogue_select
+        phases = {}
+        detail = '--diagnostics' in sys.argv or os.environ.get('NTA_V31_SCORE_PHASES') == '1'
+
+        def rank(*args, **kwargs):
+            nonlocal native_seconds
+            started = perf_counter()
+            try:
+                return ranking(*args, **kwargs)
+            finally:
+                native_seconds += perf_counter() - started
+
+        def wrap(owner, attribute, label):
+            upstream = getattr(owner, attribute)
+            def measured(*args, **kwargs):
+                start, cpu = perf_counter(), thread_time()
+                try:
+                    with torch.profiler.record_function('NTA31::'+label):
+                        return upstream(*args, **kwargs)
+                finally:
+                    phase = phases.setdefault(label, [0, 0, 0])
+                    phase[0] += perf_counter()-start
+                    phase[1] += thread_time()-cpu
+                    phase[2] += 1
+            return patch.object(owner, attribute, measured)
+
         events = [torch.cuda.Event(enable_timing=True) for _ in range(2)] if cuda else None
         before = counters()
         stamp, start = time_ns(), perf_counter()
-        native_seconds = 0.0
-        native.catalogue_select = rank
-        try:
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(native, 'catalogue_select', rank))
+            if detail:
+                for owner, name, label in (
+                    (history.source, '_open', 'mmap_open'),
+                    (history, 'get_event_values', 'feature_gather'),
+                    (model.encoder, '_scan_scale', 'history_scan'),
+                    (model.encoder, 'encode_readonly', 'encode'),
+                    (paired, 'stage_rcd_batch', 'stage_h2d'),
+                    (model, 'forward', 'forward'),
+                ):
+                    stack.enter_context(wrap(owner, name, label))
             if events:
                 events[0].record()
             result = original(model, batch, history, device, scoring, strict=strict)
             if events:
                 events[1].record()
-        finally:
-            native.catalogue_select = ranking
         rows.append(dict(event_first=int(batch.global_event_index[0]), events=batch.num_events,
-                         started_ns=stamp, score_wall=perf_counter()-start, native_wall=native_seconds,
+                         started_ns=stamp, score_wall=perf_counter()-start, native_wall=native_seconds, phases=phases,
                          begin=counters(), before=before, cuda_events=events))
         return result
 

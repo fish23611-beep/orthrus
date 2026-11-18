@@ -64,10 +64,10 @@ def parse_args():
     args.output = args.output.resolve()
     mount = Path('/mnt/datadisk')
     root = Path(os.environ.get('NTA_V3_ARTIFACT_ROOT',
-                               '/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_20261118')).resolve()
+                               '/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_1_20261118')).resolve()
     if (not mount.is_mount() or not root.is_relative_to(mount)
             or not args.output.is_relative_to(root) or args.output == root):
-        parser.error('Runtime-V3 输出必须放在已挂载的数据盘产物根目录下的独立跑次目录')
+        parser.error('Runtime-V3.1 输出必须放在已挂载的数据盘产物根目录下的独立跑次目录')
     return args
 
 

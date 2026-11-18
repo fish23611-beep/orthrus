@@ -13,7 +13,7 @@ nta_output=$4
 shift 4
 [[ "$nta_phase" =~ ^(preflight|smoke|train|evaluate)$ && "$nta_dataset" =~ ^THEIA_E[35]$ ]]
 [[ "$nta_gpu" == 0 && "$nta_output" == /* ]]
-nta_artifact_root=$(realpath -e "${NTA_V3_ARTIFACT_ROOT:-/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_20261118}")
+nta_artifact_root=$(realpath -e "${NTA_V3_ARTIFACT_ROOT:-/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_1_20261118}")
 nta_output=$(realpath -m -- "$nta_output")
 [[ "$nta_output" == "$nta_artifact_root"/* &&
    $(findmnt -n -o TARGET --target "$nta_artifact_root") == /mnt/datadisk ]]
@@ -26,7 +26,15 @@ mkdir -- "$nta_launcher"
 mkdir -- "$nta_launcher/tmp" "$nta_launcher/cache" "$nta_launcher/cache/cuda"
 export TMPDIR="$nta_launcher/tmp" XDG_CACHE_HOME="$nta_launcher/cache"
 export TORCHINDUCTOR_CACHE_DIR="$XDG_CACHE_HOME/torchinductor" CUDA_CACHE_PATH="$XDG_CACHE_HOME/cuda"
-export PYTHONDONTWRITEBYTECODE=1 MKL_NUM_THREADS=1 MSTC_RCD_SAMPLER_THREADS="${MSTC_RCD_SAMPLER_THREADS:-1}"
+case "$nta_dataset" in
+  THEIA_E3) nta_default_threads=2 ;;
+  THEIA_E5) nta_default_threads=8 ;;
+esac
+export MSTC_RCD_SAMPLER_BACKEND="${MSTC_RCD_SAMPLER_BACKEND:-native}"
+export MSTC_RCD_HASH_BACKEND="${MSTC_RCD_HASH_BACKEND:-auto}"
+export MSTC_RCD_SAMPLER_THREADS="${MSTC_RCD_SAMPLER_THREADS:-$nta_default_threads}"
+export OMP_WAIT_POLICY="${OMP_WAIT_POLICY:-PASSIVE}"
+export PYTHONDONTWRITEBYTECODE=1 MKL_NUM_THREADS=1
 nta_cmd=("$nta_python" "$nta_repo/scripts/run_mstc_rcd_nta.py" "$nta_phase"
   --dataset "$nta_dataset" --device cuda --output "$nta_output" "$@")
 printf '%q ' "${nta_cmd[@]}" > "$nta_launcher/command.sh"
