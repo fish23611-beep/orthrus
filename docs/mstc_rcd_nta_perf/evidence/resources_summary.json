@@ -1,0 +1,18 @@
+{
+  "gpu_utilization": {
+    "0": {
+      "samples": 71,
+      "median": 0,
+      "peak": 25
+    },
+    "1": {
+      "samples": 71,
+      "median": 98,
+      "peak": 100
+    }
+  },
+  "task_swap_peak_kib": 0,
+  "vmstat_iowait_percent_median": 0,
+  "vmstat_disk_blocks_per_sec_peak_read": 69610,
+  "vmstat_disk_blocks_per_sec_peak_write": 4422
+}

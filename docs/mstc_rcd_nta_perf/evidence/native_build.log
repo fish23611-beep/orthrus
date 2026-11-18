@@ -1,0 +1,25 @@
+{
+  "source_sha256": "4e88292a7c549ca7375cfe57e54223c9307c17f49cfe66a897c6df2414c0cf01",
+  "binary_sha256": "952d53cfaddabfa192438955d56bb5f7fcb3b5d140333641885b371cd0b94679",
+  "dependency_sha256": {
+    "rcd_blake2b4.h": "d5fde065d5c581c9f828472bda855274ac4c294fe7b60d83c82f2bdc485b7e1b"
+  },
+  "python": "3.10.19 (main, Feb 12 2026, 00:42:18) [Clang 21.1.4 ]",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "command": [
+    "g++",
+    "-std=c++17",
+    "-O3",
+    "-shared",
+    "-fPIC",
+    "-pthread",
+    "-Wall",
+    "-Wextra",
+    "-Wno-missing-field-initializers",
+    "-I/home/yby/mstc/tools/python/cpython-3.10.19-linux-x86_64-gnu/include/python3.10",
+    "/tmp/orthrus-nta-perf-20261118/src/mstc/native/rcd_native.cpp",
+    "-o",
+    "/tmp/orthrus-nta-perf-20261118/src/mstc/e3b-build-gosgjprm/_rcd_native.cpython-310-x86_64-linux-gnu.so"
+  ],
+  "sanitize": false
+}

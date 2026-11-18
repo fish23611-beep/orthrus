@@ -281,15 +281,16 @@ class MSTCRCDOrthrus(MSTCOrthrus):
         return identity
 
     def forward(self, batch, full_data, inference=False, return_event_losses=False,
-                nta_scoring=None):
+                nta_scoring=None, cpu_batch=None, include_logits=True):
         from mstc.rcd_loss import contrastive_loss
         from time import perf_counter
 
         if return_event_losses and not inference and self.node_tail is None:
             raise ValueError("RCD v1 不支持加权事件损失；必须使用 event_mean")
         cfg = self.rcd_config
+        candidate_input = batch if cpu_batch is None else cpu_batch
         candidates, pending_catalogue = self.candidate_sampler.prepare_batch(
-            batch, cfg.k_eval if inference else cfg.k_train)
+            candidate_input, cfg.k_eval if inference else cfg.k_train)
         device = next(self.parameters()).device
         mask = candidates.mask.to(device)
         n, k = mask.shape
@@ -307,7 +308,7 @@ class MSTCRCDOrthrus(MSTCOrthrus):
             rows, slots = candidates.mask.nonzero(as_tuple=True)
             if rows.numel():
                 pairs = candidates.edge_index[rows, slots]
-                query = torch.cat((batch.t.detach().cpu()[rows, None], pairs), dim=1)
+                query = torch.cat((candidate_input.t.detach().cpu()[rows, None], pairs), dim=1)
                 unique, inverse = torch.unique(query, dim=0, return_inverse=True)
                 first = torch.full((unique.size(0),), rows.numel(), dtype=torch.long)
                 first.scatter_reduce_(0, inverse, torch.arange(rows.numel()), reduce="amin")
@@ -330,11 +331,14 @@ class MSTCRCDOrthrus(MSTCOrthrus):
             loss_rcd, rel_score, valid = contrastive_loss(positive, negative, mask, cfg.temperature)
             info_nce_seconds = perf_counter() - loss_started
             head_seconds = perf_counter() - started
+            type_started = perf_counter()
             loss_type = self.edge_decoder.loss(h_src, h_dst, batch.edge_type, inference=True)
+            type_seconds = perf_counter() - type_started
+            tail_seconds = 0.
             # 导出逐事件 joint；checkpoint 选择器在全 VAL 有效样本上求 RCD 均值。
             joint_event = loss_type + cfg.beta * rel_score
             joint = loss_type.mean() + cfg.beta * loss_rcd
-            edge_logits = self.edge_decoder.logits(h_src, h_dst) if inference else None
+            edge_logits = self.edge_decoder.logits(h_src, h_dst) if inference and include_logits else None
             scoring = self.nta_config.scoring if self.nta_config is not None else nta_scoring
             extra = {}
             objective = joint
@@ -344,7 +348,7 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                 # The committed catalogue is still at the microbatch start.
                 catalogue = self.candidate_sampler.nodes
                 warm = torch.tensor(
-                    [src in catalogue and dst in catalogue for src, dst in batch.edge_index.cpu().T.tolist()],
+                    [src in catalogue and dst in catalogue for src, dst in candidate_input.edge_index.cpu().T.tolist()],
                     device=device, dtype=torch.bool,
                 ) if scoring.require_warm_endpoints else torch.ones(n, device=device, dtype=torch.bool)
                 aligned, evidence, count = aligned_event_score(
@@ -354,7 +358,9 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                     extra = dict(score_nta=aligned, nta_relation_evidence=evidence,
                                  nta_candidate_count=count, nta_cold=~warm)
                 elif self.node_tail is not None:
+                    tail_started = perf_counter()
                     tail, stats = self.node_tail(aligned, batch.edge_index)
+                    tail_seconds = perf_counter() - tail_started
                     objective = joint + self.nta_config.node_tail.coefficient * tail
                     extra = dict(loss_node_tail=tail, node_tail_stats=stats)
                     if return_event_losses:
@@ -367,7 +373,8 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                                          positive_encoder_seconds=positive_encoder_seconds,
                                          candidate_encoder_seconds=encoder_seconds-positive_encoder_seconds,
                                          compatibility_head_seconds=compatibility_head_seconds,
-                                         info_nce_seconds=info_nce_seconds)
+                                         info_nce_seconds=info_nce_seconds,
+                                         type_cpu_seconds=type_seconds, tail_cpu_seconds=tail_seconds)
         result = dict(loss=objective, loss_type=loss_type.mean(), loss_rcd=loss_rcd,
                       loss_joint=joint, rcd_valid_ratio=valid.float().mean(),
                       loss_time=joint * 0., loss_time_src=joint * 0., loss_time_dst=joint * 0.,

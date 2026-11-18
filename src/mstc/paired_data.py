@@ -3,6 +3,7 @@ from collections import OrderedDict
 import hashlib
 import json
 from pathlib import Path
+from time import perf_counter
 
 import torch
 from torch_geometric.data import TemporalData
@@ -31,6 +32,7 @@ class PairedWindowSource(NormalWindowSource):
         self.max_windows = max_windows
         self.test_opened = False
         self.raw_cache = OrderedDict()
+        self._node_universes = {}
         self._cap_headers()
         self.validate_sequence()
 
@@ -110,7 +112,7 @@ class PairedWindowSource(NormalWindowSource):
         data.global_event_index = local.clone() + header['global_offset']
         return self.adapt(data, cfg)
 
-    def batches(self, split, cfg):
+    def batches(self, split, cfg, *, profile=False):
         if split == 'test' and not self.test_opened:
             raise ValueError('TEST is not frozen')
         previous = None
@@ -119,19 +121,39 @@ class PairedWindowSource(NormalWindowSource):
             if h['split'] != split:
                 continue
             for left in range(0, h['selected_events'], size):
+                started = perf_counter() if profile else 0.
                 b = self.rows(h, slice(left, min(left+size, h['selected_events'])), cfg)
                 if (b.t[1:] < b.t[:-1]).any() or (previous is not None and int(b.t[0]) < previous):
                     raise ValueError('nonchronological split/window sequence')
                 previous = int(b.t[-1])
                 b.edge_index = torch.stack((b.src, b.dst))
+                if profile:
+                    b.source_window = h['index']
+                    b.input_read_parse_seconds = perf_counter() - started
                 yield b
 
     def nodes(self):
-        ids = torch.empty(0, dtype=torch.long)
-        for h in self.active:
-            raw = self._raw(h['path']); n = h['selected_events']
-            ids = torch.unique(torch.cat((ids, raw.src[:n], raw.dst[:n])), sorted=True)
-        return ids
+        for split in self.paths:
+            if split in self._node_universes:
+                continue
+            # Dense membership only, with no scoring access to future incidence.
+            # Preserve sparse original IDs and sorted numeric order.
+            observed = torch.empty(0, dtype=torch.bool)
+            for h in self.active:
+                if h['split'] != split:
+                    continue
+                raw = self._raw(h['path'])
+                n = h['selected_events']
+                endpoints = (raw.src[:n], raw.dst[:n])
+                width = max(int(a.max()) for a in endpoints) + 1
+                if width > observed.numel():
+                    grown = torch.zeros(max(width, 2 * observed.numel()), dtype=torch.bool)
+                    grown[:observed.numel()] = observed
+                    observed = grown
+                for endpoint in endpoints:
+                    observed[endpoint] = True
+            self._node_universes[split] = observed.nonzero().flatten()
+        return torch.unique(torch.cat(list(self._node_universes.values())), sorted=True)
 
     def order_hash(self, split='train'):
         payload = [(h['path'], h['global_offset'], h['selected_events']) for h in self.active if h['split'] == split]

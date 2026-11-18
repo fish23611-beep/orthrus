@@ -1,6 +1,8 @@
 """P5-19 paired contract, epoch training, VAL selection and immutable references."""
 from __future__ import annotations
 
+from collections import Counter, defaultdict
+from copy import copy
 import hashlib
 import json
 import math
@@ -15,7 +17,7 @@ import numpy as np
 import torch
 
 from .rcd_realdata import configuration
-from .paired_data import MappedHistory, sha256
+from .paired_data import MappedHistory, PairedWindowSource, sha256
 from .experiment_utils import sanitized_config, stable_config_hash
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -143,10 +145,42 @@ def replay(model, source, cfg, splits=('train',)):
     return dict(events=events, seconds=perf_counter()-started)
 
 
-def score_batches(model, source, cfg, split, full, device, tracker=None, *, nta_scoring=None):
+def stage_rcd_batch(batch, device):
+    fields = ('edge_index', 't', 'x_src', 'x_dst', 'edge_type', 'global_event_index')
+    return copy(batch).to(device, *fields)
+
+
+def score_nta_records(model, batch, full, device, scoring, *, strict=False):
+    out = model(stage_rcd_batch(batch, device), full, inference=True, nta_scoring=scoring,
+                cpu_batch=batch, include_logits=False)
+    inputs = ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')
+    outputs = ('loss_type', 'score_relation', 'loss_rcd', 'relation_valid', 'candidate_count',
+               'score_nta', 'nta_relation_evidence', 'nta_candidate_count', 'nta_cold')
+    columns = [getattr(batch, key).tolist() for key in inputs]
+    columns += [out[key].detach().cpu().tolist() for key in outputs]
+    records = []
+    for (index, time, src, dst, st, dt, edge, ce, score_rel, rcd, valid, count,
+         nta, evidence, nta_count, cold) in zip(*columns):
+        if not math.isfinite(ce) or (strict and valid and not math.isfinite(score_rel)):
+            raise ValueError('nonfinite scores')
+        valid = valid and math.isfinite(score_rel)
+        records.append(dict(event_index=index, time=time, srcnode=src, dstnode=dst,
+                            src_type=st, dst_type=dt, edge_type_index=edge,
+                            score_raw=ce, loss_type=ce, score_relation=score_rel if valid else None,
+                            loss_rcd=rcd if valid else None, relation_valid=valid,
+                            candidate_count=count if valid else 0,
+                            loss_joint=ce+.1*rcd if valid else ce, score_nta=nta,
+                            nta_relation_evidence=evidence, nta_candidate_count=nta_count, nta_cold=cold))
+    return records
+
+
+def score_batches(model, source, cfg, split, full, device, tracker=None, *, nta_scoring=None, strict=False):
     model.eval()
     with torch.no_grad():
         for batch in source.batches(split, cfg):
+            if nta_scoring is not None and tracker is None:
+                yield score_nta_records(model, batch, full, device, nta_scoring, strict=strict)
+                continue
             kwargs = {'nta_scoring': nta_scoring} if nta_scoring is not None else {}
             out = model(batch.to(device), full, inference=True, **kwargs)
             out = {k: v.detach().cpu() for k, v in out.items() if isinstance(v, torch.Tensor)}
@@ -208,7 +242,7 @@ def check_ref(ref):
 
 
 def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None,
-                monitor=None):
+                monitor=None, capture_val=None):
     from data_utils import save_training_checkpoint, load_training_checkpoint
     require_training(model_name)
     dest = output/model_name; dest.mkdir()
@@ -245,39 +279,72 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
         batches = events = 0; total = 0.
         node_tail_total = 0.
-        for batch in source.batches('train', cfg):
+        collect = model_name == 'M1' and isinstance(source, PairedWindowSource)
+        batch_stream = source.batches('train', cfg, profile=True) if collect else source.batches('train', cfg)
+        window_times = defaultdict(Counter)
+        for batch in batch_stream:
+            step_started = perf_counter()
             optimizer.zero_grad(set_to_none=True)
-            batch = batch.to(device)
             audit = monitor is not None and model_name == 'M1' and batches < 8
-            result = model(batch, full, return_event_losses=True) if audit else model(batch, full)
-            if audit:
-                monitor(model, batch, result, epoch, batches)
             if model_name == 'M1':
-                node_tail_total += float(result['loss_node_tail'].detach())
-            loss = result['loss']
-            if not torch.isfinite(loss):
+                staged = stage_rcd_batch(batch, device)
+                result = model(staged, full, return_event_losses=audit, cpu_batch=batch)
+                if audit:
+                    monitor(model, staged, result, epoch, batches)
+                # One D2H read preserves the original Python float summation order
+                # and the check before backward, without separate scalar barriers.
+                loss = result['loss']
+                value, tail = torch.stack((loss.detach(), result['loss_node_tail'].detach())).tolist()
+                node_tail_total += tail
+            else:
+                result = model(batch.to(device), full)
+                loss = result['loss']
+                value = float(loss.detach())
+            if not math.isfinite(value):
                 raise ValueError('nonfinite training loss')
-            loss.backward(); optimizer.step()
-            events += batch.num_events; batches += 1; total += float(loss.detach())*batch.num_events
+            backward_started = perf_counter()
+            loss.backward()
+            adam_started = perf_counter()
+            optimizer.step()
+            if collect:
+                window = window_times[batch.source_window]
+                window.update(batches=1, events=batch.num_events,
+                              input_read_parse_seconds=batch.input_read_parse_seconds,
+                              forward_and_value_read_wall=backward_started-step_started,
+                              backward_host_seconds=adam_started-backward_started,
+                              adam_host_seconds=perf_counter()-adam_started)
+                window.update({k: t for k, t in result['rcd_diagnostics'].items() if k.endswith('_seconds')})
+            events += batch.num_events; batches += 1; total += value*batch.num_events
             if batches % 100 == 0:
                 status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
         train_seconds = perf_counter()-started
         status(stage='VAL', model=model_name, epoch=epoch)
         replay_receipt = replay(model, source, cfg)
-        metrics = val_objective(score_batches(model, source, cfg, 'val', full, device))
+        val_started = perf_counter()
+        if capture_val is None:
+            metrics = val_objective(score_batches(model, source, cfg, 'val', full, device))
+        else:
+            metrics = capture_val(model, full, epoch, rows)
+        val_seconds = perf_counter() - val_started
         if model_name == 'A':
             metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
         metrics['val_joint_applicable'] = model_name in ('B', 'M1')
         checkpoint_dir = dest/f'epoch_{epoch:03d}'; checkpoint_dir.mkdir()
+        checkpoint_started = perf_counter()
         save_training_checkpoint(model, optimizer, epoch, str(checkpoint_dir), cfg=cfg)
         checkpoint = checkpoint_dir/'checkpoint.pt'
         row = dict(epoch=epoch, **metrics, train_events=events, train_batches=batches,
                    train_mean_objective=total/events, train_seconds=train_seconds,
-                   replay=replay_receipt, epoch_seconds=perf_counter()-started,
+                   replay=replay_receipt, val_seconds=val_seconds,
+                   checkpoint_save_seconds=perf_counter()-checkpoint_started, epoch_seconds=perf_counter()-started,
                    checkpoint=dict(path=str(checkpoint.resolve()),sha256=sha256(checkpoint),epoch=epoch,
                                    model=model_name,config_hash=stable_config_hash(cfg)))
         if model_name == 'M1':
             row['train_mean_node_tail'] = node_tail_total / batches
+        if collect:
+            profile_path = checkpoint_dir / 'train_windows_profile.json'
+            write_json(profile_path, dict(window_times))
+            row['train_windows_profile'] = str(profile_path)
         rows.append(row)
         receipt = dict(model=model_name, epochs=rows, selection=select_references(rows, model_name),
                        complete=epoch == cfg.detection.gnn_training.num_epochs,

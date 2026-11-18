@@ -1,0 +1,2 @@
+{"dataset": "THEIA_E3", "sha256": "47b82f276bf75929dbfe586cbc213d77fb3d0fcc519379ce1c64bdbf69e534cd", "checkpoint_sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e", "epoch": 6, "normal_events": 393, "test_read": false}
+{"dataset": "THEIA_E5", "sha256": "ad5f703eb14437921e539a86d6e42044eb288915c656cadb9c8e294ebbe0d25e", "checkpoint_sha256": "c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8", "epoch": 6, "normal_events": 512, "test_read": false}

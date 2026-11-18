@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 import torch
 
 from mstc.experiment_utils import sanitized_config, stable_config_hash
-from mstc.nta_experiment import (OVERLAY, configurations, distribution, evaluate, formal_model_b,
+from mstc.nta_experiment import (OVERLAY, capture_normal_scores, configurations, distribution, evaluate, formal_model_b,
                                 freeze_profile, read_json)
 from mstc.paired_data import PairedWindowSource, sha256
 from mstc.paired_experiment import build, git_commit, now, parameter_digests, train_model, write_json
@@ -60,6 +60,10 @@ def code_identity():
     paths = [p for path in roots for p in (ROOT / path).rglob('*')
              if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
     paths.extend((OVERLAY, Path(__file__).resolve()))
+    if os.environ.get('MSTC_RCD_SAMPLER_BACKEND') == 'native':
+        from mstc.native_sampler import backend
+
+        paths += [Path(backend().__file__), *(ROOT / 'src/mstc/native').glob('rcd_*')]
     return {str(p.relative_to(ROOT)): sha256(p) for p in sorted(set(paths))}
 
 
@@ -159,7 +163,8 @@ def main():
                         config_hash=stable_config_hash(nta), config=sanitized_config(nta),
                         profiles={'M0': 'B / S0 archived', 'M0_S1': 'B / S1',
                                   'M1': 'NTA / S0', 'M2': 'NTA / S1'},
-                        torch_version=str(torch.__version__), cuda_version=torch.version.cuda)
+                        torch_version=str(torch.__version__), cuda_version=torch.version.cuda,
+                        sampler_backend=os.environ.get('MSTC_RCD_SAMPLER_BACKEND', 'python'))
         write_json(args.output / 'experiment_contract.json', contract)
         write_json(args.output / 'inventory.json', source.inventory())
         status(normal_nodes=int(nodes.numel()),
@@ -183,13 +188,33 @@ def main():
             def monitor(model, batch, result, epoch, number):
                 gradient_audit(model, batch, result, epoch, number, args.output / 'gradient_audit.jsonl')
 
+            def capture(model, full, epoch, rows):
+                root = args.output / 'M1'
+                temporary = root / 'current_val.npy'
+                result = capture_normal_scores(source, nta, model, full, device, nta.nta.scoring,
+                                               temporary, status, strict=True)
+                if not rows or result['val_joint_loss'] < min(r['val_joint_loss'] for r in rows):
+                    temporary.replace(root / 'best_val.npy')
+                    write_json(root / 'best_val.json', dict(epoch=epoch))
+                else:
+                    temporary.unlink()
+                return result
+
             trial = train_model(source, args.output, 'M1', nta, device, nodes, contract, status,
-                                resume=args.resume_run, monitor=monitor if bounded else None)
+                                resume=args.resume_run, monitor=monitor if bounded else None,
+                                capture_val=capture)
 
             def normal_profile(model, cfg, ref, modes):
                 status(stage='FREEZE_NORMAL_VAL', model=model, batch=0)
+                selected_val = None
+                if model == 'M1' and ref['config_hash'] == stable_config_hash(cfg):
+                    root = Path(ref['path']).parent.parent
+                    if ((root / 'best_val.json').exists()
+                            and read_json(root / 'best_val.json')['epoch'] == ref['epoch']):
+                        selected_val = root / 'best_val.npy'
                 return freeze_profile(source, cfg, device, nodes, ref, nta.nta.scoring,
-                                      args.output / 'frozen' / model, modes, status, audit=bounded)
+                                      args.output / 'frozen' / model, modes, status, audit=bounded,
+                                      selected_val=selected_val)
 
             profiles = {'M1': normal_profile('M1', nta, trial['selection']['primary'], ('S0', 'S1'))}
             if bounded and args.paired_control:

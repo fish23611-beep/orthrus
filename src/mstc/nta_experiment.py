@@ -2,24 +2,29 @@
 
 from collections import Counter
 import csv
+import errno
+import gc
 import gzip
 import heapq
 import json
 import math
+import os
 from pathlib import Path
 import pickle
 import resource
+import shutil
 from time import perf_counter
 
 import numpy as np
 import torch
 from yacs.config import CfgNode
 
-from .calibration import HierarchicalRelationCalibrator
+from .nta_calibration import fit_normal_columns, query_batch, validation_columns
+from .nta_event_audit import audit_events, audit_nodes
 from .experiment_utils import sanitized_config
 from .paired_data import MappedHistory, sha256
 from .paired_evaluation import KS, TopNodes, node_metrics
-from .paired_experiment import build, check_ref, config_for, replay, score_batches, write_json
+from .paired_experiment import build, check_ref, config_for, replay, score_batches, val_objective, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 OVERLAY = ROOT / 'config/experiments/mstc_rcd_nta.yml'
@@ -155,48 +160,87 @@ class ContributionIds:
                 for n, heap in self.heaps.items()]
 
 
-def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes, status, *, audit=False):
-    dest.mkdir(parents=True)
-    model = load_profile_model(source, cfg, device, nodes, checkpoint)
-    warmup = replay(model, source, cfg)
+def capture_normal_scores(source, cfg, model, full, device, scoring, path, status, *, strict):
     size = sum(h['selected_events'] for h in source.active if h['split'] == 'val')
-    raw = np.lib.format.open_memmap(dest / 'normal_val_raw.npy', mode='w+', dtype=VAL_DTYPE, shape=(size,))
+    raw = np.lib.format.open_memmap(path, mode='w+', dtype=VAL_DTYPE, shape=(size,))
+    chunks = score_batches(model, source, cfg, 'val', full, device, nta_scoring=scoring, strict=strict)
     written = 0
-    for record in stream_events(model, source, cfg, 'val', device, scoring, status):
-        raw[written] = tuple(record[key] for key in raw.dtype.names)
-        written += 1
-    if written != size or not written:
+
+    def capture():
+        nonlocal written
+        for batch, records in enumerate(chunks, 1):
+            block = np.fromiter((tuple(r[key] for key in raw.dtype.names) for r in records),
+                                dtype=VAL_DTYPE, count=len(records))
+            raw[written:written + len(block)] = block
+            written += len(block)
+            if batch % 100 == 0:
+                status(batch=batch, last_event_index=records[-1]['event_index'])
+            yield records
+
+    metrics = val_objective(capture())
+    if written != size:
         raise ValueError('incomplete normal VAL scoring stream')
     raw.flush()
-    del model
+    return metrics
+
+
+def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes, status, *,
+                   audit=False, selected_val=None):
+    dest.mkdir(parents=True)
+    check_ref(checkpoint)
+    raw_path = dest / 'normal_val_raw.npy'
+    started = perf_counter()
+    if selected_val is None:
+        model = load_profile_model(source, cfg, device, nodes, checkpoint)
+        warmup = replay(model, source, cfg)
+        capture_normal_scores(source, cfg, model, MappedHistory(source, cfg), device, scoring,
+                              raw_path, status, strict=False)
+        del model
+    else:
+        try:
+            os.link(selected_val, raw_path)
+        except OSError as error:
+            if error.errno != errno.EXDEV:
+                raise
+            shutil.copyfile(selected_val, raw_path)
+        warmup = dict(reused_selected_epoch_val=True)
+    raw = np.load(raw_path, mmap_mode='r')
+    written = len(raw)
+    profile_stats = dict(score_preparation_seconds=perf_counter()-started)
 
     files = {}
     for mode in modes:
         field = FIELDS[mode]
-        calibrator = HierarchicalRelationCalibrator(
+        started = perf_counter()
+        calibrator = fit_normal_columns(
+            raw, field,
             **{k: cfg.calibration[k] for k in ('method', 'epsilon', 'min_triplet_samples', 'min_type_pair_samples')}
-        ).fit(record_view(row, field) for row in raw)
+        )
+        fit_seconds = perf_counter() - started
+        started = perf_counter()
+        event_scores, above_reference = validation_columns(calibrator, raw, field)
+        loo_seconds = perf_counter() - started
+        started = perf_counter()
         agg = TopNodes()
         raw_top = TopNodes() if audit else None
         raw_ids, cal_ids = (ContributionIds(), ContributionIds()) if audit else (None, None)
         counts = Counter()
-        event_scores = np.empty(written, dtype=np.float64)
-        above_reference = 0
-        for index, row in enumerate(raw):
-            score, p, _ = calibrated_score(calibrator, row, field, validation_index=index)
-            endpoints = (int(row['srcnode']), int(row['dstnode']))
-            agg.add(*endpoints, score)
-            event_scores[index] = score
-            above_reference += p == 1. / calibrator._select_reference(
-                calibrator._fit_events[index], leave_one_out=True
-            )[0].size
-            counts.update(endpoints)
-            if audit:
+        for offset in range(0, written, 65536):
+            block = slice(offset, offset + 65536)
+            for s, d, score in zip(raw['srcnode'][block].tolist(), raw['dstnode'][block].tolist(),
+                                   event_scores[block].tolist()):
+                agg.add(s, d, score)
+                counts.update((s, d))
+        if audit:
+            for row, score in zip(raw, event_scores.tolist()):
+                endpoints = (int(row['srcnode']), int(row['dstnode']))
                 raw_top.add(*endpoints, float(row[field]))
                 raw_ids.add(row, float(row[field]))
                 cal_ids.add(row, score)
         scores = agg.scores()
         threshold = float(np.quantile(list(scores.values()), .999))
+        profile_stats[mode] = dict(fit_seconds=fit_seconds, loo_seconds=loo_seconds,
+                                   node_threshold_seconds=perf_counter()-started)
         artifact = dest / mode
         artifact.mkdir()
         # LOO is complete. Query inference only needs the sorted reference groups.
@@ -231,7 +275,7 @@ def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes,
                            calibrator_sha256=sha256(artifact / 'calibrator.pkl'),
                            threshold_sha256=sha256(artifact / 'node_threshold.json'))
     profile = dict(checkpoint=checkpoint, modes=files, normal_replay=warmup,
-                   val_events=written, raw_val_sha256=sha256(dest / 'normal_val_raw.npy'))
+                   val_events=written, performance=profile_stats, raw_val_sha256=sha256(dest / 'normal_val_raw.npy'))
     write_json(dest / 'profile.json', profile)
     return profile
 
@@ -263,33 +307,39 @@ def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile,
     aggs = {mode: TopNodes() for mode in profile['modes']}
     calibrators, counts = {}, Counter()
     with ExitStack() as stack:
-        writers = {}
+        writers, fields = {}, {}
         for mode in aggs:
             artifact = dest / names[mode]
             artifact.mkdir()
             with (frozen_dir / mode / 'calibrator.pkl').open('rb') as handle:
                 calibrators[mode] = pickle.load(handle)
             writers[mode] = stack.enter_context(
-                gzip.open(artifact / 'event_predictions.csv.gz', 'xt', newline='', encoding='utf-8')
+                gzip.open(artifact / 'event_predictions.csv.gz', 'xt', compresslevel=3, newline='', encoding='utf-8')
             )
             write_json(artifact / 'node_threshold.json', read_json(frozen_dir / mode / 'node_threshold.json'))
             write_json(artifact / 'checkpoint_manifest.json', dict(profile['checkpoint'], replay=warmup,
                        **profile['modes'][mode], config=sanitized_config(cfg), event_score_mode=mode))
         n = 0
-        for record in stream_events(model, source, cfg, 'test', device, scoring, status):
-            endpoints = (record['srcnode'], record['dstnode'])
-            counts.update(endpoints)
-            for mode, agg in aggs.items():
-                score, p, level = calibrated_score(calibrators[mode], record, FIELDS[mode])
-                agg.add(*endpoints, score)
-                row = dict(record, score_raw=record[FIELDS[mode]], score_calibrated=score,
-                           score_mode=mode, empirical_p=p, calibration_level=level)
-                if not n:
-                    writer = csv.DictWriter(writers[mode], fieldnames=list(row))
-                    writer.writeheader()
-                    writers[mode] = writer
-                writers[mode].writerow(row)
-            n += 1
+        from itertools import islice
+        stream = stream_events(model, source, cfg, 'test', device, scoring, status)
+        while chunk := list(islice(stream, 512)):
+            calibrated = {mode: query_batch(calibrators[mode], chunk, FIELDS[mode], record_view)
+                          for mode in aggs}
+            for i, record in enumerate(chunk):
+                endpoints = (record['srcnode'], record['dstnode'])
+                counts.update(endpoints)
+                for mode, agg in aggs.items():
+                    score, p, level = calibrated[mode][i]
+                    agg.add(*endpoints, score)
+                    row = dict(record, score_raw=record[FIELDS[mode]], score_calibrated=score,
+                               score_mode=mode, empirical_p=p, calibration_level=level)
+                    if not n:
+                        fields[mode] = tuple(row)
+                        writer = csv.writer(writers[mode])
+                        writer.writerow(fields[mode])
+                        writers[mode] = writer
+                    writers[mode].writerow([row[key] for key in fields[mode]])
+                n += 1
     if n != sum(h['events'] for h in source.headers if h['split'] == 'test'):
         raise ValueError('incomplete TEST scoring stream')
     telemetry = dict(scored_events=n, seconds=perf_counter() - started, replay=warmup,
@@ -372,7 +422,9 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
     verify_profiles(frozen, frozen_path, source)
     status(stage='VERIFY_TEST_WINDOWS', test_read=True)
     source.open_test(frozen)
+    hash_started = perf_counter()
     verify_test_windows(source, frozen['model_b'], status)
+    input_hash_seconds = perf_counter() - hash_started
     nodes = source.nodes()
     scores, counts, runtime = {}, {}, {}
     for name, cfg, mapping in [('M0', base, {'S1': 'M0_S1'}), ('M1', nta, {'S0': 'M1', 'S1': 'M2'})]:
@@ -387,6 +439,8 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
         scores.update(values)
         runtime[name] = telemetry
     # The single label read occurs after every experimental score stream has closed.
+    source.raw_cache.clear()
+    gc.collect()
     status(stage='TEST_METRICS')
     label_file = source.manifest_path.parent / 'ground_truth_nodes.pkl'
     with label_file.open('rb') as handle:
@@ -407,6 +461,22 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
             writer.writerows(rows)
         results[name] = dict(summarize_nodes(rows, counts), ground_truth_nodes_total=len(labels),
                              ground_truth_outside_test_universe=len(labels - values.keys()), threshold=threshold)
+    status(stage='TEST_EXPORT_AUDIT')
+    started = perf_counter()
+    test_headers = [h for h in source.headers if h['split'] == 'test']
+    expected_events = sum(h['events'] for h in test_headers)
+    event_audits = {}
+    for name, values in scores.items():
+        artifact = dest / name
+        audit = audit_events(artifact / 'event_predictions.csv.gz', mode='S0' if name == 'M1' else 'S1',
+                             first_event=test_headers[0]['global_offset'], event_count=expected_events,
+                             expected_scores=values)
+        confusion = audit_nodes(artifact / 'node_predictions.csv.gz', values, counts, labels, thresholds[name])
+        if any(results[name][key] != value for key, value in confusion.items()):
+            raise ValueError('TEST readback confusion matrix differs from official metrics')
+        event_audits[name] = dict(audit, confusion=confusion)
+    write_json(dest / 'export_audit.json', dict(profiles=event_audits,
+               input_hash_seconds=input_hash_seconds, independent_audit_seconds=perf_counter()-started))
     for name, result in results.items():
         write_json(dest / name / 'metrics.json', dict(result, test_status='EXPLORATORY_CONDITIONAL'))
     write_json(dest / 'evaluation_summary.json', dict(test_status='EXPLORATORY_CONDITIONAL',

@@ -1,0 +1,422 @@
+{
+  "E3": {
+    "baseline": {
+      "wall": 26.27,
+      "exit_code": 0,
+      "status": {
+        "stage": "COMPLETE",
+        "pid": 899342,
+        "host": "u4090",
+        "dataset": "THEIA_E3",
+        "phase": "smoke",
+        "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+        "test_read": false,
+        "gpu": "0",
+        "device": "cuda:0",
+        "started_at": "2026-11-18T03:34:13.707007+00:00",
+        "updated_at": "2026-11-18T03:34:38.210126+00:00",
+        "peak_rss_mib": 1585.953125,
+        "peak_cuda_allocated_mib": 418.31103515625,
+        "peak_cuda_reserved_mib": 752.0,
+        "cuda_device": "NVIDIA GeForce RTX 4090",
+        "cuda_free_mib": 17711,
+        "cuda_total_mib": 24080,
+        "normal_nodes": 2326,
+        "selected_normal_events": {
+          "train": 9600,
+          "val": 393
+        },
+        "selected_normal_windows": {
+          "train": 2,
+          "val": 2
+        },
+        "model": "M1",
+        "epoch": 1,
+        "batch": 0,
+        "events": 0,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        }
+      },
+      "epoch": {
+        "epoch": 1,
+        "val_type_ce": 2.3006152099628787,
+        "val_joint_loss": 2.4665496848627164,
+        "val_rcd": 1.6593447489983784,
+        "val_events": 393,
+        "val_rcd_valid": 313,
+        "val_joint_applicable": true,
+        "train_events": 9600,
+        "train_batches": 20,
+        "train_mean_objective": 2.4585789307540993,
+        "train_seconds": 16.114580396097153,
+        "replay": {
+          "events": 9600,
+          "seconds": 0.074371965136379
+        },
+        "epoch_seconds": 16.666226611007005,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        },
+        "train_mean_node_tail": 0.20463074976578355
+      },
+      "profile": {
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        },
+        "modes": {
+          "S0": {
+            "threshold": 4.037545904077064,
+            "calibrator_sha256": "04303e54db28db2d9226d2a58ce42afc717c134a26ce696dd0a496fa3a4ea21e",
+            "threshold_sha256": "a54c2e4acbc8f5d2f2f9507473d6516481b8d76314f477063b9edfe8d8e0cbb0"
+          },
+          "S1": {
+            "threshold": 4.037545904077064,
+            "calibrator_sha256": "9dc2e4a69c6c0d9b0e121e0826a759482c9b65c4fa49d5c97714f6bcbabfdf94",
+            "threshold_sha256": "96442ed9aa59ca26ed69dd046efa9168215ee2797ab539e4666a0c23c44f1d30"
+          }
+        },
+        "normal_replay": {
+          "events": 9600,
+          "seconds": 0.07015980361029506
+        },
+        "val_events": 393,
+        "raw_val_sha256": "06510e29d9e478da5e65d9877ca44881dd1f2d0b7bce8647fc6da70ca5ee0fae"
+      },
+      "command": "/home/yby/mstc/envs/mstc-pids/bin/python /tmp/orthrus-mstc-rcd-nta-20261118/scripts/run_mstc_rcd_nta.py smoke --dataset THEIA_E3 --device cuda --output /tmp/nta-perf-evidence/gpu_smoke/E3_baseline --epochs 1 --max-events 9600 --max-windows 2"
+    },
+    "optimized": {
+      "wall": 23.55,
+      "exit_code": 0,
+      "status": {
+        "stage": "COMPLETE",
+        "pid": 900727,
+        "host": "u4090",
+        "dataset": "THEIA_E3",
+        "phase": "smoke",
+        "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+        "test_read": false,
+        "gpu": "0",
+        "device": "cuda:0",
+        "started_at": "2026-11-18T03:34:39.950956+00:00",
+        "updated_at": "2026-11-18T03:35:01.758638+00:00",
+        "peak_rss_mib": 1587.55078125,
+        "peak_cuda_allocated_mib": 417.74462890625,
+        "peak_cuda_reserved_mib": 752.0,
+        "cuda_device": "NVIDIA GeForce RTX 4090",
+        "cuda_free_mib": 17711,
+        "cuda_total_mib": 24080,
+        "normal_nodes": 2326,
+        "selected_normal_events": {
+          "train": 9600,
+          "val": 393
+        },
+        "selected_normal_windows": {
+          "train": 2,
+          "val": 2
+        },
+        "model": "M1",
+        "epoch": 1,
+        "batch": 0,
+        "events": 0,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        }
+      },
+      "epoch": {
+        "epoch": 1,
+        "val_type_ce": 2.3006152099628787,
+        "val_joint_loss": 2.4665496848627164,
+        "val_rcd": 1.6593447489983784,
+        "val_events": 393,
+        "val_rcd_valid": 313,
+        "val_joint_applicable": true,
+        "train_events": 9600,
+        "train_batches": 20,
+        "train_mean_objective": 2.4585789307540993,
+        "train_seconds": 15.03032123297453,
+        "replay": {
+          "events": 9600,
+          "seconds": 0.137184944935143
+        },
+        "val_seconds": 0.35463027423247695,
+        "checkpoint_save_seconds": 0.009164233226329088,
+        "epoch_seconds": 15.532000795938075,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        },
+        "train_mean_node_tail": 0.20463074976578355
+      },
+      "profile": {
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E3_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "37569b52487d49d299b9b713f72eaf0e2d2b1c44d2b2eb5d6bd40589689f2408",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+        },
+        "modes": {
+          "S0": {
+            "threshold": 4.037545904077064,
+            "calibrator_sha256": "399a7ebd3eba6c08cbc418b75e123f92bdafe75c0e21b76bf63363d457c2e519",
+            "threshold_sha256": "a54c2e4acbc8f5d2f2f9507473d6516481b8d76314f477063b9edfe8d8e0cbb0"
+          },
+          "S1": {
+            "threshold": 4.037545904077064,
+            "calibrator_sha256": "11d58e49262c69b1f3d4c2d3267d81290c12ae0bc723066233761eba20de6bed",
+            "threshold_sha256": "96442ed9aa59ca26ed69dd046efa9168215ee2797ab539e4666a0c23c44f1d30"
+          }
+        },
+        "normal_replay": {
+          "reused_selected_epoch_val": true
+        },
+        "val_events": 393,
+        "performance": {
+          "score_preparation_seconds": 0.00021147914230823517,
+          "S0": {
+            "fit_seconds": 0.00027535902336239815,
+            "loo_seconds": 0.00032243598252534866,
+            "node_threshold_seconds": 0.0021029687486588955
+          },
+          "S1": {
+            "fit_seconds": 0.00018628593534231186,
+            "loo_seconds": 0.00030321069061756134,
+            "node_threshold_seconds": 0.001950346864759922
+          }
+        },
+        "raw_val_sha256": "06510e29d9e478da5e65d9877ca44881dd1f2d0b7bce8647fc6da70ca5ee0fae"
+      },
+      "command": "/home/yby/mstc/envs/mstc-pids/bin/python /tmp/orthrus-nta-perf-20261118/scripts/run_mstc_rcd_nta.py smoke --dataset THEIA_E3 --device cuda --output /tmp/nta-perf-evidence/gpu_smoke/E3_optimized --epochs 1 --max-events 9600 --max-windows 2"
+    }
+  },
+  "E5": {
+    "baseline": {
+      "wall": 200.69,
+      "exit_code": 0,
+      "status": {
+        "stage": "COMPLETE",
+        "pid": 901997,
+        "host": "u4090",
+        "dataset": "THEIA_E5",
+        "phase": "smoke",
+        "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+        "test_read": false,
+        "gpu": "0",
+        "device": "cuda:0",
+        "started_at": "2026-11-18T03:35:03.524930+00:00",
+        "updated_at": "2026-11-18T03:38:22.449029+00:00",
+        "peak_rss_mib": 1797.58984375,
+        "peak_cuda_allocated_mib": 953.5458984375,
+        "peak_cuda_reserved_mib": 2576.0,
+        "cuda_device": "NVIDIA GeForce RTX 4090",
+        "cuda_free_mib": 15887,
+        "cuda_total_mib": 24080,
+        "normal_nodes": 5994,
+        "selected_normal_events": {
+          "train": 33184,
+          "val": 33184
+        },
+        "selected_normal_windows": {
+          "train": 2,
+          "val": 2
+        },
+        "model": "M1",
+        "epoch": 1,
+        "batch": 0,
+        "events": 0,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        }
+      },
+      "epoch": {
+        "epoch": 1,
+        "val_type_ce": 2.180164025060064,
+        "val_joint_loss": 2.3441064072333146,
+        "val_rcd": 1.6394238217325072,
+        "val_events": 33184,
+        "val_rcd_valid": 30930,
+        "val_joint_applicable": true,
+        "train_events": 33184,
+        "train_batches": 66,
+        "train_mean_objective": 2.3941682479262045,
+        "train_seconds": 76.1953352582641,
+        "replay": {
+          "events": 33184,
+          "seconds": 0.2340643471106887
+        },
+        "epoch_seconds": 136.26882023224607,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        },
+        "train_mean_node_tail": 0.11463318134580429
+      },
+      "profile": {
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_baseline/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        },
+        "modes": {
+          "S0": {
+            "threshold": 9.26086645968203,
+            "calibrator_sha256": "2ef5aafeef3888ff8627f2073daf9d7e1abd43f6581de92d52a2822587a2591d",
+            "threshold_sha256": "4f6711642f01fd570ad6df63d14fbfeb8f26c789e3ed4a767c046a4c9b91d3c5"
+          },
+          "S1": {
+            "threshold": 9.26086645968203,
+            "calibrator_sha256": "0fcb68b34577a3d57885e29a785978887183aae63fbb1eaa305016d9e8fb54f0",
+            "threshold_sha256": "37b4a1727ee0481323bbb5a4f48a049de00a4619400a6d970fa0d43b856a5210"
+          }
+        },
+        "normal_replay": {
+          "events": 33184,
+          "seconds": 0.22893897537142038
+        },
+        "val_events": 33184,
+        "raw_val_sha256": "2cea14ccf1c3d8bcc8fe5d0e5ed8292a21ea1cab9b9d4465f32620fd9f7f941b"
+      },
+      "command": "/home/yby/mstc/envs/mstc-pids/bin/python /tmp/orthrus-mstc-rcd-nta-20261118/scripts/run_mstc_rcd_nta.py smoke --dataset THEIA_E5 --device cuda --output /tmp/nta-perf-evidence/gpu_smoke/E5_baseline --epochs 1 --max-events 33184 --max-windows 2"
+    },
+    "optimized": {
+      "wall": 125.58,
+      "exit_code": 0,
+      "status": {
+        "stage": "COMPLETE",
+        "pid": 912498,
+        "host": "u4090",
+        "dataset": "THEIA_E5",
+        "phase": "smoke",
+        "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+        "test_read": false,
+        "gpu": "0",
+        "device": "cuda:0",
+        "started_at": "2026-11-18T03:38:24.224791+00:00",
+        "updated_at": "2026-11-18T03:40:27.987380+00:00",
+        "peak_rss_mib": 1801.8515625,
+        "peak_cuda_allocated_mib": 952.9794921875,
+        "peak_cuda_reserved_mib": 2576.0,
+        "cuda_device": "NVIDIA GeForce RTX 4090",
+        "cuda_free_mib": 15887,
+        "cuda_total_mib": 24080,
+        "normal_nodes": 5994,
+        "selected_normal_events": {
+          "train": 33184,
+          "val": 33184
+        },
+        "selected_normal_windows": {
+          "train": 2,
+          "val": 2
+        },
+        "model": "M1",
+        "epoch": 1,
+        "batch": 0,
+        "events": 0,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        }
+      },
+      "epoch": {
+        "epoch": 1,
+        "val_type_ce": 2.180164025060064,
+        "val_joint_loss": 2.3441064072333146,
+        "val_rcd": 1.6394238217325072,
+        "val_events": 33184,
+        "val_rcd_valid": 30930,
+        "val_joint_applicable": true,
+        "train_events": 33184,
+        "train_batches": 66,
+        "train_mean_objective": 2.3941682479262045,
+        "train_seconds": 69.1621209429577,
+        "replay": {
+          "events": 33184,
+          "seconds": 0.2294371733441949
+        },
+        "val_seconds": 52.39435028890148,
+        "checkpoint_save_seconds": 0.00926333386451006,
+        "epoch_seconds": 121.79691174300388,
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        },
+        "train_mean_node_tail": 0.11463318134580429
+      },
+      "profile": {
+        "checkpoint": {
+          "path": "/tmp/nta-perf-evidence/gpu_smoke/E5_optimized/M1/epoch_001/checkpoint.pt",
+          "sha256": "44365f494f3e8bb9fbaddb22eaf62851d238100eaf1ee49cb619584f6ea32afe",
+          "epoch": 1,
+          "model": "M1",
+          "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+        },
+        "modes": {
+          "S0": {
+            "threshold": 9.26086645968203,
+            "calibrator_sha256": "4281ba98637542c21f6d1a4843292e0e06a4e2472f1fd097a2b5ae9677fee31b",
+            "threshold_sha256": "4f6711642f01fd570ad6df63d14fbfeb8f26c789e3ed4a767c046a4c9b91d3c5"
+          },
+          "S1": {
+            "threshold": 9.26086645968203,
+            "calibrator_sha256": "297d89944de950ae07f1cfb72897dcb0f64680f6f3a14efc97dacc19b30789ba",
+            "threshold_sha256": "37b4a1727ee0481323bbb5a4f48a049de00a4619400a6d970fa0d43b856a5210"
+          }
+        },
+        "normal_replay": {
+          "reused_selected_epoch_val": true
+        },
+        "val_events": 33184,
+        "performance": {
+          "score_preparation_seconds": 0.00026183994486927986,
+          "S0": {
+            "fit_seconds": 0.004701700061559677,
+            "loo_seconds": 0.014763190411031246,
+            "node_threshold_seconds": 0.2079414497129619
+          },
+          "S1": {
+            "fit_seconds": 0.004539190791547298,
+            "loo_seconds": 0.014878687914460897,
+            "node_threshold_seconds": 0.14811444701626897
+          }
+        },
+        "raw_val_sha256": "2cea14ccf1c3d8bcc8fe5d0e5ed8292a21ea1cab9b9d4465f32620fd9f7f941b"
+      },
+      "command": "/home/yby/mstc/envs/mstc-pids/bin/python /tmp/orthrus-nta-perf-20261118/scripts/run_mstc_rcd_nta.py smoke --dataset THEIA_E5 --device cuda --output /tmp/nta-perf-evidence/gpu_smoke/E5_optimized --epochs 1 --max-events 33184 --max-windows 2"
+    }
+  }
+}

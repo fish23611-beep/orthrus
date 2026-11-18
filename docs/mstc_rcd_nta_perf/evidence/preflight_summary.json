@@ -1,0 +1,56 @@
+{
+  "E3": {
+    "status": {
+      "stage": "COMPLETE",
+      "pid": 929562,
+      "host": "u4090",
+      "dataset": "THEIA_E3",
+      "phase": "preflight",
+      "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+      "test_read": false,
+      "gpu": null,
+      "device": "cpu",
+      "started_at": "2026-11-18T03:43:52.411084+00:00",
+      "updated_at": "2026-11-18T03:43:54.888734+00:00",
+      "peak_rss_mib": 1294.40625,
+      "normal_nodes": 443234,
+      "selected_normal_events": {
+        "train": 4063357,
+        "val": 257199
+      },
+      "selected_normal_windows": {
+        "train": 194,
+        "val": 33
+      },
+      "free_output_bytes": 147550679040
+    },
+    "exit_code": 0
+  },
+  "E5": {
+    "status": {
+      "stage": "COMPLETE",
+      "pid": 929912,
+      "host": "u4090",
+      "dataset": "THEIA_E5",
+      "phase": "preflight",
+      "git_commit": "fcfa754dea316ceb117c57288455495f64b25642",
+      "test_read": false,
+      "gpu": null,
+      "device": "cpu",
+      "started_at": "2026-11-18T03:43:56.618041+00:00",
+      "updated_at": "2026-11-18T03:43:59.904912+00:00",
+      "peak_rss_mib": 2047.9375,
+      "normal_nodes": 919374,
+      "selected_normal_events": {
+        "train": 12385364,
+        "val": 3965758
+      },
+      "selected_normal_windows": {
+        "train": 249,
+        "val": 91
+      },
+      "free_output_bytes": 147550449664
+    },
+    "exit_code": 0
+  }
+}

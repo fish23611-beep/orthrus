@@ -1,0 +1,56 @@
+[
+  {
+    "optimized": false,
+    "fit_seconds": 0.09135361714288592,
+    "fit_and_loo_seconds": 0.24197736894711852,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.23324540304020047,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 557737
+  },
+  {
+    "optimized": true,
+    "fit_seconds": 0.006375136785209179,
+    "fit_and_loo_seconds": 0.021498397924005985,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.07532915007323027,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 654618
+  },
+  {
+    "optimized": true,
+    "fit_seconds": 0.004553054925054312,
+    "fit_and_loo_seconds": 0.019595421850681305,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.07510485826060176,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 654618
+  },
+  {
+    "optimized": false,
+    "fit_seconds": 0.14098976319655776,
+    "fit_and_loo_seconds": 0.29049489786848426,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.23365144291892648,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 557737
+  },
+  {
+    "optimized": false,
+    "fit_seconds": 0.15086806612089276,
+    "fit_and_loo_seconds": 0.302248883061111,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.2329086191020906,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 557737
+  },
+  {
+    "optimized": true,
+    "fit_seconds": 0.0058799549005925655,
+    "fit_and_loo_seconds": 0.020894186105579138,
+    "loo_sha256": "4ea53b4a448989eda7677179fadf9a0f8534b9de9452acf21913d5c6a713f405",
+    "csv_seconds": 0.0757417120039463,
+    "decompressed_sha256": "77bd2076693c78fbb585ba8ccb38e622124b0e4e889ed5273a908b5c077bb358",
+    "bytes": 654618
+  }
+]

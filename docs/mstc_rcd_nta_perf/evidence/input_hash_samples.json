@@ -1,0 +1,54 @@
+{
+  "E3": [
+    {
+      "point": "early",
+      "window": 0,
+      "bytes": 2723024,
+      "sha256": "17d06f398f2aa00137bfe1c09d49ac84b4f9bdf1ae7e401f60c4243fed8a6bdb",
+      "seconds": 0.004477843176573515,
+      "archive_match": true
+    },
+    {
+      "point": "middle",
+      "window": 118,
+      "bytes": 10191312,
+      "sha256": "7caee0dda98d0ca3b87605901fc01aef8165a18b67d21713a9a0fda06f4480a0",
+      "seconds": 0.006325519178062677,
+      "archive_match": true
+    },
+    {
+      "point": "tail",
+      "window": 202,
+      "bytes": 20135952,
+      "sha256": "d389aa8ba123bc8c99fcb1adaa3fe1f451a2d24a61edd5f64b18396990e96476",
+      "seconds": 0.011128852143883705,
+      "archive_match": true
+    }
+  ],
+  "E5": [
+    {
+      "point": "early",
+      "window": 0,
+      "bytes": 162874448,
+      "sha256": "6334e84b0e100dd342b54bfb74a9c8bbcb29673e46225901638b70f6c21a72cb",
+      "seconds": 0.08696605637669563,
+      "archive_match": true
+    },
+    {
+      "point": "middle",
+      "window": 87,
+      "bytes": 63221456,
+      "sha256": "84c3ad0d56d3181720ed7ffac6b88d1bf16e4f3097a457ab92f7a9eb36085a11",
+      "seconds": 0.03267453005537391,
+      "archive_match": true
+    },
+    {
+      "point": "tail",
+      "window": 174,
+      "bytes": 19421904,
+      "sha256": "f4f3aaf724e69a35934baa6611146e6054d965ddc8e31062b020270ffb7af75b",
+      "seconds": 0.011324906256049871,
+      "archive_match": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "0": {
+    "batches": 18,
+    "events": 9051,
+    "input_read_parse_seconds": 0.025160737335681915,
+    "forward_and_value_read_wall": 8.246102011296898,
+    "backward_host_seconds": 5.633106638211757,
+    "adam_host_seconds": 0.054841806180775166,
+    "candidate_seconds": 0.3665543640963733,
+    "encoder_seconds": 4.465248893480748,
+    "head_seconds": 0.02386258589103818,
+    "positive_encoder_seconds": 0.9342567292042077,
+    "candidate_encoder_seconds": 3.5309921642765403,
+    "compatibility_head_seconds": 0.011538660619407892,
+    "info_nce_seconds": 0.01231769286096096,
+    "type_cpu_seconds": 0.007775749545544386,
+    "tail_cpu_seconds": 0.025762160308659077
+  },
+  "1": {
+    "batches": 2,
+    "events": 549,
+    "input_read_parse_seconds": 0.0031006713397800922,
+    "forward_and_value_read_wall": 0.42767058312892914,
+    "backward_host_seconds": 0.5082715903408825,
+    "adam_host_seconds": 0.0030527347698807716,
+    "candidate_seconds": 0.01940310886129737,
+    "encoder_seconds": 0.384302478749305,
+    "head_seconds": 0.0011976417154073715,
+    "positive_encoder_seconds": 0.0864442870952189,
+    "candidate_encoder_seconds": 0.2978581916540861,
+    "compatibility_head_seconds": 0.0008497717790305614,
+    "info_nce_seconds": 0.0003470839001238346,
+    "type_cpu_seconds": 0.0005737417377531528,
+    "tail_cpu_seconds": 0.0011382619850337505
+  }
+}

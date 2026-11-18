@@ -169,3 +169,6 @@ nohup.out
 artifacts/
 .env.local
 /analysis/
+
+# Local CPython sampler build receipt.
+/src/mstc/_rcd_native.build.json
