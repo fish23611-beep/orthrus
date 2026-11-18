@@ -618,7 +618,7 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
                 offset += spans[span_index]->items.size();
                 ++span_index;
             }
-            while (index < end && span_index < span_count && !audit_failed) {
+            while (index < end && span_index < span_count && (!auditing || !audit_failed)) {
                 const CatBucket* span = spans[span_index];
                 const size_t span_end = offset + span->items.size();
                 const size_t stop = std::min(end, span_end);
@@ -702,6 +702,105 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
     return list;
 }
 
+// CPU history merge. Processing old slots before new equal-key rows, then
+// all outgoing rows before incoming rows, matches the stable Torch merge.
+struct HistoryBuffer {
+    Py_buffer view{};
+    ~HistoryBuffer() { if (view.obj) PyBuffer_Release(&view); }
+
+    bool read(PyObject* object, int bytes, bool writable = false) {
+        if (PyObject_GetBuffer(object, &view,
+                               PyBUF_C_CONTIGUOUS | PyBUF_FORMAT | (writable ? PyBUF_WRITABLE : 0)) < 0)
+            return false;
+        if (view.itemsize == bytes && view.len % bytes == 0 &&
+            ((bytes == 8 && (strcmp(view.format, "l") == 0 || strcmp(view.format, "q") == 0)) ||
+             (bytes == 4 && strcmp(view.format, "i") == 0) ||
+             (bytes == 1 && strcmp(view.format, "b") == 0)))
+            return true;
+        PyErr_SetString(PyExc_ValueError, "history buffer dtype mismatch");
+        return false;
+    }
+
+    template<class T> T* data() const { return static_cast<T*>(view.buf); }
+    size_t size() const { return static_cast<size_t>(view.len / view.itemsize); }
+};
+
+PyObject* history_insert_impl(PyObject*, PyObject* args) {
+    PyObject* source[5];
+    PyObject* target[5];
+    Py_ssize_t capacity;
+    if (!PyArg_ParseTuple(args, "OOOOOOOOOOn", &source[0], &source[1], &source[2],
+                          &source[3], &source[4], &target[0], &target[1],
+                          &target[2], &target[3], &target[4], &capacity)) return nullptr;
+    HistoryBuffer input[5], output[5];
+    const bool with_direction = target[4] != Py_None;
+    for (size_t i = 0; i < 4; ++i) {
+        if (!input[i].read(source[i], 8) || !output[i].read(target[i], i == 3 ? 4 : 8, true))
+            return nullptr;
+    }
+    if (with_direction && (!output[4].read(target[4], 1, true) ||
+                          (source[4] != Py_None && !input[4].read(source[4], 1))))
+        return nullptr;
+    const auto rows = output[3].size();
+    const auto events = input[0].size();
+    const auto slots = output[0].size();
+    if (capacity <= 0 || capacity > INT32_MAX ||
+        slots / static_cast<size_t>(capacity) != rows || slots % capacity ||
+        output[1].size() != slots || output[2].size() != slots ||
+        input[1].size() != events || input[2].size() != events || input[3].size() != events ||
+        (with_direction && (output[4].size() != slots || (source[4] != Py_None && input[4].size() != events)))) {
+        PyErr_SetString(PyExc_ValueError, "history buffer length mismatch");
+        return nullptr;
+    }
+    const auto* ids = input[2].data<int64_t>();
+    const auto* times = input[3].data<int64_t>();
+    const auto* directions = with_direction && source[4] != Py_None ? input[4].data<int8_t>() : nullptr;
+    auto* counts = output[3].data<int32_t>();
+    auto* neighbor_rows = output[0].data<int64_t>();
+    auto* event_rows = output[1].data<int64_t>();
+    auto* time_rows = output[2].data<int64_t>();
+    auto* direction_rows = with_direction ? output[4].data<int8_t>() : nullptr;
+    for (int side = 0; side < 2; ++side) {
+        const auto* nodes = input[side].data<int64_t>();
+        const auto* neighbors = input[1 - side].data<int64_t>();
+        for (size_t i = 0; i < events; ++i) {
+            const auto node = static_cast<size_t>(nodes[i]);
+            if (node >= rows) continue;
+            const size_t offset = node * static_cast<size_t>(capacity);
+            auto* event_row = event_rows + offset;
+            auto* time_row = time_rows + offset;
+            auto* neighbor_row = neighbor_rows + offset;
+            const int32_t count = counts[node];
+            if (count < 0 || count > capacity) {
+                PyErr_SetString(PyExc_ValueError, "invalid history count");
+                return nullptr;
+            }
+            int32_t position = 0;
+            while (position < count &&
+                   (time_row[position] > times[i] ||
+                    (time_row[position] == times[i] && event_row[position] >= ids[i])))
+                ++position;
+            if (position == capacity) continue;
+            const int32_t kept = std::min(count, static_cast<int32_t>(capacity) - 1);
+            const size_t tail = static_cast<size_t>(kept - position);
+            std::memmove(event_row + position + 1, event_row + position, tail * sizeof(*event_row));
+            std::memmove(time_row + position + 1, time_row + position, tail * sizeof(*time_row));
+            std::memmove(neighbor_row + position + 1, neighbor_row + position, tail * sizeof(*neighbor_row));
+            event_row[position] = ids[i];
+            time_row[position] = times[i];
+            neighbor_row[position] = neighbors[i];
+            if (direction_rows) {
+                auto* row = direction_rows + offset;
+                std::memmove(row + position + 1, row + position, tail);
+                const int8_t direction = directions ? directions[i] : 0;
+                row[position] = side == 0 ? direction : 1 - direction;
+            }
+            counts[node] = kept + 1;
+        }
+    }
+    Py_RETURN_NONE;
+}
+
 PyObject* hash_groups_impl(PyObject*,PyObject*) {return PyLong_FromUnsignedLongLong(vector_groups_total.load());}
 PyObject* hash_backend_impl(PyObject*,PyObject*) {
     return PyUnicode_FromString(use_avx2_hash()?"avx2":"scalar");
@@ -719,6 +818,7 @@ PyObject* checked(PyObject* self, PyObject* args) {
 }
 PyMethodDef methods[] = {
     {"select",checked<select_impl>,METH_VARARGS,"Exact filtering and BLAKE2b Top-K over ordered activity buckets."},
+    {"history_insert",checked<history_insert_impl>,METH_VARARGS,"Merge a batch into CPU history rows."},
     {"hash_vector_groups",checked<hash_groups_impl>,METH_NOARGS,"Actual four-way catalogue digest groups executed."},
     {"hash_backend",checked<hash_backend_impl>,METH_NOARGS,"Report exact scalar or AVX2 digest backend."},
     {"rank_many",checked<rank_many_impl>,METH_VARARGS,"Audit BLAKE2b payloads for signed 64-bit IDs."},

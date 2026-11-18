@@ -202,7 +202,7 @@ class RelationCandidateSampler:
                    batch.global_event_index.cpu().tolist(), types)
         for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(rows):
             self._begin_event(src, dst, rel, timestamp, eid)
-            self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
+            self._observe_true(src, dst, rel, timestamp, node_types, xs, xd, row=i)
             self.last_key = (timestamp, eid)
 
     def _begin_event(self, src, dst, rel, timestamp, eid):
@@ -246,12 +246,11 @@ class RelationCandidateSampler:
         # The native mirror is a pure function of the rebuilt activity index.
         self._catalogue_stale = True
 
-    def _observe_true(self, src, dst, rel, timestamp, node_types, xs, xd):
+    def _observe_true(self, src, dst, rel, timestamp, node_types, xs, xd, *, row=None):
         catalogue = self._catalogue
         native = self._catalogue_module if catalogue is not None else None
         pool_ids = self._pool_ids
         for side, node in enumerate((src, dst)):
-            feature = (xs, xd)[side]
             entry = self.nodes.get(node)
             if entry is None:
                 entry = dict(type=node_types[side], count=0, first_t=timestamp, features={})
@@ -264,7 +263,8 @@ class RelationCandidateSampler:
             current = self.activity_bucket(entry['count'])
             if side not in entry['features']:
                 entry['features'] = dict(entry['features'])
-                entry['features'][side] = feature.clone()
+                feature = xs if side == 0 else xd
+                entry['features'][side] = (feature if row is None else feature[row]).clone()
             self.nodes[node] = entry
             if self._node_updates is not None:
                 self._node_updates[node] = entry
@@ -417,7 +417,7 @@ class RelationCandidateSampler:
                               positive_collisions=sum((node, dst) == (src, dst) if end == 0 else (src, node) == (src, dst)
                                                       for _, _, node in selected)))
             # 仅真实事件进入目录，不把负例写入历史；未来统计永远不可见。
-            self._observe_true(src, dst, rel, timestamp, node_types, xs[i], xd[i])
+            self._observe_true(src, dst, rel, timestamp, node_types, xs, xd, row=i)
             self.last_key = key
         if sel_rows:
             rows = torch.tensor(sel_rows, dtype=torch.long)

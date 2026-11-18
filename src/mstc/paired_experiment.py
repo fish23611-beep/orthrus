@@ -139,7 +139,11 @@ def replay(model, source, cfg, splits=('train',)):
     started = perf_counter(); events = 0
     model.eval(); model.reset_state()
     for split in splits:
-        for batch in source.batches(split, cfg):
+        # Replay has no forward pass or per-microbatch history consumer. The
+        # original ordering and global IDs are preserved through each chunk.
+        batches = (source.batches(split, cfg, rows_per_chunk=4096)
+                   if type(source) is PairedWindowSource else source.batches(split, cfg))
+        for batch in batches:
             if hasattr(model, 'candidate_sampler'):
                 model.candidate_sampler.observe_batch(batch)
             model.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
@@ -282,7 +286,8 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         batches = events = 0; total = 0.
         node_tail_total = 0.
         collect = model_name == 'M1' and isinstance(source, PairedWindowSource)
-        batch_stream = source.batches('train', cfg, profile=True) if collect else source.batches('train', cfg)
+        batch_stream = (source.training_batches(cfg, profile=True, device=device)
+                        if collect else source.batches('train', cfg))
         window_times = defaultdict(Counter)
         profiler = get_profiler()
         profiling = profiler.timing_active

@@ -194,7 +194,20 @@ class HistoryStore:
         else:
             derived_direction = None
 
-        B = src.shape[0]
+        if self.device.type == "cpu" and src.ndim == 1:
+            from .native_sampler import backend
+
+            native_insert = getattr(backend(), "history_insert", None)
+            if native_insert is not None:
+                inputs = [v.detach().to(device="cpu", dtype=torch.long).contiguous().numpy()
+                          for v in (src, dst, event_id, timestamp_ns)]
+                directions = (direction.detach().cpu().contiguous().numpy()
+                              if direction is not None and self.store_direction else None)
+                state = (self._neighbor_id, self._event_id, self._timestamp_ns, self._count, self._direction)
+                native_insert(*inputs, directions, *(v.numpy() if v is not None else None for v in state),
+                              self.candidate_capacity)
+                return
+
         src_flat = src.long()
         dst_flat = dst.long()
         event_flat = event_id.long()

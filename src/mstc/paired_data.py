@@ -1,7 +1,10 @@
 """P5-19 full-window, read-only source. TEST discovery is explicit and deferred."""
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+from copy import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -99,7 +102,7 @@ class PairedWindowSource(NormalWindowSource):
             with get_profiler().timer('training.window_deserialize', detail=True):
                 value = self._open(path)
         self.raw_cache[path] = value
-        while len(self.raw_cache) > 4:
+        while len(self.raw_cache) > 16:
             self.raw_cache.popitem(last=False)
         return value
 
@@ -115,11 +118,11 @@ class PairedWindowSource(NormalWindowSource):
         data.global_event_index = local.clone() + header['global_offset']
         return self.adapt(data, cfg)
 
-    def batches(self, split, cfg, *, profile=False):
+    def batches(self, split, cfg, *, profile=False, rows_per_chunk=None):
         if split == 'test' and not self.test_opened:
             raise ValueError('TEST is not frozen')
         previous = None
-        size = cfg.detection.gnn_training.encoder.batch_size
+        size = rows_per_chunk or cfg.detection.gnn_training.encoder.batch_size
         profiler = get_profiler()
         for h in self.active:
             if h['split'] != split:
@@ -143,6 +146,21 @@ class PairedWindowSource(NormalWindowSource):
                     b.source_window_last = stop == h['selected_events']
                     b.input_read_parse_seconds = perf_counter() - started
                 yield b
+
+    def training_batches(self, cfg, *, profile=False, device=None):
+        if device is None or device.type != 'cuda' or os.environ.get('MSTC_NTA_PREFETCH') != '1':
+            yield from self.batches('train', cfg, profile=profile)
+            return
+        # The worker owns its mmap LRU and reads immutable source rows only.
+        # Sampling and graph history remain on the training thread.
+        reader = copy(self)
+        reader.raw_cache = OrderedDict()
+        stream = reader.batches('train', cfg, profile=profile)
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix='nta-input') as pool:
+            pending = pool.submit(next, stream, None)
+            while (batch := pending.result()) is not None:
+                pending = pool.submit(next, stream, None)
+                yield batch
 
     def nodes(self):
         for split in self.paths:
@@ -173,7 +191,7 @@ class PairedWindowSource(NormalWindowSource):
 
 
 class MappedHistory:
-    """Sparse event lookup: mmap up to four windows; materialize selected rows only."""
+    """Sparse event lookup: mmap a bounded set of windows; materialize selected rows only."""
     def __init__(self, source, cfg):
         self.source, self.cfg = source, cfg
         self.compact_history_projection = hasattr(cfg, 'nta')

@@ -128,8 +128,8 @@ def main():
     parser.add_argument('--tail-audit', action='store_true')
     args = parser.parse_args()
     points = args.points or POINTS[args.dataset]
-    if min(points) < 1 or max(points) > 2200 or len(points) > 24:
-        parser.error('use up to 24 points in the first 2200 original batches')
+    if min(points) < 1 or max(points) > 3500 or len(points) > 24:
+        parser.error('use up to 24 points in the first 3500 original batches')
     targets = {step for point in points for step in range(point, point + args.width)}
     if args.kernel_point is not None and args.kernel_point not in targets:
         parser.error('--kernel-point must be inside a measured interval')
@@ -247,7 +247,8 @@ def main():
     if args.profile:
         gc.callbacks.append(gc_pause)
     rows = []
-    batch_stream = source.batches('train', cfg)
+    batch_stream = (source.training_batches(cfg, device=device)
+                    if args.arm == 'NTA' and hasattr(source, 'training_batches') else source.batches('train', cfg))
     step = history = trained = 0
     for header, offsets in windows(source, cfg, 'train'):
         window_rows = []

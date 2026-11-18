@@ -200,9 +200,17 @@ def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes,
         try:
             os.link(selected_val, raw_path)
         except OSError as error:
-            if error.errno != errno.EXDEV:
+            if error.errno not in {errno.EXDEV, errno.EOPNOTSUPP, errno.ENOSYS, errno.EPERM}:
                 raise
-            shutil.copyfile(selected_val, raw_path)
+            expected_hash = sha256(selected_val)
+            temporary = raw_path.with_suffix('.copying')
+            try:
+                shutil.copyfile(selected_val, temporary)
+                if sha256(temporary) != expected_hash:
+                    raise ValueError('复制的选中 VAL 原始分数未通过 SHA-256 校验')
+                os.replace(temporary, raw_path)
+            finally:
+                temporary.unlink(missing_ok=True)
         warmup = dict(reused_selected_epoch_val=True)
     raw = np.load(raw_path, mmap_mode='r')
     written = len(raw)

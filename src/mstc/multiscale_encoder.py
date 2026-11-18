@@ -478,7 +478,14 @@ class MultiScaleOrthrusEncoder(nn.Module):
             raise ValueError("global_event_index length must equal batch size")
 
         device = self._module_device()
-        src, dst, t = src.to(device), dst.to(device), t.to(device)
+        # The indexed sampler keeps history on CPU. When the caller already
+        # has CPU edge identities, consume them directly instead of copying
+        # CUDA indices back at the next history query.
+        cpu_history_inputs = kwargs.get("cpu_history_inputs")
+        if cpu_history_inputs is None:
+            src, dst, t = src.to(device), dst.to(device), t.to(device)
+        else:
+            src, dst, t = cpu_history_inputs
         x_src, x_dst = x
         if x_src.size(0) != batch_size:
             x_src, x_dst = x_src[edge_index[0]], x_dst[edge_index[1]]

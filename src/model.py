@@ -300,6 +300,7 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                 edge_index=batch.edge_index, t=batch.t, x=(batch.x_src, batch.x_dst),
                 msg=None, full_data=full_data, inference=inference,
                 global_event_index=batch.global_event_index,
+                cpu_history_inputs=(candidate_input.edge_index[0], candidate_input.edge_index[1], candidate_input.t),
             )
             positive_encoder_seconds = perf_counter() - started
             # 候选去重后只调用一次共享三尺度 GNN；不提交任何候选边。
@@ -313,11 +314,12 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                 first = torch.full((unique.size(0),), rows.numel(), dtype=torch.long)
                 first.scatter_reduce_(0, inverse, torch.arange(rows.numel()), reduce="amin")
                 hs, hd = self.encoder.encode_readonly(
-                    edge_index=unique[:, 1:].t().to(device), t=unique[:, 0].to(device),
+                    edge_index=unique[:, 1:].t(), t=unique[:, 0],
                     x=(candidates.x_src[rows[first], slots[first]].to(device),
                        candidates.x_dst[rows[first], slots[first]].to(device)),
                     msg=None, full_data=full_data, inference=inference,
                     global_event_index=batch.global_event_index[rows[first].to(batch.global_event_index.device)],
+                    cpu_history_inputs=(unique[:, 1], unique[:, 2], unique[:, 0]),
                 )
                 neg_src[rows.to(device), slots.to(device)] = hs[inverse.to(device)]
                 neg_dst[rows.to(device), slots.to(device)] = hd[inverse.to(device)]
@@ -366,7 +368,8 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                     if return_event_losses:
                         extra["score_nta"] = aligned
         # 统一历史提交在所有正负评分和损失计算之后；无过期表示缓存。
-        self.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
+        self.encoder.commit_history(candidate_input.edge_index, candidate_input.t,
+                                    candidate_input.global_event_index)
         self.candidate_sampler.commit_prepared(pending_catalogue)
         self.last_rcd_diagnostics = dict(candidates.diagnostics, encoder_seconds=encoder_seconds,
                                          head_seconds=head_seconds,
