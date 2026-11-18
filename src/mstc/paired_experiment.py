@@ -151,13 +151,16 @@ def replay(model, source, cfg, splits=('train',)):
     return dict(events=events, seconds=perf_counter()-started)
 
 
-def stage_rcd_batch(batch, device):
-    fields = ('edge_index', 't', 'x_src', 'x_dst', 'edge_type', 'global_event_index')
+def stage_rcd_batch(batch, device, *, inference=False):
+    # Candidate sampling, graph history and event identities use the CPU batch.
+    fields = ('x_src', 'x_dst', 'edge_type')
+    if not inference:
+        fields += ('edge_index',)  # Node Tail uses the endpoints on the model device.
     return copy(batch).to(device, *fields)
 
 
 def score_nta_records(model, batch, full, device, scoring, *, strict=False):
-    out = model(stage_rcd_batch(batch, device), full, inference=True, nta_scoring=scoring,
+    out = model(stage_rcd_batch(batch, device, inference=True), full, inference=True, nta_scoring=scoring,
                 cpu_batch=batch, include_logits=False)
     inputs = ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')
     outputs = ('loss_type', 'score_relation', 'loss_rcd', 'relation_valid', 'candidate_count',

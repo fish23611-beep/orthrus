@@ -321,8 +321,9 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                     global_event_index=batch.global_event_index[rows[first].to(batch.global_event_index.device)],
                     cpu_history_inputs=(unique[:, 1], unique[:, 2], unique[:, 0]),
                 )
-                neg_src[rows.to(device), slots.to(device)] = hs[inverse.to(device)]
-                neg_dst[rows.to(device), slots.to(device)] = hd[inverse.to(device)]
+                gpu_rows, gpu_slots, gpu_inverse = (index.to(device) for index in (rows, slots, inverse))
+                neg_src[gpu_rows, gpu_slots] = hs[gpu_inverse]
+                neg_dst[gpu_rows, gpu_slots] = hd[gpu_inverse]
             encoder_seconds = perf_counter() - started
             rel = batch.edge_type.argmax(-1).to(device)
             started = perf_counter()
