@@ -557,7 +557,7 @@ class RuntimeProfiler:
     def _start_torch_trace_if_needed(self) -> None:
         if (
             self.torch_trace_batches <= 0
-            or int(self._context.get("window_index", -1)) < self.torch_trace_window_start
+            or int(self._context.get("window_index", 0)) < self.torch_trace_window_start
             or self._torch_profiler is not None
             or self._torch_trace_seen >= (
                 self.torch_trace_warmup_batches + self.torch_trace_batches

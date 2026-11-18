@@ -21,7 +21,7 @@ from mstc.nta_experiment import (OVERLAY, capture_normal_scores, configurations,
                                 freeze_profile, read_json)
 from mstc.paired_data import PairedWindowSource, sha256
 from mstc.paired_experiment import build, git_commit, now, parameter_digests, train_model, write_json
-from runtime.runtime_profiler import configure_profiler, finish_profiler
+from runtime.runtime_profiler import TORCH_TRACE_MAX_ACTIVE_BATCHES, configure_profiler, finish_profiler
 
 
 def parse_args():
@@ -41,9 +41,9 @@ def parse_args():
     parser.add_argument('--profile-kernel-batches', type=int, default=0,
                         help='collect a bounded Kineto trace of the first N TRAIN batches')
     args = parser.parse_args()
-    if (args.profile_train_every < 0 or not 0 <= args.profile_kernel_batches <= 8 or
+    if (args.profile_train_every < 0 or not 0 <= args.profile_kernel_batches <= TORCH_TRACE_MAX_ACTIVE_BATCHES or
             ((args.profile_train_every or args.profile_kernel_batches) and args.phase not in ('smoke', 'train'))):
-        parser.error('TRAIN profiling requires smoke/train, nonnegative sample interval and up to 8 kernel batches')
+        parser.error(f'TRAIN profiling requires smoke/train, nonnegative sample interval and up to {TORCH_TRACE_MAX_ACTIVE_BATCHES} kernel batches')
     if args.device == 'cuda':
         os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     if args.phase == 'smoke':
