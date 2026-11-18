@@ -1,0 +1,168 @@
+{
+  "baseline-THEIA_E3-profile": {
+    "kernel_count": 6159,
+    "kernel_union_seconds": 0.01068065625,
+    "kernel_sum_seconds": 0.01068065625,
+    "gpu_copy_seconds": 0.0013738699999999767,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.109058791,
+        "aligned_kernel_seconds": 0.00431020068359375,
+        "kernel_wall_fraction": 0.03952180877920928
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.0018983189999999999,
+        "aligned_kernel_seconds": 1.248046875e-06,
+        "kernel_wall_fraction": 0.0006574484451770225
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.052453661,
+        "aligned_kernel_seconds": 0.00620015771484375,
+        "kernel_wall_fraction": 0.11820257340748341
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.001594838,
+        "aligned_kernel_seconds": 0.0001629697265625,
+        "kernel_wall_fraction": 0.10218575589652366
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 3.2013e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ]
+  },
+  "baseline-THEIA_E5-profile": {
+    "kernel_count": 4267,
+    "kernel_union_seconds": 0.01605637255859375,
+    "kernel_sum_seconds": 0.01605637255859375,
+    "gpu_copy_seconds": 0.0008643949999999976,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 3.088325513,
+        "aligned_kernel_seconds": 0.00715079736328125,
+        "kernel_wall_fraction": 0.0023154286467474616
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000366434,
+        "aligned_kernel_seconds": 1.27978515625e-06,
+        "kernel_wall_fraction": 0.003492539328364726
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.025963383000000003,
+        "aligned_kernel_seconds": 0.00873550244140625,
+        "kernel_wall_fraction": 0.336454707824718
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.0012390329999999998,
+        "aligned_kernel_seconds": 0.00016281005859375,
+        "kernel_wall_fraction": 0.1314009058626768
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.9515e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ]
+  },
+  "paired-train-profile-THEIA_E3-v3-profile": {
+    "kernel_count": 6129,
+    "kernel_union_seconds": 0.01060544287109375,
+    "kernel_sum_seconds": 0.01060544287109375,
+    "gpu_copy_seconds": 0.0013227489999999796,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 0.109941918,
+        "aligned_kernel_seconds": 0.004255638671875,
+        "kernel_wall_fraction": 0.038708062850740875
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.002614837,
+        "aligned_kernel_seconds": 1.27978515625e-06,
+        "kernel_wall_fraction": 0.0004894320970102534
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.052649231,
+        "aligned_kernel_seconds": 0.0061801748046875,
+        "kernel_wall_fraction": 0.11738395200278424
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.001862327,
+        "aligned_kernel_seconds": 0.00016233349609375,
+        "kernel_wall_fraction": 0.0871670206648725
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 3.0975999999999996e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ]
+  },
+  "paired-train-profile-THEIA_E5-v3-profile": {
+    "kernel_count": 4237,
+    "kernel_union_seconds": 0.0160007666015625,
+    "kernel_sum_seconds": 0.0160007666015625,
+    "gpu_copy_seconds": 0.0006771769999999993,
+    "phases": [
+      {
+        "stage": "forward",
+        "wall_seconds": 2.282226303,
+        "aligned_kernel_seconds": 0.00710485302734375,
+        "kernel_wall_fraction": 0.0031131238028430305
+      },
+      {
+        "stage": "loss_read_wait",
+        "wall_seconds": 0.000366299,
+        "aligned_kernel_seconds": 1.31201171875e-06,
+        "kernel_wall_fraction": 0.0035818053523214645
+      },
+      {
+        "stage": "backward",
+        "wall_seconds": 0.026385760999999997,
+        "aligned_kernel_seconds": 0.00872622265625,
+        "kernel_wall_fraction": 0.33071711125746955
+      },
+      {
+        "stage": "optimizer",
+        "wall_seconds": 0.0012585209999999999,
+        "aligned_kernel_seconds": 0.0001624580078125,
+        "kernel_wall_fraction": 0.12908644973941635
+      },
+      {
+        "stage": "end_sync_wait",
+        "wall_seconds": 2.9863e-05,
+        "aligned_kernel_seconds": 0.0,
+        "kernel_wall_fraction": 0.0
+      }
+    ]
+  },
+  "retry-1-val-THEIA_E5-v3-diagnostic": {
+    "kernel_count": 2489,
+    "kernel_union_seconds": 0.01079472607421875,
+    "kernel_sum_seconds": 0.01079472607421875,
+    "gpu_copy_seconds": 0.0009192589999999965,
+    "phases": []
+  },
+  "variant-THEIA_E3-val-profile": {
+    "kernel_count": 2455,
+    "kernel_union_seconds": 0.00608741748046875,
+    "kernel_sum_seconds": 0.00608741748046875,
+    "gpu_copy_seconds": 0.0011126279999999935,
+    "phases": []
+  }
+}

@@ -25,7 +25,7 @@ for dataset in THEIA_E3 THEIA_E5; do
     for case in "${cases[@]}"; do
         tree=$v3
         [[ $case == v2-* ]] && tree=$v2
-        name="$suite-$dataset-$case"
+        name="${NTA_V3_CASE_TAG:+$NTA_V3_CASE_TAG-}$suite-$dataset-$case"
         arguments=("${options[@]}")
         [[ $suite == val ]] && arguments+=(--repeat "$name")
         NTA_V3_OUTPUT_KIND=$kind NTA_V3_TIMEOUT=420s \

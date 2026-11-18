@@ -9,6 +9,7 @@ import resource
 import shutil
 import socket
 import sys
+import tempfile
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,12 @@ def parse_args():
     if args.resume_run and args.phase not in ('train', 'smoke'):
         parser.error('--resume-run is for training')
     args.output = args.output.resolve()
+    mount = Path('/mnt/datadisk')
+    root = Path(os.environ.get('NTA_V3_ARTIFACT_ROOT',
+                               '/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_20261118')).resolve()
+    if (not mount.is_mount() or not root.is_relative_to(mount)
+            or not args.output.is_relative_to(root) or args.output == root):
+        parser.error('Runtime-V3 输出必须放在已挂载的数据盘产物根目录下的独立跑次目录')
     return args
 
 
@@ -130,6 +137,15 @@ def gradient_audit(model, batch, out, epoch, batch_number, destination):
 def main():
     args = parse_args()
     args.output.mkdir(parents=True)
+    mount = Path('/mnt/datadisk')
+    for variable, name in (('TMPDIR', 'temporary'), ('XDG_CACHE_HOME', 'cache'),
+                           ('CUDA_CACHE_PATH', 'cache/cuda'), ('TORCHINDUCTOR_CACHE_DIR', 'cache/torchinductor')):
+        path = Path(os.environ.get(variable, args.output / name)).resolve()
+        if not path.is_relative_to(mount):
+            path = args.output / name
+        path.mkdir(parents=True, exist_ok=True)
+        os.environ[variable] = str(path)
+    tempfile.tempdir = os.environ['TMPDIR']
     device = torch.device('cuda:0' if args.device == 'cuda' else 'cpu')
     profiling = bool(args.profile_train_every or args.profile_kernel_batches)
     clock_started = perf_counter()

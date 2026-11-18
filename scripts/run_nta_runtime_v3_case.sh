@@ -2,7 +2,7 @@
 # u4090 普通 SSH Bash。用 nohup 在后台启动此脚本。
 set -uo pipefail
 {
-run=$(realpath -e "${1:?需要新建的数据盘 Run ID 目录}") || return 2 2>/dev/null || exit 2
+run=$(realpath -e "${1:?需要新建的数据盘 Run ID 目录}") || exit 2
 name=${2:?需要唯一跑次名称}
 tree=$(realpath -e "${3:?需要运行时工作树}") || exit 2
 device=${4:?需要 cpu 或 cuda}
@@ -13,7 +13,7 @@ root=$(realpath -e "${NTA_V3_ARTIFACT_ROOT:-/mnt/datadisk/yby/mstc/artifacts/nta
 [[ $device == cpu || $device == cuda ]] || exit 2
 [[ $(findmnt -n -o TARGET --target "$run") == /mnt/datadisk ]] || exit 2
 kind=${NTA_V3_OUTPUT_KIND:-benchmarks}
-[[ $kind == benchmarks || $kind == profiler || $kind == numerical_equivalence ]] || exit 2
+[[ $kind == benchmarks || $kind == profiler || $kind == numerical_equivalence || $kind == replay_snapshots ]] || exit 2
 for directory in logs progress gpu_telemetry temporary caches "$kind"; do
     mkdir -p -- "$run/$directory" || exit 2
 done
@@ -32,11 +32,16 @@ trap finish EXIT
 printf '{"stage":"ADMISSION"}\n' > "$state/status.json"
 if [[ $device == cuda ]]; then
     flock -n 9 || exit 75
-    nvidia-smi -i 0 --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits > "$state/gpu-admission.csv" || exit 75
     nvidia-smi -i 0 --query-compute-apps=pid,process_name,used_gpu_memory --format=csv > "$state/gpu-processes.csv" || exit 75
-    ps -eo pid,user,args | awk '/[p]ython.*run_mstc_rcd_nta[.]py train/ { print }' > "$state/formal-processes.txt"
-    [[ ! -s $state/formal-processes.txt ]] || exit 75
-    IFS=, read -r free util < "$state/gpu-admission.csv"
+    for attempt in {1..15}; do
+        ps -eo pid,user,args | awk '/[p]ython.*run_mstc_rcd_nta[.]py train/ { print }' > "$state/formal-processes.txt"
+        [[ ! -s $state/formal-processes.txt ]] || exit 75
+        sample=$(nvidia-smi -i 0 --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits) || exit 75
+        printf '%s\n' "$sample" >> "$state/gpu-admission.csv"
+        IFS=, read -r free util <<< "$sample"
+        if (( free >= 8000 && util <= 10 )); then break; fi
+        sleep 3
+    done
     (( free >= 8000 && util <= 10 )) || exit 75
     export CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8
     stdbuf -oL nvidia-smi -i 0 --query-gpu=timestamp,index,utilization.gpu,utilization.memory,memory.used,clocks.sm,power.draw --format=csv -l 1 > "$run/gpu_telemetry/$name.csv" &
@@ -56,6 +61,8 @@ cd "$tree" || exit 2
 python=/home/yby/mstc/envs/mstc-pids/bin/python
 printf '{"stage":"RUNNING"}\n' > "$state/status.json"
 date -Is > "$state/started"
+# ulimit 对每个输出文件生效。采样行数另外由每个驱动的批次限制约束。
+ulimit -f "$(( ${NTA_V3_FILE_MIB:-512} * 1024 ))" || exit 2
 timeout --kill-after=15s "${NTA_V3_TIMEOUT:-360s}" "$python" -c \
     'import os, runpy, sys; state, script = sys.argv[1:3]; open(state, "w").write(str(os.getpid())+"\n"); sys.argv = sys.argv[2:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")' \
     "$state/python.pid" "$driver" --device "$device" --output "$run/$kind/$name" "$@" \
