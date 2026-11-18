@@ -9,6 +9,7 @@ import torch
 from torch_geometric.data import TemporalData
 
 from .rcd_realdata import NormalWindowSource
+from runtime.runtime_profiler import get_profiler
 
 TEST_FILES = {'THEIA_E3': ['graph_10', 'graph_12', 'graph_13'],
               'THEIA_E5': ['graph_14', 'graph_15']}
@@ -95,14 +96,16 @@ class PairedWindowSource(NormalWindowSource):
     def _raw(self, path):
         value = self.raw_cache.pop(path, None)
         if value is None:
-            value = self._open(path)
+            with get_profiler().timer('training.window_deserialize', detail=True):
+                value = self._open(path)
         self.raw_cache[path] = value
         while len(self.raw_cache) > 4:
             self.raw_cache.popitem(last=False)
         return value
 
-    def rows(self, header, indices, cfg):
-        raw = self._raw(header['path'])
+    def rows(self, header, indices, cfg, *, raw=None):
+        if raw is None:
+            raw = self._raw(header['path'])
         data = TemporalData(**{k: getattr(raw, k)[indices].clone() for k in ('src', 'dst', 't', 'msg')})
         if data.src.dtype != torch.long or data.dst.dtype != torch.long:
             raise ValueError('node identity must be int64')
@@ -117,18 +120,27 @@ class PairedWindowSource(NormalWindowSource):
             raise ValueError('TEST is not frozen')
         previous = None
         size = cfg.detection.gnn_training.encoder.batch_size
+        profiler = get_profiler()
         for h in self.active:
             if h['split'] != split:
                 continue
+            # Hold the current input while historical lookups rotate the mmap LRU.
+            window_started = perf_counter() if profile else 0.
+            raw = self._raw(h['path'])
+            window_load = perf_counter() - window_started if profile else 0.
             for left in range(0, h['selected_events'], size):
                 started = perf_counter() if profile else 0.
-                b = self.rows(h, slice(left, min(left+size, h['selected_events'])), cfg)
+                stop = min(left + size, h['selected_events'])
+                with profiler.timer('training.batch_rows', detail=True):
+                    b = self.rows(h, slice(left, stop), cfg, raw=raw)
                 if (b.t[1:] < b.t[:-1]).any() or (previous is not None and int(b.t[0]) < previous):
                     raise ValueError('nonchronological split/window sequence')
                 previous = int(b.t[-1])
-                b.edge_index = torch.stack((b.src, b.dst))
                 if profile:
                     b.source_window = h['index']
+                    b.source_window_started = window_started
+                    b.source_window_load_seconds = window_load if left == 0 else 0.
+                    b.source_window_last = stop == h['selected_events']
                     b.input_read_parse_seconds = perf_counter() - started
                 yield b
 
@@ -164,6 +176,7 @@ class MappedHistory:
     """Sparse event lookup: mmap up to four windows; materialize selected rows only."""
     def __init__(self, source, cfg):
         self.source, self.cfg = source, cfg
+        self.compact_history_projection = hasattr(cfg, 'nta')
         for name in ('src', 'dst', 't', 'msg', 'edge_type', 'x_src', 'x_dst'):
             setattr(self, name, True)  # capability markers consumed by encoder
         self.headers = sorted(source.active, key=lambda h: h['global_offset'])

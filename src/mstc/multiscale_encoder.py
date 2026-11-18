@@ -308,6 +308,19 @@ class MultiScaleOrthrusEncoder(nn.Module):
         last_row.scatter_reduce_(0, inverse, rows, reduce="amax")
         node_hidden[unique_index] = current_hidden.index_select(0, last_row)
 
+    @staticmethod
+    def _live_history_writes(local_indices, current_indices):
+        """Keep the last history row per endpoint unless the batch overwrites it."""
+        overwritten = set(current_indices.tolist())
+        live = []
+        indices = local_indices.tolist()
+        for row in range(len(indices) - 1, -1, -1):
+            node = indices[row]
+            if node not in overwritten:
+                live.append((row, node))
+                overwritten.add(node)
+        return reversed(live)
+
     def _encode_scale(
         self,
         scale_index: int,
@@ -338,10 +351,6 @@ class MultiScaleOrthrusEncoder(nn.Module):
         query_nodes_cpu = sampled['query_nodes'].detach().cpu()
         src_queries_cpu = query_nodes_cpu[sampled['src_query_index'].cpu()]
         dst_queries_cpu = query_nodes_cpu[sampled['dst_query_index'].cpu()]
-        batch_size = current_src_hidden.size(0)
-        src_has_history = torch.zeros(batch_size, dtype=torch.bool, device=device)
-        dst_has_history = torch.zeros_like(src_has_history)
-
         with profiler.record_function(f"MSTC::encoder.{scale}.history_mask_loop"):
             src_history_queries = torch.tensor([r[1] for r in records if r[3] == 0], dtype=torch.long)
             dst_history_queries = torch.tensor([r[1] for r in records if r[3] == 1], dtype=torch.long)
@@ -354,26 +363,22 @@ class MultiScaleOrthrusEncoder(nn.Module):
             return current_src_out, current_dst_out, src_has_history | dst_has_history
 
         with profiler.record_function(f"MSTC::encoder.{scale}.graph_tensor_build"):
-            event_ids = torch.tensor([record[0] for record in records], dtype=torch.long, device=device)
-            edge_src_global = torch.tensor(
+            event_ids = torch.tensor([record[0] for record in records], dtype=torch.long)
+            edge_src_cpu = torch.tensor(
                 [query if direction == 0 else neighbor for _, query, neighbor, direction in records],
                 dtype=torch.long,
-                device=device,
             )
-            edge_dst_global = torch.tensor(
+            edge_dst_cpu = torch.tensor(
                 [neighbor if direction == 0 else query for _, query, neighbor, direction in records],
                 dtype=torch.long,
-                device=device,
             )
-            edge_src_cpu = edge_src_global.cpu()
-            edge_dst_cpu = edge_dst_global.cpu()
             node_ids_cpu = torch.cat([query_nodes_cpu, edge_src_cpu, edge_dst_cpu]).unique(sorted=True)
             node_ids = node_ids_cpu.to(device)
             local_src_cpu = torch.searchsorted(node_ids_cpu, edge_src_cpu)
             local_dst_cpu = torch.searchsorted(node_ids_cpu, edge_dst_cpu)
-            local_src = local_src_cpu.to(device)
-            local_dst = local_dst_cpu.to(device)
-            edge_index = torch.stack([local_src, local_dst])
+            src_lookup = torch.searchsorted(node_ids_cpu, src_queries_cpu)
+            dst_lookup = torch.searchsorted(node_ids_cpu, dst_queries_cpu)
+            edge_index = torch.stack((local_src_cpu, local_dst_cpu)).to(device)
 
             node_src_hidden = torch.zeros((node_ids.numel(), self.temporal_dim), dtype=current_src_hidden.dtype, device=device)
             node_dst_hidden = torch.zeros_like(node_src_hidden)
@@ -391,10 +396,21 @@ class MultiScaleOrthrusEncoder(nn.Module):
             parent=f"training.feature_gather.{scale}.node",
         ), profiler.record_function(f"MSTC::encoder.{scale}.node_feature_gather"):
             historical_src, historical_dst = self._historical_node_features(full_data, event_ids, device)
-        with profiler.record_function(f"MSTC::encoder.{scale}.history_linear_loop"):
-            for row, (src_local, dst_local) in enumerate(zip(local_src_cpu.tolist(), local_dst_cpu.tolist())):
-                node_src_hidden[src_local] = self.src_linear(historical_src[row])
-                node_dst_hidden[dst_local] = self.dst_linear(historical_dst[row])
+        with profiler.timer(
+            f"training.history_projection.{scale}", detail=True,
+            parent=f"training.encode_scale.{scale}.total",
+        ), profiler.record_function(f"MSTC::encoder.{scale}.history_linear_loop"):
+            # Later overwrites give these rows zero gradient. Keep each linear's
+            # live FP32 calls and their relative order, including its current call.
+            if getattr(full_data, "compact_history_projection", False):
+                for row, src_local in self._live_history_writes(local_src_cpu, src_lookup):
+                    node_src_hidden[src_local] = self.src_linear(historical_src[row])
+                for row, dst_local in self._live_history_writes(local_dst_cpu, dst_lookup):
+                    node_dst_hidden[dst_local] = self.dst_linear(historical_dst[row])
+            else:
+                for row, (src_local, dst_local) in enumerate(zip(local_src_cpu.tolist(), local_dst_cpu.tolist())):
+                    node_src_hidden[src_local] = self.src_linear(historical_src[row])
+                    node_dst_hidden[dst_local] = self.dst_linear(historical_dst[row])
 
         with profiler.record_function(f"MSTC::encoder.{scale}.current_assign_loop"):
             self._assign_current_hidden_last_write(
@@ -429,8 +445,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 edge_feats=gathered_edge_features,
             )
         result_started = perf_counter() if profiler.detail_active else None
-        src_local = torch.searchsorted(node_ids_cpu, src_queries_cpu).to(device)
-        dst_local = torch.searchsorted(node_ids_cpu, dst_queries_cpu).to(device)
+        src_local = src_lookup.to(device)
+        dst_local = dst_lookup.to(device)
         encoded_src = encoded[src_local]
         encoded_dst = encoded[dst_local]
         encoded_src = torch.where(src_has_history.unsqueeze(-1), encoded_src, current_src_out)

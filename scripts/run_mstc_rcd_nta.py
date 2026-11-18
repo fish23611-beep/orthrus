@@ -9,6 +9,7 @@ import resource
 import shutil
 import socket
 import sys
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -20,6 +21,7 @@ from mstc.nta_experiment import (OVERLAY, capture_normal_scores, configurations,
                                 freeze_profile, read_json)
 from mstc.paired_data import PairedWindowSource, sha256
 from mstc.paired_experiment import build, git_commit, now, parameter_digests, train_model, write_json
+from runtime.runtime_profiler import configure_profiler, finish_profiler
 
 
 def parse_args():
@@ -34,7 +36,14 @@ def parse_args():
     parser.add_argument('--frozen-run', type=Path)
     parser.add_argument('--resume-run', type=Path)
     parser.add_argument('--paired-control', action='store_true', help='retrain vanilla B on the same smoke prefix')
+    parser.add_argument('--profile-train-every', type=int, default=0, metavar='N',
+                        help='record detailed TRAIN timings every N batches')
+    parser.add_argument('--profile-kernel-batches', type=int, default=0,
+                        help='collect a bounded Kineto trace of the first N TRAIN batches')
     args = parser.parse_args()
+    if (args.profile_train_every < 0 or not 0 <= args.profile_kernel_batches <= 8 or
+            ((args.profile_train_every or args.profile_kernel_batches) and args.phase not in ('smoke', 'train'))):
+        parser.error('TRAIN profiling requires smoke/train, nonnegative sample interval and up to 8 kernel batches')
     if args.device == 'cuda':
         os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
     if args.phase == 'smoke':
@@ -122,12 +131,14 @@ def main():
     args = parse_args()
     args.output.mkdir(parents=True)
     device = torch.device('cuda:0' if args.device == 'cuda' else 'cpu')
+    profiling = bool(args.profile_train_every or args.profile_kernel_batches)
+    clock_started = perf_counter()
     progress = dict(stage='START', pid=os.getpid(), host=socket.gethostname(),
                     dataset=args.dataset, phase=args.phase, git_commit=git_commit(), test_read=False,
                     gpu=os.environ.get('CUDA_VISIBLE_DEVICES'), device=str(device), started_at=now())
 
     def status(**changes):
-        progress.update(changes, updated_at=now(), **memory(device))
+        progress.update(changes, updated_at=now(), elapsed_seconds=perf_counter()-clock_started, **memory(device))
         write_json(args.output / 'status.json', progress)
         with (args.output / 'progress.jsonl').open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(progress, allow_nan=False) + '\n')
@@ -155,6 +166,11 @@ def main():
         if parameter_digests(native) != initial_full:
             raise ValueError('NTA and Model B require identical initial weights')
         del native
+        from mstc.native_sampler import backend
+
+        sampler = backend()
+        sampler_runtime = (dict(hash_backend=sampler.hash_backend(), threads=sampler.sampler_threads(),
+                                binary_sha256=sha256(sampler.__file__)) if sampler is not None else None)
         contract = dict(version=nta.nta.version, dataset=args.dataset, seed=0,
                         source_identity=source.identity(), code_sha256=code_identity(),
                         initial_shared_parameters=shared, initial_parameters=initial_full,
@@ -164,7 +180,7 @@ def main():
                         profiles={'M0': 'B / S0 archived', 'M0_S1': 'B / S1',
                                   'M1': 'NTA / S0', 'M2': 'NTA / S1'},
                         torch_version=str(torch.__version__), cuda_version=torch.version.cuda,
-                        sampler_backend=os.environ.get('MSTC_RCD_SAMPLER_BACKEND', 'python'))
+                        sampler_backend='native' if sampler is not None else 'python', sampler_runtime=sampler_runtime)
         write_json(args.output / 'experiment_contract.json', contract)
         write_json(args.output / 'inventory.json', source.inventory())
         status(normal_nodes=int(nodes.numel()),
@@ -200,9 +216,17 @@ def main():
                     temporary.unlink()
                 return result
 
+            if profiling:
+                configure_profiler(enabled=True, run_root=args.output / 'train_profile',
+                                   sample_every_n_batches=args.profile_train_every or 1,
+                                   torch_trace_batches=args.profile_kernel_batches,
+                                   metadata={'dataset': args.dataset, 'phase': 'TRAIN'})
             trial = train_model(source, args.output, 'M1', nta, device, nodes, contract, status,
                                 resume=args.resume_run, monitor=monitor if bounded else None,
                                 capture_val=capture)
+            if profiling:
+                finish_profiler(status="completed")
+                configure_profiler(enabled=False, run_root=None)
 
             def normal_profile(model, cfg, ref, modes):
                 status(stage='FREEZE_NORMAL_VAL', model=model, batch=0)
@@ -230,6 +254,8 @@ def main():
                             test_read=source.test_opened, frozen_at=now()))
         status(stage='COMPLETE')
     except Exception as error:
+        if profiling:
+            finish_profiler(status='failed', error=repr(error))
         status(stage='FAILED', error=repr(error))
         raise
 

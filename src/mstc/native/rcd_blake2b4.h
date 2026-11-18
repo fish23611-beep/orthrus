@@ -70,11 +70,15 @@ MSTC_AVX2 void ranks4_avx2(const Blake2b& base,const int64_t* nodes,
 
 bool use_avx2_hash() {
     const char* requested=std::getenv("MSTC_RCD_HASH_BACKEND");
-    if (!requested || std::strcmp(requested,"scalar")==0) return false;
-    if (std::strcmp(requested,"avx2")!=0) throw std::runtime_error("MSTC_RCD_HASH_BACKEND must be scalar or avx2");
+    const bool automatic = requested == nullptr || std::strcmp(requested, "auto") == 0;
+    if (requested && std::strcmp(requested, "scalar") == 0) return false;
+    if (!automatic && std::strcmp(requested, "avx2") != 0) {
+        throw std::runtime_error("MSTC_RCD_HASH_BACKEND must be auto, scalar or avx2");
+    }
 #if defined(__x86_64__) && defined(__GNUC__)
     if (__builtin_cpu_supports("avx2")) return true;
 #endif
+    if (automatic) return false;
     throw std::runtime_error("AVX2 hashing explicitly requested but unsupported on this CPU");
 }
 

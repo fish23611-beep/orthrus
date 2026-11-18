@@ -16,6 +16,8 @@ from time import perf_counter
 import numpy as np
 import torch
 
+from runtime.runtime_profiler import get_profiler
+
 from .rcd_realdata import configuration
 from .paired_data import MappedHistory, PairedWindowSource, sha256
 from .experiment_utils import sanitized_config, stable_config_hash
@@ -282,41 +284,76 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         collect = model_name == 'M1' and isinstance(source, PairedWindowSource)
         batch_stream = source.batches('train', cfg, profile=True) if collect else source.batches('train', cfg)
         window_times = defaultdict(Counter)
-        for batch in batch_stream:
+        profiler = get_profiler()
+        profiling = profiler.timing_active
+        if profiling:
+            stream = profiler.profile_batches(batch_stream)
+        else:
+            stream = ((batch, None) for batch in batch_stream)
+        for batch, token in stream:
             step_started = perf_counter()
             optimizer.zero_grad(set_to_none=True)
             audit = monitor is not None and model_name == 'M1' and batches < 8
-            if model_name == 'M1':
-                staged = stage_rcd_batch(batch, device)
-                result = model(staged, full, return_event_losses=audit, cpu_batch=batch)
-                if audit:
-                    monitor(model, staged, result, epoch, batches)
-                # One D2H read preserves the original Python float summation order
-                # and the check before backward, without separate scalar barriers.
+            if profiling:
+                profiler.record_basic_batch_stat('epoch', epoch)
+                profiler.record_basic_batch_stat('window_id', getattr(batch, 'source_window', -1))
+                profiler.record_basic_batch_stat('event_count', batch.num_events)
+                profiler.record_basic_batch_stat('cumulative_history_size', events)
+            with profiler.timer('training.h2d', detail=True), profiler.cuda_timer('training.h2d_cuda'):
+                staged = stage_rcd_batch(batch, device) if model_name == 'M1' else batch.to(device)
+            with profiler.timer('training.forward', detail=True), profiler.cuda_timer('training.forward_cuda'):
+                if model_name == 'M1':
+                    result = model(staged, full, return_event_losses=audit, cpu_batch=batch)
+                else:
+                    result = model(staged, full)
+            if audit:
+                monitor(model, staged, result, epoch, batches)
+            with profiler.timer('training.loss_read_wait', detail=True):
                 loss = result['loss']
-                value, tail = torch.stack((loss.detach(), result['loss_node_tail'].detach())).tolist()
-                node_tail_total += tail
-            else:
-                result = model(batch.to(device), full)
-                loss = result['loss']
-                value = float(loss.detach())
-            if not math.isfinite(value):
-                raise ValueError('nonfinite training loss')
+                if model_name == 'M1':
+                    # Keep one D2H read and the original Python summation order.
+                    value, tail = torch.stack((loss.detach(), result['loss_node_tail'].detach())).tolist()
+                    node_tail_total += tail
+                else:
+                    value = float(loss.detach())
+                if not math.isfinite(value):
+                    raise ValueError('nonfinite training loss')
             backward_started = perf_counter()
-            loss.backward()
+            with profiler.timer('training.backward', detail=True), profiler.cuda_timer('training.backward_cuda'):
+                loss.backward()
             adam_started = perf_counter()
-            optimizer.step()
+            with profiler.timer('training.adam', detail=True), profiler.cuda_timer('training.adam_cuda'):
+                optimizer.step()
             if collect:
                 window = window_times[batch.source_window]
                 window.update(batches=1, events=batch.num_events,
                               input_read_parse_seconds=batch.input_read_parse_seconds,
+                              window_load_seconds=batch.source_window_load_seconds,
                               forward_and_value_read_wall=backward_started-step_started,
                               backward_host_seconds=adam_started-backward_started,
                               adam_host_seconds=perf_counter()-adam_started)
                 window.update({k: t for k, t in result['rcd_diagnostics'].items() if k.endswith('_seconds')})
+            if profiling and 'rcd_diagnostics' in result:
+                for name, seconds in result['rcd_diagnostics'].items():
+                    if profiler.detail_active and name.endswith('_seconds'):
+                        profiler.record(f'training.rcd.{name}', seconds)
             events += batch.num_events; batches += 1; total += value*batch.num_events
             if batches % 100 == 0:
-                status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events)
+                with profiler.timer('training.status_log'):
+                    status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events,
+                           **({'window_id': batch.source_window} if collect else {}))
+            if profiling:
+                if profiler.detail_active and device.type == 'cuda':
+                    profiler.record_batch_stat('cuda_allocated_bytes', torch.cuda.memory_allocated(device), unit='bytes')
+                    profiler.record_batch_stat('cuda_reserved_bytes', torch.cuda.memory_reserved(device), unit='bytes')
+                profiler.end_batch(token, 'training.T_total_batch')
+            if collect and batch.source_window_last:
+                window['window_wall_seconds'] = perf_counter() - batch.source_window_started
+                if profiling:
+                    with (dest / 'train_windows_profile.jsonl').open('a', encoding='utf-8') as handle:
+                        handle.write(json.dumps(dict(dataset=source.dataset, epoch=epoch,
+                                                     window_id=batch.source_window, batch_id=batches,
+                                                     cumulative_history_size=events, **window)) + '\n')
         train_seconds = perf_counter()-started
         status(stage='VAL', model=model_name, epoch=epoch)
         replay_receipt = replay(model, source, cfg)

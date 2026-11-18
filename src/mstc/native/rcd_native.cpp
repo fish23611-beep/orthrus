@@ -533,17 +533,14 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
     }
     // Non-empty activity buckets of this pool and their exact distance layers.
     std::array<const CatBucket*, CAT_BUCKETS> present{};
-    std::vector<int32_t> distances;
+    std::array<bool, CAT_BUCKETS> distances{};
     for (int32_t bucket = 0; bucket < CAT_BUCKETS; ++bucket) {
         const CatBucket* slot = pool_it->second[static_cast<size_t>(bucket)].get();
         if (slot && !slot->items.empty()) {
             present[static_cast<size_t>(bucket)] = slot;
-            distances.push_back(std::abs(bucket - target_bucket));
+            distances[static_cast<size_t>(std::abs(bucket - target_bucket))] = true;
         }
     }
-    if (distances.empty()) return PyList_New(0);
-    std::sort(distances.begin(), distances.end());
-    distances.erase(std::unique(distances.begin(), distances.end()), distances.end());
 
     size_t requested = threads > 0 ? static_cast<size_t>(threads) : default_threads();
     if (requested < 1) requested = 1;
@@ -564,8 +561,9 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
     const size_t excluded_size = excluded_nodes.size();
     const int64_t* excluded_data = excluded_nodes.data();
 
-    for (int32_t distance : distances) {
-        if (collected.size() >= limit) break;
+    std::vector<RankedItem> layer_heap;
+    for (int32_t distance = 0; distance < CAT_BUCKETS && collected.size() < limit; ++distance) {
+        if (!distances[static_cast<size_t>(distance)]) continue;
         const size_t remaining = limit - collected.size();
         int32_t bucket_ids[2];
         size_t bucket_count = 0;
@@ -599,10 +597,9 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
         if (worker_count > 1) worker_count = requested;
 #endif
         if (auditing) worker_count = 1;
-        std::vector<std::vector<RankedItem>> shard_heaps(worker_count);
+        layer_heap.clear();
         std::atomic<bool> audit_failed{false};
-        auto shard_work = [&](size_t shard, size_t shards) {
-            std::vector<RankedItem>& local = shard_heaps[shard];
+        auto shard_work = [&](size_t shard, size_t shards, std::vector<RankedItem>& local) {
             local.reserve(remaining + 1);
             int64_t grouped_nodes[4];size_t grouped_count=0;uint64_t vector_groups=0;
             auto flush_group = [&]() {
@@ -667,30 +664,31 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
             if (grouped_count) flush_group();
             if (vector_groups)vector_groups_total.fetch_add(vector_groups,std::memory_order_relaxed);
         };
-        if (worker_count <= 1) {
-            shard_work(0, 1);
-        } else {
 #ifdef _OPENMP
+        if (worker_count > 1) {
+            std::vector<std::vector<RankedItem>> shard_heaps(worker_count);
             Py_BEGIN_ALLOW_THREADS
 #pragma omp parallel num_threads(static_cast<int>(worker_count))
             {
-                const int team = omp_get_num_threads();
-                const int thread = omp_get_thread_num();
-                shard_work(static_cast<size_t>(thread), static_cast<size_t>(team));
+                const auto team = static_cast<size_t>(omp_get_num_threads());
+                const auto thread = static_cast<size_t>(omp_get_thread_num());
+                shard_work(thread, team, shard_heaps[thread]);
             }
             Py_END_ALLOW_THREADS
+            layer_heap.reserve(remaining);
+            for (const auto& local : shard_heaps) {
+                for (const auto& item : local) offer(layer_heap, item, remaining);
+            }
+        } else
 #else
-            shard_work(0, 1);
+        (void) worker_count;
 #endif
+        {
+            shard_work(0, 1, layer_heap);
         }
         if (audit_failed.load()) return nullptr;
-        std::vector<RankedItem> layer_heap;
-        layer_heap.reserve(remaining);
-        for (const auto& local : shard_heaps) {
-            for (const auto& item : local) offer(layer_heap, item, remaining);
-        }
         std::sort(layer_heap.begin(), layer_heap.end());
-        for (const auto& item : layer_heap) collected.push_back(item);
+        collected.insert(collected.end(), layer_heap.begin(), layer_heap.end());
     }
     PyObject* list = PyList_New(static_cast<Py_ssize_t>(collected.size()));
     if (!list) return nullptr;

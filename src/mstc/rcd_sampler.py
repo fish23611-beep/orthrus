@@ -12,6 +12,8 @@ from time import perf_counter
 
 import torch
 
+from runtime.runtime_profiler import get_profiler
+
 from .native_sampler import backend as sampler_backend
 
 SAMPLER_VERSION = "rcd_sampler_v1"
@@ -304,6 +306,10 @@ class RelationCandidateSampler:
             native = None
         catalogue = self._catalogue if native is not None else None
         catalogue_select = native.catalogue_select if native is not None else None
+        profiler = get_profiler()
+        profile = profiler.detail_active
+        native_seconds = 0.
+        native_queries = python_queries = 0
         pool_ids = self._pool_ids
         edges = batch.edge_index.detach().cpu().t().tolist()
         relations = batch.edge_type.detach().cpu().argmax(-1).tolist()
@@ -348,16 +354,23 @@ class RelationCandidateSampler:
             if target_count:
                 pool_id = pool_ids.get(pool_key) if catalogue is not None else None
                 if pool_id is not None:
+                    if profile:
+                        query_started = perf_counter()
+                        native_queries += 1
                     ranked = catalogue_select(
                         catalogue, f'{self.version}|{self.seed}|{eid}|'.encode(),
                         pool_id, target_bucket, k, timestamp, target,
                         dst if end == 0 else src, tuple(excluded), 0,
                         self._catalogue_audit)
+                    if profile:
+                        native_seconds += perf_counter() - query_started
                     selected.extend((distance, rank, node) for rank, node, distance in ranked)
                 else:
                     distances = sorted({abs(bucket-target_bucket)
                         for bucket in self._active_buckets.get(pool_key, ())
                         if self._activity_pools.get((pool_key, bucket))})
+                    if profile and distances:
+                        python_queries += 1
                     for distance in distances:
                         buckets = tuple(self._activity_pools.get((pool_key, bucket), ())
                                         for bucket in sorted({target_bucket-distance, target_bucket+distance}))
@@ -429,6 +442,11 @@ class RelationCandidateSampler:
             if bool(replaces_src.any()):
                 out_src[rows[replaces_src], slots[replaces_src]] = features[replaces_src]
         valid_count = int(mask.sum())
+        if profile:
+            profiler.record("training.rcd.native_query", native_seconds)
+            profiler.record_batch_stat("native_queries", native_queries)
+            profiler.record_batch_stat("python_ranking_queries", python_queries)
+            profiler.record_batch_stat("rcd_candidates", valid_count)
         diagnostics = {
             "negative_coverage": float(mask.any(-1).float().mean()) if n else 0.,
             "effective_negative_count": valid_count,

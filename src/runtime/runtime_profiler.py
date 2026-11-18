@@ -765,6 +765,7 @@ class RuntimeProfiler:
                 "median_seconds": _percentile(values, 0.50),
                 "p90_seconds": _percentile(values, 0.90),
                 "p95_seconds": _percentile(values, 0.95),
+                "p99_seconds": _percentile(values, 0.99),
                 "max_seconds": max(values) if values else 0.0,
                 "self_total_seconds": self_total,
                 "self_mean_seconds": self_total / observed if observed else 0.0,
