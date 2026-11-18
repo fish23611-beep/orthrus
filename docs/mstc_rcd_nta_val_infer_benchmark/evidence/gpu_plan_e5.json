@@ -1,0 +1,58 @@
+{
+  "points": [
+    {
+      "window": 0,
+      "start": 2048,
+      "stop": 3072,
+      "events": 1024,
+      "event_first": 12387412,
+      "file": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds/val/2019-05-11 00:00:00.500131269~2019-05-11 00:15:10.327983579.TemporalData.simple"
+    },
+    {
+      "window": 2,
+      "start": 0,
+      "stop": 1024,
+      "events": 1024,
+      "event_first": 12453376,
+      "file": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds/val/2019-05-11 00:32:00.352904960~2019-05-11 00:47:31.438194762.TemporalData.simple"
+    },
+    {
+      "window": 45,
+      "start": 23040,
+      "stop": 24064,
+      "events": 1024,
+      "event_first": 15297052,
+      "file": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds/val/2019-05-11 11:44:37.543534643~2019-05-11 11:59:39.292282114.TemporalData.simple"
+    },
+    {
+      "window": 76,
+      "start": 0,
+      "stop": 1024,
+      "events": 1024,
+      "event_first": 16095673,
+      "file": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds/val/2019-05-11 19:57:50.286220786~2019-05-11 20:14:31.492833051.TemporalData.simple"
+    },
+    {
+      "window": 90,
+      "start": 37888,
+      "stop": 38912,
+      "events": 1024,
+      "event_first": 16348781,
+      "file": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/edge_featurization/THEIA_E5/embed_edges/e8f6c7b5c0048fde86b7f306f025a5f1d9711f03e51a5755f5c92667f0820bd3/edge_embeds/val/2019-05-11 23:41:10.165819823~2019-05-11 23:56:13.328793978.TemporalData.simple"
+    }
+  ],
+  "checkpoint": {
+    "path": "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E5-v2/M1/epoch_001/checkpoint.pt",
+    "sha256": "ff36d00f3624919a92d00b8f9a7f1ed2cb491aff79452c3946fe0eac25149668",
+    "epoch": 1,
+    "model": "M1",
+    "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+  },
+  "source": "2d600cc6c8cdce4c3978a6cfde263ec2784b5bd1b0355a713edf6cb18a4eecd4",
+  "train_window_first": 0,
+  "train_window_last": 248,
+  "train_events": 12385364,
+  "val_total_events": 3965758,
+  "calibration_reference_events": 1536,
+  "batch_size": 512
+}

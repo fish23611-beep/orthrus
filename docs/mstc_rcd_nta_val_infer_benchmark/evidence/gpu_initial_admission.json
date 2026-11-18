@@ -1,0 +1,13 @@
+{
+  "dataset": "THEIA_E3",
+  "device": "cuda",
+  "status": "BLOCKED_BY_FORMAL_TRAIN",
+  "exit_code": 75,
+  "gpu": {
+    "gpus": "0, GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34, NVIDIA GeForce RTX 4090, 580.178.04, 10894, 24564, 5\n1, GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162, NVIDIA GeForce RTX 4090, 580.178.04, 20158, 24564, 95",
+    "processes": "GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34, 2687698, 5048, /mnt/datadisk/zzz/project8/lg/.venv/bin/python\nGPU-cb940093-2890-d28a-d3a8-b9518e2c6f34, 1483205, 5792, /home/yby/mstc/envs/mstc-pids/bin/python\nGPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162, 2687698, 20130, /mnt/datadisk/zzz/project8/lg/.venv/bin/python",
+    "formal_e3_pids": [
+      1483205
+    ]
+  }
+}
