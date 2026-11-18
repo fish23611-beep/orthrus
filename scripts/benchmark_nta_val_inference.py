@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import resource
 import subprocess
@@ -106,6 +107,7 @@ class SelectedVal:
     """Replay skipped VAL rows in order without running their unused forward pass."""
     def __init__(self, source, points, model, timing):
         self.source, self.model, self.timing = source, model, timing
+        self.replay_commit = model.encoder.commit_history
         self.active = [dict(split='val', selected_events=p['events']) for p in points]
         self.selected = {p['event_first'] + offset: p['window']
                          for p in points for offset in range(0, p['events'], 512)}
@@ -127,7 +129,7 @@ class SelectedVal:
                     break
                 with self.timing.measure('val_skipped_history'):
                     self.model.candidate_sampler.observe_batch(batch)
-                    self.model.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
+                    self.replay_commit(batch.edge_index, batch.t, batch.global_event_index)
                 self.timing.wall['val_skipped_input'] += prepared
                 seen += batch.num_events
                 self.prefix_events += batch.num_events
@@ -137,7 +139,7 @@ class SelectedVal:
 
 def observe_forward(stack, model, native, timing, details):
     hashes = {key: [] for key in ('history_query', 'history_scan', 'candidates', 'relation_evidence')}
-    counts = Counter()
+    counts = Counter(native_queries=0, python_rank_calls=0)
     state = model.encoder.neighbor_loader.history_store
 
     rank_code = rcd_sampler._PYTHON_RANK.__code__
@@ -168,6 +170,7 @@ def observe_forward(stack, model, native, timing, details):
     hook(state, 'query', 'history_query')
     hook(model.encoder, '_scan_scale', 'history_scan')
     timing.wrap(stack, model.encoder, 'commit_history', 'history_insert')
+    timing.wrap(stack, model, 'forward', 'model_forward')
     timing.wrap(stack, model.edge_decoder, 'loss', 'type_ce')
     timing.wrap(stack, paired, 'stage_rcd_batch', 'h2d')
     import mstc.node_tail as tail
@@ -187,6 +190,21 @@ def observe_forward(stack, model, native, timing, details):
 
     stack.enter_context(patch.object(native, 'catalogue_select', native_select))
     details.update(hashes=hashes, counts=counts)
+
+
+def cuda_kernels(path):
+    count = 0
+    duration_us = 0.
+    in_kernel = False
+    with path.open() as trace:
+        for line in trace:
+            if '"cat": "kernel"' in line:
+                in_kernel = True
+            if in_kernel and (match := re.search(r'"dur":\s*([0-9.]+)', line)):
+                count += 1
+                duration_us += float(match[1])
+                in_kernel = False
+    return dict(count=count, seconds=duration_us/1e6)
 
 
 def production_export(records, calibration_root, profile, cfg, output, timing, detailed):
@@ -336,20 +354,31 @@ def main():
                                                     torch.profiler.ProfilerActivity.CUDA]
                                         if device.type == 'cuda' else [torch.profiler.ProfilerActivity.CPU])
                  if kernel else nullcontext())
+        events = None
+        if args.diagnostics and device.type == 'cuda':
+            events = [torch.cuda.Event(enable_timing=True) for _ in range(2)]
         stage_started = perf_counter()
         with trace as prof, timing.measure('event_scoring'):
+            if events:
+                events[0].record()
             records = original_score(model, batch, history, device, scoring, strict=strict)
+            if events:
+                events[1].record()
             if device.type == 'cuda':
                 torch.cuda.synchronize(device)
+        score_wall = perf_counter()-stage_started
+        stream_seconds = events[0].elapsed_time(events[1])/1000 if events else None
         if kernel:
             path = args.output/'kineto.json'
             prof.export_chrome_trace(str(path))
+            if device.type == 'cuda':
+                details['cuda_kernels'] = dict(window=window, **cuda_kernels(path))
             kernel_done = True
         n = len(records)
         transfer = getattr(model, 'last_rcd_diagnostics', {})
         batch_rows.append(dict(window=window, event_first=first, events=n,
                                causal_history_events=replay['events']+prefix, cpu_prepare=prepared,
-                               score_wall=perf_counter()-stage_started, kineto=kernel,
+                               score_wall=score_wall, kineto=kernel, cuda_stream_seconds=stream_seconds,
                                candidates=transfer.get('effective_negative_count'),
                                **{k:v for k,v in transfer.items() if k.endswith('_seconds')}))
         model_rows.extend(records)
