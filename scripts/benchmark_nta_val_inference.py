@@ -15,7 +15,7 @@ from pathlib import Path
 import resource
 import subprocess
 import sys
-from time import perf_counter, process_time
+from time import perf_counter, process_time, time_ns
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -357,6 +357,8 @@ def main():
         events = None
         if args.diagnostics and device.type == 'cuda':
             events = [torch.cuda.Event(enable_timing=True) for _ in range(2)]
+        phase_start = time_ns() if args.diagnostics else None
+        hash_start = native.hash_vector_groups() if args.diagnostics else 0
         stage_started = perf_counter()
         with trace as prof, timing.measure('event_scoring'):
             if events:
@@ -367,6 +369,8 @@ def main():
             if device.type == 'cuda':
                 torch.cuda.synchronize(device)
         score_wall = perf_counter()-stage_started
+        phase_end = time_ns() if args.diagnostics else None
+        accessed_hash_groups = native.hash_vector_groups() - hash_start if args.diagnostics else None
         stream_seconds = events[0].elapsed_time(events[1])/1000 if events else None
         if kernel:
             path = args.output/'kineto.json'
@@ -379,6 +383,8 @@ def main():
         batch_rows.append(dict(window=window, event_first=first, events=n,
                                causal_history_events=replay['events']+prefix, cpu_prepare=prepared,
                                score_wall=score_wall, kineto=kernel, cuda_stream_seconds=stream_seconds,
+                               score_started_unix_ns=phase_start, score_ended_unix_ns=phase_end,
+                               vector_hash_groups=accessed_hash_groups,
                                candidates=transfer.get('effective_negative_count'),
                                **{k:v for k,v in transfer.items() if k.endswith('_seconds')}))
         model_rows.extend(records)
