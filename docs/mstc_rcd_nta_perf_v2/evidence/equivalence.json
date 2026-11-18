@@ -1,0 +1,44 @@
+{
+  "E3_cuda": {
+    "left": "e3-v1-profile",
+    "right": "e3-v2-profile",
+    "identity": true,
+    "step_count": 17,
+    "all_steps": true,
+    "fields": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "val_events": 176
+  },
+  "E5_cuda": {
+    "left": "e5-v1-profile",
+    "right": "e5-v2-profile",
+    "identity": true,
+    "step_count": 21,
+    "all_steps": true,
+    "fields": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "val_events": 1024
+  },
+  "E5_cpu": {
+    "left": "cpu-e5-orthrus-nta-perf-20261118",
+    "right": "cpu-e5-orthrus-nta-perf-v2-20261118",
+    "identity": true,
+    "step_count": 4,
+    "all_steps": true,
+    "fields": {
+      "catalogue": true,
+      "history": true,
+      "checkpoint_payload": true,
+      "val_scores": true
+    },
+    "val_events": 512
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "THEIA_E3": {
+    "cuda": {
+      "artifacts": [
+        "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E3-v1",
+        "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E3-v2-trace"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "test_read": [
+        false,
+        false
+      ],
+      "identical_sha256": {
+        "M1/epoch_001/checkpoint.pt": "4fdd274301fce892411098318c1f61717a81168a65e5b6a7b137867c3251384a",
+        "M1/best_val.npy": "6ad7d2f3fd7f1353d2f855f2d23a000b3bb082cbbf6c86a2cf87760c359b3c77"
+      },
+      "frozen": {
+        "S0": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        },
+        "S1": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        }
+      },
+      "train_windows": [
+        0
+      ],
+      "train_batches": 3,
+      "train_events": 1536,
+      "val_events": 393,
+      "kineto": "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E3-v2-trace/train_profile/profiling/torch_trace.json",
+      "native_queries": 1095,
+      "python_ranking_queries": 0
+    },
+    "cpu": {
+      "artifacts": [
+        "/tmp/nta-v2-evidence-20261118/cpu-only-THEIA_E3-orthrus-nta-perf-20261118",
+        "/tmp/nta-v2-evidence-20261118/cpu-only-THEIA_E3-orthrus-nta-perf-v2-20261118"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "test_read": [
+        false,
+        false
+      ],
+      "identical_sha256": {
+        "M1/epoch_001/checkpoint.pt": "494748140d9c46607a4ae2bf25740a198a6b85353c3fbdaad63e9fee65cc2395",
+        "M1/best_val.npy": "be2223a62e9d957076cb65e96557e840d6b413987db26a90ba83126a0286da7b"
+      },
+      "frozen": {
+        "S0": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        },
+        "S1": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        }
+      },
+      "train_windows": [
+        0
+      ],
+      "train_batches": 3,
+      "train_events": 1536,
+      "val_events": 393
+    }
+  },
+  "THEIA_E5": {
+    "cuda": {
+      "artifacts": [
+        "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E5-v1",
+        "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E5-v2-trace"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "test_read": [
+        false,
+        false
+      ],
+      "identical_sha256": {
+        "M1/epoch_001/checkpoint.pt": "ff36d00f3624919a92d00b8f9a7f1ed2cb491aff79452c3946fe0eac25149668",
+        "M1/best_val.npy": "990f947bff15763d5eeb410c970c33cba526d3e0b31fc72a489a8ee32fee2c6e"
+      },
+      "frozen": {
+        "S0": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        },
+        "S1": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        }
+      },
+      "train_windows": [
+        0
+      ],
+      "train_batches": 3,
+      "train_events": 1536,
+      "val_events": 1536,
+      "kineto": "/tmp/nta-v2-evidence-20261118/gpu-smoke-THEIA_E5-v2-trace/train_profile/profiling/torch_trace.json",
+      "native_queries": 855,
+      "python_ranking_queries": 0
+    },
+    "cpu": {
+      "artifacts": [
+        "/tmp/nta-v2-evidence-20261118/cpu-only-THEIA_E5-orthrus-nta-perf-20261118",
+        "/tmp/nta-v2-evidence-20261118/cpu-only-THEIA_E5-orthrus-nta-perf-v2-20261118"
+      ],
+      "exit_codes": [
+        0,
+        0
+      ],
+      "test_read": [
+        false,
+        false
+      ],
+      "identical_sha256": {
+        "M1/epoch_001/checkpoint.pt": "668169be3aff0081fbc86ce09617611d60310662ed1ef814cb5730a864e52ac2",
+        "M1/best_val.npy": "c6435a02ef58600f3ff73799279f03580c5e411d1f13bb25afebff73898bdbe6"
+      },
+      "frozen": {
+        "S0": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        },
+        "S1": {
+          "threshold": true,
+          "calibrator_sha256": true,
+          "threshold_sha256": true
+        }
+      },
+      "train_windows": [
+        0
+      ],
+      "train_batches": 3,
+      "train_events": 1536,
+      "val_events": 1536
+    }
+  },
+  "unit": {
+    "passed": 144,
+    "exit_code": 0,
+    "log": "/tmp/nta-v2-evidence-20261118/pytest_delivery.log"
+  }
+}
