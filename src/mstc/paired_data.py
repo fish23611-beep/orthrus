@@ -192,6 +192,10 @@ class PairedWindowSource(NormalWindowSource):
 
 class MappedHistory:
     """Sparse event lookup: mmap a bounded set of windows; materialize selected rows only."""
+    mapped_window_limit = 256
+    mapped_byte_limit = 6 * 1024**3
+    row_byte_limit = 32 * 1024**2
+
     def __init__(self, source, cfg):
         self.source, self.cfg = source, cfg
         self.compact_history_projection = hasattr(cfg, 'nta')
@@ -204,7 +208,19 @@ class MappedHistory:
         # src/dst/t/features lookups without reparsing each event five times.
         self._row_cache = OrderedDict()
         self._row_cache_bytes = 0
-        self._row_cache_limit = 32 * 1024 * 1024
+
+        # Keep read-only mmap handles across requests. The OS can evict clean
+        # pages independently of this cache's mapped-file and byte limits.
+        self._columnar = (self.compact_history_projection and type(source) is PairedWindowSource
+                          and cfg.dataset_view.mode == 'host_network_full')
+        self._mapped_windows = OrderedDict()
+        self._mapped_bytes = 0
+
+    def runtime_identity(self):
+        return dict(columnar=self._columnar,
+                    mmap_windows=self.mapped_window_limit if self._columnar else 16,
+                    mmap_bytes=self.mapped_byte_limit if self._columnar else None,
+                    query_cache_bytes=self.row_byte_limit)
 
     def get_event_values(self, field, event_ids):
         ids = event_ids.detach().cpu().contiguous()
@@ -214,15 +230,19 @@ class MappedHistory:
             self._row_cache[key] = cached
             groups = cached[0]
         else:
-            groups = self._select_rows(ids)
+            groups = self._select_columns(ids) if self._columnar else self._select_rows(ids)
             size = sum(v.numel()*v.element_size() for _, data, inverse in groups
                        for v in [inverse, *[v for _, v in data.items() if isinstance(v, torch.Tensor)]])
-            if size <= self._row_cache_limit:
-                while self._row_cache and (len(self._row_cache) >= 4 or self._row_cache_bytes+size > self._row_cache_limit):
+            size += len(key[2]) + sum(p.numel() * p.element_size() for p, _, _ in groups if p is not None)
+            if size <= self.row_byte_limit:
+                while self._row_cache and (len(self._row_cache) >= 4 or self._row_cache_bytes+size > self.row_byte_limit):
                     _, (_, old_size) = self._row_cache.popitem(last=False)
                     self._row_cache_bytes -= old_size
                 self._row_cache[key] = (groups, size)
                 self._row_cache_bytes += size
+        if self._columnar:
+            _, data, inverse = groups[0]
+            return getattr(data, field).index_select(0, inverse)
         result = None
         for positions, data, inverse in groups:
             values = getattr(data, field)[inverse]
@@ -232,6 +252,51 @@ class MappedHistory:
         if result is None:
             raise ValueError('empty historical lookup')
         return result
+
+    def _window(self, path):
+        entry = self._mapped_windows.pop(path, None)
+        if entry is None:
+            raw = self.source._raw(path)
+            size = Path(path).stat().st_size
+            if size > self.mapped_byte_limit:
+                return raw
+            while self._mapped_windows and (
+                len(self._mapped_windows) >= self.mapped_window_limit
+                or self._mapped_bytes + size > self.mapped_byte_limit
+            ):
+                _, (_, evicted_size) = self._mapped_windows.popitem(last=False)
+                self._mapped_bytes -= evicted_size
+            entry = raw, size
+            self._mapped_bytes += size
+        self._mapped_windows[path] = entry
+        return entry[0]
+
+    def _select_columns(self, ids):
+        unique, inverse = torch.unique(ids, sorted=True, return_inverse=True)
+        if not unique.numel():
+            raise ValueError('empty historical lookup')
+        windows = torch.searchsorted(self.starts, unique, right=True) - 1
+        if windows[0] < 0:
+            raise ValueError('unavailable historical event')
+        indices, counts = torch.unique_consecutive(windows, return_counts=True)
+        columns = {field: [] for field in ('src', 'dst', 't', 'msg')}
+        offset = 0
+        for index, count in zip(indices.tolist(), counts.tolist()):
+            header = self.headers[index]
+            local = unique[offset:offset + count] - header['global_offset']
+            if local[-1] >= header['selected_events']:
+                raise ValueError('historical event outside selected source')
+            raw = self._window(header['path'])
+            for field, parts in columns.items():
+                parts.append(getattr(raw, field).index_select(0, local))
+            offset += count
+        data = TemporalData(**{field: torch.cat(parts) for field, parts in columns.items()},
+                            global_event_index=unique)
+        if data.src.dtype != torch.long or data.dst.dtype != torch.long:
+            raise ValueError('node identity must be int64')
+        if (data.src < 0).any() or (data.dst < 0).any():
+            raise ValueError('negative node identity')
+        return [(None, self.source.adapt(data, self.cfg), inverse)]
 
     def _select_rows(self, ids):
         wi = torch.searchsorted(self.starts, ids, right=True)-1

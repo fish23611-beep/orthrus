@@ -11,6 +11,7 @@ from pathlib import Path
 import random
 import subprocess
 from datetime import datetime, timezone
+from itertools import islice
 from time import perf_counter
 
 import numpy as np
@@ -251,7 +252,7 @@ def check_ref(ref):
 
 
 def train_model(source, output, model_name, cfg, device, nodes, contract, status, resume=None,
-                monitor=None, capture_val=None):
+                monitor=None, capture_val=None, stop_requested=None):
     from data_utils import save_training_checkpoint, load_training_checkpoint
     require_training(model_name)
     dest = output/model_name; dest.mkdir()
@@ -264,6 +265,8 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                                  weight_decay=cfg.detection.gnn_training.weight_decay)
     full = MappedHistory(source, cfg)
     rows = []
+    pending = None
+    recover = stop_requested is not None and model_name == 'M1' and isinstance(source, PairedWindowSource)
     if resume:
         manifest_path = Path(resume)/model_name/'training_manifest.json'
         if manifest_path.exists():
@@ -271,8 +274,6 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
             if prior['model'] != model_name or prior['train_order_sha256'] != source.order_hash():
                 raise ValueError('resume model/train order changed')
             rows = prior['epochs']
-        # No completed epoch receipt (including an unstarted B): restart this model
-        # in the new destination; never consume orphan/partial checkpoint files.
         if [r['epoch'] for r in rows] != list(range(1,len(rows)+1)) or len(rows) > cfg.detection.gnn_training.num_epochs:
             raise ValueError('resume receipt has an invalid epoch sequence/budget')
         for row in rows:
@@ -282,7 +283,14 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                                                 cfg=cfg, map_location='cpu', restore_rng=True)
             if not restored['complete'] or restored['epoch'] != rows[-1]['epoch']:
                 raise ValueError('resume requires a complete checkpoint for the last epoch')
-    # Resume from a completed epoch into a fresh destination; no mid-epoch approximation.
+        recovery_file = Path(resume)/model_name/'recovery.json'
+        if recover and recovery_file.exists():
+            candidate = json.loads(recovery_file.read_text())
+            if candidate['epoch'] == len(rows) + 1 <= cfg.detection.gnn_training.num_epochs:
+                if candidate['train_order_sha256'] != source.order_hash():
+                    raise ValueError('恢复回执的 TRAIN 顺序不一致')
+                pending = candidate
+
     for epoch in range(len(rows)+1, cfg.detection.gnn_training.num_epochs+1):
         started = perf_counter(); model.reset_state(); model.train()
         status(stage='TRAIN', model=model_name, epoch=epoch, batch=0, events=0)
@@ -294,6 +302,70 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         window_times = defaultdict(Counter)
         profiler = get_profiler()
         profiling = profiler.timing_active
+        recorded_train_seconds = 0.
+        last_event_index = None
+
+        def save_recovery(resume_stage):
+            checkpoint_dir = dest/f'recovery_{epoch:03d}_{batches:06d}'
+            checkpoint_dir.mkdir()
+            save_training_checkpoint(model, optimizer, epoch, str(checkpoint_dir), cfg=cfg)
+            checkpoint = checkpoint_dir/'checkpoint.pt'
+            receipt = dict(epoch=epoch, resume_stage=resume_stage, batches=batches, events=events,
+                           total=total, node_tail_total=node_tail_total, last_event_index=last_event_index,
+                           train_seconds=recorded_train_seconds + perf_counter()-started,
+                           train_order_sha256=source.order_hash(), window_times=dict(window_times),
+                           checkpoint=dict(path=str(checkpoint.resolve()), sha256=sha256(checkpoint)))
+            if resume_stage == 'TRAIN':
+                tail = checkpoint_dir/'node_tail.pt'
+                torch.save(dict(counts=model.node_tail.counts, tops=model.node_tail.tops), tail)
+                receipt['tail'] = dict(path=str(tail.resolve()), sha256=sha256(tail))
+            write_json(dest/'recovery.json', receipt)
+            return receipt
+
+        if pending is not None:
+            batches, events = pending['batches'], pending['events']
+            total, node_tail_total = pending['total'], pending['node_tail_total']
+            last_event_index = pending['last_event_index']
+            window_times.update({int(k): Counter(v) for k, v in pending['window_times'].items()})
+            recorded_train_seconds = pending['train_seconds']
+            check_ref(pending['checkpoint'])
+            if pending['resume_stage'] == 'TRAIN':
+                check_ref(pending['tail'])
+                tail = torch.load(pending['tail']['path'], map_location=device, weights_only=True)
+                restored_events = 0
+                restored_last = None
+                for batch in islice(batch_stream, batches):
+                    model.candidate_sampler.observe_batch(batch)
+                    model.encoder.commit_history(batch.edge_index, batch.t, batch.global_event_index)
+                    restored_events += batch.num_events
+                    restored_last = int(batch.global_event_index[-1])
+                if (restored_events, restored_last) != (events, last_event_index):
+                    raise ValueError('恢复的 TRAIN 历史前缀不完整')
+                model.node_tail.counts, model.node_tail.tops = tail['counts'], tail['tops']
+            elif pending['resume_stage'] == 'VAL':
+                train_headers = [h for h in source.active if h['split'] == 'train']
+                size = cfg.detection.gnn_training.encoder.batch_size
+                expected_events = sum(h['selected_events'] for h in train_headers)
+                expected_batches = sum((h['selected_events'] + size - 1)//size for h in train_headers)
+                last = train_headers[-1]
+                if (events, batches, last_event_index) != (
+                    expected_events, expected_batches, last['global_offset']+last['selected_events']-1
+                ):
+                    raise ValueError('恢复回执没有覆盖完整 TRAIN')
+                batch_stream = iter(())
+            else:
+                raise ValueError('未知的恢复阶段')
+            restored = load_training_checkpoint(model, pending['checkpoint']['path'], optimizer=optimizer,
+                                                cfg=cfg, map_location='cpu', restore_rng=True)
+            if not restored['complete'] or restored['epoch'] != epoch:
+                raise ValueError('TRAIN 恢复 checkpoint 无效')
+            write_json(dest/'recovery.json', pending)
+            status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events,
+                   restored_boundary=pending['resume_stage'], recovery=pending)
+            resumed_val = pending['resume_stage'] == 'VAL'
+            pending = None
+        else:
+            resumed_val = False
         if profiling:
             stream = profiler.profile_batches(batch_stream)
         else:
@@ -346,6 +418,14 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                     if profiler.detail_active and name.endswith('_seconds'):
                         profiler.record(f'training.rcd.{name}', seconds)
             events += batch.num_events; batches += 1; total += value*batch.num_events
+            if recover:
+                last_event_index = int(batch.global_event_index[-1])
+                if stop_requested():
+                    if device.type == 'cuda':
+                        torch.cuda.synchronize(device)
+                    status(stage='TRAIN_SAFE_STOP', model=model_name, epoch=epoch, batch=batches,
+                           events=events, recovery=save_recovery('TRAIN'))
+                    raise InterruptedError('已保存可恢复 TRAIN 边界')
             if batches % 100 == 0:
                 with profiler.timer('training.status_log'):
                     status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events,
@@ -362,8 +442,13 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                         handle.write(json.dumps(dict(dataset=source.dataset, epoch=epoch,
                                                      window_id=batch.source_window, batch_id=batches,
                                                      cumulative_history_size=events, **window)) + '\n')
-        train_seconds = perf_counter()-started
-        status(stage='VAL', model=model_name, epoch=epoch)
+        train_seconds = recorded_train_seconds if resumed_val else recorded_train_seconds + perf_counter()-started
+        boundary = {}
+        if recover:
+            receipt = json.loads((dest/'recovery.json').read_text()) if resumed_val else save_recovery('VAL')
+            boundary['recovery'] = receipt
+        status(stage='TRAIN_COMPLETE', model=model_name, epoch=epoch, batch=batches, events=events, **boundary)
+        status(stage='VAL', model=model_name, epoch=epoch, batch=0)
         replay_receipt = replay(model, source, cfg)
         val_started = perf_counter()
         if capture_val is None:
@@ -371,6 +456,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
         else:
             metrics = capture_val(model, full, epoch, rows)
         val_seconds = perf_counter() - val_started
+        status(stage='VAL_COMPLETE', model=model_name, epoch=epoch, val_events=metrics['val_events'])
         if model_name == 'A':
             metrics['val_joint_loss'] = metrics['val_type_ce']  # RCD not applicable for control
         metrics['val_joint_applicable'] = model_name in ('B', 'M1')

@@ -409,3 +409,45 @@ def test_frozen_profile_changes_rejected_before_test_discovery(paired_cache,tmp_
         else:changed['profiles']['BCD']['names']=['B','D','B_type_selected']
         with pytest.raises(ValueError):verify_frozen(changed,out/'frozen',source.identity(),contract)
     assert not source.test_opened
+
+
+@pytest.mark.parametrize('resume_stage', ['TRAIN', 'VAL'])
+def test_m1_safe_boundary_resume_matches_uninterrupted(paired_cache, tmp_path, resume_stage):
+    from mstc.nta_experiment import configurations
+
+    source = PairedWindowSource('THEIA_E3', paired_cache())
+    _, cfg = configurations('THEIA_E3', tmp_path, 1)
+    cfg.detection.gnn_training.encoder.batch_size = 32
+    device = torch.device('cpu')
+    nodes = source.nodes()
+    contract = {'initial_shared_parameters': parameter_digests(build(source, cfg, device, nodes), True)}
+
+    def run_at(label, status=lambda **_: None, stop=lambda: False, resume=None):
+        destination = tmp_path / label
+        destination.mkdir()
+        return train_model(source, destination, 'M1', cfg, device, nodes, contract, status,
+                           resume=resume, stop_requested=stop)
+
+    baseline = run_at('baseline')
+    checks = iter((False, True))
+    stop = (lambda: next(checks)) if resume_stage == 'TRAIN' else (lambda: False)
+    expected = 'TRAIN_SAFE_STOP' if resume_stage == 'TRAIN' else 'VAL'
+
+    def interrupt(**values):
+        if values.get('stage') == expected:
+            raise InterruptedError(expected)
+
+    with pytest.raises(InterruptedError, match=expected):
+        run_at('interrupted', interrupt, stop)
+    prior = tmp_path / 'interrupted'
+    boundary = json.loads((prior/'M1/recovery.json').read_text())
+    assert boundary['resume_stage'] == resume_stage
+    restored = run_at('restored', resume=prior)
+    a, b = (torch.load(r['epochs'][0]['checkpoint']['path'], weights_only=False)
+            for r in (baseline, restored))
+    assert all(torch.equal(v, b['model_state_dict'][k]) for k, v in a['model_state_dict'].items())
+    for key, state in a['optimizer_state_dict']['state'].items():
+        assert all(torch.equal(v, b['optimizer_state_dict']['state'][key][name]) for name, v in state.items())
+    assert torch.equal(a['torch_cpu_rng_state'], b['torch_cpu_rng_state'])
+    for key in ('val_type_ce', 'val_joint_loss', 'train_mean_objective', 'train_mean_node_tail'):
+        assert baseline['epochs'][0][key] == restored['epochs'][0][key]
