@@ -100,6 +100,8 @@ def enforce(fd, identity, folder, status_path, abort):
                             batch=status.get('batch'), deadline_ns=deadline,
                             requested_ns=now, kill_ns=now + int(identity['grace_s'] * 1e9))
             write(request, existing)
+            signal.pidfd_send_signal(fd, signal.SIGTERM)
+            sent_term = True
     return 0
 
 

@@ -31,7 +31,7 @@ nta_budgets=("${NTA_PREFLIGHT_SECONDS:-300}" "${NTA_TRAIN_SECONDS:-$nta_train_s}
   "${NTA_M1_FREEZE_SECONDS:-900}" "${NTA_M0_FREEZE_SECONDS:-$nta_m0_s}"
   "${NTA_TOTAL_SECONDS:-$nta_total_s}" "${NTA_STOP_GRACE_SECONDS:-90}")
 for nta_seconds in "${nta_budgets[@]}"; do
-  [[ "$nta_seconds" =~ ^[1-9][0-9]*$ ]] || exit 2
+  [[ "$nta_seconds" =~ ^[0-9]+([.][0-9]+)?$ && "$nta_seconds" =~ [1-9] ]] || exit 2
 done
 [[ ! -e "$nta_output" ]]
 mkdir -p -- "$(dirname -- "$nta_launcher")"
