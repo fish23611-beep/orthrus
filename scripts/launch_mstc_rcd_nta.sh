@@ -69,14 +69,15 @@ CUDA_VISIBLE_DEVICES="$nta_gpu" CUBLAS_WORKSPACE_CONFIG=:4096:8 PYTHONUNBUFFERED
     printf "%s\n" "$nta_child" > "$nta_receipt/python_pid"
     if "$nta_monitor_python" "$nta_watcher" register "$nta_receipt" "$nta_child" "${nta_limits[@]}" "$@"; then
       (
-        while true; do
+        for nta_attempt in 1 2 3; do
           "$nta_monitor_python" "$nta_watcher" watch "$nta_receipt" "$nta_out/status.json" &
           nta_watch_pid=$!
           printf "%s\n" "$nta_watch_pid" > "$nta_receipt/watch.pid"
-          wait "$nta_watch_pid" && break
-          printf "%s 监督器重启\n" "$(date -Is)" >> "$nta_receipt/watch-restarts.log"
+          wait "$nta_watch_pid" && exit 0
+          printf "%s 监督器重启 %s\n" "$(date -Is)" "$nta_attempt" >> "$nta_receipt/watch-restarts.log"
           sleep 1
         done
+        "$nta_monitor_python" "$nta_watcher" watch "$nta_receipt" "$nta_out/status.json" --abort
       ) &
       nta_supervising=$!
     else

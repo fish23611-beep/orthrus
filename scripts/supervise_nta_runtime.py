@@ -33,7 +33,7 @@ def register(args):
           started_ns=time.monotonic_ns(), grace_s=args.grace))
 
 
-def watch(folder, status_path):
+def watch(folder, status_path, abort=False):
     identity = read(folder/'identity.json')
     pid = identity['pid']
     if Path('/proc/sys/kernel/random/boot_id').read_text().strip() != identity['boot_id']:
@@ -46,14 +46,14 @@ def watch(folder, status_path):
     except (FileNotFoundError, ProcessLookupError):
         return 0
     try:
-        return enforce(fd, identity, folder, status_path)
+        return enforce(fd, identity, folder, status_path, abort)
     except ProcessLookupError:
         return 0
     finally:
         os.close(fd)
 
 
-def enforce(fd, identity, folder, status_path):
+def enforce(fd, identity, folder, status_path, abort):
     poll = select.poll()
     poll.register(fd, select.POLLIN)
     argv = Path(f"/proc/{identity['pid']}/cmdline")
@@ -83,7 +83,7 @@ def enforce(fd, identity, folder, status_path):
                 sent_term = True
             poll.poll(min(1000, max(1, (existing['kill_ns']-now)//1_000_000)))
             continue
-        status = read(status_path) if status_path.exists() else {}
+        status = read(status_path) if not abort and status_path.exists() else {}
         phase = status.get('budget_phase', 'PREFLIGHT')
         stage_started = status.get('stage_started_ns', identity['started_ns'])
         deadline = identity['started_ns'] + int(budgets['TOTAL'] * 1e9)
@@ -92,6 +92,8 @@ def enforce(fd, identity, folder, status_path):
             stage_deadline = stage_started + int(budgets[phase] * 1e9)
             if stage_deadline < deadline:
                 deadline, reason = stage_deadline, phase
+        if abort:
+            deadline, reason = now, 'WATCHDOG_FAILURE'
         if now >= deadline:
             existing = dict(reason=reason, stage=status.get('stage', 'START'),
                             model=status.get('model'), epoch=status.get('epoch'),
@@ -113,13 +115,14 @@ def main():
     watcher = actions.add_parser('watch')
     watcher.add_argument('dir', type=Path)
     watcher.add_argument('status', type=Path)
+    watcher.add_argument('--abort', action='store_true')
     args = parser.parse_args()
     if args.action == 'register':
         if min(args.preflight, args.train, args.val, args.m1, args.m0, args.total, args.grace) <= 0:
             parser.error('时间预算必须为正数')
         register(args)
         return 0
-    return watch(args.dir, args.status)
+    return watch(args.dir, args.status, args.abort)
 
 
 if __name__ == '__main__':
