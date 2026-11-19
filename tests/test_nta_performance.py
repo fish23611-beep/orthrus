@@ -57,14 +57,20 @@ def test_native_catalogue_batch_transaction_exact(monkeypatch):
         actual, q = native.prepare_batch(b, 4)
         assert native.last_key == original.last_key
         native.abort_prepared()
+        assert not extension.catalogue_txn_open(native._catalogue)
         actual, q = native.prepare_batch(b, 4)
         assert actual.reasons == expected.reasons
         for key in ('edge_index', 'mask', 'x_src', 'x_dst'):
             assert torch.equal(getattr(actual, key), getattr(expected, key))
         stable = lambda v: {k: x for k, x in v.items() if k != 'candidate_seconds'}
         assert stable(actual.diagnostics) == stable(expected.diagnostics)
-        original.commit_prepared(p)
-        native.commit_prepared(q)
+        if start in (16, 44):
+            native.abort_prepared()
+            original.observe_batch(b)
+            native.observe_batch(b)
+        else:
+            original.commit_prepared(p)
+            native.commit_prepared(q)
         native.verify_native_catalogue()
         assert native.pools == original.pools and native.last_key == original.last_key
 

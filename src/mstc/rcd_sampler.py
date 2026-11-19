@@ -142,8 +142,7 @@ class RelationCandidateSampler:
         try:
             candidates = pending.sample_batch(batch, k, observer=observer)
         except BaseException:
-            if catalogue is not None:
-                native.catalogue_txn_rollback(catalogue)
+            self.abort_prepared()
             raise
         return candidates, pending
 
@@ -165,9 +164,10 @@ class RelationCandidateSampler:
     def abort_prepared(self):
         """Discard an uncommitted transaction (diagnostics/tooling only)."""
         catalogue = self._catalogue
-        if catalogue is not None and self._catalogue_module is not None:
-            if self._catalogue_module.catalogue_txn_open(catalogue):
-                self._catalogue_module.catalogue_txn_rollback(catalogue)
+        native = self._catalogue_module
+        if catalogue is not None and native is not None and native.catalogue_txn_open(catalogue):
+            native.catalogue_txn_rollback(catalogue)
+            native.catalogue_txn_commit(catalogue)
 
     def verify_native_catalogue(self):
         """Exact native/Python state comparison; raises on any divergence."""

@@ -451,3 +451,26 @@ def test_m1_safe_boundary_resume_matches_uninterrupted(paired_cache, tmp_path, r
     assert torch.equal(a['torch_cpu_rng_state'], b['torch_cpu_rng_state'])
     for key in ('val_type_ce', 'val_joint_loss', 'train_mean_objective', 'train_mean_node_tail'):
         assert baseline['epochs'][0][key] == restored['epochs'][0][key]
+
+
+@pytest.mark.parametrize('dataset', ['THEIA_E3', 'THEIA_E5'])
+def test_columnar_history_matches_legacy_cross_window_rows(paired_cache, tmp_path, dataset):
+    from mstc.nta_experiment import configurations
+
+    source = PairedWindowSource(dataset, paired_cache(dataset))
+    _, cfg = configurations(dataset, tmp_path, 1)
+    columnar = MappedHistory(source, cfg)
+    legacy = MappedHistory(source, cfg)
+    legacy._columnar = False
+    edge = source.active[1]['global_offset']
+    ids = torch.tensor([edge, 0, edge + 1, 0, edge - 1], dtype=torch.long)
+    for field in ('src', 'dst', 't', 'msg', 'edge_type', 'x_src', 'x_dst'):
+        assert torch.equal(columnar.get_event_values(field, ids), legacy.get_event_values(field, ids))
+    assert len(columnar._mapped_windows) == 2
+
+    columnar.mapped_window_limit = 1
+    for ids in (torch.tensor([source.active[2]['global_offset']]), torch.tensor([edge])):
+        assert torch.equal(columnar.get_event_values('x_src', ids), legacy.get_event_values('x_src', ids))
+    assert len(columnar._mapped_windows) == 1
+    with pytest.raises(ValueError, match='unavailable'):
+        columnar.get_event_values('src', torch.tensor([-1]))
