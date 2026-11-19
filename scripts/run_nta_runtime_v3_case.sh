@@ -29,24 +29,16 @@ finish() {
     printf '{"stage":"FINISHED","exit_code":%d}\n' "$code" > "$state/status.json"
 }
 trap finish EXIT
-printf '{"stage":"ADMISSION"}\n' > "$state/status.json"
 if [[ $device == cuda ]]; then
-    flock -n 9 || exit 75
-    nvidia-smi -i 0 --query-compute-apps=pid,process_name,used_gpu_memory --format=csv > "$state/gpu-processes.csv" || exit 75
-    for attempt in {1..15}; do
-        ps -eo pid,user,args | awk '/[p]ython.*run_mstc_rcd_nta[.]py train/ { print }' > "$state/formal-processes.txt"
-        [[ ! -s $state/formal-processes.txt ]] || exit 75
-        sample=$(nvidia-smi -i 0 --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits) || exit 75
-        printf '%s\n' "$sample" >> "$state/gpu-admission.csv"
-        IFS=, read -r free util <<< "$sample"
-        if (( free >= 8000 && util <= 10 )); then break; fi
-        sleep 3
-    done
-    (( free >= 8000 && util <= 10 )) || exit 75
-    export CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8
-    stdbuf -oL nvidia-smi -i 0 --query-gpu=timestamp,index,utilization.gpu,utilization.memory,memory.used,clocks.sm,power.draw --format=csv -l 1 > "$run/gpu_telemetry/$name.csv" &
+    gpu=${NTA_GPU:-0}
+    gpu_identity=$(nvidia-smi -i "$gpu" --query-gpu=index,uuid --format=csv,noheader,nounits) || exit 2
+    read -r gpu_index gpu_uuid <<< "${gpu_identity//,/ }"
+    [[ "$gpu_index" =~ ^[0-9]+$ && "$gpu_uuid" =~ ^GPU-[a-fA-F0-9-]+$ ]] || exit 2
+    printf '%s\n' "$gpu_uuid" > "$state/gpu-uuid"
+    export CUDA_VISIBLE_DEVICES="$gpu_uuid" CUBLAS_WORKSPACE_CONFIG=:4096:8
+    stdbuf -oL nvidia-smi -i "$gpu_uuid" --query-gpu=timestamp,index,utilization.gpu,utilization.memory,memory.used,clocks.sm,power.draw --format=csv -l 1 > "$run/gpu_telemetry/$name.csv" &
     monitor=$!
-    stdbuf -oL nvidia-smi pmon -i 0 -s um -d 1 > "$run/gpu_telemetry/$name.pmon" &
+    stdbuf -oL nvidia-smi pmon -i "$gpu_index" -s um -d 1 > "$run/gpu_telemetry/$name.pmon" &
     pmon=$!
 else
     export CUDA_VISIBLE_DEVICES=''
@@ -58,13 +50,11 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONDONTWRIT
 export MSTC_RCD_SAMPLER_BACKEND=native MSTC_RCD_HASH_BACKEND=auto MSTC_RCD_SAMPLER_THREADS=${MSTC_RCD_SAMPLER_THREADS:-1}
 export PYTHONPATH="$tree/src:$tree"
 cd "$tree" || exit 2
-python=/home/yby/mstc/envs/mstc-pids/bin/python
+python=${NTA_PYTHON:-/home/yby/mstc/envs/mstc-pids/bin/python}
 printf '{"stage":"RUNNING"}\n' > "$state/status.json"
 date -Is > "$state/started"
-# ulimit 对每个输出文件生效。采样行数另外由每个驱动的批次限制约束。
-ulimit -f "$(( ${NTA_V3_FILE_MIB:-512} * 1024 ))" || exit 2
-timeout --kill-after=15s "${NTA_V3_TIMEOUT:-360s}" "$python" -c \
+"$python" -c \
     'import os, runpy, sys; state, script = sys.argv[1:3]; open(state, "w").write(str(os.getpid())+"\n"); sys.argv = sys.argv[2:]; sys.path.insert(0, os.path.dirname(script)); runpy.run_path(script, run_name="__main__")' \
     "$state/python.pid" "$driver" --device "$device" --output "$run/$kind/$name" "$@" \
     > "$run/logs/$name.log" 2>&1
-} 9>> /tmp/p5_19_gpu_0.lock
+}

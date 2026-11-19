@@ -4,11 +4,9 @@ set -uo pipefail
 run=$(realpath -e "${1:?需要本次数据盘 Run ID 目录}") || exit 2
 primary_pid=${2:?需要主矩阵 PID}
 tree=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-for attempt in {1..120}; do
-    if ! kill -0 "$primary_pid" 2>/dev/null; then break; fi
+while kill -0 "$primary_pid" 2>/dev/null && [[ $(ps -o stat= -p "$primary_pid") != Z* ]]; do
     sleep 5
 done
-kill -0 "$primary_pid" 2>/dev/null && exit 75
 
 driver="$tree/scripts/benchmark_nta_runtime_v2.py"
 for dataset in THEIA_E3 THEIA_E5; do
@@ -28,7 +26,7 @@ for dataset in THEIA_E3 THEIA_E5; do
     MSTC_RCD_SAMPLER_THREADS=4 OMP_WAIT_POLICY=PASSIVE NTA_V3_OUTPUT_KIND=profiler \
         bash "$tree/scripts/run_nta_runtime_v3_case.sh" "$run" "variant-$dataset-train-profile" "$tree" cuda "$driver" \
             --dataset "$dataset" --width 1 --profile --points "${points[@]}"
-    NTA_V3_OUTPUT_KIND=profiler NTA_V3_TIMEOUT=420s \
+    NTA_V3_OUTPUT_KIND=profiler \
         bash "$tree/scripts/run_nta_runtime_v3_case.sh" "$run" "variant-$dataset-val-profile" "$tree" cuda \
             "$tree/scripts/benchmark_nta_runtime_v3_val.py" --dataset "$dataset" --repeat v3-diagnostic \
             --diagnostics --kernel-window "$window"

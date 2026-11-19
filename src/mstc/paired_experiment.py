@@ -426,7 +426,7 @@ def train_model(source, output, model_name, cfg, device, nodes, contract, status
                     status(stage='TRAIN_SAFE_STOP', model=model_name, epoch=epoch, batch=batches,
                            events=events, recovery=save_recovery('TRAIN'))
                     raise InterruptedError('已保存可恢复 TRAIN 边界')
-            if batches % 100 == 0:
+            if batches % 100 == 0 or (recover and batch.source_window_last):
                 with profiler.timer('training.status_log'):
                     status(stage='TRAIN', model=model_name, epoch=epoch, batch=batches, events=events,
                            **({'window_id': batch.source_window} if collect else {}))

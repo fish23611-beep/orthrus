@@ -14,9 +14,11 @@ import tempfile
 from time import monotonic_ns, perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'src'))
+sys.path[:0] = [str(ROOT / 'src'), str(ROOT)]
 
 import torch
+
+from evidence.telemetry.device import cuda_mapping
 
 from mstc.experiment_utils import sanitized_config, stable_config_hash
 from mstc.nta_experiment import (OVERLAY, capture_normal_scores, configurations, distribution, evaluate, formal_model_b,
@@ -76,12 +78,44 @@ def parse_args():
     return args
 
 
+RESUME_CODE_MANIFEST = 'evidence/legacy-resume-code-sha256.json'
+RUNTIME_EVIDENCE = (
+    'evidence/launch.sh', 'evidence/production-launch.sh', 'evidence/pilotctl.py',
+    'evidence/joint.py', 'evidence/telemetry/device.py', 'evidence/telemetry/pilot_telemetry.py',
+    'evidence/plans/THEIA_E3.json', 'evidence/plans/THEIA_E5.json',
+)
+
+# Exact hashes from fd3e1fb4. Every other file and every non-code contract field
+# must still match, including the sampler binary, data, config and event order.
+FROZEN_RUNTIME_SHA256 = {
+    'scripts/run_mstc_rcd_nta.py': '985d1744716d3af7eea7816d92a4d5fd02d2c7af59328b9fa82b5187e7597b0b',
+    'scripts/launch_mstc_rcd_nta.sh': '2ec8ca4ffe40246da57d26064fd358bc7dd80c76017b3cd678e0f07b5b328262',
+    'scripts/supervise_nta_runtime.py': 'f3d4b1755fd6b5a6f7c57d75c67291047480b1017bee469bd6a5ed7a8b303561',
+    'src/mstc/paired_experiment.py': '0afc43cebd22d60cf96159803feb241e4febb96442903c0f73b5efe7846934f8',
+}
+
+
+def matches_contract(prior, current):
+    if prior == current:
+        return True
+    current_code = current['code_sha256']
+    approved = read_json(ROOT / RESUME_CODE_MANIFEST)
+    migrated_paths = set(RUNTIME_EVIDENCE) | (FROZEN_RUNTIME_SHA256.keys() & current_code.keys())
+    if approved.keys() != migrated_paths or any(current_code.get(path) != digest for path, digest in approved.items()):
+        return False
+    frozen_code = dict(current_code)
+    for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST):
+        del frozen_code[path]
+    frozen_code.update(FROZEN_RUNTIME_SHA256)
+    return prior == dict(current, code_sha256=frozen_code)
+
+
 def code_identity():
     roots = ('src', 'config/experiments')
     paths = [p for path in roots for p in (ROOT / path).rglob('*')
              if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
-    paths.extend((OVERLAY, Path(__file__).resolve(), ROOT / 'scripts/supervise_nta_runtime.py',
-                  ROOT / 'scripts/launch_mstc_rcd_nta.sh'))
+    paths.extend((OVERLAY, Path(__file__).resolve(), ROOT / 'scripts/launch_mstc_rcd_nta.sh'))
+    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST))
     if os.environ.get('MSTC_RCD_SAMPLER_BACKEND') == 'native':
         from mstc.native_sampler import backend
 
@@ -141,7 +175,7 @@ def gradient_audit(model, batch, out, epoch, batch_number, destination):
 
 
 class SafeStop(RuntimeError):
-    """监督器请求在已提交的安全边界停止。"""
+    """在已提交的边界处理外部 SIGTERM 请求。"""
 
 
 def main():
@@ -166,6 +200,7 @@ def main():
         stopping = True
 
     signal.signal(signal.SIGTERM, request_stop)
+    plan_path = os.environ.get('NTA_PILOT_PLAN')
     progress = dict(stage='START', budget_phase='PREFLIGHT', stage_started_ns=monotonic_ns(), pid=os.getpid(), host=socket.gethostname(),
                     dataset=args.dataset, phase=args.phase, git_commit=git_commit(), test_read=False,
                     gpu=os.environ.get('CUDA_VISIBLE_DEVICES'), device=str(device), started_at=now())
@@ -175,9 +210,18 @@ def main():
         phase = {'TRAIN': 'TRAIN', 'VAL': 'VAL', 'EVALUATE': 'TOTAL'}.get(stage)
         if stage == 'FREEZE_NORMAL_VAL':
             phase = 'M0_FREEZE' if changes.get('model') == 'M0' else 'M1_FREEZE'
+        observed_ns = monotonic_ns()
         if phase is not None and phase != progress['budget_phase']:
-            progress.update(budget_phase=phase, stage_started_ns=monotonic_ns())
-        progress.update(changes, updated_at=now(), elapsed_seconds=perf_counter()-clock_started, **memory(device))
+            progress['completed_budget_phase'] = progress['budget_phase']
+            progress['completed_phase_seconds'] = (observed_ns - progress['stage_started_ns']) / 1e9
+            progress.update(budget_phase=phase, stage_started_ns=observed_ns)
+        else:
+            progress.pop('completed_budget_phase', None)
+            progress.pop('completed_phase_seconds', None)
+        progress.update(changes, updated_at=now(), elapsed_seconds=perf_counter()-clock_started,
+                        observed_ns=observed_ns)
+        if stage != 'FAILED':
+            progress.update(memory(device))
         write_json(args.output / 'status.json', progress)
         with (args.output / 'progress.jsonl').open('a', encoding='utf-8') as handle:
             handle.write(json.dumps(progress, allow_nan=False) + '\n')
@@ -185,12 +229,22 @@ def main():
             raise SafeStop('收到停止请求')
 
     try:
+        mapping = None
         if device.type == 'cuda':
+            mapping = cuda_mapping(torch)
+            write_json(args.output / 'mapping.json', mapping)
+            progress.update(gpu=mapping['uuid'])
             torch.backends.cuda.matmul.allow_tf32 = False
             torch.backends.cudnn.allow_tf32 = False
         torch.set_default_dtype(torch.float32)
         torch.set_num_threads(1)
         status()
+        plan = read_json(Path(plan_path)) if plan_path else None
+        if plan and args.phase in ('train', 'smoke'):
+            from evidence.telemetry.pilot_telemetry import install
+
+            install(args.output.parent if args.output.name == 'model' else args.output,
+                    plan['trace_batches'] if args.phase == 'train' else (2,), lambda: progress)
         bounded = args.phase == 'smoke'
         source = PairedWindowSource(args.dataset, max_events=args.max_events, max_windows=args.max_windows)
         base, nta = configurations(args.dataset, args.output, args.epochs)
@@ -214,6 +268,11 @@ def main():
         sampler = backend()
         sampler_runtime = (dict(hash_backend=sampler.hash_backend(), threads=sampler.sampler_threads(),
                                 binary_sha256=sha256(sampler.__file__)) if sampler is not None else None)
+        if plan and (sampler_runtime is None or sampler_runtime['binary_sha256'] != plan['native_sha256']
+                     or sampler_runtime['threads'] != plan['threads']):
+            raise ValueError('实际 Native 二进制或线程配置与运行计划不符')
+        if mapping is not None:
+            write_json(args.output / 'mapping.json', dict(mapping, sampler_runtime=sampler_runtime))
         contract = dict(version=nta.nta.version, dataset=args.dataset, seed=0,
                         source_identity=source.identity(), code_sha256=code_identity(),
                         initial_shared_parameters=shared, initial_parameters=initial_full,
@@ -243,7 +302,7 @@ def main():
                 raise ValueError('normal freeze does not match the experiment contract')
             evaluate(source, base, nta, device, args.frozen_run / 'frozen', frozen, args.output, status)
         else:
-            if args.resume_run and read_json(args.resume_run / 'experiment_contract.json') != contract:
+            if args.resume_run and not matches_contract(read_json(args.resume_run / 'experiment_contract.json'), contract):
                 raise ValueError('resume must match the prior normal-only experiment contract')
             def monitor(model, batch, result, epoch, number):
                 gradient_audit(model, batch, result, epoch, number, args.output / 'gradient_audit.jsonl')
@@ -260,7 +319,7 @@ def main():
                     temporary.unlink()
                 return result
 
-            if profiling:
+            if profiling or plan:
                 configure_profiler(enabled=True, run_root=args.output / 'train_profile',
                                    sample_every_n_batches=args.profile_train_every or 1,
                                    torch_trace_batches=args.profile_kernel_batches,
@@ -268,7 +327,7 @@ def main():
             trial = train_model(source, args.output, 'M1', nta, device, nodes, contract, status,
                                 resume=args.resume_run, monitor=monitor if bounded else None,
                                 capture_val=capture, stop_requested=lambda: stopping)
-            if profiling:
+            if profiling or plan:
                 finish_profiler(status="completed")
                 configure_profiler(enabled=False, run_root=None)
 
@@ -308,7 +367,7 @@ def main():
     except Exception as error:
         if profiling:
             finish_profiler(status='failed', error=repr(error))
-        status(stage='FAILED', error=repr(error))
+        status(stage='FAILED', interrupted_stage=progress['stage'], error=repr(error))
         raise
 
 

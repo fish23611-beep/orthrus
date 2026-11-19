@@ -1,0 +1,42 @@
+{
+  "dataset": "THEIA_E5",
+  "threads": 8,
+  "events": {
+    "train": 12385364,
+    "val": 3965758
+  },
+  "batches": 24303,
+  "windows": 249,
+  "budget_s": {
+    "TRAIN": 36000,
+    "VAL": 7200,
+    "M1": 1200,
+    "M0": 15000,
+    "TOTAL": 63000
+  },
+  "trace_batches": [
+    449,
+    450,
+    650,
+    651,
+    6000,
+    12000,
+    18000,
+    24203,
+    24303
+  ],
+  "native_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45",
+  "m1_config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc",
+  "gpu_index": 1,
+  "gpu_uuid": "GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162",
+  "pci_bus": "00000000:05:00.0",
+  "alerts": {
+    "host_available_mib": 40960,
+    "rss_warning_mib": 12288,
+    "rss_high_mib": 16384,
+    "disk_free_gib": 64,
+    "gpu_free_mib": 16384,
+    "io_full_avg10": 10,
+    "cpu_some_avg10": 25
+  }
+}

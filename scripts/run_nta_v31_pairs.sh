@@ -13,7 +13,7 @@ for pair in {1..5}; do
         runtime=$v2
         [[ $ver == v2 ]] || runtime=$v3
         for retry in 1 2 3; do
-            NTA_V3_TIMEOUT=420s bash "$tree/scripts/run_nta_runtime_v3_case.sh" \
+            bash "$tree/scripts/run_nta_runtime_v3_case.sh" \
               "$run" "pair-$pair-$ver-$retry" "$runtime" cuda "$driver" --dataset THEIA_E3 --repeat "$pair-$ver-$retry"
             code=$?
             (( code == 75 )) || break

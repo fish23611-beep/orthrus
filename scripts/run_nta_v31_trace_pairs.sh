@@ -3,7 +3,7 @@ set -uo pipefail
 run=$1
 tree=$(cd -- "$(dirname -- "$0")/.." && pwd)
 export NTA_V3_ARTIFACT_ROOT="${run%/*}" NTA_V3_OUTPUT_KIND=profiler NTA_V31_SCORE_PHASES=1
-export NTA_V3_TIMEOUT=420s MSTC_RCD_SAMPLER_THREADS=1 OMP_WAIT_POLICY=PASSIVE
+export MSTC_RCD_SAMPLER_THREADS=1 OMP_WAIT_POLICY=PASSIVE
 status=0
 profile() {
     local label=$1 runtime=$2 ds=$3 window=$4 code=75

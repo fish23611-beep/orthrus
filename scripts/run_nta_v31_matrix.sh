@@ -13,7 +13,7 @@ run_case() {
     local name=$1 runtime=$2 driver=$3 kind=$4 threads=$5 code=75
     shift 5
     for attempt in 1 2 3; do
-        NTA_V3_OUTPUT_KIND=$kind MSTC_RCD_SAMPLER_THREADS=$threads NTA_V3_TIMEOUT=480s \
+        NTA_V3_OUTPUT_KIND=$kind MSTC_RCD_SAMPLER_THREADS=$threads \
           bash "$case_runner" "$run" "$name-$attempt" "$runtime" cuda "$driver" "$@"
         code=$?
         (( code == 75 )) || break

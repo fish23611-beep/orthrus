@@ -28,7 +28,7 @@ for dataset in THEIA_E3 THEIA_E5; do
         name="${NTA_V3_CASE_TAG:+$NTA_V3_CASE_TAG-}$suite-$dataset-$case"
         arguments=("${options[@]}")
         [[ $suite == val ]] && arguments+=(--repeat "$name")
-        NTA_V3_OUTPUT_KIND=$kind NTA_V3_TIMEOUT=420s \
+        NTA_V3_OUTPUT_KIND=$kind \
             bash "$v3/scripts/run_nta_runtime_v3_case.sh" "$run" "$name" "$tree" cuda "$driver" "${arguments[@]}"
         code=$?
         if (( code != 0 )); then
