@@ -20,7 +20,7 @@ import torch
 from runtime.runtime_profiler import get_profiler
 
 from .rcd_realdata import configuration
-from .paired_data import MappedHistory, PairedWindowSource, sha256
+from .paired_data import MappedHistory, PairedWindowSource, scoring_history, sha256
 from .experiment_utils import sanitized_config, stable_config_hash
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -160,20 +160,35 @@ def stage_rcd_batch(batch, device, *, inference=False):
     return copy(batch).to(device, *fields)
 
 
-def score_nta_records(model, batch, full, device, scoring, *, strict=False):
+NTA_INPUTS = ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')
+NTA_FLOATS = ('loss_type', 'score_relation', 'loss_rcd', 'score_nta', 'nta_relation_evidence')
+
+
+def score_nta_arrays(model, batch, full, device, scoring, *, strict=False):
     out = model(stage_rcd_batch(batch, device, inference=True), full, inference=True, nta_scoring=scoring,
                 cpu_batch=batch, include_logits=False)
-    inputs = ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')
-    outputs = ('loss_type', 'score_relation', 'loss_rcd', 'relation_valid', 'candidate_count',
-               'score_nta', 'nta_relation_evidence', 'nta_candidate_count', 'nta_cold')
-    columns = [getattr(batch, key).tolist() for key in inputs]
-    columns += [out[key].detach().cpu().tolist() for key in outputs]
+    floats = torch.stack([out[key] for key in NTA_FLOATS]).detach().cpu().numpy()
+    counts = torch.stack([out[key] for key in ('candidate_count', 'nta_candidate_count',
+                                               'relation_valid', 'nta_cold')]).detach().cpu().numpy()
+    finite_relation = np.isfinite(floats[1])
+    valid = counts[2] != 0
+    if not np.isfinite(floats[0]).all() or (strict and np.any(valid & ~finite_relation)):
+        raise ValueError('nonfinite scores')
+    return floats, counts[0], counts[1], valid & finite_relation, counts[3] != 0
+
+
+def score_nta_records(model, batch, full, device, scoring, *, strict=False):
+    return nta_records_from_arrays(batch, score_nta_arrays(model, batch, full, device, scoring, strict=strict))
+
+
+def nta_records_from_arrays(batch, arrays):
+    floats, count, nta_count, valid, cold = arrays
+    columns = [getattr(batch, key).tolist() for key in NTA_INPUTS]
+    columns.extend(floats.tolist())
+    columns.extend(col.tolist() for col in (count, nta_count, valid, cold))
     records = []
-    for (index, time, src, dst, st, dt, edge, ce, score_rel, rcd, valid, count,
-         nta, evidence, nta_count, cold) in zip(*columns):
-        if not math.isfinite(ce) or (strict and valid and not math.isfinite(score_rel)):
-            raise ValueError('nonfinite scores')
-        valid = valid and math.isfinite(score_rel)
+    for (index, time, src, dst, st, dt, edge, ce, score_rel, rcd, nta, evidence,
+         count, nta_count, valid, cold) in zip(*columns):
         records.append(dict(event_index=index, time=time, srcnode=src, dstnode=dst,
                             src_type=st, dst_type=dt, edge_type_index=edge,
                             score_raw=ce, loss_type=ce, score_relation=score_rel if valid else None,
@@ -186,6 +201,8 @@ def score_nta_records(model, batch, full, device, scoring, *, strict=False):
 
 def score_batches(model, source, cfg, split, full, device, tracker=None, *, nta_scoring=None, strict=False):
     model.eval()
+    if nta_scoring is not None and tracker is None:
+        full = scoring_history(full)
     with torch.no_grad():
         for batch in source.batches(split, cfg):
             if nta_scoring is not None and tracker is None:

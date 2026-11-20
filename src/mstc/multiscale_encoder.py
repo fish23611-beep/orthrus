@@ -402,7 +402,13 @@ class MultiScaleOrthrusEncoder(nn.Module):
         ), profiler.record_function(f"MSTC::encoder.{scale}.history_linear_loop"):
             # Later overwrites give these rows zero gradient. Keep each linear's
             # live FP32 calls and their relative order, including its current call.
-            if getattr(full_data, "compact_history_projection", False):
+            project_history = getattr(full_data, "project_history", None)
+            if project_history is not None:
+                project_history(self.src_linear, node_src_hidden, historical_src, event_ids,
+                                self._live_history_writes(local_src_cpu, src_lookup))
+                project_history(self.dst_linear, node_dst_hidden, historical_dst, event_ids,
+                                self._live_history_writes(local_dst_cpu, dst_lookup))
+            elif getattr(full_data, "compact_history_projection", False):
                 for row, src_local in self._live_history_writes(local_src_cpu, src_lookup):
                     node_src_hidden[src_local] = self.src_linear(historical_src[row])
                 for row, dst_local in self._live_history_writes(local_dst_cpu, dst_lookup):

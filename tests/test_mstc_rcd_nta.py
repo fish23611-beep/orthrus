@@ -300,3 +300,39 @@ def test_frozen_test_window_verification(tmp_path, dataset):
     window.write_text('changed TEST bytes')
     with pytest.raises(ValueError, match='bytes changed'):
         nta_experiment.verify_test_windows(source, model_b, lambda **_: None)
+
+
+def test_test_windows_hold_original_readonly_mmaps(tmp_path, monkeypatch):
+    from collections import OrderedDict
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from mstc.paired_data import PairedWindowSource
+
+    source = object.__new__(PairedWindowSource)
+    source.max_windows = source.max_events = None
+    source.paths, source.headers = {}, []
+    source.cache = tmp_path
+    source.test_opened = False
+    source.raw_cache = OrderedDict()
+    source._test_maps = {}
+    monkeypatch.setattr(source, 'identity', lambda: {'source': 'synthetic'})
+    root = tmp_path / 'test'
+    root.mkdir()
+    expected = {}
+    for index in range(17):
+        path = root / f'{index:02d}'
+        path.touch()
+        expected[path] = SimpleNamespace(src=torch.tensor([0]), t=torch.tensor([index]))
+    opened = []
+
+    def open_window(path):
+        opened.append(path)
+        return expected[path]
+
+    monkeypatch.setattr(source, '_open', open_window)
+    source.open_test({'stage': 'FROZEN_EVALUATION', 'profiles': {'M0': {}},
+                      'source_identity': {'source': 'synthetic'}})
+    for header in source.headers:
+        assert source._raw(header['path']) is expected[Path(header['path'])]
+    assert opened == list(expected)

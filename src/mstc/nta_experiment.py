@@ -13,18 +13,18 @@ from pathlib import Path
 import pickle
 import resource
 import shutil
-from time import perf_counter
+from time import perf_counter, process_time
 
 import numpy as np
 import torch
 from yacs.config import CfgNode
 
-from .nta_calibration import fit_normal_columns, query_batch, validation_columns
+from .nta_calibration import fit_normal_columns, query_nta_batch, validation_columns
 from .nta_event_audit import audit_events, audit_nodes
 from .experiment_utils import sanitized_config
-from .paired_data import MappedHistory, sha256
+from .paired_data import MappedHistory, PairedWindowSource, scoring_history, sha256
 from .paired_evaluation import KS, TopNodes, node_metrics
-from .paired_experiment import build, check_ref, config_for, replay, score_batches, val_objective, write_json
+from .paired_experiment import build, check_ref, config_for, replay, score_nta_arrays, score_nta_records, write_json
 
 ROOT = Path(__file__).resolve().parents[2]
 OVERLAY = ROOT / 'config/experiments/mstc_rcd_nta.yml'
@@ -102,17 +102,23 @@ def load_profile_model(source, cfg, device, nodes, checkpoint):
     return model
 
 
-def stream_events(model, source, cfg, split, device, scoring, status):
-    scored = 0
-    for batch_number, chunk in enumerate(
-        score_batches(model, source, cfg, split, MappedHistory(source, cfg, nta_inference=True), device,
-                      nta_scoring=scoring), 1
-    ):
-        yield from chunk
-        scored += len(chunk)
-        if batch_number % 100 == 0:
-            status(batch=batch_number, last_event_index=chunk[-1]['event_index'],
-                   scored_events=scored)
+def scored_batches(source, split, cfg):
+    if isinstance(source, PairedWindowSource):
+        yield from source.batches(split, cfg, profile=True)
+    else:
+        yield from source.batches(split, cfg)
+
+
+def record_scoring_window(handle, batch, totals, model, source_seconds, scoring_seconds, output_seconds):
+    totals.update(batches=1, events=batch.num_events, source_seconds=source_seconds,
+                  scoring_seconds=scoring_seconds, output_seconds=output_seconds)
+    totals.update({k: v for k, v in model.last_rcd_diagnostics.items() if k.endswith('_seconds')})
+    if getattr(batch, 'source_window_last', False):
+        total = totals['source_seconds'] + totals['scoring_seconds'] + totals['output_seconds']
+        handle.write(json.dumps(dict(window=batch.source_window,
+                                     last_event_index=int(batch.global_event_index[-1]),
+                                     wall_seconds=total, events_s=totals['events']/total, **totals)) + '\n')
+        totals.clear()
 
 
 def record_view(record, field):
@@ -163,28 +169,56 @@ class ContributionIds:
                 for n, heap in self.heaps.items()]
 
 
-def capture_normal_scores(source, cfg, model, full, device, scoring, path, status, *, strict):
+def write_normal_batch(block, batch, arrays):
+    floats, _, nta_count, valid, cold = arrays
+    loss_type, _, loss_rcd, score_nta, evidence = floats
+    for key, value in zip(block.dtype.names, (
+            batch.global_event_index, batch.src, batch.dst, batch.src_type, batch.dst_type,
+            batch.edge_type_index, loss_type, score_nta, evidence, nta_count, cold)):
+        block[key] = value
+    # Keep fsum over exactly the same rows in each original microbatch.
+    return math.fsum(loss_type.tolist()), math.fsum(loss_rcd[valid].tolist()), int(valid.sum())
+
+
+def capture_normal_scores(source, cfg, model, full, device, scoring, path, status, *, strict, window_profile=None):
     size = sum(h['selected_events'] for h in source.active if h['split'] == 'val')
     raw = np.lib.format.open_memmap(path, mode='w+', dtype=VAL_DTYPE, shape=(size,))
-    chunks = score_batches(model, source, cfg, 'val', full, device, nta_scoring=scoring, strict=strict)
-    written = 0
+    full = scoring_history(full)
+    written = valid_count = 0
+    type_sum = relation_sum = 0.
+    model.eval()
+    from contextlib import nullcontext
 
-    def capture():
-        nonlocal written
-        for batch, records in enumerate(chunks, 1):
-            block = np.fromiter((tuple(r[key] for key in raw.dtype.names) for r in records),
-                                dtype=VAL_DTYPE, count=len(records))
-            raw[written:written + len(block)] = block
-            written += len(block)
-            if batch % 100 == 0:
-                status(batch=batch, last_event_index=records[-1]['event_index'])
-            yield records
-
-    metrics = val_objective(capture())
+    log = window_profile.open('w', buffering=1) if window_profile is not None else nullcontext()
+    totals = Counter()
+    with log as handle, torch.no_grad():
+        previous = perf_counter()
+        for number, batch in enumerate(scored_batches(source, 'val', cfg), 1):
+            started = perf_counter()
+            arrays = score_nta_arrays(model, batch, full, device, scoring, strict=strict)
+            scored = perf_counter()
+            end = written + batch.num_events
+            block = raw[written:end]
+            types, relations, valid = write_normal_batch(block, batch, arrays)
+            type_sum += types
+            relation_sum += relations
+            valid_count += valid
+            written = end
+            if handle is not None:
+                record_scoring_window(handle, batch, totals, model, started-previous,
+                                      scored-started, perf_counter()-scored)
+            if number % 100 == 0:
+                status(batch=number, scored_events=written, last_event_index=int(block['event_index'][-1]))
+            previous = perf_counter()
+    if not written:
+        raise ValueError('empty VAL')
     if written != size:
         raise ValueError('incomplete normal VAL scoring stream')
     raw.flush()
-    return metrics
+    return dict(val_type_ce=type_sum/written,
+                val_joint_loss=type_sum/written+.1*relation_sum/valid_count if valid_count else type_sum/written,
+                val_rcd=relation_sum/valid_count if valid_count else None,
+                val_events=written, val_rcd_valid=valid_count)
 
 
 def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes, status, *,
@@ -208,7 +242,7 @@ def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes,
         model = load_profile_model(source, cfg, device, nodes, checkpoint)
         warmup = replay(model, source, cfg)
         capture_normal_scores(source, cfg, model, MappedHistory(source, cfg, nta_inference=True), device, scoring,
-                              raw_path, status, strict=False)
+                              raw_path, status, strict=False, window_profile=dest / 'val_windows.jsonl')
         del model
     else:
         try:
@@ -348,55 +382,86 @@ def verify_normal_freeze(run, source, model_b):
     return frozen
 
 
+def make_test_writers(files, fields):
+    writers = {mode: csv.writer(handle) for mode, handle in files.items()}
+    for writer in writers.values():
+        writer.writerow((*fields, 'score_calibrated', 'score_mode', 'empirical_p', 'calibration_level'))
+    return writers
+
+
+def write_test_chunk(chunk, writers, fields, calibrators, references, aggs, counts):
+    endpoints = [(row['srcnode'], row['dstnode']) for row in chunk]
+    counts.update(node for pair in endpoints for node in pair)
+    values = [tuple(row[key] for key in fields) for row in chunk]
+    raw_position = fields.index('score_raw')
+    started = perf_counter()
+    calibrated = {mode: query_nta_batch(cal, references[mode], chunk, FIELDS[mode])
+                  for mode, cal in calibrators.items()}
+    calibration_seconds = perf_counter() - started
+    for mode, agg in aggs.items():
+        field_position = fields.index(FIELDS[mode])
+
+        def rows():
+            for endpoints_i, row, (score, p, level) in zip(endpoints, values, calibrated[mode]):
+                agg.add(*endpoints_i, score)
+                yield (*row[:raw_position], row[field_position], *row[raw_position+1:], score, mode, p, level)
+
+        writers[mode].writerows(rows())
+    return calibration_seconds
+
+
 def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile, dest, names, status):
     from contextlib import ExitStack
 
-    started = perf_counter()
+    started, started_cpu = perf_counter(), process_time()
     if device.type == 'cuda':
         torch.cuda.reset_peak_memory_stats(device)
     model = load_profile_model(source, cfg, device, nodes, profile['checkpoint'])
     warmup = replay(model, source, cfg, ('train', 'val'))
     status(stage='TEST_SCORING', scored_events=0, replay=warmup)
     aggs = {mode: TopNodes() for mode in profile['modes']}
-    calibrators, counts = {}, Counter()
-    with ExitStack() as stack:
-        writers, fields = {}, {}
+    calibrators, counts, window_totals = {}, Counter(), Counter()
+    calibration_seconds = output_seconds = 0.
+    with ExitStack() as stack, torch.no_grad():
+        files = {}
+        profile_log = stack.enter_context((dest / f"test_windows_{profile['checkpoint']['model']}.jsonl").open('w', buffering=1))
         for mode in aggs:
             artifact = dest / names[mode]
             artifact.mkdir()
             with (frozen_dir / mode / 'calibrator.pkl').open('rb') as handle:
                 calibrators[mode] = pickle.load(handle)
-            writers[mode] = stack.enter_context(
+            files[mode] = stack.enter_context(
                 gzip.open(artifact / 'event_predictions.csv.gz', 'xt', compresslevel=3, newline='', encoding='utf-8')
             )
             write_json(artifact / 'node_threshold.json', read_json(frozen_dir / mode / 'node_threshold.json'))
             write_json(artifact / 'checkpoint_manifest.json', dict(profile['checkpoint'], replay=warmup,
                        **profile['modes'][mode], config=sanitized_config(cfg), event_score_mode=mode))
         n = 0
-        from itertools import islice
-        stream = stream_events(model, source, cfg, 'test', device, scoring, status)
-        while chunk := list(islice(stream, 512)):
-            calibrated = {mode: query_batch(calibrators[mode], chunk, FIELDS[mode], record_view)
-                          for mode in aggs}
-            for i, record in enumerate(chunk):
-                endpoints = (record['srcnode'], record['dstnode'])
-                counts.update(endpoints)
-                for mode, agg in aggs.items():
-                    score, p, level = calibrated[mode][i]
-                    agg.add(*endpoints, score)
-                    row = dict(record, score_raw=record[FIELDS[mode]], score_calibrated=score,
-                               score_mode=mode, empirical_p=p, calibration_level=level)
-                    if not n:
-                        fields[mode] = tuple(row)
-                        writer = csv.writer(writers[mode])
-                        writer.writerow(fields[mode])
-                        writers[mode] = writer
-                    writers[mode].writerow([row[key] for key in fields[mode]])
-                n += 1
+        refs = {mode: {} for mode in aggs}
+        history = scoring_history(MappedHistory(source, cfg, nta_inference=True))
+        previous = perf_counter()
+        for number, batch in enumerate(scored_batches(source, 'test', cfg), 1):
+            batch_started = perf_counter()
+            chunk = score_nta_records(model, batch, history, device, scoring)
+            score_ready = perf_counter()
+            if not n:
+                fields = tuple(chunk[0])
+                writers = make_test_writers(files, fields)
+            calibration_seconds += write_test_chunk(chunk, writers, fields, calibrators, refs, aggs, counts)
+            exported = perf_counter()
+            output_seconds += exported - score_ready
+            record_scoring_window(profile_log, batch, window_totals, model,
+                                  batch_started-previous, score_ready-batch_started, exported-score_ready)
+            n += len(chunk)
+            if number % 100 == 0:
+                status(batch=number, last_event_index=chunk[-1]['event_index'], scored_events=n)
+            previous = perf_counter()
     status(scored_events=n)
     if n != sum(h['events'] for h in source.headers if h['split'] == 'test'):
         raise ValueError('incomplete TEST scoring stream')
     telemetry = dict(scored_events=n, seconds=perf_counter() - started, replay=warmup,
+                     process_cpu_seconds=process_time() - started_cpu, calibration_seconds=calibration_seconds,
+                     calibration_and_export_seconds=output_seconds,
                      peak_process_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
     if device.type == 'cuda':
         telemetry.update(peak_cuda_allocated_mib=torch.cuda.max_memory_allocated(device) / 2**20,
@@ -408,6 +473,8 @@ def summarize_nodes(rows, counts):
     result = node_metrics(rows)
     ordered = sorted(rows, key=lambda r: (-r['score'], r['node_id']))
     prevalence = result['positives'] / len(rows)
+    result['attack_node_fraction'] = prevalence
+    result['predicted_anomaly_nodes'] = result['tp'] + result['fp']
     result['ap_lift'] = result['ap'] / prevalence if prevalence and result['ap'] is not None else None
     result['precision_at_k'] = {str(k): sum(r['y_true'] for r in ordered[:k]) / min(k, len(rows)) for k in KS}
     result['negative_occupancy_at_k'] = {str(k): sum(not r['y_true'] for r in ordered[:k]) for k in KS}
@@ -473,6 +540,7 @@ def verify_test_windows(source, model_b, status):
 
 
 def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
+    eval_started, eval_cpu = perf_counter(), process_time()
     verify_profiles(frozen, frozen_path, source)
     status(stage='VERIFY_TEST_WINDOWS', test_read=True)
     source.open_test(frozen)
@@ -496,6 +564,7 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
         runtime[name] = telemetry
     # The single label read occurs after every experimental score stream has closed.
     source.raw_cache.clear()
+    source._test_maps.clear()
     gc.collect()
     status(stage='TEST_METRICS')
     label_file = source.manifest_path.parent / 'ground_truth_nodes.pkl'
@@ -536,4 +605,6 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
     for name, result in results.items():
         write_json(dest / name / 'metrics.json', dict(result, test_status='EXPLORATORY_CONDITIONAL'))
     write_json(dest / 'evaluation_summary.json', dict(test_status='EXPLORATORY_CONDITIONAL',
-               scores=results, runtime=runtime, ground_truth_sha256=sha256(label_file)))
+               scores=results, runtime=runtime, ground_truth_sha256=sha256(label_file),
+               evaluation_wall_seconds=perf_counter()-eval_started,
+               evaluation_cpu_seconds=process_time()-eval_cpu))

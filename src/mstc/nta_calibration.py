@@ -64,3 +64,28 @@ def query_batch(model, records, field, record_view):
             p = (1. + int(ref.size - left)) / (ref.size + 1.)
             result[i] = (-math.log(max(p, model.epsilon)), p, level)
     return result
+
+
+def query_nta_batch(model, references, records, field):
+    """Grouped exact queries for typed records from the NTA scorer."""
+    groups = defaultdict(list)
+    result = [None] * len(records)
+    for i, row in enumerate(records):
+        score = row[field]
+        if not math.isfinite(score):
+            raise ValueError("score_raw must be a finite float")
+        key = (row['src_type'], row['edge_type_index'], row['dst_type'])
+        cached = references.get(key)
+        if cached is None:
+            event = model._normalise_event(dict(score_raw=score, src_type=key[0],
+                                                edge_type_index=key[1], dst_type=key[2]))
+            cached = references[key] = model._select_reference(event, leave_one_out=False)
+        ref, level = cached
+        groups[id(ref)].append((i, score, ref, level))
+    for group in groups.values():
+        ref = group[0][2]
+        left = np.searchsorted(ref, [x[1] for x in group], side='left')
+        for (i, _, _, level), pos in zip(group, left):
+            p = (1. + int(ref.size - pos)) / (ref.size + 1.)
+            result[i] = (-math.log(max(p, model.epsilon)), p, level)
+    return result

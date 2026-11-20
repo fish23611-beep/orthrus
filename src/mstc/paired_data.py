@@ -36,6 +36,7 @@ class PairedWindowSource(NormalWindowSource):
         self.max_windows = max_windows
         self.test_opened = False
         self.raw_cache = OrderedDict()
+        self._test_maps = {}
         self._node_universes = {}
         self._cap_headers()
         self.validate_sequence()
@@ -89,7 +90,8 @@ class PairedWindowSource(NormalWindowSource):
         self.paths['test'] = sorted(p for p in (self.cache/'test').iterdir() if p.is_file())
         offset = sum(h['events'] for h in self.headers)
         for i, path in enumerate(self.paths['test']):
-            raw = self._open(path); n = raw.src.numel()
+            raw = self._test_maps[str(path)] = self._open(path)
+            n = raw.src.numel()
             self.headers.append(dict(path=str(path), split='test', index=i, events=n, global_offset=offset))
             offset += n
         self.test_opened = True
@@ -97,6 +99,9 @@ class PairedWindowSource(NormalWindowSource):
         self.validate_sequence()
 
     def _raw(self, path):
+        value = self._test_maps.get(path)
+        if value is not None:
+            return value
         value = self.raw_cache.pop(path, None)
         if value is None:
             with get_profiler().timer('training.window_deserialize', detail=True):
@@ -312,3 +317,49 @@ class MappedHistory:
             data = self.source.rows(h, unique, self.cfg)
             groups.append((positions, data, inverse))
         return groups
+
+
+class ScoringHistory(MappedHistory):
+    """Static history for one scoring pass with fixed model weights."""
+
+    def __init__(self, training_history):
+        super().__init__(training_history.source, training_history.cfg, nta_inference=True)
+        # Keep only read-only mmap handles. Unlike parsed rows, the clean pages
+        # behind these handles remain reclaimable by the OS.
+        self._scoring_windows = {path: raw for path, (raw, _) in training_history._mapped_windows.items()}
+        self._projections = {}
+        self.projection_calls = 0
+        self.projection_rows = 0
+        self.window_opens = 0
+
+    def _window(self, path):
+        raw = self._scoring_windows.get(path)
+        if raw is None:
+            raw = self.source._raw(path)
+            self._scoring_windows[path] = raw
+            self.window_opens += 1
+        return raw
+
+    def project_history(self, layer, target, features, event_ids, writes):
+        cache = self._projections.setdefault(layer, OrderedDict())
+        indices, outputs = [], []
+        ids = event_ids.tolist()
+        for row, node in writes:
+            event = ids[row]
+            value = cache.get(event)
+            if value is None:
+                # Preserve the original single-row FP32 linear operation.
+                value = layer(features[row])
+                cache[event] = value
+                self.projection_calls += 1
+                if len(cache) > 32768:
+                    cache.popitem(last=False)
+            indices.append(node)
+            outputs.append(value)
+        self.projection_rows += len(indices)
+        if indices:
+            target.index_copy_(0, torch.tensor(indices, device=target.device), torch.stack(outputs))
+
+
+def scoring_history(full):
+    return ScoringHistory(full) if isinstance(full, MappedHistory) else full

@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "scripts/run_mstc_rcd_nta.py": "b07871291237cd866482690d57f7744762b7292727a7f65fe1a0a3464fc4d107",
+    "src/mstc/nta_experiment.py": "13eb80ecc67b93d3b01e9eb3672dad5067284a26eb5d7e03cfdc91e6b74fd1ef",
+    "src/mstc/paired_data.py": "5e3aa2e08492514bdd4dc2577681cfaa675d1eb727f4e1f6e702301b262cb46b",
+    "src/mstc/paired_experiment.py": "f12f4343062ea3e28eb5922f896c77c7cce86cbcc29b0c7141dafd0b89f19399",
+    "src/mstc/multiscale_encoder.py": "f9686fb134dee0cdf4320acda6873ed8af161a5524ac433786d5837e814cab99",
+    "src/mstc/nta_calibration.py": "7b42cf613375d446e672ad209582a093c15f4cb02d6a77f635e15d0c1a5f9731"
+  },
+  "optimized": {
+    "scripts/run_mstc_rcd_nta.py": "93670b4db0ec476848f1cdc62d935969154bfdf9ba72fd75516531a8c2e80bdc",
+    "src/mstc/nta_experiment.py": "6982106f4efe5da0c550a8aad2057e6dbd229ff56491556a820ea22e53b1fd8b",
+    "src/mstc/paired_data.py": "f1c213351dedf1daa7ff5dbc8becd94c19b03c1c89d4a05d3aa8db2569ff8987",
+    "src/mstc/paired_experiment.py": "bb1a7a8ebb4bfeaab406d4d253807a98a60ae15de2ec2329fc1798cf15b81bc8",
+    "src/mstc/multiscale_encoder.py": "4511ceead3f3c60b68fac4c91678212a5b24789aaa1c89ddb2b9deecbf66ad20",
+    "src/mstc/nta_calibration.py": "a6ac2445029ea4b988474c0e53d609dab800fade5b0bf598f061fd96d927347c"
+  }
+}

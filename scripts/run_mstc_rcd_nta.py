@@ -11,7 +11,7 @@ import shutil
 import socket
 import sys
 import tempfile
-from time import monotonic_ns, perf_counter
+from time import monotonic_ns, perf_counter, process_time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'src'), str(ROOT)]
@@ -40,6 +40,7 @@ def parse_args():
     parser.add_argument('--max-events', type=int)
     parser.add_argument('--max-windows', type=int)
     parser.add_argument('--frozen-run', type=Path)
+    parser.add_argument('--reuse-b-freeze', type=Path, help='仅复用历史正式 B 的正常 VAL 分数')
     parser.add_argument('--resume-run', type=Path)
     parser.add_argument('--paired-control', action='store_true', help='retrain vanilla B on the same smoke prefix')
     parser.add_argument('--profile-train-every', type=int, default=0, metavar='N',
@@ -66,6 +67,8 @@ def parse_args():
         args.epochs = 6
     if (args.phase in ('refreeze', 'evaluate')) != bool(args.frozen_run):
         parser.error('refreeze/evaluate require --frozen-run from a completed normal freeze')
+    if args.reuse_b_freeze and args.phase not in ('train', 'preflight'):
+        parser.error('--reuse-b-freeze is for full training and its preflight')
     if args.resume_run and args.phase not in ('train', 'smoke'):
         parser.error('--resume-run is for training')
     args.output = args.output.resolve()
@@ -80,6 +83,7 @@ def parse_args():
 
 RESUME_CODE_MANIFEST = 'evidence/legacy-resume-code-sha256.json'
 SCORING_COMPATIBILITY = 'evidence/frozen-scoring-compatibility.json'
+VAL_TEST_COMPATIBILITY = 'evidence/val-test-scoring-compatibility.json'
 RUNTIME_EVIDENCE = (
     'evidence/launch.sh', 'evidence/production-launch.sh', 'evidence/pilotctl.py',
     'evidence/joint.py', 'evidence/telemetry/device.py', 'evidence/telemetry/pilot_telemetry.py',
@@ -115,6 +119,15 @@ def frozen_compatibility(prior, current):
     """Match scientific fields and an explicit, byte-pinned implementation pair."""
     if prior == current:
         return 'identical'
+    transition = read_json(ROOT / VAL_TEST_COMPATIBILITY)
+    code = current['code_sha256']
+    if not all(code.get(path) == digest for path, digest in transition['optimized'].items()):
+        raise ValueError('scoring implementation differs from the verified VAL/TEST optimization')
+    previous_code = {path: digest for path, digest in code.items() if path != VAL_TEST_COMPATIBILITY}
+    previous_code.update(transition['baseline'])
+    current = dict(current, code_sha256=previous_code)
+    if prior == current:
+        return 'nta-inference-v1 to nta-val-test-v2'
     receipt = read_json(ROOT / SCORING_COMPATIBILITY)
     code = current['code_sha256']
     if not all(code.get(path) == digest for path, digest in receipt['optimized'].items()):
@@ -124,9 +137,9 @@ def frozen_compatibility(prior, current):
     baseline_code.update(receipt['baseline'])
     baseline = dict(current, code_sha256=baseline_code)
     if prior == baseline:
-        return '221c913b to nta-inference-v1'
+        return '221c913b to nta-inference-v1 to nta-val-test-v2'
     if matches_contract(prior, baseline):
-        return 'fd3e1fb4 to 221c913b to nta-inference-v1'
+        return 'fd3e1fb4 to 221c913b to nta-inference-v1 to nta-val-test-v2'
     raise ValueError('frozen run differs in source, config, runtime or unverified code')
 
 
@@ -135,7 +148,7 @@ def code_identity():
     paths = [p for path in roots for p in (ROOT / path).rglob('*')
              if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
     paths.extend((OVERLAY, Path(__file__).resolve(), ROOT / 'scripts/launch_mstc_rcd_nta.sh'))
-    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST, SCORING_COMPATIBILITY))
+    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST, SCORING_COMPATIBILITY, VAL_TEST_COMPATIBILITY))
     if os.environ.get('MSTC_RCD_SAMPLER_BACKEND') == 'native':
         from mstc.native_sampler import backend
 
@@ -212,7 +225,7 @@ def main():
     tempfile.tempdir = os.environ['TMPDIR']
     device = torch.device('cuda:0' if args.device == 'cuda' else 'cpu')
     profiling = bool(args.profile_train_every or args.profile_kernel_batches)
-    clock_started = perf_counter()
+    clock_started, cpu_started = perf_counter(), process_time()
     stopping = False
 
     def request_stop(_signal, _frame):
@@ -241,7 +254,7 @@ def main():
         if stage == 'TEST_SCORING':
             progress['scoring_started_at'] = now()
         progress.update(changes, updated_at=now(), elapsed_seconds=perf_counter()-clock_started,
-                        observed_ns=observed_ns)
+                        observed_ns=observed_ns, process_cpu_seconds=process_time()-cpu_started)
         if stage != 'FAILED':
             progress.update(memory(device))
         write_json(args.output / 'status.json', progress)
@@ -316,6 +329,26 @@ def main():
                selected_normal_events={s: sum(h['selected_events'] for h in source.active if h['split'] == s)
                                        for s in ('train', 'val')},
                selected_normal_windows={s: sum(h['split'] == s for h in source.active) for s in ('train', 'val')})
+        verified_b_val = None
+        if args.reuse_b_freeze:
+            old_contract = read_json(args.reuse_b_freeze / 'experiment_contract.json')
+            old_nta_budget = old_contract['config']['detection']['gnn_training']['num_epochs']
+            # B keeps its formal six-epoch configuration independently of M1.
+            b_view = nta.clone()
+            b_view.detection.gnn_training.num_epochs = old_nta_budget
+            comparable = dict(contract, config=sanitized_config(b_view), config_hash=stable_config_hash(b_view))
+            migration = frozen_compatibility(old_contract, comparable)
+            old_freeze = verify_normal_freeze(args.reuse_b_freeze, source, model_b)
+            raw = args.reuse_b_freeze / 'frozen/M0/normal_val_raw.npy'
+            prior_b = old_freeze['profiles']['M0']
+            verified_b_val = (raw, prior_b['raw_val_sha256'])
+            write_json(args.output / 'm0_frozen_reuse.json',
+                       dict(source=str(args.reuse_b_freeze.resolve()), compatibility=migration,
+                            source_contract_sha256=old_freeze['contract_sha256'],
+                            target_contract_sha256=sha256(args.output / 'experiment_contract.json'),
+                            source_freeze_sha256=sha256(args.reuse_b_freeze / 'frozen_evaluation.json'),
+                            checkpoint=prior_b['checkpoint'], score_modes=prior_b['modes'],
+                            raw_val_sha256=prior_b['raw_val_sha256']))
         if args.phase == 'preflight':
             status(stage='COMPLETE', free_output_bytes=shutil.disk_usage(args.output).free)
             return
@@ -358,7 +391,7 @@ def main():
                 root = args.output / 'M1'
                 temporary = root / 'current_val.npy'
                 result = capture_normal_scores(source, nta, model, full, device, nta.nta.scoring,
-                                               temporary, status, strict=True)
+                                               temporary, status, strict=True, window_profile=root / f'val_windows_{epoch:03d}.jsonl')
                 if not rows or result['val_joint_loss'] < min(r['val_joint_loss'] for r in rows):
                     temporary.replace(root / 'best_val.npy')
                     write_json(root / 'best_val.json', dict(epoch=epoch))
@@ -381,6 +414,7 @@ def main():
             def normal_profile(model, cfg, ref, modes):
                 status(stage='FREEZE_NORMAL_VAL', model=model, batch=0)
                 selected_val = None
+                reuse = verified_b_val if model == 'M0' else None
                 if model == 'M1' and ref['config_hash'] == stable_config_hash(cfg):
                     root = Path(ref['path']).parent.parent
                     if ((root / 'best_val.json').exists()
@@ -388,7 +422,9 @@ def main():
                         selected_val = root / 'best_val.npy'
                 profile = freeze_profile(source, cfg, device, nodes, ref, nta.nta.scoring,
                                          args.output / 'frozen' / model, modes, status, audit=bounded,
-                                         selected_val=selected_val)
+                                         selected_val=selected_val, verified_val=reuse)
+                if reuse is not None and profile['modes'] != prior_b['modes']:
+                    raise ValueError('formal B calibration changed during VAL reuse')
                 status(stage=f'{model}_FREEZE_COMPLETE', profile_sha256=sha256(
                     args.output / 'frozen' / model / 'profile.json'))
                 return profile
