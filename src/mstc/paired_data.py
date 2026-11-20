@@ -196,9 +196,9 @@ class MappedHistory:
     mapped_byte_limit = 6 * 1024**3
     row_byte_limit = 32 * 1024**2
 
-    def __init__(self, source, cfg):
+    def __init__(self, source, cfg, *, nta_inference=False):
         self.source, self.cfg = source, cfg
-        self.compact_history_projection = hasattr(cfg, 'nta')
+        self.compact_history_projection = nta_inference or hasattr(cfg, 'nta')
         for name in ('src', 'dst', 't', 'msg', 'edge_type', 'x_src', 'x_dst'):
             setattr(self, name, True)  # capability markers consumed by encoder
         self.headers = sorted(source.active, key=lambda h: h['global_offset'])

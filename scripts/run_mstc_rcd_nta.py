@@ -22,7 +22,7 @@ from evidence.telemetry.device import cuda_mapping
 
 from mstc.experiment_utils import sanitized_config, stable_config_hash
 from mstc.nta_experiment import (OVERLAY, capture_normal_scores, configurations, distribution, evaluate, formal_model_b,
-                                freeze_profile, read_json)
+                                freeze_profile, read_json, verify_normal_freeze)
 from mstc.paired_data import MappedHistory, PairedWindowSource, sha256
 from mstc.paired_experiment import build, git_commit, now, parameter_digests, train_model, write_json
 from runtime.runtime_profiler import TORCH_TRACE_MAX_ACTIVE_BATCHES, configure_profiler, finish_profiler
@@ -30,7 +30,7 @@ from runtime.runtime_profiler import TORCH_TRACE_MAX_ACTIVE_BATCHES, configure_p
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('preflight', 'smoke', 'train', 'evaluate'))
+    parser.add_argument('phase', choices=('preflight', 'smoke', 'train', 'refreeze', 'evaluate'))
     parser.add_argument('--dataset', choices=('THEIA_E3', 'THEIA_E5'), required=True)
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--output', type=Path, required=True)
@@ -64,8 +64,8 @@ def parse_args():
         parser.error('bounded settings are only available in smoke')
     else:
         args.epochs = 6
-    if (args.phase == 'evaluate') != bool(args.frozen_run):
-        parser.error('evaluate requires --frozen-run from completed train')
+    if (args.phase in ('refreeze', 'evaluate')) != bool(args.frozen_run):
+        parser.error('refreeze/evaluate require --frozen-run from a completed normal freeze')
     if args.resume_run and args.phase not in ('train', 'smoke'):
         parser.error('--resume-run is for training')
     args.output = args.output.resolve()
@@ -79,6 +79,7 @@ def parse_args():
 
 
 RESUME_CODE_MANIFEST = 'evidence/legacy-resume-code-sha256.json'
+SCORING_COMPATIBILITY = 'evidence/frozen-scoring-compatibility.json'
 RUNTIME_EVIDENCE = (
     'evidence/launch.sh', 'evidence/production-launch.sh', 'evidence/pilotctl.py',
     'evidence/joint.py', 'evidence/telemetry/device.py', 'evidence/telemetry/pilot_telemetry.py',
@@ -110,12 +111,31 @@ def matches_contract(prior, current):
     return prior == dict(current, code_sha256=frozen_code)
 
 
+def frozen_compatibility(prior, current):
+    """Match scientific fields and an explicit, byte-pinned implementation pair."""
+    if prior == current:
+        return 'identical'
+    receipt = read_json(ROOT / SCORING_COMPATIBILITY)
+    code = current['code_sha256']
+    if not all(code.get(path) == digest for path, digest in receipt['optimized'].items()):
+        raise ValueError('evaluation implementation differs from the verified optimization')
+    baseline_code = {path: digest for path, digest in code.items()
+                     if path != SCORING_COMPATIBILITY}
+    baseline_code.update(receipt['baseline'])
+    baseline = dict(current, code_sha256=baseline_code)
+    if prior == baseline:
+        return '221c913b to nta-inference-v1'
+    if matches_contract(prior, baseline):
+        return 'fd3e1fb4 to 221c913b to nta-inference-v1'
+    raise ValueError('frozen run differs in source, config, runtime or unverified code')
+
+
 def code_identity():
     roots = ('src', 'config/experiments')
     paths = [p for path in roots for p in (ROOT / path).rglob('*')
              if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
     paths.extend((OVERLAY, Path(__file__).resolve(), ROOT / 'scripts/launch_mstc_rcd_nta.sh'))
-    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST))
+    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST, SCORING_COMPATIBILITY))
     if os.environ.get('MSTC_RCD_SAMPLER_BACKEND') == 'native':
         from mstc.native_sampler import backend
 
@@ -218,6 +238,8 @@ def main():
         else:
             progress.pop('completed_budget_phase', None)
             progress.pop('completed_phase_seconds', None)
+        if stage == 'TEST_SCORING':
+            progress['scoring_started_at'] = now()
         progress.update(changes, updated_at=now(), elapsed_seconds=perf_counter()-clock_started,
                         observed_ns=observed_ns)
         if stage != 'FAILED':
@@ -245,10 +267,14 @@ def main():
 
             install(args.output.parent if args.output.name == 'model' else args.output,
                     plan['trace_batches'] if args.phase == 'train' else (2,), lambda: progress)
+        expected = (read_json(args.frozen_run / 'experiment_contract.json')
+                    if args.frozen_run else None)
         bounded = args.phase == 'smoke'
         source = PairedWindowSource(args.dataset, max_events=args.max_events, max_windows=args.max_windows)
         base, nta = configurations(args.dataset, args.output, args.epochs)
-        if args.one_epoch_pilot:
+        if expected is not None:
+            nta.detection.gnn_training.num_epochs = expected['config']['detection']['gnn_training']['num_epochs']
+        elif args.one_epoch_pilot:
             nta.detection.gnn_training.num_epochs = 1
         model_b = formal_model_b(source, base, bounded=bounded)
         status(stage='NORMAL_PREFLIGHT')
@@ -293,17 +319,38 @@ def main():
         if args.phase == 'preflight':
             status(stage='COMPLETE', free_output_bytes=shutil.disk_usage(args.output).free)
             return
-        if args.phase == 'evaluate':
-            expected = read_json(args.frozen_run / 'experiment_contract.json')
-            if expected != contract:
-                raise ValueError('evaluation must match the frozen run code, source and configuration')
-            frozen = read_json(args.frozen_run / 'frozen_evaluation.json')
-            if frozen['contract_sha256'] != sha256(args.frozen_run / 'experiment_contract.json') or frozen['model_b'] != model_b:
-                raise ValueError('normal freeze does not match the experiment contract')
-            evaluate(source, base, nta, device, args.frozen_run / 'frozen', frozen, args.output, status)
+        if args.frozen_run:
+            compatibility = frozen_compatibility(expected, contract)
+            frozen = verify_normal_freeze(args.frozen_run, source, model_b)
+            origin = dict(path=str(args.frozen_run.resolve()), compatibility=compatibility,
+                          contract_sha256=frozen['contract_sha256'],
+                          freeze_sha256=sha256(args.frozen_run / 'frozen_evaluation.json'),
+                          target_contract_sha256=sha256(args.output / 'experiment_contract.json'),
+                          raw_val_sha256={name: profile['raw_val_sha256']
+                                          for name, profile in frozen['profiles'].items()})
+            write_json(args.output / 'frozen_reuse.json', origin)
+            if args.phase == 'evaluate':
+                evaluate(source, base, nta, device, args.frozen_run / 'frozen', frozen, args.output, status)
+            else:
+                profiles = {}
+                for name, cfg in (('M0', base), ('M1', nta)):
+                    prior = frozen['profiles'][name]
+                    status(stage='FREEZE_NORMAL_VAL', model=name, batch=0)
+                    profiles[name] = freeze_profile(
+                        source, cfg, device, nodes, prior['checkpoint'], nta.nta.scoring,
+                        args.output / 'frozen' / name, prior['modes'], status,
+                        verified_val=(args.frozen_run / 'frozen' / name / 'normal_val_raw.npy',
+                                      prior['raw_val_sha256']))
+                    if profiles[name]['modes'] != prior['modes']:
+                        raise ValueError(f'{name} refreeze changed the calibrator or threshold')
+                    status(stage=f'{name}_FREEZE_COMPLETE', profile_sha256=sha256(
+                        args.output / 'frozen' / name / 'profile.json'))
+                write_json(args.output / 'frozen_evaluation.json',
+                           dict(frozen, profiles=profiles, frozen_at=now(),
+                                contract_sha256=origin['target_contract_sha256']))
         else:
-            if args.resume_run and not matches_contract(read_json(args.resume_run / 'experiment_contract.json'), contract):
-                raise ValueError('resume must match the prior normal-only experiment contract')
+            if args.resume_run:
+                frozen_compatibility(read_json(args.resume_run / 'experiment_contract.json'), contract)
             def monitor(model, batch, result, epoch, number):
                 gradient_audit(model, batch, result, epoch, number, args.output / 'gradient_audit.jsonl')
 

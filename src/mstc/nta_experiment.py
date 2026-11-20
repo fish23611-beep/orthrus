@@ -103,13 +103,16 @@ def load_profile_model(source, cfg, device, nodes, checkpoint):
 
 
 def stream_events(model, source, cfg, split, device, scoring, status):
+    scored = 0
     for batch_number, chunk in enumerate(
-        score_batches(model, source, cfg, split, MappedHistory(source, cfg), device,
+        score_batches(model, source, cfg, split, MappedHistory(source, cfg, nta_inference=True), device,
                       nta_scoring=scoring), 1
     ):
         yield from chunk
+        scored += len(chunk)
         if batch_number % 100 == 0:
-            status(batch=batch_number, last_event_index=chunk[-1]['event_index'])
+            status(batch=batch_number, last_event_index=chunk[-1]['event_index'],
+                   scored_events=scored)
 
 
 def record_view(record, field):
@@ -185,15 +188,26 @@ def capture_normal_scores(source, cfg, model, full, device, scoring, path, statu
 
 
 def freeze_profile(source, cfg, device, nodes, checkpoint, scoring, dest, modes, status, *,
-                   audit=False, selected_val=None):
+                   audit=False, selected_val=None, verified_val=None):
     dest.mkdir(parents=True)
     check_ref(checkpoint)
     raw_path = dest / 'normal_val_raw.npy'
     started = perf_counter()
-    if selected_val is None:
+    if verified_val is not None:
+        source_path, digest = verified_val
+        temporary = raw_path.with_suffix('.copying')
+        try:
+            shutil.copyfile(source_path, temporary)
+            if sha256(temporary) != digest:
+                raise ValueError('复制的冻结 VAL 原始分数未通过 SHA-256 校验')
+            os.replace(temporary, raw_path)
+        finally:
+            temporary.unlink(missing_ok=True)
+        warmup = dict(reused_frozen_normal_val=True, raw_val_sha256=digest)
+    elif selected_val is None:
         model = load_profile_model(source, cfg, device, nodes, checkpoint)
         warmup = replay(model, source, cfg)
-        capture_normal_scores(source, cfg, model, MappedHistory(source, cfg), device, scoring,
+        capture_normal_scores(source, cfg, model, MappedHistory(source, cfg, nta_inference=True), device, scoring,
                               raw_path, status, strict=False)
         del model
     else:
@@ -304,6 +318,36 @@ def verify_profiles(frozen, frozen_dir, source):
                 raise ValueError('frozen normal-VAL calibration changed')
 
 
+def verify_normal_freeze(run, source, model_b):
+    frozen = read_json(run / 'frozen_evaluation.json')
+    if (frozen['contract_sha256'] != sha256(run / 'experiment_contract.json')
+            or frozen['model_b'] != model_b or frozen['test_read'] or source.test_opened):
+        raise ValueError('normal freeze does not match its experiment contract')
+    root = run / 'frozen'
+    verify_profiles(frozen, root, source)
+    if frozen['profiles']['M0']['checkpoint'] != model_b['checkpoint']:
+        raise ValueError('M0 reference differs from formal Model B')
+    val = [h for h in source.active if h['split'] == 'val']
+    size = sum(h['selected_events'] for h in val)
+    for name, profile in frozen['profiles'].items():
+        path = root / name / 'normal_val_raw.npy'
+        if (read_json(root / name / 'profile.json') != profile
+                or profile['val_events'] != size
+                or sha256(path) != profile['raw_val_sha256']):
+            raise ValueError(f'{name} normal VAL artifact identity changed')
+        raw = np.load(path, mmap_mode='r')
+        if raw.dtype != np.dtype(VAL_DTYPE) or raw.shape != (size,):
+            raise ValueError(f'{name} normal VAL schema or event count changed')
+        offset = 0
+        for header in val:
+            start, length = header['global_offset'], header['selected_events']
+            if not np.array_equal(raw['event_index'][offset:offset + length],
+                                  np.arange(start, start + length, dtype=np.int64)):
+                raise ValueError(f'{name} normal VAL event order changed')
+            offset += length
+    return frozen
+
+
 def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile, dest, names, status):
     from contextlib import ExitStack
 
@@ -312,6 +356,7 @@ def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile,
         torch.cuda.reset_peak_memory_stats(device)
     model = load_profile_model(source, cfg, device, nodes, profile['checkpoint'])
     warmup = replay(model, source, cfg, ('train', 'val'))
+    status(stage='TEST_SCORING', scored_events=0, replay=warmup)
     aggs = {mode: TopNodes() for mode in profile['modes']}
     calibrators, counts = {}, Counter()
     with ExitStack() as stack:
@@ -348,6 +393,7 @@ def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile,
                         writers[mode] = writer
                     writers[mode].writerow([row[key] for key in fields[mode]])
                 n += 1
+    status(scored_events=n)
     if n != sum(h['events'] for h in source.headers if h['split'] == 'test'):
         raise ValueError('incomplete TEST scoring stream')
     telemetry = dict(scored_events=n, seconds=perf_counter() - started, replay=warmup,
@@ -436,7 +482,9 @@ def evaluate(source, base, nta, device, frozen_path, frozen, dest, status):
     nodes = source.nodes()
     scores, counts, runtime = {}, {}, {}
     for name, cfg, mapping in [('M0', base, {'S1': 'M0_S1'}), ('M1', nta, {'S0': 'M1', 'S1': 'M2'})]:
-        status(stage='TEST_SCORES', model=name, test_read=True)
+        status(stage='TEST_SCORES', model=name, test_read=True, batch=0, scored_events=0,
+               test_events=sum(h['events'] for h in source.headers if h['split'] == 'test'),
+               scoring_started_at=None)
         values, observed, telemetry = score_test_profile(
             source, cfg, device, nodes, nta.nta.scoring, frozen_path / name,
             frozen['profiles'][name], dest, mapping, status

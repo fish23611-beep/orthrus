@@ -1,0 +1,12 @@
+{
+  "baseline": {
+    "scripts/run_mstc_rcd_nta.py": "e2abc54e77592894b0c5a83d757a988c055cf8c9c33bb335bf2e9a3ad34d5fe2",
+    "src/mstc/nta_experiment.py": "6feb6861aa10ac69d7c91410edcf739a0ac9ff881c857edbc287494bdf66778d",
+    "src/mstc/paired_data.py": "c176de6069e781e4a1fe42b067b77249f7bd15d8b80b597fdf03d2d5d3ea0700"
+  },
+  "optimized": {
+    "scripts/run_mstc_rcd_nta.py": "b07871291237cd866482690d57f7744762b7292727a7f65fe1a0a3464fc4d107",
+    "src/mstc/nta_experiment.py": "13eb80ecc67b93d3b01e9eb3672dad5067284a26eb5d7e03cfdc91e6b74fd1ef",
+    "src/mstc/paired_data.py": "5e3aa2e08492514bdd4dc2577681cfaa675d1eb727f4e1f6e702301b262cb46b"
+  }
+}

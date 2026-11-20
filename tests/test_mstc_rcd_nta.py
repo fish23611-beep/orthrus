@@ -230,7 +230,7 @@ def test_normal_training_selection_freeze_and_score_export(tmp_path, monkeypatch
     monkeypatch.setattr(paired_experiment, 'build', build_fixture)
     monkeypatch.setattr(nta_experiment, 'build', build_fixture)
     monkeypatch.setattr(paired_experiment, 'MappedHistory', lambda *_: data)
-    monkeypatch.setattr(nta_experiment, 'MappedHistory', lambda *_: data)
+    monkeypatch.setattr(nta_experiment, 'MappedHistory', lambda *_, **__: data)
     initial = paired_experiment.parameter_digests(build_fixture(source, cfg, device, nodes), True)
     trained = paired_experiment.train_model(
         source, tmp_path, 'M1', cfg, device, nodes, {'initial_shared_parameters': initial}, status
@@ -245,6 +245,19 @@ def test_normal_training_selection_freeze_and_score_export(tmp_path, monkeypatch
     s1 = read_json(tmp_path / 'normal/S1/node_threshold.json')
     assert s0['mode'] == 'S0' and s1['mode'] == 'S1'
     assert source.reads and set(source.reads) == {'train', 'val'}
+    original = tmp_path / 'normal/normal_val_raw.npy'
+    reused = freeze_profile(
+        None, cfg, device, nodes, ref, cfg.nta.scoring, tmp_path / 'reused', ('S0', 'S1'), status,
+        verified_val=(original, profile['raw_val_sha256']),
+    )
+    assert reused['normal_replay']['reused_frozen_normal_val']
+    assert reused['modes'] == profile['modes']
+    assert (tmp_path / 'reused/normal_val_raw.npy').read_bytes() == original.read_bytes()
+    with pytest.raises(ValueError, match='SHA-256'):
+        freeze_profile(None, cfg, device, nodes, ref, cfg.nta.scoring, tmp_path / 'invalid',
+                       ('S0', 'S1'), status, verified_val=(original, '0' * 64))
+    assert not (tmp_path / 'invalid/normal_val_raw.npy').exists()
+    assert not (tmp_path / 'invalid/normal_val_raw.copying').exists()
     with pytest.raises(ValueError, match='full TEST'):
         verify_profiles({'stage': 'NORMAL_SMOKE_ONLY'}, tmp_path, source)
     source.test_allowed = True
