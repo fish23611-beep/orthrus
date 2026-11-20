@@ -1,0 +1,16 @@
+{
+  "events": 65536,
+  "baseline": {
+    "seconds": 1.028040497098118,
+    "calibration_seconds": 0.28633464965969324
+  },
+  "optimized": {
+    "seconds": 0.7199385920539498,
+    "calibration_seconds": 0.07310699485242367
+  },
+  "csv_sha256": {
+    "S0": "e20a7657cd53ae64b6b060a402efc18a2b43be2e0377b52f5e30dde824f60afd",
+    "S1": "1fef51654542faed3649f3fd89da170a324b56b2dee6a28a8ae639fa940c2529"
+  },
+  "bitwise": true
+}

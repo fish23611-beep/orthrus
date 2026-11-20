@@ -1,0 +1,56 @@
+{
+  "output": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2/val-test-seed0-preflight-9073145/THEIA_E5-retry/preflight",
+  "dataset": "THEIA_E5",
+  "seed": 0,
+  "epochs": 6,
+  "test_read": false,
+  "code": "9073145db4efeb6351748f7ecdaa72e3298877c9",
+  "seconds": 4.162563605699688,
+  "contract_sha256": "cbb1d5f71d7a57fac5ef7d4aa7b1854d8250b086c4546532ade5bc1e835e9511",
+  "m0_reuse": {
+    "source": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model",
+    "compatibility": "221c913b to nta-inference-v1 to nta-val-test-v2",
+    "source_contract_sha256": "2a2fee5da2e77632a4e70496d73adc61b1c1349ea315e492f46619f2d041d25e",
+    "target_contract_sha256": "cbb1d5f71d7a57fac5ef7d4aa7b1854d8250b086c4546532ade5bc1e835e9511",
+    "source_freeze_sha256": "bbd65d4c44ca97f3a0e87ff0306634b22c7cb7b73b31b1a6029be2fb332eceb5",
+    "checkpoint": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_formal_seed0_v1/THEIA_E5/seed_0/B/epoch_006/checkpoint.pt",
+      "sha256": "c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8",
+      "epoch": 6,
+      "model": "B",
+      "config_hash": "34a5b2c7acaaf4a263c7ade22321b5a76b25e9a1bf15be1c0b7c7b2fd5edcdfe"
+    },
+    "score_modes": {
+      "S1": {
+        "threshold": 7.541214520543217,
+        "calibrator_sha256": "7d9b8ecab92e86c7823ca982b6b96bd57509957d5115de42c7142b0bafdeaa26",
+        "threshold_sha256": "c89d9c47f58138c55e2d08060562cf60da176ee07a1235fd8c7fa2b1bf259839"
+      }
+    },
+    "raw_val_sha256": "74e8597d7df56b2b1aec19c3ce9105db9d8bb3fd5b60ecbf231296f83a1a18a4"
+  },
+  "acceptance": {
+    "shell_exit": 0,
+    "status": "COMPLETE",
+    "interrupted_stage": null,
+    "failure_reason": null,
+    "complete": true,
+    "resource_monitor_ok": true,
+    "resource_samples": 3,
+    "resource_alerts": [],
+    "budget_overruns_s": {},
+    "bound": {
+      "physical_index": 1,
+      "uuid": "GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162",
+      "pci_bus": "00000000:05:00.0",
+      "torch_logical": "cuda:0",
+      "pid": 1380166,
+      "cuda_visible_devices": "GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162",
+      "sampler_runtime": {
+        "hash_backend": "avx2",
+        "threads": 8,
+        "binary_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45"
+      }
+    }
+  }
+}

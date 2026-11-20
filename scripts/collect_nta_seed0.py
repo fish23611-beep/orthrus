@@ -14,6 +14,26 @@ def read(path):
     return json.loads(path.read_text())
 
 
+
+def gpu_activity(path):
+    if not path.exists():
+        return None
+    previous = None
+    busy = 0.
+    count = 0
+    with path.open() as handle:
+        for line in handle:
+            sample = json.loads(line)
+            utilization = sample.get('gpu', {}).get('compute_util_pct')
+            if utilization is None:
+                continue
+            timestamp = sample['unix']
+            if previous is not None:
+                busy += (timestamp - previous[0]) * (utilization + previous[1]) / 200
+            previous = timestamp, utilization
+            count += 1
+    return dict(整卡忙碌秒估计=busy, 样本数=count)
+
 def collect(root):
     train = read(root/'train/M1/training_manifest.json')
     contract = read(root/'train/experiment_contract.json')
@@ -52,6 +72,8 @@ def collect(root):
                   TRAIN墙钟秒=train_status['elapsed_seconds'], TRAIN进程CPU秒=train_status['process_cpu_seconds'],
                   TEST墙钟秒=test_status['elapsed_seconds'], TEST进程CPU秒=test_status['process_cpu_seconds'],
                   VAL评分秒=[e['val_seconds'] for e in train['epochs']], GPU运行=summary['runtime'],
+                  GPU整卡利用率估计={phase:gpu_activity(root/f'{phase}.launcher/gpu-host.jsonl')
+                               for phase in ('train', 'test')},
                   NTA_S1减S0=dict(AP=aligned['ap']-sta['ap'],
                                    Recall_at_K={k:aligned['recall_at_k'][k]-sta['recall_at_k'][k] for k in KS},
                                    Precision_at_K={k:aligned['precision_at_k'][k]-sta['precision_at_k'][k] for k in KS}))

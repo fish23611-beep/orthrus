@@ -22,7 +22,7 @@ case "$dataset" in
     pilot="$base/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model"
     ;;
 esac
-export MSTC_RCD_SAMPLER_THREADS="$threads"
+export MSTC_RCD_SAMPLER_THREADS="$threads" MSTC_RCD_SAMPLER_BACKEND=native MSTC_RCD_HASH_BACKEND=auto
 unset NTA_PILOT_PLAN
 
 case "$phase" in
