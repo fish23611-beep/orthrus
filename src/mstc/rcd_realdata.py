@@ -118,7 +118,7 @@ class NormalWindowSource:
             raise ValueError("TRAIN/VAL 窗口不是因果时间顺序")
         return result
 
-    def adapt(self, raw, cfg):
+    def adapt(self, raw, cfg, *, owned_rows=False):
         from data_utils import extract_msg_from_data, _inject_event_indices
         from mstc.dataset_views import apply_dataset_view
         result = extract_msg_from_data([raw], cfg)[0]
@@ -127,7 +127,10 @@ class NormalWindowSource:
             values = getattr(result, field)
             if not (((values == 0) | (values == 1)).all() and (values.sum(-1) == 1).all()):
                 raise ValueError(f"{field} 不是合法 one-hot 编码")
-        result = apply_dataset_view(result, cfg.dataset_view.mode)
+        # The full view copies every tensor, but this result already owns its
+        # selected rows. Keep the view transformation for the filtering modes.
+        if not owned_rows or cfg.dataset_view.mode != 'host_network_full':
+            result = apply_dataset_view(result, cfg.dataset_view.mode)
         if not torch.isfinite(result.x_src).all() or not torch.isfinite(result.x_dst).all():
             raise ValueError("固定属性包含非有限值")
         return result

@@ -84,6 +84,7 @@ def parse_args():
 RESUME_CODE_MANIFEST = 'evidence/legacy-resume-code-sha256.json'
 SCORING_COMPATIBILITY = 'evidence/frozen-scoring-compatibility.json'
 VAL_TEST_COMPATIBILITY = 'evidence/val-test-scoring-compatibility.json'
+P0_B_COMPATIBILITY = 'evidence/p0-b-val-compatibility.json'
 RUNTIME_EVIDENCE = (
     'evidence/launch.sh', 'evidence/production-launch.sh', 'evidence/pilotctl.py',
     'evidence/joint.py', 'evidence/telemetry/device.py', 'evidence/telemetry/pilot_telemetry.py',
@@ -143,12 +144,29 @@ def frozen_compatibility(prior, current):
     raise ValueError('frozen run differs in source, config, runtime or unverified code')
 
 
+def frozen_b_val_compatibility(prior, current):
+    """Translate only the raw B VAL reuse contract, never an NTA resume."""
+    if prior == current:
+        return "identical"
+    transition = read_json(ROOT / P0_B_COMPATIBILITY)
+    code = current['code_sha256']
+    runtime = current['sampler_runtime']
+    if (runtime is None or runtime['binary_sha256'] != transition['optimized_native']
+            or any(code.get(path) != digest for path, digest in transition['optimized'].items())):
+        raise ValueError('B VAL 复用与已核验的 P0 实现不一致')
+    baseline_code = {path: digest for path, digest in code.items() if path != P0_B_COMPATIBILITY}
+    baseline_code.update(transition['baseline'])
+    baseline_runtime = dict(runtime, binary_sha256=transition['baseline_native'])
+    baseline = dict(current, code_sha256=baseline_code, sampler_runtime=baseline_runtime)
+    return frozen_compatibility(prior, baseline) + ' to nta-p0-b-val'
+
+
 def code_identity():
     roots = ('src', 'config/experiments')
     paths = [p for path in roots for p in (ROOT / path).rglob('*')
              if p.is_file() and p.suffix in {'.py', '.yml', '.yaml'}]
     paths.extend((OVERLAY, Path(__file__).resolve(), ROOT / 'scripts/launch_mstc_rcd_nta.sh'))
-    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST, SCORING_COMPATIBILITY, VAL_TEST_COMPATIBILITY))
+    paths.extend(ROOT / path for path in (*RUNTIME_EVIDENCE, RESUME_CODE_MANIFEST, SCORING_COMPATIBILITY, VAL_TEST_COMPATIBILITY, P0_B_COMPATIBILITY))
     if os.environ.get('MSTC_RCD_SAMPLER_BACKEND') == 'native':
         from mstc.native_sampler import backend
 
@@ -337,7 +355,7 @@ def main():
             b_view = nta.clone()
             b_view.detection.gnn_training.num_epochs = old_nta_budget
             comparable = dict(contract, config=sanitized_config(b_view), config_hash=stable_config_hash(b_view))
-            migration = frozen_compatibility(old_contract, comparable)
+            migration = frozen_b_val_compatibility(old_contract, comparable)
             old_freeze = verify_normal_freeze(args.reuse_b_freeze, source, model_b)
             raw = args.reuse_b_freeze / 'frozen/M0/normal_val_raw.npy'
             prior_b = old_freeze['profiles']['M0']

@@ -162,6 +162,10 @@ def stage_rcd_batch(batch, device, *, inference=False):
 
 NTA_INPUTS = ('global_event_index', 't', 'src', 'dst', 'src_type', 'dst_type', 'edge_type_index')
 NTA_FLOATS = ('loss_type', 'score_relation', 'loss_rcd', 'score_nta', 'nta_relation_evidence')
+NTA_RECORD_FIELDS = ('event_index', 'time', 'srcnode', 'dstnode', 'src_type', 'dst_type',
+                     'edge_type_index', 'score_raw', 'loss_type', 'score_relation',
+                     'loss_rcd', 'relation_valid', 'candidate_count', 'loss_joint', 'score_nta',
+                     'nta_relation_evidence', 'nta_candidate_count', 'nta_cold')
 
 
 def score_nta_arrays(model, batch, full, device, scoring, *, strict=False):
@@ -182,21 +186,21 @@ def score_nta_records(model, batch, full, device, scoring, *, strict=False):
 
 
 def nta_records_from_arrays(batch, arrays):
+    return [dict(zip(NTA_RECORD_FIELDS, row)) for row in nta_rows(batch, arrays)]
+
+
+def nta_rows(batch, arrays):
     floats, count, nta_count, valid, cold = arrays
     columns = [getattr(batch, key).tolist() for key in NTA_INPUTS]
     columns.extend(floats.tolist())
     columns.extend(col.tolist() for col in (count, nta_count, valid, cold))
-    records = []
-    for (index, time, src, dst, st, dt, edge, ce, score_rel, rcd, nta, evidence,
-         count, nta_count, valid, cold) in zip(*columns):
-        records.append(dict(event_index=index, time=time, srcnode=src, dstnode=dst,
-                            src_type=st, dst_type=dt, edge_type_index=edge,
-                            score_raw=ce, loss_type=ce, score_relation=score_rel if valid else None,
-                            loss_rcd=rcd if valid else None, relation_valid=valid,
-                            candidate_count=count if valid else 0,
-                            loss_joint=ce+.1*rcd if valid else ce, score_nta=nta,
-                            nta_relation_evidence=evidence, nta_candidate_count=nta_count, nta_cold=cold))
-    return records
+    return [
+        (index, time, src, dst, st, dt, edge, ce, ce, score_rel if valid else None,
+         rcd if valid else None, valid, count if valid else 0, ce+.1*rcd if valid else ce,
+         nta, evidence, nta_count, cold)
+        for index, time, src, dst, st, dt, edge, ce, score_rel, rcd, nta, evidence,
+        count, nta_count, valid, cold in zip(*columns)
+    ]
 
 
 def score_batches(model, source, cfg, split, full, device, tracker=None, *, nta_scoring=None, strict=False):

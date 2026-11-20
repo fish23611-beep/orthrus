@@ -121,6 +121,8 @@ class RelationCandidateSampler:
 
     def prepare_batch(self, batch, k, observer=None):
         """事务内浅拷贝节点引用表；固定属性保持写时复制，评分后只提交写集。"""
+        profiler = get_profiler()
+        transaction_started = perf_counter() if profiler.detail_active else None
         native = sampler_backend()
         catalogue = None
         if native is not None and getattr(self._rank, "__func__", None) is _PYTHON_RANK:
@@ -139,6 +141,8 @@ class RelationCandidateSampler:
         pending.pools._mstc_delta_sets = True
         pending._activity_pools._mstc_delta_sets = True
         pending.positives = set(self.positives)
+        if transaction_started is not None:
+            profiler.record("training.rcd.catalogue_transaction", perf_counter() - transaction_started)
         try:
             candidates = pending.sample_batch(batch, k, observer=observer)
         except BaseException:
@@ -311,7 +315,8 @@ class RelationCandidateSampler:
         native_seconds = 0.
         native_queries = python_queries = 0
         pool_ids = self._pool_ids
-        edges = batch.edge_index.detach().cpu().t().tolist()
+        endpoints = batch.edge_index.detach().cpu()
+        edges = endpoints.t().tolist()
         relations = batch.edge_type.detach().cpu().argmax(-1).tolist()
         times = batch.t.detach().cpu().tolist()
         ids = batch.global_event_index.detach().cpu().tolist()
@@ -325,9 +330,10 @@ class RelationCandidateSampler:
         out_src = torch.zeros(n, k, dim, dtype=xs.dtype)
         out_dst = torch.zeros_like(out_src)
         reasons, matched, cold, collisions = [], 0, 0, 0
-        # Deferred output assembly: one batched tensor build instead of two
-        # Python torch calls per selected candidate. Values, dtype and the
-        # (row, slot) targets are identical to the per-candidate writes.
+        if profile:
+            profiler.record("training.rcd.input_and_allocation", perf_counter() - started)
+            loop_started = perf_counter()
+            feature_seconds = 0.
         sel_rows, sel_slots, sel_nodes, sel_ends, sel_features = [], [], [], [], []
         for i, ((src, dst), rel, timestamp, eid, node_types) in enumerate(zip(edges, relations, times, ids, types)):
             event_started = perf_counter() if observer is not None else 0.
@@ -395,6 +401,8 @@ class RelationCandidateSampler:
             else:
                 reasons.append("no_visible_type_role_candidate")
             if selected:
+                if profile:
+                    feature_started = perf_counter()
                 node_features = self.nodes
                 for j, (distance, _, node) in enumerate(selected):
                     sel_rows.append(i)
@@ -403,6 +411,8 @@ class RelationCandidateSampler:
                     sel_ends.append(end)
                     sel_features.append(node_features[node]["features"][end])
                     matched += int(distance == 0)
+                if profile:
+                    feature_seconds += perf_counter() - feature_started
             if observer is not None:
                 observer(dict(src=src, dst=dst, relation=rel, timestamp=timestamp, event_id=eid,
                               event_candidate_seconds=perf_counter()-event_started,
@@ -419,30 +429,27 @@ class RelationCandidateSampler:
             # 仅真实事件进入目录，不把负例写入历史；未来统计永远不可见。
             self._observe_true(src, dst, rel, timestamp, node_types, xs, xd, row=i)
             self.last_key = key
+        if profile:
+            profiler.record("training.rcd.catalogue_loop_python", perf_counter() - loop_started
+                            - native_seconds - feature_seconds)
+            profiler.record("training.rcd.feature_references", feature_seconds)
+            assembly_started = perf_counter()
         if sel_rows:
             rows = torch.tensor(sel_rows, dtype=torch.long)
             slots = torch.tensor(sel_slots, dtype=torch.long)
             nodes = torch.tensor(sel_nodes, dtype=torch.long)
             broadcast = torch.tensor(sel_ends, dtype=torch.bool)
-            event_src = torch.tensor([edge[0] for edge in edges], dtype=torch.long)
-            event_dst = torch.tensor([edge[1] for edge in edges], dtype=torch.long)
-            # end == 0 -> (node, dst); end == 1 -> (src, node)
-            result[rows, slots, 0] = torch.where(broadcast, event_src[rows], nodes)
-            result[rows, slots, 1] = torch.where(broadcast, nodes, event_dst[rows])
+            # end == 0 replaces src; end == 1 replaces dst.
+            result[rows, slots, 0] = torch.where(broadcast, endpoints[0, rows], nodes)
+            result[rows, slots, 1] = torch.where(broadcast, nodes, endpoints[1, rows])
             mask[rows, slots] = True
-            out_src[rows, slots] = xs[rows]
-            out_dst[rows, slots] = xd[rows]
-            # Replaced endpoint carries the historical node feature:
-            # end == 0 replaces the source endpoint, end == 1 the destination.
             features = torch.stack(sel_features)
-            replaces_dst = broadcast
-            replaces_src = ~broadcast
-            if bool(replaces_dst.any()):
-                out_dst[rows[replaces_dst], slots[replaces_dst]] = features[replaces_dst]
-            if bool(replaces_src.any()):
-                out_src[rows[replaces_src], slots[replaces_src]] = features[replaces_src]
+            replacement = broadcast.unsqueeze(1)
+            out_src[rows, slots] = torch.where(replacement, xs[rows], features)
+            out_dst[rows, slots] = torch.where(replacement, features, xd[rows])
         valid_count = int(mask.sum())
         if profile:
+            profiler.record("training.rcd.output_assembly", perf_counter() - assembly_started)
             profiler.record("training.rcd.native_query", native_seconds)
             profiler.record_batch_stat("native_queries", native_queries)
             profiler.record_batch_stat("python_ranking_queries", python_queries)

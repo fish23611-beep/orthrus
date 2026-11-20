@@ -22,7 +22,7 @@ MSTC_AVX2 inline void mix4(__m256i& a,__m256i& b,__m256i& c,__m256i& d,__m256i x
 template<unsigned Words>
 MSTC_AVX2 void ranks4_avx2(const Blake2b& base,const int64_t* nodes,
                           std::array<unsigned char,16>* output) {
-    alignas(32) unsigned char blocks[4][128]={};
+    alignas(32) unsigned char blocks[4][8 * Words]={};
     int64_t counts[4];
     for (size_t lane=0;lane<4;++lane) {
         std::memcpy(blocks[lane],base.buffer,base.used);

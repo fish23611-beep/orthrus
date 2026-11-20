@@ -1,0 +1,36 @@
+{
+  "baseline_commit": "3c95fd32cc6516a0eee2e0776db312d616b273f5",
+  "scope": "verified B normal VAL reuse only",
+  "baseline_native": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45",
+  "optimized_native": "65779ac7d93307120163da9bdb79f3c49469f2dae9792277c1f8b80c3bdd1dcf",
+  "baseline": {
+    "evidence/plans/THEIA_E3.json": "5f7a0c6df56fdd170eaa6c97ee9d97985c748654ddce71d005f9a970eda2b73e",
+    "evidence/plans/THEIA_E5.json": "892cc8b9eaba446ef7b5028a9374960c3efab6e77abee14cd97ca96400e0a4d1",
+    "scripts/run_mstc_rcd_nta.py": "93670b4db0ec476848f1cdc62d935969154bfdf9ba72fd75516531a8c2e80bdc",
+    "src/mstc/multiscale_encoder.py": "4511ceead3f3c60b68fac4c91678212a5b24789aaa1c89ddb2b9deecbf66ad20",
+    "src/mstc/native/rcd_blake2b4.h": "e28c835c2dc8c523cde17eb52e1b0a0012d538449bbde1a3143aa80d43e79eb1",
+    "src/mstc/native/rcd_native.cpp": "e817c3d3ca42ef59d8a559d6e01b05bbe0a86b4ea2fd78c1f5aa0b3f49920822",
+    "src/mstc/nta_calibration.py": "a6ac2445029ea4b988474c0e53d609dab800fade5b0bf598f061fd96d927347c",
+    "src/mstc/nta_experiment.py": "6982106f4efe5da0c550a8aad2057e6dbd229ff56491556a820ea22e53b1fd8b",
+    "src/mstc/paired_data.py": "f1c213351dedf1daa7ff5dbc8becd94c19b03c1c89d4a05d3aa8db2569ff8987",
+    "src/mstc/paired_experiment.py": "bb1a7a8ebb4bfeaab406d4d253807a98a60ae15de2ec2329fc1798cf15b81bc8",
+    "src/mstc/rcd_realdata.py": "6a580013541ddc7bfb66d25b6c4237fcd8e5f3535c1545607e15e2d886dd18fa",
+    "src/mstc/rcd_sampler.py": "cda93e99c8492d553a199cc0b0fc5682cfbd37baf204bd6feae1847c55fac184",
+    "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45"
+  },
+  "optimized": {
+    "evidence/plans/THEIA_E3.json": "df2a50451b9e24d9c407101b824c886d17287f4734920c0d24ce06f30728d3e0",
+    "evidence/plans/THEIA_E5.json": "e69ccd224cf7e66f90ffff75ba4bac2db2b7297b6895ba84ae99a86cb7215115",
+    "scripts/run_mstc_rcd_nta.py": "26537ec8864e16d6819a1f671dce21951c6f4cf95acb014417848468657a2868",
+    "src/mstc/multiscale_encoder.py": "9df6aae249848c787e7bd3c36ccb2ec2a24ba1b03c707d1a8b794932ef6601f2",
+    "src/mstc/native/rcd_blake2b4.h": "64dc4973b9927b2eca8842939a3aa9105c51d5fce084e680c637972e9031a48f",
+    "src/mstc/native/rcd_native.cpp": "c8b391cd0dd3c7838953bf622ec92b2891ff177c6c40a46147b992251ed1166d",
+    "src/mstc/nta_calibration.py": "a7334b967bb42213e7a49611260db89fe0015020cf99bedf9ff455f434037cba",
+    "src/mstc/nta_experiment.py": "8e17fbea13ef3017f0e64ff3dba1cd14ec48f3aba90ac1a815c94ae8c35ec587",
+    "src/mstc/paired_data.py": "7d5d7c7845784a43a356e75c767055295dd724933732460a948435dc5b0d6905",
+    "src/mstc/paired_experiment.py": "3fe6656b17823580540a876a163c4a74d9f076e1c3c367da54ef087c0351a52d",
+    "src/mstc/rcd_realdata.py": "fd5a60ddbc272b92e147ede0aad3325be96b7c2e096149a1d10012498f746828",
+    "src/mstc/rcd_sampler.py": "5bab7fdb470eb372c5a49e6b0d1275f8ad58758fca1abe70ff07114c77f0f76e",
+    "src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so": "65779ac7d93307120163da9bdb79f3c49469f2dae9792277c1f8b80c3bdd1dcf"
+  }
+}

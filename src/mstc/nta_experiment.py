@@ -19,12 +19,13 @@ import numpy as np
 import torch
 from yacs.config import CfgNode
 
-from .nta_calibration import fit_normal_columns, query_nta_batch, validation_columns
+from .nta_calibration import fit_normal_columns, query_nta_rows, validation_columns
 from .nta_event_audit import audit_events, audit_nodes
 from .experiment_utils import sanitized_config
-from .paired_data import MappedHistory, PairedWindowSource, scoring_history, sha256
+from .paired_data import MappedHistory, PairedWindowSource, ScoringHistory, scoring_history, sha256
 from .paired_evaluation import KS, TopNodes, node_metrics
-from .paired_experiment import build, check_ref, config_for, replay, score_nta_arrays, score_nta_records, write_json
+from .paired_experiment import (NTA_RECORD_FIELDS, build, check_ref, config_for, nta_rows,
+                                replay, score_nta_arrays, write_json)
 
 ROOT = Path(__file__).resolve().parents[2]
 OVERLAY = ROOT / 'config/experiments/mstc_rcd_nta.yml'
@@ -102,8 +103,10 @@ def load_profile_model(source, cfg, device, nodes, checkpoint):
     return model
 
 
-def scored_batches(source, split, cfg):
-    if isinstance(source, PairedWindowSource):
+def scored_batches(source, split, cfg, history):
+    if type(source) is PairedWindowSource and isinstance(history, ScoringHistory):
+        yield from source.batches(split, cfg, profile=True, read_window=history._window)
+    elif isinstance(source, PairedWindowSource):
         yield from source.batches(split, cfg, profile=True)
     else:
         yield from source.batches(split, cfg)
@@ -193,7 +196,7 @@ def capture_normal_scores(source, cfg, model, full, device, scoring, path, statu
     totals = Counter()
     with log as handle, torch.no_grad():
         previous = perf_counter()
-        for number, batch in enumerate(scored_batches(source, 'val', cfg), 1):
+        for number, batch in enumerate(scored_batches(source, 'val', cfg, full), 1):
             started = perf_counter()
             arrays = score_nta_arrays(model, batch, full, device, scoring, strict=strict)
             scored = perf_counter()
@@ -390,21 +393,33 @@ def make_test_writers(files, fields):
 
 
 def write_test_chunk(chunk, writers, fields, calibrators, references, aggs, counts):
-    endpoints = [(row['srcnode'], row['dstnode']) for row in chunk]
-    counts.update(node for pair in endpoints for node in pair)
     values = [tuple(row[key] for key in fields) for row in chunk]
+    return write_test_rows(values, writers, fields, calibrators, references, aggs, counts)
+
+
+def write_test_rows(values, writers, fields, calibrators, references, aggs, counts):
+    src, dst = fields.index('srcnode'), fields.index('dstnode')
+    roles = tuple(fields.index(key) for key in ('src_type', 'edge_type_index', 'dst_type'))
     raw_position = fields.index('score_raw')
+    after_raw = raw_position + 1
+    endpoints = [(row[src], row[dst]) for row in values]
+    counts.update(node for pair in endpoints for node in pair)
     started = perf_counter()
-    calibrated = {mode: query_nta_batch(cal, references[mode], chunk, FIELDS[mode])
-                  for mode, cal in calibrators.items()}
+    calibrated = {}
+    score_positions = {mode: fields.index(FIELDS[mode]) for mode in aggs}
+    st, relation, dt = roles
+    for mode, cal in calibrators.items():
+        position = score_positions[mode]
+        arguments = ((row[st], row[relation], row[dt], row[position]) for row in values)
+        calibrated[mode] = query_nta_rows(cal, references[mode], arguments, len(values))
     calibration_seconds = perf_counter() - started
     for mode, agg in aggs.items():
-        field_position = fields.index(FIELDS[mode])
+        field_position = score_positions[mode]
 
         def rows():
-            for endpoints_i, row, (score, p, level) in zip(endpoints, values, calibrated[mode]):
-                agg.add(*endpoints_i, score)
-                yield (*row[:raw_position], row[field_position], *row[raw_position+1:], score, mode, p, level)
+            for (srcnode, dstnode), row, (score, p, level) in zip(endpoints, values, calibrated[mode]):
+                agg.add(srcnode, dstnode, score)
+                yield (*row[:raw_position], row[field_position], *row[after_raw:], score, mode, p, level)
 
         writers[mode].writerows(rows())
     return calibration_seconds
@@ -439,22 +454,21 @@ def score_test_profile(source, cfg, device, nodes, scoring, frozen_dir, profile,
         n = 0
         refs = {mode: {} for mode in aggs}
         history = scoring_history(MappedHistory(source, cfg, nta_inference=True))
+        writers = make_test_writers(files, NTA_RECORD_FIELDS)
         previous = perf_counter()
-        for number, batch in enumerate(scored_batches(source, 'test', cfg), 1):
+        for number, batch in enumerate(scored_batches(source, 'test', cfg, history), 1):
             batch_started = perf_counter()
-            chunk = score_nta_records(model, batch, history, device, scoring)
+            arrays = score_nta_arrays(model, batch, history, device, scoring)
+            rows = nta_rows(batch, arrays)
             score_ready = perf_counter()
-            if not n:
-                fields = tuple(chunk[0])
-                writers = make_test_writers(files, fields)
-            calibration_seconds += write_test_chunk(chunk, writers, fields, calibrators, refs, aggs, counts)
+            calibration_seconds += write_test_rows(rows, writers, NTA_RECORD_FIELDS, calibrators, refs, aggs, counts)
             exported = perf_counter()
             output_seconds += exported - score_ready
             record_scoring_window(profile_log, batch, window_totals, model,
                                   batch_started-previous, score_ready-batch_started, exported-score_ready)
-            n += len(chunk)
+            n += len(rows)
             if number % 100 == 0:
-                status(batch=number, last_event_index=chunk[-1]['event_index'], scored_events=n)
+                status(batch=number, last_event_index=int(batch.global_event_index[-1]), scored_events=n)
             previous = perf_counter()
     status(scored_events=n)
     if n != sum(h['events'] for h in source.headers if h['split'] == 'test'):

@@ -622,7 +622,7 @@ PyObject* catalogue_select_impl(PyObject*, PyObject* args) {
                 const CatBucket* span = spans[span_index];
                 const size_t span_end = offset + span->items.size();
                 const size_t stop = std::min(end, span_end);
-                for (; index < stop && !audit_failed; ++index) {
+                for (; index < stop && (!auditing || !audit_failed); ++index) {
                     const CatItem& item = span->items[index - offset];
                     const int64_t node = item.node;
                     if (node == target_node || node == opposite_node) continue;

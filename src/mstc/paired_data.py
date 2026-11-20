@@ -121,20 +121,21 @@ class PairedWindowSource(NormalWindowSource):
             raise ValueError('negative node identity')
         local = torch.arange(indices.start, indices.stop) if isinstance(indices, slice) else indices
         data.global_event_index = local.clone() + header['global_offset']
-        return self.adapt(data, cfg)
+        return self.adapt(data, cfg, owned_rows=True)
 
-    def batches(self, split, cfg, *, profile=False, rows_per_chunk=None):
+    def batches(self, split, cfg, *, profile=False, rows_per_chunk=None, read_window=None):
         if split == 'test' and not self.test_opened:
             raise ValueError('TEST is not frozen')
         previous = None
         size = rows_per_chunk or cfg.detection.gnn_training.encoder.batch_size
         profiler = get_profiler()
+        read_window = read_window or self._raw
         for h in self.active:
             if h['split'] != split:
                 continue
             # Hold the current input while historical lookups rotate the mmap LRU.
             window_started = perf_counter() if profile else 0.
-            raw = self._raw(h['path'])
+            raw = read_window(h['path'])
             window_load = perf_counter() - window_started if profile else 0.
             for left in range(0, h['selected_events'], size):
                 started = perf_counter() if profile else 0.
@@ -228,6 +229,9 @@ class MappedHistory:
                     query_cache_bytes=self.row_byte_limit)
 
     def get_event_values(self, field, event_ids):
+        return self.get_event_columns((field,), event_ids)[0]
+
+    def get_event_columns(self, fields, event_ids):
         ids = event_ids.detach().cpu().contiguous()
         key = (ids.dtype, tuple(ids.shape), ids.numpy().tobytes())
         cached = self._row_cache.pop(key, None)
@@ -247,16 +251,17 @@ class MappedHistory:
                 self._row_cache_bytes += size
         if self._columnar:
             _, data, inverse = groups[0]
-            return getattr(data, field).index_select(0, inverse)
-        result = None
-        for positions, data, inverse in groups:
-            values = getattr(data, field)[inverse]
-            if result is None:
-                result = torch.empty((ids.numel(), *values.shape[1:]), dtype=values.dtype)
-            result[positions] = values
-        if result is None:
+            return tuple(getattr(data, field).index_select(0, inverse) for field in fields)
+        if not groups:
             raise ValueError('empty historical lookup')
-        return result
+        columns = []
+        for field in fields:
+            sample = getattr(groups[0][1], field)
+            column = torch.empty((ids.numel(), *sample.shape[1:]), dtype=sample.dtype)
+            for positions, data, inverse in groups:
+                column[positions] = getattr(data, field)[inverse]
+            columns.append(column)
+        return tuple(columns)
 
     def _window(self, path):
         entry = self._mapped_windows.pop(path, None)
@@ -295,13 +300,14 @@ class MappedHistory:
             for field, parts in columns.items():
                 parts.append(getattr(raw, field).index_select(0, local))
             offset += count
-        data = TemporalData(**{field: torch.cat(parts) for field, parts in columns.items()},
+        data = TemporalData(**{field: parts[0] if len(parts) == 1 else torch.cat(parts)
+                               for field, parts in columns.items()},
                             global_event_index=unique)
         if data.src.dtype != torch.long or data.dst.dtype != torch.long:
             raise ValueError('node identity must be int64')
         if (data.src < 0).any() or (data.dst < 0).any():
             raise ValueError('negative node identity')
-        return [(None, self.source.adapt(data, self.cfg), inverse)]
+        return [(None, self.source.adapt(data, self.cfg, owned_rows=True), inverse)]
 
     def _select_rows(self, ids):
         wi = torch.searchsorted(self.starts, ids, right=True)-1

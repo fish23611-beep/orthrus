@@ -7,7 +7,7 @@ run=$3
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 python=/home/yby/mstc/envs/mstc-pids/bin/python
 base=/mnt/datadisk/yby/mstc/artifacts
-export NTA_V3_ARTIFACT_ROOT="$base/nta_runtime_v3_2"
+export NTA_V3_ARTIFACT_ROOT="${NTA_V3_ARTIFACT_ROOT:-$base/nta_runtime_v3_2_p0_seed0}"
 export NTA_PYTHON="$python"
 
 case "$dataset" in
