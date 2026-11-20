@@ -1,0 +1,329 @@
+{
+  "run": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model",
+  "stage": "COMPLETE",
+  "test_read": false,
+  "git_commit": "221c913b8399416a432ed8af21114d35833ab6ec",
+  "sampler": {
+    "hash_backend": "avx2",
+    "threads": 8,
+    "binary_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45"
+  },
+  "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc",
+  "val_windows": 91,
+  "contract": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/experiment_contract.json",
+    "bytes": 191146,
+    "sha256": "2a2fee5da2e77632a4e70496d73adc61b1c1349ea315e492f46619f2d041d25e"
+  },
+  "freeze": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/frozen_evaluation.json",
+    "bytes": 163446,
+    "sha256": "bbd65d4c44ca97f3a0e87ff0306634b22c7cb7b73b31b1a6029be2fb332eceb5"
+  },
+  "profiles": {
+    "M1": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/M1/epoch_001/checkpoint.pt",
+        "sha256": "6062dfe8e7089d011609265a160a18b616f5b3e2f7c9f2ecf8c432eb8263cdbc",
+        "epoch": 1,
+        "model": "M1",
+        "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+      },
+      "modes": {
+        "S0": {
+          "threshold": 7.76792401670782,
+          "calibrator_sha256": "4438f1e6c0893908ae223d0061dbb39e1b45fdf036efb8fc11f42b8387574684",
+          "threshold_sha256": "770455f9b595adccedd3d4cffb8901102beb40b980511701333420decc35cd4a"
+        },
+        "S1": {
+          "threshold": 7.76792401670782,
+          "calibrator_sha256": "19806719da4b81b32393fbc747c61e5e67accba787f36d34b84a2fd529471397",
+          "threshold_sha256": "68607e936a0528c9bc9826e3fed1abf7ebb399ed608a2c5de51761b3a8430350"
+        }
+      },
+      "normal_replay": {
+        "reused_selected_epoch_val": true
+      },
+      "val_events": 3965758,
+      "performance": {
+        "score_preparation_seconds": 0.007615493144840002,
+        "S0": {
+          "fit_seconds": 2.4174843071959913,
+          "loo_seconds": 2.0030353949405253,
+          "node_threshold_seconds": 2.2528161592781544
+        },
+        "S1": {
+          "fit_seconds": 0.8398414710536599,
+          "loo_seconds": 1.9762783818878233,
+          "node_threshold_seconds": 2.384441080968827
+        }
+      },
+      "raw_val_sha256": "26ecccf28aa21dd5608c21c8e90c695931509dc4897dbca1636f5864b2bcc4ad",
+      "raw_path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/frozen/M1/normal_val_raw.npy",
+      "raw_bytes": 174493736,
+      "dtype": [
+        [
+          "event_index",
+          "<i8"
+        ],
+        [
+          "srcnode",
+          "<i8"
+        ],
+        [
+          "dstnode",
+          "<i8"
+        ],
+        [
+          "src_type",
+          "<i2"
+        ],
+        [
+          "dst_type",
+          "<i2"
+        ],
+        [
+          "edge_type_index",
+          "<i2"
+        ],
+        [
+          "loss_type",
+          "<f4"
+        ],
+        [
+          "score_nta",
+          "<f4"
+        ],
+        [
+          "nta_relation_evidence",
+          "<f4"
+        ],
+        [
+          "nta_candidate_count",
+          "|i1"
+        ],
+        [
+          "nta_cold",
+          "|b1"
+        ]
+      ],
+      "min_id": 12385364,
+      "max_id": 16351121,
+      "val_order_sha256": "c413ed790a46982f09aa2f83f8e1628a5017a5aed54af5227a9841df68825c10",
+      "mean_candidates": 2.5456535673634146,
+      "cold_fraction": 0.3635267204907612
+    },
+    "M0": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_formal_seed0_v1/THEIA_E5/seed_0/B/epoch_006/checkpoint.pt",
+        "sha256": "c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8",
+        "epoch": 6,
+        "model": "B",
+        "config_hash": "34a5b2c7acaaf4a263c7ade22321b5a76b25e9a1bf15be1c0b7c7b2fd5edcdfe"
+      },
+      "modes": {
+        "S1": {
+          "threshold": 7.541214520543217,
+          "calibrator_sha256": "7d9b8ecab92e86c7823ca982b6b96bd57509957d5115de42c7142b0bafdeaa26",
+          "threshold_sha256": "c89d9c47f58138c55e2d08060562cf60da176ee07a1235fd8c7fa2b1bf259839"
+        }
+      },
+      "normal_replay": {
+        "events": 12385364,
+        "seconds": 58.70381572889164
+      },
+      "val_events": 3965758,
+      "performance": {
+        "score_preparation_seconds": 14562.689097607974,
+        "S1": {
+          "fit_seconds": 1.271134541835636,
+          "loo_seconds": 1.913029685150832,
+          "node_threshold_seconds": 2.315828938037157
+        }
+      },
+      "raw_val_sha256": "74e8597d7df56b2b1aec19c3ce9105db9d8bb3fd5b60ecbf231296f83a1a18a4",
+      "raw_path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/frozen/M0/normal_val_raw.npy",
+      "raw_bytes": 174493736,
+      "dtype": [
+        [
+          "event_index",
+          "<i8"
+        ],
+        [
+          "srcnode",
+          "<i8"
+        ],
+        [
+          "dstnode",
+          "<i8"
+        ],
+        [
+          "src_type",
+          "<i2"
+        ],
+        [
+          "dst_type",
+          "<i2"
+        ],
+        [
+          "edge_type_index",
+          "<i2"
+        ],
+        [
+          "loss_type",
+          "<f4"
+        ],
+        [
+          "score_nta",
+          "<f4"
+        ],
+        [
+          "nta_relation_evidence",
+          "<f4"
+        ],
+        [
+          "nta_candidate_count",
+          "|i1"
+        ],
+        [
+          "nta_cold",
+          "|b1"
+        ]
+      ],
+      "min_id": 12385364,
+      "max_id": 16351121,
+      "val_order_sha256": "c413ed790a46982f09aa2f83f8e1628a5017a5aed54af5227a9841df68825c10",
+      "mean_candidates": 2.5456535673634146,
+      "cold_fraction": 0.3635267204907612
+    }
+  },
+  "acceptance": {
+    "shell_exit": 0,
+    "status": "COMPLETE",
+    "interrupted_stage": null,
+    "failure_reason": null,
+    "complete": true,
+    "resource_monitor_ok": true,
+    "resource_samples": 12714,
+    "resource_alerts": [
+      "IO_PRESSURE"
+    ],
+    "budget_overruns_s": {},
+    "bound": {
+      "physical_index": 1,
+      "uuid": "GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162",
+      "pci_bus": "00000000:05:00.0",
+      "torch_logical": "cuda:0",
+      "pid": 1392184,
+      "cuda_visible_devices": "GPU-78802eaf-12bf-2a2a-7c9d-22839c0b1162",
+      "sampler_runtime": {
+        "hash_backend": "avx2",
+        "threads": 8,
+        "binary_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45"
+      }
+    }
+  },
+  "m0_m1_equal_rows": {
+    "event_index": 3965758,
+    "srcnode": 3965758,
+    "dstnode": 3965758,
+    "src_type": 3965758,
+    "dst_type": 3965758,
+    "edge_type_index": 3965758,
+    "loss_type": 0,
+    "score_nta": 0,
+    "nta_relation_evidence": 2664274,
+    "nta_candidate_count": 3965758,
+    "nta_cold": 3965758
+  },
+  "archived_B_S0": {
+    "metrics": {
+      "tp": 0,
+      "fp": 2023,
+      "tn": 745360,
+      "fn": 69,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null,
+      "mcc": -0.0005005503126309308,
+      "auprc": 0.001110646393189307,
+      "auroc": 0.9373411789120712,
+      "fpr": 0.0027067781846790736,
+      "nodes": 747452,
+      "positives": 69,
+      "negatives": 747383,
+      "ap": 0.001110646393189307,
+      "balanced_accuracy": 0.49864661090766044,
+      "tie_break": "score descending then original numeric node_id ascending",
+      "recall_at_k": {
+        "100": 0.0,
+        "500": 0.0,
+        "1000": 0.0,
+        "5000": 0.15942028985507245
+      },
+      "test_status": "EXPLORATORY_CONDITIONAL",
+      "ground_truth_nodes_total": 70,
+      "ground_truth_outside_test_universe": 1,
+      "confusion_matrix": [
+        [
+          745360,
+          2023
+        ],
+        [
+          69,
+          0
+        ]
+      ],
+      "confusion_matrix_order": "rows=true[0,1], columns=predicted[0,1]",
+      "official_level": "node",
+      "label_policy": "DARPA UUID node ground truth; all other TEST-observed nodes negative under frozen closed-world protocol",
+      "precision_at_k": {
+        "100": 0.0,
+        "500": 0.0,
+        "1000": 0.0,
+        "5000": 0.0022
+      },
+      "prevalence": 9.231362013881828e-05
+    },
+    "files": [
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1/evaluation/B/node_predictions.csv",
+        "bytes": 43731979,
+        "sha256": "57fdde08ea0964629be06c50e1595b6a091f64be37a24b0bd203239913f44476"
+      },
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1/evaluation/B/metrics.json",
+        "bytes": 991,
+        "sha256": "837a32a340337149e13b74902cf5f626ede374a832a66dececcbc74e75d7ec98"
+      },
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_TEST_B_seed0_optimized_v1/evaluation/B/node_threshold.json",
+        "bytes": 289,
+        "sha256": "fbceb93c1162932bae118fd08471406037a2f1dd2ed4338137fa5f3899ea1076"
+      }
+    ],
+    "inventory": {
+      "train": {
+        "events": 12385364,
+        "windows": 249,
+        "nonempty_windows": 249,
+        "batches": 24303,
+        "bytes": 13773305104
+      },
+      "val": {
+        "events": 3965758,
+        "windows": 91,
+        "nonempty_windows": 91,
+        "batches": 7788,
+        "bytes": 4410208112
+      },
+      "test": {
+        "events": 14605144,
+        "windows": 175,
+        "nonempty_windows": 175,
+        "batches": 28609,
+        "bytes": 16241466800
+      }
+    }
+  }
+}

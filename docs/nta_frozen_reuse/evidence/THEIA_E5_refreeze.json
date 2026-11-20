@@ -1,0 +1,90 @@
+{
+  "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2/refreeze-perf-20261120-4e0c974/THEIA_E5",
+  "status": "COMPLETE",
+  "git_commit": "4e0c9744b3099cf1b41954394842479776654853",
+  "test_read": false,
+  "elapsed_seconds": 40.40651834802702,
+  "artifact_reuse": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model",
+    "compatibility": "221c913b to nta-inference-v1",
+    "contract_sha256": "2a2fee5da2e77632a4e70496d73adc61b1c1349ea315e492f46619f2d041d25e",
+    "freeze_sha256": "bbd65d4c44ca97f3a0e87ff0306634b22c7cb7b73b31b1a6029be2fb332eceb5",
+    "target_contract_sha256": "c79a076e29a4f7609d6b5a06e19d6881b24062654674f84255c793e509001381",
+    "raw_val_sha256": {
+      "M1": "26ecccf28aa21dd5608c21c8e90c695931509dc4897dbca1636f5864b2bcc4ad",
+      "M0": "74e8597d7df56b2b1aec19c3ce9105db9d8bb3fd5b60ecbf231296f83a1a18a4"
+    }
+  },
+  "profiles": {
+    "M0": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E5_formal_seed0_v1/THEIA_E5/seed_0/B/epoch_006/checkpoint.pt",
+        "sha256": "c437040560345f54bfb7c40004a230a7f565a559117159636d9f98a9b7aadda8",
+        "epoch": 6,
+        "model": "B",
+        "config_hash": "34a5b2c7acaaf4a263c7ade22321b5a76b25e9a1bf15be1c0b7c7b2fd5edcdfe"
+      },
+      "modes": {
+        "S1": {
+          "threshold": 7.541214520543217,
+          "calibrator_sha256": "7d9b8ecab92e86c7823ca982b6b96bd57509957d5115de42c7142b0bafdeaa26",
+          "threshold_sha256": "c89d9c47f58138c55e2d08060562cf60da176ee07a1235fd8c7fa2b1bf259839"
+        }
+      },
+      "normal_replay": {
+        "reused_frozen_normal_val": true,
+        "raw_val_sha256": "74e8597d7df56b2b1aec19c3ce9105db9d8bb3fd5b60ecbf231296f83a1a18a4"
+      },
+      "val_events": 3965758,
+      "performance": {
+        "score_preparation_seconds": 0.582865996286273,
+        "S1": {
+          "fit_seconds": 0.731064576189965,
+          "loo_seconds": 2.0490412819199264,
+          "node_threshold_seconds": 2.4348390107043087
+        }
+      },
+      "raw_val_sha256": "74e8597d7df56b2b1aec19c3ce9105db9d8bb3fd5b60ecbf231296f83a1a18a4"
+    },
+    "M1": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_no_auto_gates_epoch/THEIA_E5/run-20261119-143822-e5-epoch1-resume/model/M1/epoch_001/checkpoint.pt",
+        "sha256": "6062dfe8e7089d011609265a160a18b616f5b3e2f7c9f2ecf8c432eb8263cdbc",
+        "epoch": 1,
+        "model": "M1",
+        "config_hash": "163e9ad914b352e8775212f2e140473ef84fc791d9be0a401a6044fe470916cc"
+      },
+      "modes": {
+        "S0": {
+          "threshold": 7.76792401670782,
+          "calibrator_sha256": "4438f1e6c0893908ae223d0061dbb39e1b45fdf036efb8fc11f42b8387574684",
+          "threshold_sha256": "770455f9b595adccedd3d4cffb8901102beb40b980511701333420decc35cd4a"
+        },
+        "S1": {
+          "threshold": 7.76792401670782,
+          "calibrator_sha256": "19806719da4b81b32393fbc747c61e5e67accba787f36d34b84a2fd529471397",
+          "threshold_sha256": "68607e936a0528c9bc9826e3fed1abf7ebb399ed608a2c5de51761b3a8430350"
+        }
+      },
+      "normal_replay": {
+        "reused_frozen_normal_val": true,
+        "raw_val_sha256": "26ecccf28aa21dd5608c21c8e90c695931509dc4897dbca1636f5864b2bcc4ad"
+      },
+      "val_events": 3965758,
+      "performance": {
+        "score_preparation_seconds": 7.645112858619541,
+        "S0": {
+          "fit_seconds": 0.6875147381797433,
+          "loo_seconds": 1.9302729032933712,
+          "node_threshold_seconds": 2.418083342257887
+        },
+        "S1": {
+          "fit_seconds": 0.965367428958416,
+          "loo_seconds": 2.0096321678720415,
+          "node_threshold_seconds": 2.6306396620348096
+        }
+      },
+      "raw_val_sha256": "26ecccf28aa21dd5608c21c8e90c695931509dc4897dbca1636f5864b2bcc4ad"
+    }
+  }
+}

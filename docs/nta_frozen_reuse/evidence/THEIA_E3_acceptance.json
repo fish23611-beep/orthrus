@@ -1,0 +1,346 @@
+{
+  "run": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model",
+  "stage": "COMPLETE",
+  "test_read": false,
+  "git_commit": "fd3e1fb4a41a6db1e9b532a1c5b19614bb448ce3",
+  "sampler": {
+    "hash_backend": "avx2",
+    "threads": 2,
+    "binary_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45"
+  },
+  "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a",
+  "val_windows": 33,
+  "contract": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model/experiment_contract.json",
+    "bytes": 138922,
+    "sha256": "3cf5371d3344588bc4f2dabe04e8f99685b1ed063152d235d85a5fdc2f39b03e"
+  },
+  "freeze": {
+    "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model/frozen_evaluation.json",
+    "bytes": 111859,
+    "sha256": "055c79e26bdec266cf1929acda18b776edf55e54a97ff59341fd82e40b3b0a7f"
+  },
+  "profiles": {
+    "M1": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model/M1/epoch_001/checkpoint.pt",
+        "sha256": "6eed906409b12919a0772c4035f10f4010071dc3dab4abc1868033e5ed8014d4",
+        "epoch": 1,
+        "model": "M1",
+        "config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a"
+      },
+      "modes": {
+        "S0": {
+          "threshold": 5.929210725558374,
+          "calibrator_sha256": "11e5c0cd793fcffa6428af3074b53116412ba53882382d7462c067a4ae2df571",
+          "threshold_sha256": "92e55948d4b4521c32800439b667a05b4712386216948657fa083ff36c31d0d2"
+        },
+        "S1": {
+          "threshold": 5.967583641741738,
+          "calibrator_sha256": "c0fcf8a5334c0013db0e8f6803a131d5ef056fd180d37daf923c6f6885814baa",
+          "threshold_sha256": "6734aee0bd3e8d616a52424bc1fdfaeee86a68884a9a5cc9aff1dc3742623f1b"
+        }
+      },
+      "normal_replay": {
+        "reused_selected_epoch_val": true
+      },
+      "val_events": 257199,
+      "performance": {
+        "score_preparation_seconds": 0.002411023247987032,
+        "S0": {
+          "fit_seconds": 0.03781017521396279,
+          "loo_seconds": 0.11101354518905282,
+          "node_threshold_seconds": 0.1460400721989572
+        },
+        "S1": {
+          "fit_seconds": 0.037652527913451195,
+          "loo_seconds": 0.11908361734822392,
+          "node_threshold_seconds": 0.15797844901680946
+        }
+      },
+      "raw_val_sha256": "2916f031e3ddccd1c01ec4e642eb807a67b9fe8bf3b29f705b7a2c0f6c0e2072",
+      "raw_path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model/frozen/M1/normal_val_raw.npy",
+      "raw_bytes": 11317140,
+      "dtype": [
+        [
+          "event_index",
+          "<i8"
+        ],
+        [
+          "srcnode",
+          "<i8"
+        ],
+        [
+          "dstnode",
+          "<i8"
+        ],
+        [
+          "src_type",
+          "<i2"
+        ],
+        [
+          "dst_type",
+          "<i2"
+        ],
+        [
+          "edge_type_index",
+          "<i2"
+        ],
+        [
+          "loss_type",
+          "<f4"
+        ],
+        [
+          "score_nta",
+          "<f4"
+        ],
+        [
+          "nta_relation_evidence",
+          "<f4"
+        ],
+        [
+          "nta_candidate_count",
+          "|i1"
+        ],
+        [
+          "nta_cold",
+          "|b1"
+        ]
+      ],
+      "min_id": 4063357,
+      "max_id": 4320555,
+      "val_order_sha256": "78dd1899118fab7d41db952f95dd3de358f8cddfee834ad405600ceffa6d9129",
+      "mean_candidates": 1.204328166128173,
+      "cold_fraction": 0.6988168694279526
+    },
+    "M0": {
+      "checkpoint": {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_formal_v2/THEIA_E3/seed_0/B/epoch_006/checkpoint.pt",
+        "sha256": "3577fefcf78fd03ac4e4bd82df3b531f6553e33b4bfe9392b55cea8a507bb92e",
+        "epoch": 6,
+        "model": "B",
+        "config_hash": "aec374f7b1733c93f613533aa919f8c34f1b254af23dea857847a9fce43394c6"
+      },
+      "modes": {
+        "S1": {
+          "threshold": 5.4116236386909335,
+          "calibrator_sha256": "e001417fcdafe89ea95cca190079f4087740d88cda8732ee61f9b51fc4d9eca9",
+          "threshold_sha256": "e4a0f12835341091ededbcca0f341ba7aa13964a771a944bf2db64e1cfe1c05b"
+        }
+      },
+      "normal_replay": {
+        "events": 4063357,
+        "seconds": 22.321660430170596
+      },
+      "val_events": 257199,
+      "performance": {
+        "score_preparation_seconds": 492.9503191849217,
+        "S1": {
+          "fit_seconds": 0.03786215931177139,
+          "loo_seconds": 0.11826962977647781,
+          "node_threshold_seconds": 0.13806035602465272
+        }
+      },
+      "raw_val_sha256": "8a0eb1809ed59c883871ec1e2974f264823583edf22754364d5b95e3865fa25b",
+      "raw_path": "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_epoch/THEIA_E3/run-20261119-qpSAYJ/model/frozen/M0/normal_val_raw.npy",
+      "raw_bytes": 11317140,
+      "dtype": [
+        [
+          "event_index",
+          "<i8"
+        ],
+        [
+          "srcnode",
+          "<i8"
+        ],
+        [
+          "dstnode",
+          "<i8"
+        ],
+        [
+          "src_type",
+          "<i2"
+        ],
+        [
+          "dst_type",
+          "<i2"
+        ],
+        [
+          "edge_type_index",
+          "<i2"
+        ],
+        [
+          "loss_type",
+          "<f4"
+        ],
+        [
+          "score_nta",
+          "<f4"
+        ],
+        [
+          "nta_relation_evidence",
+          "<f4"
+        ],
+        [
+          "nta_candidate_count",
+          "|i1"
+        ],
+        [
+          "nta_cold",
+          "|b1"
+        ]
+      ],
+      "min_id": 4063357,
+      "max_id": 4320555,
+      "val_order_sha256": "78dd1899118fab7d41db952f95dd3de358f8cddfee834ad405600ceffa6d9129",
+      "mean_candidates": 1.204328166128173,
+      "cold_fraction": 0.6988168694279526
+    }
+  },
+  "acceptance": {
+    "shell_exit": 0,
+    "status": "COMPLETE",
+    "interrupted_stage": null,
+    "bound": {
+      "dataset": "THEIA_E3",
+      "head": "fd3e1fb4a41a6db1e9b532a1c5b19614bb448ce3",
+      "tree": "/tmp/orthrus-nta-perf-v3.2-20261119",
+      "threads": 2,
+      "events": {
+        "train": 4063357,
+        "val": 257199
+      },
+      "batches": 8045,
+      "windows": 194,
+      "memory": {
+        "admit_host_mib": 32768,
+        "warn_rss_mib": 9216,
+        "stop_rss_mib": 12288
+      },
+      "budget_s": {
+        "TRAIN": 9000,
+        "VAL": 1800,
+        "M1": 900,
+        "M0": 1500,
+        "TOTAL": 14000
+      },
+      "trace_batches": [
+        3500,
+        5000,
+        6500,
+        7901,
+        8000,
+        8045
+      ],
+      "native_sha256": "7a667a1b7cef5083fe72a593a270636c3f2db481cad7090c062a5a4f885d4f45",
+      "m1_config_hash": "1d9d2fb2a3beb8673f73437a4fbb80a488c50d622a510453c772a8f698b26b2a",
+      "gpu_index": 0,
+      "gpu_uuid": "GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34",
+      "pci_bus": "00000000:01:00.0",
+      "lock": "/tmp/p5_19_gpu_0.lock"
+    },
+    "complete": true,
+    "resource_monitor_ok": true
+  },
+  "m0_m1_equal_rows": {
+    "event_index": 257199,
+    "srcnode": 257199,
+    "dstnode": 257199,
+    "src_type": 257199,
+    "dst_type": 257199,
+    "edge_type_index": 257199,
+    "loss_type": 0,
+    "score_nta": 0,
+    "nta_relation_evidence": 203320,
+    "nta_candidate_count": 257199,
+    "nta_cold": 257199
+  },
+  "archived_B_S0": {
+    "metrics": {
+      "tp": 6,
+      "fp": 1947,
+      "tn": 697230,
+      "fn": 112,
+      "precision": 0.0030721966205837174,
+      "recall": 0.05084745762711865,
+      "f1": 0.005794302269435055,
+      "mcc": 0.011829576548767977,
+      "auprc": 0.0041702373524019854,
+      "auroc": 0.7715831298313613,
+      "fpr": 0.0027847025860404445,
+      "nodes": 699295,
+      "positives": 118,
+      "negatives": 699177,
+      "ap": 0.0041702373524019854,
+      "balanced_accuracy": 0.5240313775205392,
+      "tie_break": "score descending then original numeric node_id ascending",
+      "recall_at_k": {
+        "100": 0.025423728813559324,
+        "500": 0.0423728813559322,
+        "1000": 0.05084745762711865,
+        "5000": 0.07627118644067797
+      },
+      "test_status": "EXPLORATORY_CONDITIONAL",
+      "ground_truth_nodes_total": 118,
+      "ground_truth_outside_test_universe": 0,
+      "confusion_matrix": [
+        [
+          697230,
+          1947
+        ],
+        [
+          112,
+          6
+        ]
+      ],
+      "confusion_matrix_order": "rows=true[0,1],columns=predicted[0,1]",
+      "precision_at_k": {
+        "100": 0.03,
+        "500": 0.01,
+        "1000": 0.006,
+        "5000": 0.0018
+      },
+      "prevalence": 0.0001687413752422082
+    },
+    "files": [
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_TEST_B_seed0_v1/evaluation/B/node_predictions.csv",
+        "bytes": 43544691,
+        "sha256": "2d7c4ae3b20899d194680f6a8297b7b87ae7f6cdcf31b3af87065d541060d7b8"
+      },
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_TEST_B_seed0_v1/evaluation/B/metrics.json",
+        "bytes": 938,
+        "sha256": "b841874fbac289078febbc48ada3995fe336324c6b22cce14f4dc7d8c46af335"
+      },
+      {
+        "path": "/mnt/datadisk/yby/mstc/artifacts/stage3_20261116/E3_TEST_B_seed0_v1/evaluation/B/node_threshold.json",
+        "bytes": 284,
+        "sha256": "7989428481c44d4f646a0ff6a4dedb231224a666ee8a879cebf3029c2a8403fe"
+      }
+    ],
+    "inventory": {
+      "train": {
+        "events": 4063357,
+        "windows": 194,
+        "nonempty_windows": 194,
+        "batches": 8045,
+        "bytes": 4519058720
+      },
+      "val": {
+        "events": 257199,
+        "windows": 33,
+        "nonempty_windows": 33,
+        "batches": 516,
+        "bytes": 286109328
+      },
+      "test": {
+        "events": 4977126,
+        "windows": 203,
+        "nonempty_windows": 203,
+        "batches": 9819,
+        "bytes": 5535198960
+      }
+    }
+  }
+}

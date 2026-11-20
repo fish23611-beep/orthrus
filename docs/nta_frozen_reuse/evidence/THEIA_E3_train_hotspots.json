@@ -1,0 +1,97 @@
+{
+  "early": {
+    "batches": 804,
+    "events": 409583,
+    "seconds": 197.75475907092914,
+    "events_s": 2071.1663371554764,
+    "first_batch": 1,
+    "last_batch": 804,
+    "detail_batches": [
+      1,
+      101,
+      201,
+      301,
+      401,
+      501,
+      601,
+      701,
+      801
+    ],
+    "detail_events": 4608,
+    "initial_history_size": 0,
+    "final_history_size": 409071,
+    "detail_ms_per_1000_events": {
+      "forward": 270.4235323310261,
+      "backward": 143.43412203743355,
+      "adam": 8.330461342767295,
+      "T_neighbor_sample": 10.88343954810019,
+      "history_store.query": 3.8832635659168266,
+      "rcd.native_query": 34.76957843102153,
+      "rcd.candidate_seconds": 52.080918168131674,
+      "rcd.candidate_encoder_seconds": 143.2421466031681,
+      "rcd.positive_encoder_seconds": 60.49475794295884,
+      "history_projection.short": 0.10849180398508906,
+      "history_projection.medium": 9.393100400403556,
+      "history_projection.long": 79.93828067911737,
+      "loss_read_wait": 2.6780662665260024,
+      "scan_scale.short.full_data_query": 0.3427892604829847,
+      "scan_scale.medium.full_data_query": 3.288591061492399,
+      "scan_scale.long.full_data_query": 14.587159764940022
+    },
+    "detail_counts_per_event": {
+      "rcd_candidates": 3.515842013888889,
+      "query_nodes": 1.3200954861111112,
+      "history_valid_slots": 45.252170138888886,
+      "short_graph_edges": 0.0013020833333333333,
+      "medium_graph_edges": 0.8799913194444444,
+      "long_graph_edges": 8.295789930555555
+    }
+  },
+  "late": {
+    "batches": 804,
+    "events": 388431,
+    "seconds": 721.1307083196007,
+    "events_s": 538.6416020268128,
+    "first_batch": 7242,
+    "last_batch": 8045,
+    "detail_batches": [
+      7301,
+      7401,
+      7501,
+      7601,
+      7701,
+      7801,
+      7901,
+      8001
+    ],
+    "detail_events": 4096,
+    "initial_history_size": 3674926,
+    "final_history_size": 4063064,
+    "detail_ms_per_1000_events": {
+      "forward": 1318.8135508244159,
+      "backward": 622.9271103848077,
+      "adam": 6.081580863792624,
+      "T_neighbor_sample": 14.451233710133238,
+      "history_store.query": 4.946853096043924,
+      "rcd.native_query": 503.7657342654711,
+      "rcd.candidate_seconds": 525.6200314533999,
+      "rcd.candidate_encoder_seconds": 714.4106085661406,
+      "rcd.positive_encoder_seconds": 71.6810318408534,
+      "history_projection.short": 0.433154241363809,
+      "history_projection.medium": 12.186202866359963,
+      "history_projection.long": 569.3893164107067,
+      "loss_read_wait": 10.469172138982685,
+      "scan_scale.short.full_data_query": 1.655246251175413,
+      "scan_scale.medium.full_data_query": 4.4709140638588,
+      "scan_scale.long.full_data_query": 30.465560826087312
+    },
+    "detail_counts_per_event": {
+      "rcd_candidates": 3.599365234375,
+      "query_nodes": 2.265869140625,
+      "history_valid_slots": 49.551513671875,
+      "short_graph_edges": 0.00341796875,
+      "medium_graph_edges": 0.43798828125,
+      "long_graph_edges": 13.32177734375
+    }
+  }
+}
