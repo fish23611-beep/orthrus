@@ -396,3 +396,143 @@ class MSTCRCDOrthrus(MSTCOrthrus):
                           src_time_target=torch.empty(0, dtype=torch.long, device=device),
                           dst_time_target=torch.empty(0, dtype=torch.long, device=device))
         return result
+
+
+class MSTCPhase2SemanticOrthrus(nn.Module):
+    """Phase 2 model: EdgeTypeDecoder + BidirectionalSemanticHead + TRAIN triplet weighting.
+
+    RCD negative sampling and CandidateCatalogue are disabled completely.
+    """
+
+    def __init__(
+        self,
+        encoder,
+        edge_decoder,
+        semantic_head=None,
+        *,
+        semantic_weight: float = 1.0,
+        triplet_weights=None,
+        triplet_weight_on_type: bool = True,
+        type_label_smoothing: float = 0.0,
+    ) -> None:
+        super().__init__()
+        self.encoder = encoder
+        self.edge_decoder = edge_decoder
+        self.semantic_head = semantic_head
+        self.semantic_weight = float(semantic_weight) if semantic_head is not None else 0.0
+        self.triplet_weight_on_type = bool(triplet_weight_on_type)
+        ls_val = float(type_label_smoothing)
+        if not (0.0 <= ls_val < 1.0):
+            raise ValueError(f"type_label_smoothing must be in [0, 1), got {type_label_smoothing}")
+        self.type_label_smoothing = ls_val
+        weights = (
+            torch.ones(90, dtype=torch.float32)
+            if triplet_weights is None
+            else torch.as_tensor(triplet_weights, dtype=torch.float32)
+        )
+        self.register_buffer("triplet_weights", weights)
+
+    def reset_state(self) -> None:
+        self.encoder.reset_state()
+
+    def set_triplet_weights(self, weights) -> None:
+        w = torch.as_tensor(weights, dtype=torch.float32, device=self.triplet_weights.device)
+        if w.shape != (90,):
+            raise ValueError(f"Expected (90,) triplet weights, got {tuple(w.shape)}")
+        self.triplet_weights.copy_(w)
+
+    def forward(
+        self,
+        batch,
+        full_data,
+        inference: bool = False,
+        update_history: bool = True,
+    ):
+        device = next(self.edge_decoder.parameters()).device
+        src_d = batch.src.to(device)
+        dst_d = batch.dst.to(device)
+        edge_index = torch.stack((src_d, dst_d), dim=0)
+
+        x_src = batch.node_features[src_d]
+        x_dst = batch.node_features[dst_d]
+        c_src = batch.node_clusters[src_d]
+        c_dst = batch.node_clusters[dst_d]
+
+        edge_type_d = batch.edge_type_index.to(device)
+        src_type_d = batch.src_type.to(device)
+        dst_type_d = batch.dst_type.to(device)
+
+        h_src, h_dst = self.encoder(
+            edge_index=edge_index,
+            t=batch.t,
+            msg=None,
+            x=(x_src, x_dst),
+            full_data=full_data,
+            inference=inference,
+            global_event_index=batch.global_event_index,
+            update_history=update_history,
+        )
+
+        edge_logits = self.edge_decoder.logits(h_src, h_dst)
+        # Apply label smoothing strictly during training; keep eval/VAL/TEST exact NLL (-log p).
+        type_ls = self.type_label_smoothing if (self.training and not inference) else 0.0
+        loss_type_ev = torch.nn.functional.cross_entropy(
+            edge_logits, edge_type_d, reduction="none", label_smoothing=type_ls
+        )
+        if self.semantic_head is not None:
+            sem = self.semantic_head(
+                h_src,
+                h_dst,
+                edge_type_d,
+                src_type_d,
+                dst_type_d,
+                c_src,
+                c_dst,
+                inference=inference,
+            )
+            loss_sem_ev = sem["loss_semantic"]
+            loss_fwd_ev = sem["loss_fwd"]
+            loss_bwd_ev = sem["loss_bwd"]
+            score_phase2_ev = loss_type_ev + self.semantic_weight * loss_sem_ev
+
+            tids = src_type_d * 30 + dst_type_d * 10 + edge_type_d
+            w = self.triplet_weights[tids]
+            if self.triplet_weight_on_type:
+                loss = (w * score_phase2_ev).sum() / w.sum().clamp_min(1e-6)
+            else:
+                # Keep edge_type CE unweighted to match ORTHRUS Bayes-optimal relation priors.
+                loss_sem_w = (w * loss_sem_ev).sum() / w.sum().clamp_min(1e-6)
+                loss = loss_type_ev.mean() + self.semantic_weight * loss_sem_w
+        else:
+            loss_sem_ev = torch.zeros_like(loss_type_ev)
+            loss_fwd_ev = loss_sem_ev
+            loss_bwd_ev = loss_sem_ev
+            score_phase2_ev = loss_type_ev
+            loss = loss_type_ev.mean()
+
+        result = {
+            "loss": loss,
+            "loss_type": loss_type_ev.mean(),
+            "loss_semantic": loss_sem_ev.mean(),
+            "loss_fwd": loss_fwd_ev.mean(),
+            "loss_bwd": loss_bwd_ev.mean(),
+            "score_phase2": score_phase2_ev.mean(),
+        }
+        if inference:
+            if self.semantic_head is not None:
+                fwd_rank = sem["fwd_rank"]
+                bwd_rank = sem["bwd_rank"]
+            else:
+                fwd_rank = torch.zeros(loss_type_ev.size(0), dtype=torch.long, device=device)
+                bwd_rank = torch.zeros(loss_type_ev.size(0), dtype=torch.long, device=device)
+            result.update(
+                score_raw=score_phase2_ev,
+                score_phase2=score_phase2_ev,
+                loss_type=loss_type_ev,
+                loss_semantic=loss_sem_ev,
+                loss_fwd=loss_fwd_ev,
+                loss_bwd=loss_bwd_ev,
+                fwd_rank=fwd_rank,
+                bwd_rank=bwd_rank,
+            )
+        return result

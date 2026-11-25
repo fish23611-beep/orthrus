@@ -42,6 +42,10 @@ class MultiScaleOrthrusEncoder(nn.Module):
         use_scale_embedding: bool = False,
         encoder: Optional[nn.Module] = None,
         fusion: Optional[str] = None,
+        node_dropout: float = 0.0,
+        history_drop_prob: float = 0.0,
+        endpoint_independent_gate: bool = False,
+        fast_vectorized_history: bool = False,
     ) -> None:
         super().__init__()
         if shared_graph_encoder is None:
@@ -63,19 +67,36 @@ class MultiScaleOrthrusEncoder(nn.Module):
         self.node_out_dim = int(node_out_dim)
         self.use_node_feats_in_gnn = bool(use_node_feats_in_gnn)
         self.requires_global_event_index = True  # Capability flag for factory/model
+        self.node_dropout = float(node_dropout)
+        self.history_drop_prob = float(history_drop_prob)
+        self.endpoint_independent_gate = bool(endpoint_independent_gate)
+        self.fast_vectorized_history = bool(fast_vectorized_history)
         if isinstance(edge_features, str):
             edge_features = edge_features.split(",")
-        self.edge_features = tuple(feature.strip() for feature in edge_features)
+        self.edge_features = tuple(feature.strip() for feature in edge_features if feature.strip())
 
         self.src_linear = nn.Linear(self.in_dim, self.temporal_dim)
         self.dst_linear = nn.Linear(self.in_dim, self.temporal_dim)
         self.current_src_out_proj = nn.Linear(self.temporal_dim, self.node_out_dim)
         self.current_dst_out_proj = nn.Linear(self.temporal_dim, self.node_out_dim)
-        self.gate_mlp = nn.Sequential(
-            nn.Linear(8 * self.node_out_dim, gate_hidden_dim),
-            nn.GELU(),
-            nn.Linear(gate_hidden_dim, 3),
-        )
+        if self.endpoint_independent_gate:
+            self.gate_mlp = None
+            self.src_gate_mlp = nn.Sequential(
+                nn.Linear(4 * self.node_out_dim, gate_hidden_dim),
+                nn.GELU(),
+                nn.Linear(gate_hidden_dim, 3),
+            )
+            self.dst_gate_mlp = nn.Sequential(
+                nn.Linear(4 * self.node_out_dim, gate_hidden_dim),
+                nn.GELU(),
+                nn.Linear(gate_hidden_dim, 3),
+            )
+        else:
+            self.gate_mlp = nn.Sequential(
+                nn.Linear(8 * self.node_out_dim, gate_hidden_dim),
+                nn.GELU(),
+                nn.Linear(gate_hidden_dim, 3),
+            )
         self.use_scale_embedding = bool(use_scale_embedding)
         self.fusion = str(fusion).strip().lower() if fusion is not None else "gated"
         if self.fusion not in ("gated", "equal"):
@@ -87,6 +108,218 @@ class MultiScaleOrthrusEncoder(nn.Module):
 
         self.last_gate_weights: Optional[Tensor] = None
         self.last_scale_mask: Optional[Tensor] = None
+
+    def _encode_scale_fast(
+        self,
+        scale_index: int,
+        sampled: Dict[str, Tensor],
+        current_src_out: Tensor,
+        current_dst_out: Tensor,
+        full_data: Any,
+        device: torch.device,
+        *,
+        src_feat_drop: Optional[Tensor] = None,
+        dst_feat_drop: Optional[Tensor] = None,
+    ) -> tuple[Tensor, Tensor, Tensor, Tensor]:
+        """Vectorized zero-loop historical subgraph encoder on device."""
+        scale = _SCALE_NAMES[scale_index]
+        mask_d = sampled[f"{scale}_mask"].to(device)
+        src_q_idx = sampled["src_query_index"].to(device)
+        dst_q_idx = sampled["dst_query_index"].to(device)
+
+        src_has = mask_d[src_q_idx].any(dim=-1)
+        dst_has = mask_d[dst_q_idx].any(dim=-1)
+
+        nz = mask_d.nonzero(as_tuple=False)
+        if nz.numel() == 0:
+            return current_src_out, current_dst_out, src_has, dst_has
+
+        nbr_d = sampled[f"{scale}_neighbor_id"].to(device)
+        eid_d = sampled[f"{scale}_event_id"].to(device)
+        q_global = sampled["query_nodes"].to(device)
+
+        q_row = nz[:, 0]
+        k_col = nz[:, 1]
+        valid_nbr = nbr_d[q_row, k_col]
+        valid_eid = eid_d[q_row, k_col]
+
+        all_global = torch.cat((q_global, valid_nbr), dim=0)
+        uniq_nodes, inv = torch.unique(all_global, sorted=True, return_inverse=True)
+        num_q = q_global.numel()
+        local_q = inv[:num_q]
+        local_nbr = inv[num_q:]
+        local_q_edge = local_q[q_row]
+
+        # Direct all <t historical neighbors into query node so TransformerConv strictly
+        # aggregates causal historical context without cross-endpoint dst leakage.
+        hist_edge_index = torch.stack((local_nbr, local_q_edge), dim=0)
+
+        if hasattr(full_data, "node_features"):
+            raw_x = full_data.node_features[uniq_nodes]
+        else:
+            raw_x = full_data.x_src[valid_eid[:1]].new_zeros((uniq_nodes.numel(), self.in_dim))
+
+        if not self.use_node_feats_in_gnn:
+            raw_x = torch.zeros_like(raw_x)
+
+        x_local = 0.5 * (self.src_linear(raw_x) + self.dst_linear(raw_x))
+        if self.training and self.node_dropout > 0.0:
+            if src_feat_drop is not None and src_feat_drop.any():
+                x_local = x_local.clone()
+                x_local[local_q[src_q_idx[src_feat_drop]]] = 0.0
+            if dst_feat_drop is not None and dst_feat_drop.any():
+                if not (src_feat_drop is not None and src_feat_drop.any()):
+                    x_local = x_local.clone()
+                x_local[local_q[dst_q_idx[dst_feat_drop]]] = 0.0
+        if self.use_scale_embedding:
+            x_local = x_local + self.scale_embedding.weight[scale_index].unsqueeze(0)
+
+        edge_feats: Optional[Tensor] = None
+        if self.edge_features:
+            if hasattr(full_data, "all_edge_type_idx") and hasattr(full_data, "edge_type_eye"):
+                hist_rels = full_data.all_edge_type_idx[valid_eid].long()
+                edge_feats = full_data.edge_type_eye[hist_rels]
+            else:
+                edge_feats = self._edge_features(full_data, valid_eid.cpu(), device)
+
+        out_local = self.shared_graph_encoder(x_local, hist_edge_index, edge_feats=edge_feats)
+        enc_src = torch.where(src_has.unsqueeze(-1), out_local[local_q[src_q_idx]], current_src_out)
+        enc_dst = torch.where(dst_has.unsqueeze(-1), out_local[local_q[dst_q_idx]], current_dst_out)
+        return enc_src, enc_dst, src_has, dst_has
+
+    def _forward_phase2(
+        self,
+        edge_index: Tensor,
+        t: Tensor,
+        x: tuple[Tensor, Tensor],
+        full_data: Any,
+        *,
+        global_event_index: Tensor,
+        update_history: bool = True,
+    ) -> tuple[Tensor, Tensor]:
+        device = self._module_device()
+        batch_size = int(edge_index.size(1))
+        src = edge_index[0].cpu()
+        dst = edge_index[1].cpu()
+
+        x_src, x_dst = x
+        if x_src.size(0) != batch_size:
+            x_src = x_src[src.to(x_src.device)]
+            x_dst = x_dst[dst.to(x_dst.device)]
+        x_src = x_src.to(device)
+        x_dst = x_dst.to(device)
+
+        src_hist_drop = dst_hist_drop = None
+        src_feat_drop = dst_feat_drop = None
+        if self.training:
+            if self.history_drop_prob > 0.0:
+                src_hist_drop = torch.rand(batch_size, device=device) < self.history_drop_prob
+                dst_hist_drop = torch.rand(batch_size, device=device) < self.history_drop_prob
+            if self.node_dropout > 0.0:
+                src_feat_drop = torch.rand(batch_size, device=device) < self.node_dropout
+                dst_feat_drop = torch.rand(batch_size, device=device) < self.node_dropout
+                if src_hist_drop is not None:
+                    src_feat_drop = src_feat_drop & (~src_hist_drop)
+                if dst_hist_drop is not None:
+                    dst_feat_drop = dst_feat_drop & (~dst_hist_drop)
+                if src_feat_drop.any():
+                    x_src = x_src.masked_fill(src_feat_drop.unsqueeze(-1), 0.0)
+                if dst_feat_drop.any():
+                    x_dst = x_dst.masked_fill(dst_feat_drop.unsqueeze(-1), 0.0)
+
+        current_src_hidden = (
+            self.src_linear(x_src) if self.use_node_feats_in_gnn else self.src_linear(torch.zeros_like(x_src))
+        )
+        current_dst_hidden = (
+            self.dst_linear(x_dst) if self.use_node_feats_in_gnn else self.dst_linear(torch.zeros_like(x_dst))
+        )
+        current_src_out = self.current_src_out_proj(current_src_hidden)
+        current_dst_out = self.current_dst_out_proj(current_dst_hidden)
+
+        sampled = self.neighbor_loader(src, dst, timestamp_ns=t.cpu())
+
+        scale_src, scale_dst, src_masks, dst_masks = [], [], [], []
+        for scale_index in range(3):
+            if self.fast_vectorized_history:
+                es, ed, sm, dm = self._encode_scale_fast(
+                    scale_index,
+                    sampled,
+                    current_src_out,
+                    current_dst_out,
+                    full_data,
+                    device,
+                    src_feat_drop=src_feat_drop,
+                    dst_feat_drop=dst_feat_drop,
+                )
+            else:
+                es, ed, joint_m = self._encode_scale(
+                    scale_index,
+                    sampled,
+                    current_src_hidden,
+                    current_dst_hidden,
+                    current_src_out,
+                    current_dst_out,
+                    full_data,
+                    device,
+                )
+                sm = dm = joint_m
+            scale_src.append(es)
+            scale_dst.append(ed)
+            src_masks.append(sm)
+            dst_masks.append(dm)
+
+        h_src_stack = torch.stack(scale_src, dim=1)
+        h_dst_stack = torch.stack(scale_dst, dim=1)
+        src_scale_mask = torch.stack(src_masks, dim=1)
+        dst_scale_mask = torch.stack(dst_masks, dim=1)
+        if src_hist_drop is not None:
+            src_scale_mask = src_scale_mask & (~src_hist_drop.unsqueeze(-1))
+        if dst_hist_drop is not None:
+            dst_scale_mask = dst_scale_mask & (~dst_hist_drop.unsqueeze(-1))
+
+        if self.endpoint_independent_gate and self.fusion == "gated":
+            src_gate_in = torch.cat(
+                [h_src_stack[:, 0], h_src_stack[:, 1], h_src_stack[:, 2], current_src_out], dim=-1
+            )
+            dst_gate_in = torch.cat(
+                [h_dst_stack[:, 0], h_dst_stack[:, 1], h_dst_stack[:, 2], current_dst_out], dim=-1
+            )
+            src_w = _masked_softmax_with_fallback(self.src_gate_mlp(src_gate_in), src_scale_mask)
+            dst_w = _masked_softmax_with_fallback(self.dst_gate_mlp(dst_gate_in), dst_scale_mask)
+            h_src = (src_w.unsqueeze(-1) * h_src_stack).sum(dim=1)
+            h_dst = (dst_w.unsqueeze(-1) * h_dst_stack).sum(dim=1)
+            self.last_gate_weights = 0.5 * (src_w.detach() + dst_w.detach())
+        elif self.fusion == "gated" and self.gate_mlp is not None:
+            joint_mask = src_scale_mask | dst_scale_mask
+            gate_in = torch.cat(
+                [
+                    h_src_stack[:, 0], h_dst_stack[:, 0],
+                    h_src_stack[:, 1], h_dst_stack[:, 1],
+                    h_src_stack[:, 2], h_dst_stack[:, 2],
+                    current_src_out, current_dst_out,
+                ],
+                dim=-1,
+            )
+            w = _masked_softmax_with_fallback(self.gate_mlp(gate_in), joint_mask)
+            h_src = (w.unsqueeze(-1) * h_src_stack).sum(dim=1)
+            h_dst = (w.unsqueeze(-1) * h_dst_stack).sum(dim=1)
+            self.last_gate_weights = w.detach().clone()
+        else:
+            src_cnt = src_scale_mask.float().sum(dim=-1, keepdim=True).clamp_min(1.0)
+            dst_cnt = dst_scale_mask.float().sum(dim=-1, keepdim=True).clamp_min(1.0)
+            src_w = src_scale_mask.float() / src_cnt
+            dst_w = dst_scale_mask.float() / dst_cnt
+            h_src = (src_w.unsqueeze(-1) * h_src_stack).sum(dim=1)
+            h_dst = (dst_w.unsqueeze(-1) * h_dst_stack).sum(dim=1)
+            self.last_gate_weights = 0.5 * (src_w.detach() + dst_w.detach())
+
+        h_src = torch.where(~src_scale_mask.any(dim=-1, keepdim=True), current_src_out, h_src)
+        h_dst = torch.where(~dst_scale_mask.any(dim=-1, keepdim=True), current_dst_out, h_dst)
+        self.last_scale_mask = (src_scale_mask | dst_scale_mask).detach().clone()
+
+        if update_history:
+            self.commit_history(edge_index, t, global_event_index)
+        return h_src, h_dst
 
     @property
     def gate_input_dim(self) -> int:
@@ -494,6 +727,20 @@ class MultiScaleOrthrusEncoder(nn.Module):
             src, dst, t = src.to(device), dst.to(device), t.to(device)
         else:
             src, dst, t = cpu_history_inputs
+        if (
+            self.fast_vectorized_history
+            or self.endpoint_independent_gate
+            or self.node_dropout > 0.0
+            or self.history_drop_prob > 0.0
+        ):
+            return self._forward_phase2(
+                edge_index=edge_index,
+                t=t,
+                x=x,
+                full_data=full_data,
+                global_event_index=global_event_index,
+                update_history=kwargs.get("update_history", True),
+            )
         x_src, x_dst = x
         if x_src.size(0) != batch_size:
             x_src, x_dst = x_src[edge_index[0]], x_dst[edge_index[1]]

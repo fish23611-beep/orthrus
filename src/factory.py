@@ -6,6 +6,7 @@ from mstc.time_gap import TimeGapStatistics
 from mstc.history_store import HistoryStore
 from mstc.multiscale_sampler import MultiScaleNeighborLoader, SingleWindowNeighborLoader
 from mstc.multiscale_encoder import MultiScaleOrthrusEncoder, SingleWindowOrthrusEncoder
+from mstc.backbones import GATv2Backbone, FastRecentNeighborLoader, FastRecentCausalEncoder
 
 from provnet_utils import *
 from config import *
@@ -46,6 +47,47 @@ def model_factory(encoder, decoders, cfg, in_dim, graph_reindexer, device, max_n
             graph_reindexer=graph_reindexer,
         ).to(device)
     if variant == "mstc":
+        p2 = getattr(cfg, "phase2_semantic", None)
+        if p2 is not None and bool(getattr(p2, "enabled", False)):
+            from model import MSTCPhase2SemanticOrthrus
+            from mstc.phase2_semantic import BidirectionalSemanticHead
+
+            use_semantic_head = bool(getattr(p2, "use_semantic_head", True))
+            if use_semantic_head:
+                c_cfg = getattr(p2, "clusters_per_type", None)
+                counts = (
+                    int(getattr(c_cfg, "subject", 64)),
+                    int(getattr(c_cfg, "file", 128)),
+                    int(getattr(c_cfg, "netflow", 64)),
+                )
+                total_clusters = sum(counts)
+                type_cluster_mask = torch.zeros((3, total_clusters), dtype=torch.bool)
+                off = 0
+                for nt_idx, cnt in enumerate(counts):
+                    type_cluster_mask[nt_idx, off : off + cnt] = True
+                    off += cnt
+                sem_head = BidirectionalSemanticHead(
+                    node_out_dim=cfg.detection.gnn_training.node_out_dim,
+                    num_edge_types=cfg.dataset.num_edge_types,
+                    type_cluster_mask=type_cluster_mask,
+                    hidden_dim=int(getattr(p2, "head_hidden_dim", 128)),
+                    rel_emb_dim=int(getattr(p2, "rel_emb_dim", 32)),
+                    dropout=float(getattr(p2, "head_dropout", 0.1)),
+                    bidirectional=bool(getattr(p2, "bidirectional", True)),
+                    label_smoothing=float(getattr(p2, "label_smoothing", 0.0)),
+                )
+                sem_weight = float(getattr(p2, "semantic_weight", 1.0))
+            else:
+                sem_head = None
+                sem_weight = 0.0
+            return MSTCPhase2SemanticOrthrus(
+                encoder=encoder,
+                edge_decoder=decoders[0],
+                semantic_head=sem_head,
+                semantic_weight=sem_weight,
+                triplet_weight_on_type=bool(getattr(p2, "triplet_weight_on_type", True)),
+                type_label_smoothing=float(getattr(p2, "type_label_smoothing", 0.0)),
+            ).to(device)
         rcd = getattr(cfg, "rcd", None)
         if rcd is not None and rcd.enabled:
             if cfg.dataset.name not in ("THEIA_E3", "THEIA_E5"):
@@ -124,6 +166,20 @@ def _build_semantic_mlp_encoder(in_dim, node_hid_dim, node_out_dim, activation_f
     )
 
 
+def _build_gatv2_encoder(cfg, in_dim, edge_dim, temporal_dim, node_hid_dim, node_out_dim, num_heads, activation_fn, dropout):
+    """Build the shared GATv2Backbone used by recent and multiscale encoders."""
+    del cfg, temporal_dim
+    return GATv2Backbone(
+        in_dim=in_dim,
+        hid_dim=node_hid_dim,
+        out_dim=node_out_dim,
+        edge_dim=edge_dim or None,
+        activation=activation_fn,
+        dropout=dropout,
+        num_heads=num_heads,
+    )
+
+
 def _resolve_backbone(cfg):
     """Resolve the encoder backbone name from cfg, defaulting to 'graph_transformer'."""
     encoder_cfg = getattr(getattr(cfg, "detection", None), "gnn_training", None)
@@ -132,11 +188,11 @@ def _resolve_backbone(cfg):
     if backbone is None:
         return "graph_transformer"
     backbone = str(backbone).strip().lower()
-    if backbone in ("graph_transformer", "graphsage", "semantic_mlp"):
+    if backbone in ("graph_transformer", "graphsage", "gatv2", "semantic_mlp"):
         return backbone
     raise ValueError(
         f"Unknown encoder.backbone={backbone!r}. "
-        "Expected 'graph_transformer', 'graphsage', or 'semantic_mlp'."
+        "Expected 'graph_transformer', 'graphsage', 'gatv2', or 'semantic_mlp'."
     )
 
 
@@ -183,6 +239,10 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
         graph_encoder = _build_graph_encoder(
             cfg, in_dim, edge_dim_agg, temporal_dim, node_hid_dim, node_out_dim, num_heads, activation_fn, dropout
         )
+    elif backbone == "gatv2":
+        graph_encoder = _build_gatv2_encoder(
+            cfg, in_dim, edge_dim_agg, temporal_dim, node_hid_dim, node_out_dim, num_heads, activation_fn, dropout
+        )
     elif backbone == "graphsage":
         graph_encoder = _build_graphsage_encoder(
             cfg, in_dim, edge_dim_agg, temporal_dim, node_hid_dim, node_out_dim, num_heads, activation_fn, dropout
@@ -207,6 +267,29 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
             device=device,
             num_nodes=max_node_num,
             edge_dim=edge_dim_agg,
+        )
+
+    elif mode == "fast_recent":
+        p2_cfg = getattr(cfg, "phase2_semantic", None)
+        p2_on = p2_cfg is not None and bool(getattr(p2_cfg, "enabled", False))
+        budget = int(getattr(cfg.detection.gnn_training.encoder, "neighbor_size", 24))
+        history_store = HistoryStore(
+            num_nodes=max_node_num,
+            candidate_capacity=max(64, budget),
+            device="cpu",
+        )
+        neighbor_loader = FastRecentNeighborLoader(history_store=history_store, budget=budget)
+        return FastRecentCausalEncoder(
+            shared_graph_encoder=graph_encoder,
+            neighbor_loader=neighbor_loader,
+            in_dim=original_in_dim,
+            temporal_dim=temporal_dim,
+            node_out_dim=node_out_dim,
+            use_node_feats_in_gnn=use_node_feats_in_gnn,
+            edge_features=edge_features,
+            device=device,
+            node_dropout=float(getattr(p2_cfg, "node_dropout", 0.0)) if p2_on else 0.0,
+            history_drop_prob=float(getattr(p2_cfg, "history_drop_prob", 0.0)) if p2_on else 0.0,
         )
 
     elif mode == "multiscale":
@@ -247,6 +330,8 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
             medium_budget=int(ms_cfg.neighbor_budgets[1]),
             long_budget=int(ms_cfg.neighbor_budgets[2]),
         )
+        p2_cfg = getattr(cfg, "phase2_semantic", None)
+        p2_on = p2_cfg is not None and bool(getattr(p2_cfg, "enabled", False))
         return MultiScaleOrthrusEncoder(
             shared_graph_encoder=graph_encoder,
             neighbor_loader=neighbor_loader,
@@ -259,6 +344,10 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
             gate_hidden_dim=int(ms_cfg.gate_hidden_dim),
             use_scale_embedding=bool(ms_cfg.use_scale_embedding),
             fusion=str(ms_cfg.fusion).strip().lower() if hasattr(ms_cfg, "fusion") else "gated",
+            node_dropout=float(getattr(p2_cfg, "node_dropout", 0.0)) if p2_on else 0.0,
+            history_drop_prob=float(getattr(p2_cfg, "history_drop_prob", 0.0)) if p2_on else 0.0,
+            endpoint_independent_gate=bool(getattr(p2_cfg, "endpoint_independent_gate", False)) if p2_on else False,
+            fast_vectorized_history=bool(getattr(p2_cfg, "fast_vectorized_history", False)) if p2_on else False,
         )
 
     elif mode == "single_window":

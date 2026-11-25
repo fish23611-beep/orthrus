@@ -1,0 +1,3827 @@
+{
+  "evidence_tier": "EXPLORATORY_LOCKIN_VERIFICATION",
+  "experiment": "step1c_boundary_forensics_p21_loss_type",
+  "thread_isolation": {
+    "OMP_NUM_THREADS": "6",
+    "MKL_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4",
+    "NUMEXPR_NUM_THREADS": "4",
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "torch_num_threads": 2,
+    "torch_num_interop_threads": 1,
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "e3_baseline_params": {
+    "val_hours": 9.3584,
+    "val_k_budget_1h": 30,
+    "tau_ev_1h": 1.261859,
+    "val_max_asym": 13.65997
+  },
+  "e5_baseline_params": {
+    "val_hours": 23.9369,
+    "val_k_budget_1h": 30,
+    "tau_ev_1h": 2.992949,
+    "val_max_asym": 13.757214
+  },
+  "task_a_target_bridges": [
+    {
+      "label": "E3 Rank #1 (gtcache)",
+      "cluster_kind": "真攻击 (TP=12, FP=2)",
+      "rank": 1,
+      "energy": 10.7679,
+      "n_active_nodes": 14,
+      "tp": 12,
+      "fp": 2,
+      "pre_bridge_fragment_sizes": [
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14",
+      "n_effective_bridge_merges": 6,
+      "bridge_rows": [
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/bin/dash /bin/sh -c ./... <-> subject:/etc/firefox/native-mes...",
+          "bridge_raw_msg": "subject:/bin/dash /bin/sh -c ./gtcache &>/dev/null & <-> subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+          "node_type": "subject<->subject",
+          "test_deg": "42 / 170",
+          "max_endpoint_deg": 170,
+          "c_train": "0 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            61.048,
+            61.048,
+            61.048
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        },
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/bin/dash /bin/sh -c ./... <-> subject:/etc/firefox/native-mes...",
+          "bridge_raw_msg": "subject:/bin/dash /bin/sh -c ./gtcache &>/dev/null & <-> subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+          "node_type": "subject<->subject",
+          "test_deg": "42 / 3",
+          "max_endpoint_deg": 42,
+          "c_train": "0 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            59.333,
+            59.333,
+            59.333
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        },
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/bin/dash /bin/sh -c ./... <-> subject:/etc/firefox/native-mes...",
+          "bridge_raw_msg": "subject:/bin/dash /bin/sh -c ./gtcache &>/dev/null & <-> subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+          "node_type": "subject<->subject",
+          "test_deg": "42 / 5",
+          "max_endpoint_deg": 42,
+          "c_train": "0 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            121.525,
+            121.525,
+            121.525
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        },
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> file:/etc/firefox/native-messag...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox <-> file:/etc/firefox/native-messaging-hosts/pass_mgr",
+          "node_type": "subject<->file",
+          "test_deg": "11 / 10",
+          "max_endpoint_deg": 11,
+          "c_train": "2042287 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            616.535,
+            616.535,
+            616.535
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        },
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> file:/etc/firefox/native-messag...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox <-> file:/etc/firefox/native-messaging-hosts/gtcache",
+          "node_type": "subject<->file",
+          "test_deg": "11 / 2",
+          "max_endpoint_deg": 11,
+          "c_train": "2042287 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            0.067,
+            0.067,
+            0.067
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        },
+        {
+          "target_cluster": "E3 Rank #1 (gtcache)",
+          "cluster_kind": "真攻击 (TP=12, FP=2)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> file:/etc/firefox/native-messag...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox <-> file:/etc/firefox/native-messaging-hosts/pass_mgr",
+          "node_type": "subject<->file",
+          "test_deg": "9 / 10",
+          "max_endpoint_deg": 10,
+          "c_train": "2042287 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            279.285,
+            279.285,
+            279.285
+          ],
+          "pre_to_post": "[3, 3, 2, 2, 2, 1, 1] (共7片) -> 14"
+        }
+      ]
+    },
+    {
+      "label": "E3 Rank #2 (clean)",
+      "cluster_kind": "真攻击 (TP=6, FP=1)",
+      "rank": 2,
+      "energy": 8.6022,
+      "n_active_nodes": 7,
+      "tp": 6,
+      "fp": 1,
+      "pre_bridge_fragment_sizes": [
+        3,
+        2,
+        2
+      ],
+      "pre_to_post": "[3, 2, 2] (共3片) -> 7",
+      "n_effective_bridge_merges": 2,
+      "bridge_rows": [
+        {
+          "target_cluster": "E3 Rank #2 (clean)",
+          "cluster_kind": "真攻击 (TP=6, FP=1)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox <-> subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+          "node_type": "subject<->subject",
+          "test_deg": "14 / 5",
+          "max_endpoint_deg": 14,
+          "c_train": "2042287 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            77.829,
+            77.829,
+            77.829
+          ],
+          "pre_to_post": "[3, 2, 2] (共3片) -> 7"
+        },
+        {
+          "target_cluster": "E3 Rank #2 (clean)",
+          "cluster_kind": "真攻击 (TP=6, FP=1)",
+          "bridge_kind": "common_neighbor",
+          "bridge_node_id": 282584,
+          "bridge_template": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+          "node_type": "subject",
+          "test_deg": 3,
+          "max_endpoint_deg": 3,
+          "c_train": 2042287,
+          "is_active_seed": false,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            247.176,
+            247.176,
+            247.176
+          ],
+          "pre_to_post": "[3, 2, 2] (共3片) -> 7"
+        }
+      ]
+    },
+    {
+      "label": "E3 Rank #3 (fluxbox+firefox)",
+      "cluster_kind": "误报 (TP=0, FP=13)",
+      "rank": 3,
+      "energy": 7.3947,
+      "n_active_nodes": 13,
+      "tp": 0,
+      "fp": 13,
+      "pre_bridge_fragment_sizes": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13",
+      "n_effective_bridge_merges": 8,
+      "bridge_rows": [
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> file:/home/admin/.cache/mozilla...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/crashreporter /home/admin/Downloads/firefox/crashreporter /home/admin/.mozilla/firefox/pe11scpa.default/minidumps/03414751",
+          "node_type": "subject<->file",
+          "test_deg": "484 / 226",
+          "max_endpoint_deg": 484,
+          "c_train": "0 / 531",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            143.449,
+            143.449,
+            143.449
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/crashreporter /home/admin/Downloads/firefox/crashreporter /home/admin/.mozilla/firefox/pe11scpa.default/minidumps/03414751",
+          "node_type": "subject<->subject",
+          "test_deg": "484 / 3",
+          "max_endpoint_deg": 484,
+          "c_train": "0 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            0.652,
+            0.652,
+            0.652
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/crashreporter /home/admin/Downloads/firefox/crashreporter /home/admin/.mozilla/firefox/pe11scpa.default/minidumps/03414751",
+          "node_type": "subject<->subject",
+          "test_deg": "484 / 212",
+          "max_endpoint_deg": 484,
+          "c_train": "0 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            16.126,
+            16.126,
+            16.126
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox <-> subject:/home/admin/Downloads/firefox/crashreporter /home/admin/Downloads/firefox/crashreport",
+          "node_type": "subject<->subject",
+          "test_deg": "215 / 440",
+          "max_endpoint_deg": 440,
+          "c_train": "2042287 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            7.401,
+            7.401,
+            7.401
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/home/admin/Downloads/f... <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/home/admin/Downloads/firefox/crashreporter /home/admin/Downloads/firefox/crashreporter /home/admin/.mozilla/firefox/pe11scpa.default/minidumps/61f6f5c4",
+          "node_type": "subject<->subject",
+          "test_deg": "440 / 208",
+          "max_endpoint_deg": 440,
+          "c_train": "0 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            9.065,
+            9.065,
+            9.065
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> file:/home/admin/.cache/mozilla...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> file:/home/admin/.cache/mozilla/firefox/pe11scpa.default/startupCache/startupCache.8.little",
+          "node_type": "subject<->file",
+          "test_deg": "438 / 226",
+          "max_endpoint_deg": 438,
+          "c_train": "652388 / 531",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            176.091,
+            176.091,
+            176.091
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+          "node_type": "subject<->subject",
+          "test_deg": "438 / 208",
+          "max_endpoint_deg": 438,
+          "c_train": "652388 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            9.469,
+            9.469,
+            9.469
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        },
+        {
+          "target_cluster": "E3 Rank #3 (fluxbox+firefox)",
+          "cluster_kind": "误报 (TP=0, FP=13)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> subject:/home/admin/Downloads/f...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+          "node_type": "subject<->subject",
+          "test_deg": "438 / 215",
+          "max_endpoint_deg": 438,
+          "c_train": "652388 / 2042287",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            9.557,
+            9.557,
+            9.557
+          ],
+          "pre_to_post": "[2, 2, 2, 2, 1, 1, 1, 1, 1] (共9片) -> 13"
+        }
+      ]
+    },
+    {
+      "label": "E3 Rank #6 (fluxbox+thunderbird)",
+      "cluster_kind": "误报 (TP=0, FP=7)",
+      "rank": 6,
+      "energy": 5.2106,
+      "n_active_nodes": 7,
+      "tp": 0,
+      "fp": 7,
+      "pre_bridge_fragment_sizes": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "pre_to_post": "[2, 2, 1, 1, 1] (共5片) -> 7",
+      "n_effective_bridge_merges": 4,
+      "bridge_rows": [
+        {
+          "target_cluster": "E3 Rank #6 (fluxbox+thunderbird)",
+          "cluster_kind": "误报 (TP=0, FP=7)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> subject:/usr/lib/thunderbird/th...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> subject:/usr/lib/thunderbird/thunderbird /usr/lib/thunderbird/thunderbird",
+          "node_type": "subject<->subject",
+          "test_deg": "428 / 5",
+          "max_endpoint_deg": 428,
+          "c_train": "652388 / 5007",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            0.071,
+            0.071,
+            0.071
+          ],
+          "pre_to_post": "[2, 2, 1, 1, 1] (共5片) -> 7"
+        },
+        {
+          "target_cluster": "E3 Rank #6 (fluxbox+thunderbird)",
+          "cluster_kind": "误报 (TP=0, FP=7)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> subject:/usr/lib/thunderbird/th...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> subject:/usr/lib/thunderbird/thunderbird /usr/lib/thunderbird/thunderbird",
+          "node_type": "subject<->subject",
+          "test_deg": "428 / 2",
+          "max_endpoint_deg": 428,
+          "c_train": "652388 / 5007",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            5.704,
+            5.704,
+            5.704
+          ],
+          "pre_to_post": "[2, 2, 1, 1, 1] (共5片) -> 7"
+        },
+        {
+          "target_cluster": "E3 Rank #6 (fluxbox+thunderbird)",
+          "cluster_kind": "误报 (TP=0, FP=7)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/fluxbox fluxbox <-> file:/home/admin/.cache/thunder...",
+          "bridge_raw_msg": "subject:/usr/bin/fluxbox fluxbox <-> file:/home/admin/.cache/thunderbird/pu7u3e84.default/startupCache/startupCache.8.little",
+          "node_type": "subject<->file",
+          "test_deg": "428 / 68",
+          "max_endpoint_deg": 428,
+          "c_train": "652388 / 32",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            60.337,
+            60.337,
+            60.337
+          ],
+          "pre_to_post": "[2, 2, 1, 1, 1] (共5片) -> 7"
+        },
+        {
+          "target_cluster": "E3 Rank #6 (fluxbox+thunderbird)",
+          "cluster_kind": "误报 (TP=0, FP=7)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/lib/thunderbird/th... <-> subject:/usr/lib/thunderbird/th...",
+          "bridge_raw_msg": "subject:/usr/lib/thunderbird/thunderbird /usr/lib/thunderbird/thunderbird <-> subject:/usr/lib/thunderbird/thunderbird /usr/lib/thunderbird/thunderbird",
+          "node_type": "subject<->subject",
+          "test_deg": "5 / 2",
+          "max_endpoint_deg": 5,
+          "c_train": "5007 / 5007",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            0.006,
+            0.006,
+            0.006
+          ],
+          "pre_to_post": "[2, 2, 1, 1, 1] (共5片) -> 7"
+        }
+      ]
+    },
+    {
+      "label": "E5 Rank #1 (blueman+tumblerd)",
+      "cluster_kind": "误报雪球 (TP=0, FP=39)",
+      "rank": 1,
+      "energy": 29.3165,
+      "n_active_nodes": 39,
+      "tp": 0,
+      "fp": 39,
+      "pre_bridge_fragment_sizes": [
+        7,
+        7,
+        5,
+        5,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39",
+      "n_effective_bridge_merges": 10,
+      "bridge_rows": [
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/bin/dbus-daemon dbus-d... <-> file:/usr/share/pyshared/bluema...",
+          "bridge_raw_msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart <-> file:/usr/share/pyshared/blueman/bluez/utils.py",
+          "node_type": "subject<->file",
+          "test_deg": "462 / 3",
+          "max_endpoint_deg": 462,
+          "c_train": "114 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            104.186,
+            104.186,
+            104.186
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/xfce4-session ... <-> file:/usr/share/pyshared/dbus/_...",
+          "bridge_raw_msg": "subject:/usr/bin/xfce4-session xfce4-session <-> file:/usr/share/pyshared/dbus/_dbus.py",
+          "node_type": "subject<->file",
+          "test_deg": "348 / 8",
+          "max_endpoint_deg": 348,
+          "c_train": "22869 / 0",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            27.338,
+            27.338,
+            27.338
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/xfce4-session ... <-> subject:/usr/bin/Thunar Thunar ...",
+          "bridge_raw_msg": "subject:/usr/bin/xfce4-session xfce4-session <-> subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon",
+          "node_type": "subject<->subject",
+          "test_deg": "243 / 39",
+          "max_endpoint_deg": 243,
+          "c_train": "22869 / 100",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            352.794,
+            352.794,
+            352.794
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "direct_seed_link",
+          "bridge_node_id": null,
+          "bridge_template": "[DIRECT] subject:/usr/bin/xfce4-session ... <-> subject:/usr/bin/update-notifie...",
+          "bridge_raw_msg": "subject:/usr/bin/xfce4-session xfce4-session <-> subject:/usr/bin/update-notifier update-notifier",
+          "node_type": "subject<->subject",
+          "test_deg": "237 / 147",
+          "max_endpoint_deg": 237,
+          "c_train": "22869 / 1655",
+          "is_active_seed": true,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dt_seeds_min_med_max": [
+            59.878,
+            59.878,
+            59.878
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "common_neighbor",
+          "bridge_node_id": 1303138,
+          "bridge_template": "file:/usr/lib/x86_64-linux-gnu/libnotify.so.4.0.0",
+          "bridge_raw_msg": "file:/usr/lib/x86_64-linux-gnu/libnotify.so.4.0.0",
+          "node_type": "file",
+          "test_deg": 9,
+          "max_endpoint_deg": 9,
+          "c_train": 0,
+          "is_active_seed": false,
+          "n_merges": 3,
+          "dt_bridge_min_med_max": [
+            0.336,
+            1.005,
+            5.983
+          ],
+          "dt_seeds_min_med_max": [
+            0.457,
+            4.422,
+            4.712
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "common_neighbor",
+          "bridge_node_id": 1303137,
+          "bridge_template": "file:/usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0.1.1",
+          "bridge_raw_msg": "file:/usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0.1.1",
+          "node_type": "file",
+          "test_deg": 8,
+          "max_endpoint_deg": 8,
+          "c_train": 0,
+          "is_active_seed": false,
+          "n_merges": 2,
+          "dt_bridge_min_med_max": [
+            0.033,
+            2.34,
+            4.646
+          ],
+          "dt_seeds_min_med_max": [
+            0.734,
+            3.042,
+            5.35
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        },
+        {
+          "target_cluster": "E5 Rank #1 (blueman+tumblerd)",
+          "cluster_kind": "误报雪球 (TP=0, FP=39)",
+          "bridge_kind": "common_neighbor",
+          "bridge_node_id": 1303272,
+          "bridge_template": "file:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "bridge_raw_msg": "file:/usr/lib/x86_64-linux-gnu/libsqlite3.so.0.8.6",
+          "node_type": "file",
+          "test_deg": 6,
+          "max_endpoint_deg": 6,
+          "c_train": 0,
+          "is_active_seed": false,
+          "n_merges": 1,
+          "dt_bridge_min_med_max": [
+            7.86,
+            7.86,
+            7.86
+          ],
+          "dt_seeds_min_med_max": [
+            9.008,
+            9.008,
+            9.008
+          ],
+          "pre_to_post": "[7, 7, 5, 5, 3, 2, 2, 2, 2, 2, 2] (共11片) -> 39"
+        }
+      ]
+    }
+  ],
+  "task_a_boundary_probes": [
+    {
+      "name": "baseline (hub<=500, cn_deg<=50, win=900s)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 22,
+        "precision": 0.45,
+        "recall": 0.15254237288135594,
+        "mcc": 0.261931475403156,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 48,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 39,
+        "precision": 0.09302325581395349,
+        "recall": 0.057971014492753624,
+        "mcc": 0.0733673042335659,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 24,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 39,
+            "tp": 0,
+            "fp": 39,
+            "energy": 29.3165,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 39,
+          "alerted_clusters_sizes": [
+            39
+          ],
+          "qualifying_clusters_sizes": [
+            39,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=10 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 10,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 22,
+        "precision": 0.45,
+        "recall": 0.15254237288135594,
+        "mcc": 0.261931475403156,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 44,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 39,
+        "precision": 0.09302325581395349,
+        "recall": 0.057971014492753624,
+        "mcc": 0.0733673042335659,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 26,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 39,
+            "tp": 0,
+            "fp": 39,
+            "energy": 29.3165,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 39,
+          "alerted_clusters_sizes": [
+            39
+          ],
+          "qualifying_clusters_sizes": [
+            39,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=5 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 22,
+        "precision": 0.45,
+        "recall": 0.15254237288135594,
+        "mcc": 0.261931475403156,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 43,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 11,
+        "precision": 0.26666666666666666,
+        "recall": 0.057971014492753624,
+        "mcc": 0.12429791747757236,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 29,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 11,
+            "tp": 0,
+            "fp": 11,
+            "energy": 27.493,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 11,
+          "alerted_clusters_sizes": [
+            11
+          ],
+          "qualifying_clusters_sizes": [
+            11,
+            23,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_subject_only (hub<=500, cn_deg<=50)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": true,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 22,
+        "precision": 0.45,
+        "recall": 0.15254237288135594,
+        "mcc": 0.261931475403156,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 44,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 11,
+        "precision": 0.26666666666666666,
+        "recall": 0.057971014492753624,
+        "mcc": 0.12429791747757236,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 26,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 11,
+            "tp": 0,
+            "fp": 11,
+            "energy": 27.493,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 11,
+          "alerted_clusters_sizes": [
+            11
+          ],
+          "qualifying_clusters_sizes": [
+            11,
+            7,
+            5,
+            5,
+            5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "direct_seed_only (no common_neighbor)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": false
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 15,
+        "fp": 22,
+        "precision": 0.40540540540540543,
+        "recall": 0.1271186440677966,
+        "mcc": 0.2269429648806487,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 45,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          },
+          {
+            "rank": 10,
+            "n_active_nodes": 4,
+            "tp": 3,
+            "fp": 1,
+            "energy": 3.1596,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 11,
+        "precision": 0.26666666666666666,
+        "recall": 0.057971014492753624,
+        "mcc": 0.12429791747757236,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 29,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 11,
+            "tp": 0,
+            "fp": 11,
+            "energy": 27.493,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            4
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            4
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 5,
+          "alerted_clusters_sizes": [
+            14,
+            4
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            3,
+            4
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 11,
+          "alerted_clusters_sizes": [
+            11
+          ],
+          "qualifying_clusters_sizes": [
+            11,
+            7,
+            5,
+            5,
+            5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=5 + direct_deg<=200 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": 200,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 9,
+        "precision": 0.6666666666666666,
+        "recall": 0.15254237288135594,
+        "mcc": 0.31884874313332723,
+        "n_alerted_subgraphs": 3,
+        "n_qualifying_subgraphs": 41,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 5,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 9,
+        "precision": 0.3076923076923077,
+        "recall": 0.057971014492753624,
+        "mcc": 0.1335233675057474,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 30,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 9,
+            "tp": 0,
+            "fp": 9,
+            "energy": 26.7803,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 9,
+          "alerted_clusters_sizes": [
+            9
+          ],
+          "qualifying_clusters_sizes": [
+            9,
+            16,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=5 + direct_deg<=180 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": 180,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 9,
+        "precision": 0.6666666666666666,
+        "recall": 0.15254237288135594,
+        "mcc": 0.31884874313332723,
+        "n_alerted_subgraphs": 3,
+        "n_qualifying_subgraphs": 41,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 5,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 9,
+        "precision": 0.3076923076923077,
+        "recall": 0.057971014492753624,
+        "mcc": 0.1335233675057474,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 30,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 9,
+            "tp": 0,
+            "fp": 9,
+            "energy": 26.7803,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 9,
+          "alerted_clusters_sizes": [
+            9
+          ],
+          "qualifying_clusters_sizes": [
+            9,
+            16,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=5 + direct_deg<=100 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": 100,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 17,
+        "fp": 9,
+        "precision": 0.6538461538461539,
+        "recall": 0.1440677966101695,
+        "mcc": 0.3068696000290076,
+        "n_alerted_subgraphs": 3,
+        "n_qualifying_subgraphs": 40,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 13,
+            "tp": 11,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 5,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 9,
+        "precision": 0.3076923076923077,
+        "recall": 0.057971014492753624,
+        "mcc": 0.1335233675057474,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 31,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 9,
+            "tp": 0,
+            "fp": 9,
+            "energy": 26.7803,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 14,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 9,
+          "alerted_clusters_sizes": [
+            9
+          ],
+          "qualifying_clusters_sizes": [
+            9,
+            16,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_deg<=5 + direct_deg<=50 (hub<=500)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": 50,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 17,
+        "fp": 9,
+        "precision": 0.6538461538461539,
+        "recall": 0.1440677966101695,
+        "mcc": 0.3068696000290076,
+        "n_alerted_subgraphs": 3,
+        "n_qualifying_subgraphs": 39,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 13,
+            "tp": 11,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          },
+          {
+            "rank": 5,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 9,
+        "precision": 0.3076923076923077,
+        "recall": 0.057971014492753624,
+        "mcc": 0.1335233675057474,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 31,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 9,
+            "tp": 0,
+            "fp": 9,
+            "energy": 26.7803,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 14,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 9,
+          "alerted_clusters_sizes": [
+            9
+          ],
+          "qualifying_clusters_sizes": [
+            9,
+            16,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=200 + cn_deg<=50 (existing params)",
+      "params": {
+        "hub_degree_threshold": 200,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 2,
+        "precision": 0.9,
+        "recall": 0.15254237288135594,
+        "mcc": 0.37049122416852537,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 15,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 48,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            9,
+            5,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=200 + cn_deg<=5 (existing params)",
+      "params": {
+        "hub_degree_threshold": 200,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 2,
+        "precision": 0.9,
+        "recall": 0.15254237288135594,
+        "mcc": 0.37049122416852537,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 9,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 48,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            7,
+            5,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=180 + cn_deg<=5 (existing params)",
+      "params": {
+        "hub_degree_threshold": 180,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 2,
+        "precision": 0.9,
+        "recall": 0.15254237288135594,
+        "mcc": 0.37049122416852537,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 9,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 48,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            7,
+            5,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=100 + cn_deg<=5 (existing params)",
+      "params": {
+        "hub_degree_threshold": 100,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 17,
+        "fp": 2,
+        "precision": 0.8947368421052632,
+        "recall": 0.1440677966101695,
+        "mcc": 0.35899776873162376,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 8,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 13,
+            "tp": 11,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 47,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 14,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            7,
+            5,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=50 + cn_deg<=5 (existing params)",
+      "params": {
+        "hub_degree_threshold": 50,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 5,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 17,
+        "fp": 2,
+        "precision": 0.8947368421052632,
+        "recall": 0.1440677966101695,
+        "mcc": 0.35899776873162376,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 7,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 13,
+            "tp": 11,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 44,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 14,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            13,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            13,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            6,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "hub_deg<=200 + cn_subject_only",
+      "params": {
+        "hub_degree_threshold": 200,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": true,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 18,
+        "fp": 2,
+        "precision": 0.9,
+        "recall": 0.15254237288135594,
+        "mcc": 0.37049122416852537,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 10,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 7,
+            "tp": 6,
+            "fp": 1,
+            "energy": 8.6022,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "mcc": 0.24076123688059073,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 45,
+        "alerted_subgraphs": [
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 8,
+          "alerted_clusters_sizes": [
+            14,
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            7
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": []
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            7,
+            5,
+            5,
+            3,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "cn_c_train<=0 (unseen cn only)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": 0,
+        "bridge_window_sec": 900.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 15,
+        "fp": 22,
+        "precision": 0.40540540540540543,
+        "recall": 0.1271186440677966,
+        "mcc": 0.2269429648806487,
+        "n_alerted_subgraphs": 4,
+        "n_qualifying_subgraphs": 51,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 14,
+            "tp": 12,
+            "fp": 2,
+            "energy": 10.7679,
+            "max_ratio": 1.0835
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 13,
+            "tp": 0,
+            "fp": 13,
+            "energy": 7.3947,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 6,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 5.2106,
+            "max_ratio": 1.0703
+          },
+          {
+            "rank": 11,
+            "n_active_nodes": 4,
+            "tp": 3,
+            "fp": 1,
+            "energy": 3.1596,
+            "max_ratio": 1.0852
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 39,
+        "precision": 0.09302325581395349,
+        "recall": 0.057971014492753624,
+        "mcc": 0.0733673042335659,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 24,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 39,
+            "tp": 0,
+            "fp": 39,
+            "energy": 29.3165,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 15,
+          "alerted_clusters_sizes": [
+            14,
+            4
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            4
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 5,
+          "alerted_clusters_sizes": [
+            14,
+            4
+          ],
+          "qualifying_clusters_sizes": [
+            14,
+            3,
+            4
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 13,
+          "alerted_clusters_sizes": [
+            13
+          ],
+          "qualifying_clusters_sizes": [
+            13
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 39,
+          "alerted_clusters_sizes": [
+            39
+          ],
+          "qualifying_clusters_sizes": [
+            39,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "bridge_win=60s (hub<=500, cn_deg<=50)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 60.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 0,
+        "fp": 11,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mcc": -5.1524879384924346e-05,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 49,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 6.823,
+            "max_ratio": 1.1541
+          },
+          {
+            "rank": 11,
+            "n_active_nodes": 4,
+            "tp": 0,
+            "fp": 4,
+            "energy": 2.7563,
+            "max_ratio": 1.1541
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 34,
+        "precision": 0.10526315789473684,
+        "recall": 0.057971014492753624,
+        "mcc": 0.07805373681869592,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 26,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 34,
+            "tp": 0,
+            "fp": 34,
+            "energy": 29.3165,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 2,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 11,
+          "alerted_clusters_sizes": [
+            7,
+            4
+          ],
+          "qualifying_clusters_sizes": [
+            7,
+            4
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            5
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 34,
+          "alerted_clusters_sizes": [
+            34
+          ],
+          "qualifying_clusters_sizes": [
+            34,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "bridge_win=10s (hub<=500, cn_deg<=50)",
+      "params": {
+        "hub_degree_threshold": 500,
+        "direct_bridge_max_deg": null,
+        "bridge_max_deg": 50,
+        "bridge_subject_only": false,
+        "bridge_max_c_train": null,
+        "bridge_window_sec": 10.0,
+        "allow_direct_seed_bridge": true,
+        "allow_common_neighbor_bridge": true
+      },
+      "val50_fp_e3": 0,
+      "val50_fp_e5": 0,
+      "e3": {
+        "tp": 0,
+        "fp": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "mcc": -4.110251714119691e-05,
+        "n_alerted_subgraphs": 1,
+        "n_qualifying_subgraphs": 36,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 7,
+            "tp": 0,
+            "fp": 7,
+            "energy": 6.823,
+            "max_ratio": 1.1541
+          }
+        ]
+      },
+      "e5": {
+        "tp": 4,
+        "fp": 9,
+        "precision": 0.3076923076923077,
+        "recall": 0.057971014492753624,
+        "mcc": 0.1335233675057474,
+        "n_alerted_subgraphs": 2,
+        "n_qualifying_subgraphs": 26,
+        "alerted_subgraphs": [
+          {
+            "rank": 1,
+            "n_active_nodes": 9,
+            "tp": 0,
+            "fp": 9,
+            "energy": 26.7803,
+            "max_ratio": 2.1732
+          },
+          {
+            "rank": 3,
+            "n_active_nodes": 4,
+            "tp": 4,
+            "fp": 0,
+            "energy": 10.4153,
+            "max_ratio": 1.0748
+          }
+        ]
+      },
+      "target_fates": {
+        "e3_r1_gtcache": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            5
+          ]
+        },
+        "e3_r2_clean": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            3
+          ]
+        },
+        "e3_r3_firefox_fp": {
+          "total_alerted_nodes_from_target": 7,
+          "alerted_clusters_sizes": [
+            7
+          ],
+          "qualifying_clusters_sizes": [
+            7
+          ]
+        },
+        "e3_r6_thunder_fp": {
+          "total_alerted_nodes_from_target": 0,
+          "alerted_clusters_sizes": [],
+          "qualifying_clusters_sizes": [
+            5
+          ]
+        },
+        "e5_r1_blueman_fp": {
+          "total_alerted_nodes_from_target": 9,
+          "alerted_clusters_sizes": [
+            9
+          ],
+          "qualifying_clusters_sizes": [
+            9,
+            23,
+            5,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "recommended_optimal_probe": {
+    "name": "hub_deg<=200 + cn_deg<=50 (existing params)",
+    "params": {
+      "hub_degree_threshold": 200,
+      "direct_bridge_max_deg": null,
+      "bridge_max_deg": 50,
+      "bridge_subject_only": false,
+      "bridge_max_c_train": null,
+      "bridge_window_sec": 900.0,
+      "allow_direct_seed_bridge": true,
+      "allow_common_neighbor_bridge": true
+    },
+    "val50_fp_e3": 0,
+    "val50_fp_e5": 0,
+    "e3": {
+      "tp": 18,
+      "fp": 2,
+      "precision": 0.9,
+      "recall": 0.15254237288135594,
+      "mcc": 0.37049122416852537,
+      "n_alerted_subgraphs": 2,
+      "n_qualifying_subgraphs": 15,
+      "alerted_subgraphs": [
+        {
+          "rank": 1,
+          "n_active_nodes": 14,
+          "tp": 12,
+          "fp": 2,
+          "energy": 10.7679,
+          "max_ratio": 1.0835
+        },
+        {
+          "rank": 2,
+          "n_active_nodes": 7,
+          "tp": 6,
+          "fp": 1,
+          "energy": 8.6022,
+          "max_ratio": 1.0852
+        }
+      ]
+    },
+    "e5": {
+      "tp": 4,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.057971014492753624,
+      "mcc": 0.24076123688059073,
+      "n_alerted_subgraphs": 1,
+      "n_qualifying_subgraphs": 48,
+      "alerted_subgraphs": [
+        {
+          "rank": 2,
+          "n_active_nodes": 4,
+          "tp": 4,
+          "fp": 0,
+          "energy": 10.4153,
+          "max_ratio": 1.0748
+        }
+      ]
+    },
+    "target_fates": {
+      "e3_r1_gtcache": {
+        "total_alerted_nodes_from_target": 15,
+        "alerted_clusters_sizes": [
+          14,
+          7
+        ],
+        "qualifying_clusters_sizes": [
+          14,
+          7
+        ]
+      },
+      "e3_r2_clean": {
+        "total_alerted_nodes_from_target": 8,
+        "alerted_clusters_sizes": [
+          14,
+          7
+        ],
+        "qualifying_clusters_sizes": [
+          14,
+          7
+        ]
+      },
+      "e3_r3_firefox_fp": {
+        "total_alerted_nodes_from_target": 0,
+        "alerted_clusters_sizes": [],
+        "qualifying_clusters_sizes": []
+      },
+      "e3_r6_thunder_fp": {
+        "total_alerted_nodes_from_target": 0,
+        "alerted_clusters_sizes": [],
+        "qualifying_clusters_sizes": []
+      },
+      "e5_r1_blueman_fp": {
+        "total_alerted_nodes_from_target": 0,
+        "alerted_clusters_sizes": [],
+        "qualifying_clusters_sizes": [
+          9,
+          5,
+          5,
+          3,
+          5
+        ]
+      }
+    }
+  },
+  "task_b_e5_ladder": {
+    "e5_val_hours": 23.9369,
+    "e5_val_max_edge_score": 7.539725,
+    "e5_tau_ev_1h": 2.992949,
+    "e5_k_budget_1h_actual": 30,
+    "blueman_rank": 1,
+    "attack_rank": 3,
+    "node_ladder_11": [
+      {
+        "cluster": "blueman",
+        "node_id": 643018,
+        "template": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+        "raw_msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+        "is_gt": false,
+        "node_type": "subject",
+        "c_train": 114,
+        "test_deg": 461,
+        "gamma": 1.0,
+        "asym_node_score": 29.8976,
+        "raw_node_score": 29.8976,
+        "in_sg_max_attr": 29.8976,
+        "max_edge_score": 29.8976,
+        "node_survival_tau": 29.8976,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 1304114,
+        "template": "file:/usr/lib/blueman/blueman-mechanism",
+        "raw_msg": "file:/usr/lib/blueman/blueman-mechanism",
+        "is_gt": false,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 2,
+        "gamma": 1.0,
+        "asym_node_score": 29.8976,
+        "raw_node_score": 29.8976,
+        "in_sg_max_attr": 29.8976,
+        "max_edge_score": 29.8976,
+        "node_survival_tau": 29.8976,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "攻击链",
+        "node_id": 706579,
+        "template": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "raw_msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "is_gt": true,
+        "node_type": "subject",
+        "c_train": 34344,
+        "test_deg": 16,
+        "gamma": 1.0,
+        "asym_node_score": 14.7863,
+        "raw_node_score": 14.7863,
+        "in_sg_max_attr": 14.7863,
+        "max_edge_score": 14.7863,
+        "node_survival_tau": 14.7863,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "攻击链",
+        "node_id": 1901451,
+        "template": "file:/run/shm/lc",
+        "raw_msg": "file:/run/shm/lc",
+        "is_gt": true,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 1,
+        "gamma": 1.0,
+        "asym_node_score": 14.7863,
+        "raw_node_score": 14.7863,
+        "in_sg_max_attr": 14.7863,
+        "max_edge_score": 14.7863,
+        "node_survival_tau": 14.7863,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 642931,
+        "template": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+        "raw_msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+        "is_gt": false,
+        "node_type": "subject",
+        "c_train": 114,
+        "test_deg": 462,
+        "gamma": 1.0,
+        "asym_node_score": 13.0791,
+        "raw_node_score": 13.0791,
+        "in_sg_max_attr": 13.0791,
+        "max_edge_score": 13.0791,
+        "node_survival_tau": 13.0791,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 1303406,
+        "template": "file:/usr/share/pyshared/dbus/_dbus.py",
+        "raw_msg": "file:/usr/share/pyshared/dbus/_dbus.py",
+        "is_gt": false,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 8,
+        "gamma": 1.0,
+        "asym_node_score": 13.0791,
+        "raw_node_score": 13.0791,
+        "in_sg_max_attr": 13.0791,
+        "max_edge_score": 13.0791,
+        "node_survival_tau": 13.0791,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 1303410,
+        "template": "file:/usr/share/pyshared/dbus/bus.py",
+        "raw_msg": "file:/usr/share/pyshared/dbus/bus.py",
+        "is_gt": false,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 8,
+        "gamma": 1.0,
+        "asym_node_score": 13.0791,
+        "raw_node_score": 13.0791,
+        "in_sg_max_attr": 13.0791,
+        "max_edge_score": 13.0791,
+        "node_survival_tau": 13.0791,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 1303862,
+        "template": "file:/usr/share/pyshared/blueman/main/DbusService.py",
+        "raw_msg": "file:/usr/share/pyshared/blueman/main/DbusService.py",
+        "is_gt": false,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 3,
+        "gamma": 1.0,
+        "asym_node_score": 12.0701,
+        "raw_node_score": 12.0701,
+        "in_sg_max_attr": 12.0701,
+        "max_edge_score": 12.0701,
+        "node_survival_tau": 12.0701,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "blueman",
+        "node_id": 1303474,
+        "template": "file:/usr/share/pyshared/gtk-2.0/gtk/__init__.py",
+        "raw_msg": "file:/usr/share/pyshared/gtk-2.0/gtk/__init__.py",
+        "is_gt": false,
+        "node_type": "file",
+        "c_train": 0,
+        "test_deg": 4,
+        "gamma": 1.0,
+        "asym_node_score": 11.6221,
+        "raw_node_score": 11.6221,
+        "in_sg_max_attr": 11.6221,
+        "max_edge_score": 11.6221,
+        "node_survival_tau": 11.6221,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "攻击链",
+        "node_id": 32155,
+        "template": "netflow:ip_pub_128_55:port_EPHEM->ip_pub_208_203:port_80",
+        "raw_msg": "netflow:128.55.12.110:40837->208.203.20.42:80",
+        "is_gt": true,
+        "node_type": "netflow",
+        "c_train": 0,
+        "test_deg": 12,
+        "gamma": 1.0,
+        "asym_node_score": 8.9536,
+        "raw_node_score": 8.9536,
+        "in_sg_max_attr": 8.9536,
+        "max_edge_score": 8.9536,
+        "node_survival_tau": 8.9536,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      },
+      {
+        "cluster": "攻击链",
+        "node_id": 706580,
+        "template": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "raw_msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "is_gt": true,
+        "node_type": "subject",
+        "c_train": 34344,
+        "test_deg": 3,
+        "gamma": 1.0,
+        "asym_node_score": 8.9536,
+        "raw_node_score": 8.9536,
+        "in_sg_max_attr": 8.9536,
+        "max_edge_score": 8.9536,
+        "node_survival_tau": 8.9536,
+        "equiv_val_rate_survival": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        },
+        "equiv_val_rate_edge": {
+          "val_k_ge": 0,
+          "equiv_hourly_rate_uncapped": 0.0,
+          "exceeds_val_max_edge": true,
+          "below_current_k30_floor": true
+        }
+      }
+    ],
+    "sim_blueman": {
+      "label": "blueman",
+      "tau_drop": 13.079143,
+      "tau_drop_val_equiv": {
+        "val_k_ge": 0,
+        "equiv_hourly_rate_uncapped": 0.0,
+        "exceeds_val_max_edge": true,
+        "below_current_k30_floor": true
+      },
+      "steps": [
+        {
+          "tau": 2.992949,
+          "max_comp_v_active": 7,
+          "max_comp_e_tpl": 5,
+          "qualifies": true,
+          "val_equiv": {
+            "val_k_ge": 30,
+            "equiv_hourly_rate_uncapped": 1.2533,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": false
+          }
+        },
+        {
+          "tau": 5.014632,
+          "max_comp_v_active": 5,
+          "max_comp_e_tpl": 4,
+          "qualifies": true,
+          "val_equiv": {
+            "val_k_ge": 4,
+            "equiv_hourly_rate_uncapped": 0.1671,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "tau": 11.62206,
+          "max_comp_v_active": 4,
+          "max_comp_e_tpl": 3,
+          "qualifies": true,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "tau": 12.070093,
+          "max_comp_v_active": 3,
+          "max_comp_e_tpl": 2,
+          "qualifies": true,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "tau": 13.079143,
+          "max_comp_v_active": 2,
+          "max_comp_e_tpl": 1,
+          "qualifies": false,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "tau": 29.897596,
+          "max_comp_v_active": 0,
+          "max_comp_e_tpl": 0,
+          "qualifies": false,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        }
+      ],
+      "node_pair_edges": [
+        {
+          "u": 1304114,
+          "v": 643018,
+          "tpl_u": "file:/usr/lib/blueman/blueman-mechanism",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 2,
+          "deg_v": 461,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 1,
+          "max_edge_eff": 29.897596,
+          "min_edge_eff": 29.897596,
+          "max_raw_score": 29.897596,
+          "max_attr_u": 29.897596,
+          "max_attr_v": 29.897596,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303406,
+          "v": 642931,
+          "tpl_u": "file:/usr/share/pyshared/dbus/_dbus.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 8,
+          "deg_v": 462,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 3,
+          "max_edge_eff": 13.079144,
+          "min_edge_eff": 13.079144,
+          "max_raw_score": 13.079144,
+          "max_attr_u": 13.079144,
+          "max_attr_v": 13.079144,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303410,
+          "v": 642931,
+          "tpl_u": "file:/usr/share/pyshared/dbus/bus.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 8,
+          "deg_v": 462,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 2,
+          "max_edge_eff": 13.079143,
+          "min_edge_eff": 13.079143,
+          "max_raw_score": 13.079143,
+          "max_attr_u": 13.079143,
+          "max_attr_v": 13.079143,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303862,
+          "v": 642931,
+          "tpl_u": "file:/usr/share/pyshared/blueman/main/DbusService.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 3,
+          "deg_v": 462,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 2,
+          "max_edge_eff": 12.070093,
+          "min_edge_eff": 12.070093,
+          "max_raw_score": 12.070093,
+          "max_attr_u": 12.070093,
+          "max_attr_v": 12.070093,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303474,
+          "v": 642931,
+          "tpl_u": "file:/usr/share/pyshared/gtk-2.0/gtk/__init__.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 4,
+          "deg_v": 462,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 1,
+          "max_edge_eff": 11.62206,
+          "min_edge_eff": 11.62206,
+          "max_raw_score": 11.62206,
+          "max_attr_u": 11.62206,
+          "max_attr_v": 11.62206,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303410,
+          "v": 643018,
+          "tpl_u": "file:/usr/share/pyshared/dbus/bus.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 8,
+          "deg_v": 461,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 2,
+          "max_edge_eff": 5.014632,
+          "min_edge_eff": 5.014632,
+          "max_raw_score": 5.014632,
+          "max_attr_u": 5.014632,
+          "max_attr_v": 5.014632,
+          "val_equiv": {
+            "val_k_ge": 4,
+            "equiv_hourly_rate_uncapped": 0.1671,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1303406,
+          "v": 643018,
+          "tpl_u": "file:/usr/share/pyshared/dbus/_dbus.py",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 8,
+          "deg_v": 461,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 3,
+          "max_edge_eff": 3.798555,
+          "min_edge_eff": 3.798555,
+          "max_raw_score": 3.798555,
+          "max_attr_u": 3.798555,
+          "max_attr_v": 3.798555,
+          "val_equiv": {
+            "val_k_ge": 7,
+            "equiv_hourly_rate_uncapped": 0.2924,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 1304114,
+          "v": 642931,
+          "tpl_u": "file:/usr/lib/blueman/blueman-mechanism",
+          "tpl_v": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart",
+          "deg_u": 2,
+          "deg_v": 462,
+          "gt_u": false,
+          "gt_v": false,
+          "count": 1,
+          "max_edge_eff": 3.465609,
+          "min_edge_eff": 3.465609,
+          "max_raw_score": 3.465609,
+          "max_attr_u": 3.465609,
+          "max_attr_v": 3.465609,
+          "val_equiv": {
+            "val_k_ge": 8,
+            "equiv_hourly_rate_uncapped": 0.3342,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        }
+      ]
+    },
+    "sim_attack": {
+      "label": "attack_chain",
+      "tau_drop": 3.564785,
+      "tau_drop_val_equiv": {
+        "val_k_ge": 7,
+        "equiv_hourly_rate_uncapped": 0.2924,
+        "exceeds_val_max_edge": false,
+        "below_current_k30_floor": true
+      },
+      "steps": [
+        {
+          "tau": 2.992949,
+          "max_comp_v_active": 4,
+          "max_comp_e_tpl": 2,
+          "qualifies": true,
+          "val_equiv": {
+            "val_k_ge": 30,
+            "equiv_hourly_rate_uncapped": 1.2533,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": false
+          }
+        },
+        {
+          "tau": 3.564785,
+          "max_comp_v_active": 2,
+          "max_comp_e_tpl": 1,
+          "qualifies": false,
+          "val_equiv": {
+            "val_k_ge": 7,
+            "equiv_hourly_rate_uncapped": 0.2924,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "tau": 14.786304,
+          "max_comp_v_active": 0,
+          "max_comp_e_tpl": 0,
+          "qualifies": false,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        }
+      ],
+      "node_pair_edges": [
+        {
+          "u": 1901451,
+          "v": 706579,
+          "tpl_u": "file:/run/shm/lc",
+          "tpl_v": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+          "deg_u": 1,
+          "deg_v": 16,
+          "gt_u": true,
+          "gt_v": true,
+          "count": 2,
+          "max_edge_eff": 14.786304,
+          "min_edge_eff": 7.375162,
+          "max_raw_score": 14.786304,
+          "max_attr_u": 14.786304,
+          "max_attr_v": 14.786304,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 32155,
+          "v": 706580,
+          "tpl_u": "netflow:ip_pub_128_55:port_EPHEM->ip_pub_208_203:port_80",
+          "tpl_v": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+          "deg_u": 12,
+          "deg_v": 3,
+          "gt_u": true,
+          "gt_v": true,
+          "count": 1,
+          "max_edge_eff": 8.953592,
+          "min_edge_eff": 8.953592,
+          "max_raw_score": 8.953592,
+          "max_attr_u": 8.953592,
+          "max_attr_v": 8.953592,
+          "val_equiv": {
+            "val_k_ge": 0,
+            "equiv_hourly_rate_uncapped": 0.0,
+            "exceeds_val_max_edge": true,
+            "below_current_k30_floor": true
+          }
+        },
+        {
+          "u": 32155,
+          "v": 706579,
+          "tpl_u": "netflow:ip_pub_128_55:port_EPHEM->ip_pub_208_203:port_80",
+          "tpl_v": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+          "deg_u": 12,
+          "deg_v": 16,
+          "gt_u": true,
+          "gt_v": true,
+          "count": 1,
+          "max_edge_eff": 3.564785,
+          "min_edge_eff": 3.564785,
+          "max_raw_score": 3.564785,
+          "max_attr_u": 3.564785,
+          "max_attr_v": 3.564785,
+          "val_equiv": {
+            "val_k_ge": 7,
+            "equiv_hourly_rate_uncapped": 0.2924,
+            "exceeds_val_max_edge": false,
+            "below_current_k30_floor": true
+          }
+        }
+      ]
+    },
+    "can_kill_blueman_keep_attack": false
+  },
+  "total_wall_seconds": 34.44
+}

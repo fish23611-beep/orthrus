@@ -1,0 +1,192 @@
+{
+  "benchmark_spec": {
+    "gpu_slot": "cuda:0 (single GPU isolated)",
+    "core_mask": "0-7,16-23",
+    "core_composition": "4 P-cores (threads 0-7) + 8 E-cores (threads 16-23) = 16 logical CPUs",
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "epochs": 1,
+    "eval_batch_size": 2048
+  },
+  "models": {
+    "backbone_graphsage_ours": {
+      "THEIA_E3": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 4063357,
+        "train_ev_s": 117477.95,
+        "train_sec_per_epoch": 34.588,
+        "val_sec_per_epoch": 1.085,
+        "infer_events": 4977126,
+        "infer_sec": 12.657,
+        "infer_ev_s": 393238.63,
+        "peak_vram_train_allocated_mib": 566.62,
+        "peak_vram_train_reserved_mib": 600.0,
+        "peak_vram_infer_allocated_mib": 419.39,
+        "peak_vram_infer_reserved_mib": 436.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      },
+      "THEIA_E5": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 12385364,
+        "train_ev_s": 104304.5,
+        "train_sec_per_epoch": 118.742,
+        "val_sec_per_epoch": 20.887,
+        "infer_events": 14605144,
+        "infer_sec": 52.399,
+        "infer_ev_s": 278727.1,
+        "peak_vram_train_allocated_mib": 1307.42,
+        "peak_vram_train_reserved_mib": 1340.0,
+        "peak_vram_infer_allocated_mib": 790.39,
+        "peak_vram_infer_reserved_mib": 836.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      }
+    },
+    "backbone_gatv2_ours": {
+      "THEIA_E3": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 4063357,
+        "train_ev_s": 75758.17,
+        "train_sec_per_epoch": 53.636,
+        "val_sec_per_epoch": 1.957,
+        "infer_events": 4977126,
+        "infer_sec": 14.924,
+        "infer_ev_s": 333509.25,
+        "peak_vram_train_allocated_mib": 1619.4,
+        "peak_vram_train_reserved_mib": 1686.0,
+        "peak_vram_infer_allocated_mib": 1418.75,
+        "peak_vram_infer_reserved_mib": 1438.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      },
+      "THEIA_E5": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 12385364,
+        "train_ev_s": 53621.98,
+        "train_sec_per_epoch": 230.975,
+        "val_sec_per_epoch": 45.871,
+        "infer_events": 14605144,
+        "infer_sec": 69.5,
+        "infer_ev_s": 210145.73,
+        "peak_vram_train_allocated_mib": 3143.64,
+        "peak_vram_train_reserved_mib": 3268.0,
+        "peak_vram_infer_allocated_mib": 1718.4,
+        "peak_vram_infer_reserved_mib": 1738.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      }
+    },
+    "backbone_graphtransformer_ours": {
+      "THEIA_E3": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 4063357,
+        "train_ev_s": 81112.22,
+        "train_sec_per_epoch": 50.095,
+        "val_sec_per_epoch": 1.703,
+        "infer_events": 4977126,
+        "infer_sec": 14.101,
+        "infer_ev_s": 352955.83,
+        "peak_vram_train_allocated_mib": 1666.58,
+        "peak_vram_train_reserved_mib": 1728.0,
+        "peak_vram_infer_allocated_mib": 1767.95,
+        "peak_vram_infer_reserved_mib": 1780.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      },
+      "THEIA_E5": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 12385364,
+        "train_ev_s": 56821.0,
+        "train_sec_per_epoch": 217.972,
+        "val_sec_per_epoch": 40.743,
+        "infer_events": 14605144,
+        "infer_sec": 66.272,
+        "infer_ev_s": 220382.68,
+        "peak_vram_train_allocated_mib": 3240.09,
+        "peak_vram_train_reserved_mib": 3348.0,
+        "peak_vram_infer_allocated_mib": 2067.85,
+        "peak_vram_infer_reserved_mib": 2080.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      }
+    },
+    "mstc_ours": {
+      "THEIA_E3": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 4063357,
+        "train_ev_s": 51849.34,
+        "train_sec_per_epoch": 78.369,
+        "val_sec_per_epoch": 2.325,
+        "infer_events": 4977126,
+        "infer_sec": 22.544,
+        "infer_ev_s": 220773.28,
+        "peak_vram_train_allocated_mib": 901.44,
+        "peak_vram_train_reserved_mib": 960.0,
+        "peak_vram_infer_allocated_mib": 866.55,
+        "peak_vram_infer_reserved_mib": 902.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      },
+      "THEIA_E5": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 12385364,
+        "train_ev_s": 43645.91,
+        "train_sec_per_epoch": 283.769,
+        "val_sec_per_epoch": 48.123,
+        "infer_events": 14605144,
+        "infer_sec": 90.417,
+        "infer_ev_s": 161530.65,
+        "peak_vram_train_allocated_mib": 1623.85,
+        "peak_vram_train_reserved_mib": 1720.0,
+        "peak_vram_infer_allocated_mib": 1166.6,
+        "peak_vram_infer_reserved_mib": 1182.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      }
+    },
+    "ablation_wo_semhead": {
+      "THEIA_E3": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 4063357,
+        "train_ev_s": 54897.24,
+        "train_sec_per_epoch": 74.018,
+        "val_sec_per_epoch": 2.232,
+        "infer_events": 4977126,
+        "infer_sec": 21.769,
+        "infer_ev_s": 228630.8,
+        "peak_vram_train_allocated_mib": 900.62,
+        "peak_vram_train_reserved_mib": 954.0,
+        "peak_vram_infer_allocated_mib": 866.26,
+        "peak_vram_infer_reserved_mib": 900.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      },
+      "THEIA_E5": {
+        "gpu_id": 0,
+        "core_mask": "0-7,16-23",
+        "pytorch_cuda_alloc_conf": "expandable_segments:True",
+        "train_events": 12385364,
+        "train_ev_s": 45716.71,
+        "train_sec_per_epoch": 270.915,
+        "val_sec_per_epoch": 46.613,
+        "infer_events": 14605144,
+        "infer_sec": 87.484,
+        "infer_ev_s": 166946.52,
+        "peak_vram_train_allocated_mib": 1623.03,
+        "peak_vram_train_reserved_mib": 1714.0,
+        "peak_vram_infer_allocated_mib": 1166.31,
+        "peak_vram_infer_reserved_mib": 1182.0,
+        "device_name": "NVIDIA GeForce RTX 4090"
+      }
+    }
+  }
+}

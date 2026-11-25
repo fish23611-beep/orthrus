@@ -1,0 +1,72 @@
+{
+  "completed": [
+    {
+      "job_id": "backbone_graphsage_ours__THEIA_E5",
+      "gpu_id": 0,
+      "elapsed_sec": 1856.58
+    },
+    {
+      "job_id": "backbone_graphtransformer_vanilla__THEIA_E5",
+      "gpu_id": 1,
+      "elapsed_sec": 3012.65
+    },
+    {
+      "job_id": "backbone_graphsage_vanilla__THEIA_E5",
+      "gpu_id": 1,
+      "elapsed_sec": 1576.39
+    },
+    {
+      "job_id": "backbone_gatv2_vanilla__THEIA_E5",
+      "gpu_id": 0,
+      "elapsed_sec": 3167.79
+    },
+    {
+      "job_id": "ablation_wo_norm_colddrop__THEIA_E3",
+      "gpu_id": 1,
+      "elapsed_sec": 1005.87
+    },
+    {
+      "job_id": "ablation_wo_semhead__THEIA_E3",
+      "gpu_id": 0,
+      "elapsed_sec": 990.89
+    },
+    {
+      "job_id": "backbone_mstc_vanilla__THEIA_E3",
+      "gpu_id": 1,
+      "elapsed_sec": 945.82
+    },
+    {
+      "job_id": "backbone_gatv2_ours__THEIA_E3",
+      "gpu_id": 0,
+      "elapsed_sec": 735.67
+    },
+    {
+      "job_id": "backbone_graphsage_ours__THEIA_E3",
+      "gpu_id": 0,
+      "elapsed_sec": 480.45
+    },
+    {
+      "job_id": "backbone_graphtransformer_ours__THEIA_E3",
+      "gpu_id": 1,
+      "elapsed_sec": 705.66
+    },
+    {
+      "job_id": "backbone_graphtransformer_vanilla__THEIA_E3",
+      "gpu_id": 0,
+      "elapsed_sec": 585.54
+    },
+    {
+      "job_id": "backbone_gatv2_vanilla__THEIA_E3",
+      "gpu_id": 1,
+      "elapsed_sec": 645.6
+    },
+    {
+      "job_id": "backbone_graphsage_vanilla__THEIA_E3",
+      "gpu_id": 0,
+      "elapsed_sec": 390.36
+    }
+  ],
+  "failed": [],
+  "total_jobs_in_matrix": 18,
+  "remaining_incomplete": []
+}

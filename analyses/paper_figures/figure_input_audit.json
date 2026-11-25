@@ -1,0 +1,1835 @@
+{
+  "inputs_sha256": {
+    "analyses/paper_final_experiments/all_experiments_metrics.csv": "930a8c768e0dbfb0e511726abe77f9ea6308602b3b7e9cc7398689cabb76543e",
+    "analyses/paper_final_experiments/table2_standardized_benchmark.json": "4fd7fc5f71b5c6ce27ada53496fe5b40372bcb83f89d4079b68cbddfef4f392b",
+    "analyses/freeze_v2_2_sensitivity/sensitivity_curves.csv": "c033c8d857c73d93e42cdd18c740053ed6137d93eb1d9aa48a3719cf8e8a696a",
+    "analyses/backbone_tail_forensics/backbone_tail_forensics.json": "04e94ea66ad4d07d0a581508e414efeba6bd07f8387edae97ca26e735646806a",
+    "analyses/freeze_v2_2_sensitivity/FROZEN_FRAMEWORK_SPEC.json": "6e510f717a2a9b9523dd8ad4797db7d004ec8d16901a0fbd6986f198d9e40677",
+    "analyses/paper_final_experiments/all_experiments_metrics.json": "a17ed93476b7b434c0de1f2f8b5ee71b7d35b2aafad278fa380f6d318e2a237a",
+    "analyses/paper_final_experiments/paper_tables.tex": "d37c7f35d3a25c9f477a5c263847fbedb7eceb2ce8609101da56556379e4de25",
+    "analyses/paper_final_experiments/PAPER_FINAL_SUMMARY_REPORT.md": "7b1adaeb6f158c2eb34d9a81b2ea3dcd31412f8086859d5e7977bd2fdba3c5fe",
+    "analyses/backbone_tail_forensics/BACKBONE_TAIL_FORENSICS_REPORT.md": "8172b6ee3484908304cbd636040f4535727b2600d4479343efc60c0f437ef73a",
+    "analyses/freeze_v2_2_sensitivity/FREEZE_VERIFICATION_AND_SENSITIVITY_REPORT.md": "0be2a150ad99adf2d630eeea1cc0458a945a80649b577d3e3293b52fdaaf8ddf"
+  },
+  "csv_profiles": {
+    "metrics": {
+      "rows": 40,
+      "dtype_by_field": {
+        "group": "object",
+        "variant": "object",
+        "dataset": "object",
+        "rule": "object",
+        "val_50_50_fp": "float64",
+        "tp": "int64",
+        "fp": "int64",
+        "tn": "int64",
+        "fn": "int64",
+        "precision": "float64",
+        "recall": "float64",
+        "f1": "float64",
+        "mcc": "float64",
+        "auroc": "float64",
+        "auprc": "float64",
+        "alert_subgraphs": "float64",
+        "mean_train_ev_s": "float64",
+        "infer_ev_s": "float64",
+        "peak_vram_train_mib": "float64",
+        "peak_vram_infer_mib": "float64"
+      },
+      "missing_by_field": {
+        "group": 0,
+        "variant": 0,
+        "dataset": 0,
+        "rule": 0,
+        "val_50_50_fp": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 7,
+        "recall": 0,
+        "f1": 19,
+        "mcc": 7,
+        "auroc": 0,
+        "auprc": 0,
+        "alert_subgraphs": 22,
+        "mean_train_ev_s": 2,
+        "infer_ev_s": 2,
+        "peak_vram_train_mib": 2,
+        "peak_vram_infer_mib": 2
+      },
+      "duplicate_rows": 0,
+      "record_key": [
+        "group",
+        "variant",
+        "dataset",
+        "rule"
+      ],
+      "duplicate_key_rows": 0
+    },
+    "sensitivity": {
+      "rows": 92,
+      "dtype_by_field": {
+        "model_source": "object",
+        "type_label_smoothing": "float64",
+        "score_channel": "object",
+        "sweep_param": "object",
+        "param_value": "float64",
+        "is_frozen_center": "bool",
+        "dataset": "object",
+        "hub_degree_threshold": "int64",
+        "bridge_max_deg": "int64",
+        "peak_anchor_alpha": "float64",
+        "val_50_50_fp": "int64",
+        "val_50_50_fp_subgraphs": "int64",
+        "tp": "int64",
+        "fp": "int64",
+        "tn": "int64",
+        "fn": "int64",
+        "precision": "float64",
+        "recall": "float64",
+        "f1": "float64",
+        "mcc": "float64",
+        "auroc": "float64",
+        "auprc": "float64",
+        "n_alerted_subgraphs": "int64",
+        "n_qualifying_subgraphs": "int64",
+        "val_hours": "float64",
+        "val_k_budget": "int64",
+        "tau_ev": "float64",
+        "val_max_node_asym": "float64",
+        "val_max_node_raw": "float64",
+        "tau_high": "float64",
+        "val_max_subgraph_energy": "float64",
+        "val1_tau_ev": "float64",
+        "val1_max_node_asym": "float64",
+        "val1_tau_high": "float64"
+      },
+      "missing_by_field": {
+        "model_source": 0,
+        "type_label_smoothing": 0,
+        "score_channel": 0,
+        "sweep_param": 0,
+        "param_value": 0,
+        "is_frozen_center": 0,
+        "dataset": 0,
+        "hub_degree_threshold": 0,
+        "bridge_max_deg": 0,
+        "peak_anchor_alpha": 0,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 0,
+        "precision": 27,
+        "recall": 0,
+        "f1": 30,
+        "mcc": 27,
+        "auroc": 0,
+        "auprc": 0,
+        "n_alerted_subgraphs": 0,
+        "n_qualifying_subgraphs": 0,
+        "val_hours": 0,
+        "val_k_budget": 0,
+        "tau_ev": 0,
+        "val_max_node_asym": 0,
+        "val_max_node_raw": 0,
+        "tau_high": 0,
+        "val_max_subgraph_energy": 0,
+        "val1_tau_ev": 0,
+        "val1_max_node_asym": 0,
+        "val1_tau_high": 0
+      },
+      "duplicate_rows": 0,
+      "record_key": [
+        "model_source",
+        "sweep_param",
+        "param_value",
+        "dataset"
+      ],
+      "duplicate_key_rows": 0
+    }
+  },
+  "json_schemas": {
+    "benchmark": {
+      "benchmark_spec": {
+        "gpu_slot": "str",
+        "core_mask": "str",
+        "core_composition": "str",
+        "pytorch_cuda_alloc_conf": "str",
+        "epochs": "int",
+        "eval_batch_size": "int"
+      },
+      "models": {
+        "backbone_graphsage_ours": {
+          "THEIA_E3": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          },
+          "THEIA_E5": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          }
+        },
+        "backbone_gatv2_ours": {
+          "THEIA_E3": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          },
+          "THEIA_E5": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          }
+        },
+        "backbone_graphtransformer_ours": {
+          "THEIA_E3": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          },
+          "THEIA_E5": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          }
+        },
+        "mstc_ours": {
+          "THEIA_E3": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          },
+          "THEIA_E5": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          }
+        },
+        "ablation_wo_semhead": {
+          "THEIA_E3": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          },
+          "THEIA_E5": {
+            "gpu_id": "int",
+            "core_mask": "str",
+            "pytorch_cuda_alloc_conf": "str",
+            "train_events": "int",
+            "train_ev_s": "float",
+            "train_sec_per_epoch": "float",
+            "val_sec_per_epoch": "float",
+            "infer_events": "int",
+            "infer_sec": "float",
+            "infer_ev_s": "float",
+            "peak_vram_train_allocated_mib": "float",
+            "peak_vram_train_reserved_mib": "float",
+            "peak_vram_infer_allocated_mib": "float",
+            "peak_vram_infer_reserved_mib": "float",
+            "device_name": "str"
+          }
+        }
+      }
+    },
+    "forensics": {
+      "meta": {
+        "pure_cpu": "bool",
+        "elapsed_seconds": "float",
+        "formal_spec_path": "str",
+        "readonly_artifacts_only": "bool"
+      },
+      "task1_pipeline_audit": {
+        "bug_found": "bool",
+        "receipt": "str",
+        "all_channel_ok": "bool",
+        "all_params_ok": "bool",
+        "all_align_ok": "bool",
+        "all_repro_ok": "bool",
+        "runs": {
+          "length": 8,
+          "example_item_schema": {
+            "dataset": "str",
+            "backbone": "str",
+            "run_dir": "str",
+            "score_channel": "str",
+            "test_read": "bool",
+            "w2v_corpus_scope": "str",
+            "type_label_smoothing": "float",
+            "params_identical": "bool",
+            "val_k_budget": "int",
+            "tau_ev": "float",
+            "raw_tau_ev": "float",
+            "alignment_ok": "bool",
+            "repro_table4_ok": "bool",
+            "table4_tp": "int",
+            "table4_fp": "int",
+            "table4_auroc": "float",
+            "table4_val50_fp": "int",
+            "val_edge_loss_type": {
+              "n": "int",
+              "all_finite": "bool",
+              "min": "float",
+              "mean": "float",
+              "std": "float",
+              "p50": "float",
+              "p95": "float",
+              "p99": "float",
+              "p999": "float",
+              "max": "float",
+              "frac_le_0": "float"
+            },
+            "test_edge_loss_type": {
+              "n": "int",
+              "all_finite": "bool",
+              "min": "float",
+              "mean": "float",
+              "std": "float",
+              "p50": "float",
+              "p95": "float",
+              "p99": "float",
+              "p999": "float",
+              "max": "float",
+              "frac_le_0": "float"
+            },
+            "test_gt_incident_edge_loss_type": {
+              "n": "int",
+              "all_finite": "bool",
+              "min": "float",
+              "mean": "float",
+              "std": "float",
+              "p50": "float",
+              "p95": "float",
+              "p99": "float",
+              "p999": "float",
+              "max": "float",
+              "frac_le_0": "float"
+            },
+            "test_benign_edge_loss_type": {
+              "n": "int",
+              "all_finite": "bool",
+              "min": "float",
+              "mean": "float",
+              "std": "float",
+              "p50": "float",
+              "p95": "float",
+              "p99": "float",
+              "p999": "float",
+              "max": "float",
+              "frac_le_0": "float"
+            }
+          }
+        }
+      },
+      "task2_tail_sharpness": {
+        "table1_rows": {
+          "length": 8,
+          "example_item_schema": {
+            "dataset": "str",
+            "backbone": "str",
+            "val_max_asym": "float",
+            "val_top2_asym": "float",
+            "val_top3_asym": "float",
+            "val_top5_asym": "float",
+            "val_p999_asym": "float",
+            "val_outlier_ratio_max_over_top2": "float",
+            "val_outlier_ratio_max_over_top3": "float",
+            "val_outlier_ratio_max_over_top5": "float",
+            "val_top1_top2_same_event": "bool",
+            "val_distinct_event_ratio_12": "float",
+            "val_top5_nodes": {
+              "length": 5,
+              "example_item_schema": {
+                "node_id": "int",
+                "node_type": "str",
+                "deg": "int",
+                "c_train": "int",
+                "gamma": "float",
+                "asym_max": "float",
+                "ratio_to_val_max": "float",
+                "template": "str",
+                "rank": "int",
+                "best_event_idx": "int",
+                "best_event_raw_lt": "float",
+                "best_event_other_nid": "int",
+                "best_event_other_tpl": "str"
+              }
+            },
+            "max_gt_asym": "float",
+            "gt_tail_sharpness_ratio": "float",
+            "max_gt_rank": "int",
+            "n_test_nodes": "int",
+            "max_gt_node_id": "int",
+            "max_gt_template": "str",
+            "n_candidate_subgraphs": "int",
+            "n_gt_candidate_subgraphs": "int",
+            "n_gt_captured_in_subgraphs": "int",
+            "n_gt_inactive_only_in_subgraphs": "int",
+            "gt_in_seed_nodes": "int",
+            "gt_hub_nodes_total": "int",
+            "gt_deg_hub_nodes": "int",
+            "gt_nodes_above_val_max": "int",
+            "gt_nodes_above_105_val_max": "int",
+            "best_gt_subgraph_peak": "float",
+            "best_gt_subgraph_peak_over_val_max": "float",
+            "best_gt_subgraph_peak_over_val_top2": "float",
+            "best_gt_subgraph_peak_over_val_top3": "float",
+            "test_max_any_node_over_val_max": "float",
+            "test_max_any_subgraph_peak_over_val_max": "float",
+            "table4_tp": "int",
+            "table4_fp": "int",
+            "table4_auroc": "float",
+            "attribution_label": "str",
+            "attribution_reason": "str"
+          }
+        },
+        "gt_details": {
+          "length": 8,
+          "example_item_schema": {
+            "dataset": "str",
+            "backbone": "str",
+            "has_gt_subgraph": "bool",
+            "best_gt_subgraph": {
+              "subgraph_id_by_energy": "int",
+              "energy": "float",
+              "val_max_subgraph_energy": "float",
+              "n_active_nodes": "int",
+              "n_gt_active": "int",
+              "n_template_edges": "int",
+              "duration_seconds": "float",
+              "max_active_node_score": "float",
+              "peak_anchor_ratio": "float",
+              "gt_only_peak_in_sg": "float",
+              "gt_only_peak_ratio": "float",
+              "active_nodes_top8": {
+                "length": 7,
+                "example_item_schema": {
+                  "node_id": "int",
+                  "node_type": "str",
+                  "deg": "int",
+                  "c_train": "int",
+                  "gamma": "float",
+                  "asym_max": "float",
+                  "ratio_to_val_max": "float",
+                  "template": "str",
+                  "is_gt": "bool",
+                  "is_hub": "bool"
+                }
+              },
+              "all_gt_active_nodes": {
+                "length": 6,
+                "example_item_schema": {
+                  "node_id": "int",
+                  "node_type": "str",
+                  "deg": "int",
+                  "c_train": "int",
+                  "gamma": "float",
+                  "asym_max": "float",
+                  "ratio_to_val_max": "float",
+                  "template": "str",
+                  "is_gt": "bool",
+                  "is_hub": "bool"
+                }
+              }
+            },
+            "top3_gt_nodes": {
+              "length": 3,
+              "example_item_schema": {
+                "node_id": "int",
+                "node_type": "str",
+                "deg": "int",
+                "c_train": "int",
+                "gamma": "float",
+                "asym_max": "float",
+                "ratio_to_val_max": "float",
+                "template": "str",
+                "is_gt": "bool",
+                "is_hub": "bool",
+                "gt_rank_among_gt": "int",
+                "global_rank": "int",
+                "in_seed_edges": "bool",
+                "is_deg_hub": "bool",
+                "is_train_pub_hub": "bool",
+                "in_any_qualifying_sg": "bool"
+              }
+            }
+          }
+        }
+      },
+      "task3_counterfactual_gating": {
+        "table2_rows": {
+          "length": 8,
+          "example_item_schema": {
+            "dataset": "str",
+            "backbone": "str",
+            "rules": {
+              "VMaxOnly (s_asym > 1.00*VAL_max)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "NoneType",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "NoneType"
+              },
+              "Subgraph + KMeans(raw)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "val_max_sg_energy": "float",
+                "km_edge_case": "NoneType"
+              },
+              "peak_anchor_asym (alpha=0.90)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "peak_anchor_asym (alpha=0.95)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "peak_anchor_asym (alpha=1.00)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "peak_anchor_asym (alpha=1.05)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "RobustPA_VAL_Top2 (alpha=1.05)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "v1_ref": "float",
+                "val_ref": "float",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "RobustPA_VAL_Top2 (alpha=1.00)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "v1_ref": "float",
+                "val_ref": "float",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "RobustPA_VAL_Top3 (alpha=1.05)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "v1_ref": "float",
+                "val_ref": "float",
+                "tau_test": "float",
+                "tau_v1": "float"
+              },
+              "RobustPA_VAL_Top3 (alpha=1.00)": {
+                "val_50_50_fp": "int",
+                "val_50_50_fp_subgraphs": "int",
+                "tp": "int",
+                "fp": "int",
+                "precision": "float",
+                "recall": "float",
+                "f1": "float",
+                "mcc": "float",
+                "n_alerted_subgraphs": "int",
+                "v1_ref": "float",
+                "val_ref": "float",
+                "tau_test": "float",
+                "tau_v1": "float"
+              }
+            }
+          }
+        },
+        "route_b_feasibility_summary": {
+          "peak_anchor_asym (alpha=1.00)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "peak_anchor_asym (alpha=0.95)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "peak_anchor_asym (alpha=0.90)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "RobustPA_VAL_Top2 (alpha=1.05)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "RobustPA_VAL_Top3 (alpha=1.05)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "RobustPA_VAL_Top2 (alpha=1.00)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          },
+          "RobustPA_VAL_Top3 (alpha=1.00)": {
+            "zero_val50_all": "bool",
+            "mstc_val50_fp_sum": "int",
+            "ss_val50_fp_sum": "int",
+            "mstc_e3_tp_fp": "str",
+            "mstc_e5_tp_fp": "str",
+            "mstc_preserved": "bool",
+            "ss_pos_runs_out_of_6": "int",
+            "ss_total_tp": "int",
+            "ss_total_fp": "int",
+            "ss_agg_precision": "float",
+            "viable_route_b": "bool"
+          }
+        }
+      },
+      "verdict": {
+        "route": "str",
+        "viable_route_b_rules": {
+          "length": 0,
+          "example_item_schema": null
+        },
+        "one_liner": "str"
+      }
+    }
+  },
+  "benchmark_spec": {
+    "gpu_slot": "cuda:0 (single GPU isolated)",
+    "core_mask": "0-7,16-23",
+    "core_composition": "4 P-cores (threads 0-7) + 8 E-cores (threads 16-23) = 16 logical CPUs",
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "epochs": 1,
+    "eval_batch_size": 2048
+  },
+  "paper_summary_efficiency_source_by_method": {
+    "THEIA_E3/Native_ORTHRUS_seed0 (6ep, RCD neg)": "nta_runtime_v3_2_p0_seed0",
+    "THEIA_E3/Ours (GraphSAGE, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E3/Ours (GATv2, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E3/Ours (GraphTransformer, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E3/Ours (MSTC, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E5/Native_ORTHRUS_seed0 (6ep, RCD neg)": "nta_runtime_v3_2_p0_seed0",
+    "THEIA_E5/Ours (GraphSAGE, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E5/Ours (GATv2, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E5/Ours (GraphTransformer, 12ep)": "gpu0_sym_0-7,16-23",
+    "THEIA_E5/Ours (MSTC, 12ep)": "gpu0_sym_0-7,16-23"
+  },
+  "benchmark_duplicate_in_metrics_json_identical": true,
+  "keys_and_selection": {
+    "figure2": {
+      "metrics": [
+        "group",
+        "variant",
+        "dataset",
+        "rule"
+      ],
+      "benchmark": [
+        "model key",
+        "dataset"
+      ],
+      "method_identifiers": {
+        "Native ORTHRUS": [
+          "main_baseline",
+          "Native_ORTHRUS_seed0",
+          "VMaxOnly",
+          null
+        ],
+        "Vanilla MSTC": [
+          "backbone_matrix",
+          "MSTC_Vanilla",
+          "VMax+KM",
+          null
+        ],
+        "MSTC + Ours": [
+          "backbone_matrix",
+          "MSTC_Ours",
+          "Subgraph_PeakAnchor",
+          "MSTC"
+        ],
+        "GraphSAGE + Ours": [
+          "backbone_matrix",
+          "GraphSAGE_Ours",
+          "Subgraph_PeakAnchor",
+          "GraphSAGE"
+        ],
+        "GATv2 + Ours": [
+          "backbone_matrix",
+          "GATv2_Ours",
+          "Subgraph_PeakAnchor",
+          "GATv2"
+        ],
+        "GraphTransformer + Ours": [
+          "backbone_matrix",
+          "GraphTransformer_Ours",
+          "Subgraph_PeakAnchor",
+          "GraphTransformer"
+        ]
+      },
+      "benchmark_aliases": {
+        "GraphSAGE": "backbone_graphsage_ours",
+        "GATv2": "backbone_gatv2_ours",
+        "GraphTransformer": "backbone_graphtransformer_ours",
+        "MSTC": "mstc_ours"
+      },
+      "baseline_rules": "Native VMaxOnly in both panels, plus VMax+KM on E3. Vanilla uses the Table 4 VMax+KM reference.",
+      "efficiency_sources": "Native and Vanilla use archived runs. All + Ours points use the standardized timing JSON.",
+      "mcc_na_display": "Open light-gray marker at y=0 with raw MCC left undefined.",
+      "pareto_eligibility": "Standardized timing, defined positive MCC and TP > 0.",
+      "speedup_annotation": "Published Table 2 value. The audit also gives the ratio from unrounded throughput.",
+      "vram_annotation": "Relative change in measured peak inference VRAM vs Native.",
+      "area_points_squared": "0.035 * peak_vram_infer_allocated_mib (circle area, excluding stroke)",
+      "pareto_objectives": {
+        "infer_ev_s": "max",
+        "mcc": "max",
+        "peak_mib": "min"
+      }
+    },
+    "figure3a_and_table4_diagnostics": [
+      "dataset",
+      "backbone",
+      "Subgraph_PeakAnchor"
+    ],
+    "figure3b": {
+      "keys": [
+        "dataset",
+        "backbone",
+        "rules key"
+      ],
+      "rules": [
+        [
+          "peak_anchor_asym (alpha=0.90)",
+          "PA\n0.90"
+        ],
+        [
+          "peak_anchor_asym (alpha=0.95)",
+          "PA\n0.95"
+        ],
+        [
+          "peak_anchor_asym (alpha=1.00)",
+          "PA\n1.00"
+        ],
+        [
+          "peak_anchor_asym (alpha=1.05)",
+          "PA\n1.05"
+        ],
+        [
+          "RobustPA_VAL_Top2 (alpha=1.05)",
+          "RobustPA\nTop2"
+        ],
+        [
+          "RobustPA_VAL_Top3 (alpha=1.05)",
+          "RobustPA\nTop3"
+        ]
+      ],
+      "plot_dataset": "THEIA_E5",
+      "analysis": "exploratory post-test"
+    },
+    "figure4ab": {
+      "group": "ablation",
+      "variant_to_display_and_rule": {
+        "Full Framework (Ours)": [
+          "Full\nFramework",
+          "Subgraph_PeakAnchor"
+        ],
+        "w/o Norm & Cold-Drop": [
+          "w/o Norm\n& Drop",
+          "Subgraph_PeakAnchor"
+        ],
+        "w/o SemHead": [
+          "w/o\nSemHead",
+          "Subgraph_PeakAnchor"
+        ],
+        "w/o AsymAttr": [
+          "w/o\nAsymAttr",
+          "Subgraph_PeakAnchor_Raw"
+        ],
+        "w/o CoSubgraph": [
+          "w/o\nCoSubgraph",
+          "VMaxOnly_AsymAttr"
+        ]
+      }
+    },
+    "figure4cd": {
+      "keys": [
+        "model_source",
+        "sweep_param",
+        "param_value",
+        "dataset"
+      ],
+      "model_source": "mstc_phase2_1_v1",
+      "score_channel": "loss_type",
+      "type_label_smoothing": 0.0,
+      "frozen_hub": 200,
+      "frozen_alpha": 1.05
+    },
+    "figure4_score_labels": "MCC is rounded to four decimals in the figure. Raw values and bar heights are retained.",
+    "table4": {
+      "group": "backbone_matrix",
+      "rules": [
+        "VMax+KM",
+        "VMaxOnly",
+        "Subgraph_PeakAnchor"
+      ],
+      "delta_reference": "VMax+KM",
+      "best_groups": [
+        "dataset",
+        "rule"
+      ],
+      "best_fields": [
+        "precision",
+        "mcc",
+        "auroc",
+        "auprc"
+      ]
+    }
+  },
+  "identity": {
+    "protocol": "Protocol 1 (train_only)",
+    "seed": 0,
+    "frozen_spec_version": "mstc_frozen_framework_v2_2_peak_anchor_20261124",
+    "detection_protocol_evidence": "paper_tables.tex, formal specification and the paper summary manifests_audit",
+    "detection_manifest_audit": {
+      "mstc_ours": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E3/seed0-12epoch-20261122/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E5/seed0-12epoch-20261122/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "ablation_wo_norm_colddrop": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/ablation_wo_norm_colddrop/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/ablation_wo_norm_colddrop/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "ablation_wo_semhead": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/ablation_wo_semhead/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/ablation_wo_semhead/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_mstc_vanilla": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_mstc_vanilla/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_mstc_vanilla/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_graphsage_ours": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphsage_ours/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphsage_ours/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_graphsage_vanilla": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphsage_vanilla/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphsage_vanilla/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_gatv2_ours": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_gatv2_ours/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_gatv2_ours/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_gatv2_vanilla": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_gatv2_vanilla/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_gatv2_vanilla/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_graphtransformer_ours": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphtransformer_ours/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphtransformer_ours/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      },
+      "backbone_graphtransformer_vanilla": {
+        "THEIA_E3": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphtransformer_vanilla/THEIA_E3/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        },
+        "THEIA_E5": {
+          "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/backbone_graphtransformer_vanilla/THEIA_E5/seed0-12epoch/frozen_val_manifest.json",
+          "test_read": false,
+          "w2v_corpus_scope": "train_only",
+          "type_label_smoothing": 0.0,
+          "backbone": "mstc",
+          "use_semantic_head": true
+        }
+      }
+    },
+    "benchmark_seed_evidence": "Seed is explicit for detection in paper tables and frozen spec. The standardized timing JSON does not expose a seed field.",
+    "benchmark_checkpoint_scope": "One-epoch standardized timing surrogate paired by method and dataset with official detection metrics from the experiment runs."
+  },
+  "units_and_fields": {
+    "precision_auprc": "unitless fractions in [0,1]",
+    "mcc": "unitless coefficient in [-1,1]; archived NaN is undefined",
+    "throughput": "infer_ev_s in the standardized timing or the archived baseline runtime",
+    "vram": "peak_vram_infer_allocated_mib (standardized) or peak_vram_infer_mib (archived), MiB",
+    "node_scores": "AsymAttr node scores (loss_type); val_p999_asym and val_max_asym summarize VAL node scores",
+    "candidate_peak": "best_gt_subgraph_peak, largest active-node score across GT-containing candidate subgraphs",
+    "gt_node_peak": "max_gt_asym, largest GT node score across TEST; retained separately",
+    "gt_subgraphs": "n_gt_candidate_subgraphs, candidates containing at least one GT node before the final alert filter",
+    "alert_subgraphs": "final alerted subgraphs from all_experiments_metrics.csv, distinct from GT candidates",
+    "sensitivity_val": "val_50_50_fp counts nodes; val_50_50_fp_subgraphs counts subgraphs"
+  },
+  "anomalies": {
+    "archived_missing_detection": [
+      {
+        "dataset": "THEIA_E3",
+        "group": "backbone_matrix",
+        "variant": "GraphSAGE_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E3",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Vanilla",
+        "rule": "VMax+KM",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E3",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Vanilla",
+        "rule": "VMaxOnly",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E3",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E3",
+        "group": "backbone_matrix",
+        "variant": "GraphTransformer_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E3",
+        "group": "protocol2_reuse",
+        "variant": "MSTC_Protocol2_PaperW2V",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "main_baseline",
+        "variant": "Native_ORTHRUS_seed0",
+        "rule": "VMax+KM",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "ablation",
+        "variant": "w/o Norm & Cold-Drop",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "ablation",
+        "variant": "w/o SemHead",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GraphSAGE_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Vanilla",
+        "rule": "VMax+KM",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Vanilla",
+        "rule": "VMaxOnly",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GATv2_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GraphTransformer_Vanilla",
+        "rule": "VMax+KM",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GraphTransformer_Vanilla",
+        "rule": "VMaxOnly",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "GraphTransformer_Ours",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "MSTC_Vanilla",
+        "rule": "VMax+KM",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "backbone_matrix",
+        "variant": "MSTC_Vanilla",
+        "rule": "VMaxOnly",
+        "fields": [
+          "f1"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "group": "protocol2_reuse",
+        "variant": "MSTC_Protocol2_PaperW2V",
+        "rule": "Subgraph_PeakAnchor",
+        "fields": [
+          "precision",
+          "mcc",
+          "f1"
+        ]
+      }
+    ],
+    "figure2_coverage": {
+      "THEIA_E3": [
+        {
+          "method": "Native ORTHRUS",
+          "rule": "VMaxOnly",
+          "throughput": 1058.4,
+          "peak_mib": 1677.29,
+          "efficiency_scope": "archived six-epoch run",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.12517558194406303
+        },
+        {
+          "method": "Native ORTHRUS",
+          "rule": "VMax+KM",
+          "throughput": 1058.4,
+          "peak_mib": 1677.29,
+          "efficiency_scope": "archived six-epoch run",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.07509612727118017
+        },
+        {
+          "method": "Vanilla MSTC",
+          "rule": "VMax+KM",
+          "throughput": 217091.81,
+          "peak_mib": 866.26,
+          "efficiency_scope": "archived Vanilla run",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.030642001451186156
+        },
+        {
+          "method": "MSTC + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 220773.28,
+          "peak_mib": 866.55,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.37049122416852537
+        },
+        {
+          "method": "GraphSAGE + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 393238.63,
+          "peak_mib": 419.39,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": true,
+          "mcc_display_y": 0.0
+        },
+        {
+          "method": "GATv2 + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 333509.25,
+          "peak_mib": 1418.75,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": -2.6907836764121458e-05
+        },
+        {
+          "method": "GraphTransformer + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 352955.83,
+          "peak_mib": 1767.95,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": -4.394047052555019e-05
+        }
+      ],
+      "THEIA_E5": [
+        {
+          "method": "Native ORTHRUS",
+          "rule": "VMaxOnly",
+          "throughput": 942.14,
+          "peak_mib": 1674.77,
+          "efficiency_scope": "archived six-epoch run",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.08022808177516885
+        },
+        {
+          "method": "Vanilla MSTC",
+          "rule": "VMax+KM",
+          "throughput": 167907.95,
+          "peak_mib": 1167.42,
+          "efficiency_scope": "archived Vanilla run",
+          "mcc_open_marker": false,
+          "mcc_display_y": -1.5717260906429693e-05
+        },
+        {
+          "method": "MSTC + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 161530.65,
+          "peak_mib": 1166.6,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": 0.24076123688059073
+        },
+        {
+          "method": "GraphSAGE + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 278727.1,
+          "peak_mib": 790.39,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": -7.372255955987136e-05
+        },
+        {
+          "method": "GATv2 + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 210145.73,
+          "peak_mib": 1718.4,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": true,
+          "mcc_display_y": 0.0
+        },
+        {
+          "method": "GraphTransformer + Ours",
+          "rule": "Subgraph_PeakAnchor",
+          "throughput": 220382.68,
+          "peak_mib": 2067.85,
+          "efficiency_scope": "standardized one-epoch timing",
+          "mcc_open_marker": false,
+          "mcc_display_y": -2.940440103441936e-05
+        }
+      ]
+    },
+    "figure2_historical_ratios": {
+      "THEIA_E3": {
+        "mstc_standardized_events_per_s": 220773.28,
+        "native_historical_events_per_s": 1058.4,
+        "cross_source_ratio": 208.59153439153437,
+        "archived_run_csv_ratio": 20.014238473167044,
+        "published_speedup": 208.6,
+        "published_speedup_source": "analyses/paper_final_experiments/PAPER_FINAL_SUMMARY_REPORT.md",
+        "native_peak_inference_mib": 1677.29,
+        "mstc_peak_inference_mib": 866.55,
+        "vram_change_fraction": -0.48336304395781293
+      },
+      "THEIA_E5": {
+        "mstc_standardized_events_per_s": 161530.65,
+        "native_historical_events_per_s": 942.14,
+        "cross_source_ratio": 171.4507928757934,
+        "archived_run_csv_ratio": 51.32441038486849,
+        "published_speedup": 171.4,
+        "published_speedup_source": "analyses/paper_final_experiments/PAPER_FINAL_SUMMARY_REPORT.md",
+        "native_peak_inference_mib": 1674.77,
+        "mstc_peak_inference_mib": 1166.6,
+        "vram_change_fraction": -0.3034267391940386
+      }
+    },
+    "figure2_pareto": {
+      "THEIA_E3": {
+        "MSTC + Ours": {
+          "non_dominated": true,
+          "dominated_by": ""
+        }
+      },
+      "THEIA_E5": {
+        "MSTC + Ours": {
+          "non_dominated": true,
+          "dominated_by": ""
+        }
+      }
+    },
+    "table4_undefined_delta": [
+      {
+        "dataset": "THEIA_E3",
+        "backbone": "GraphSAGE",
+        "fields": [
+          "delta_mcc",
+          "delta_precision"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GATv2",
+        "fields": [
+          "delta_mcc",
+          "delta_precision"
+        ]
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GraphTransformer",
+        "fields": [
+          "delta_mcc",
+          "delta_precision"
+        ]
+      }
+    ],
+    "zero_gt_candidates": [
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GraphSAGE"
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GATv2"
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GraphTransformer"
+      }
+    ]
+  },
+  "full_framework_confirmed": {
+    "THEIA_E3": {
+      "tp": 18,
+      "fp": 2,
+      "precision": 0.9,
+      "mcc": 0.37049122416852537,
+      "auroc": 0.8594435532836997,
+      "auprc": 0.18735743916804376,
+      "recall": 0.15254237288135594,
+      "f1": 0.2608695652173913,
+      "val_50_50_fp": 0.0
+    },
+    "THEIA_E5": {
+      "tp": 4,
+      "fp": 0,
+      "precision": 1.0,
+      "mcc": 0.24076123688059073,
+      "auroc": 0.841708343976752,
+      "auprc": 0.0216600442952372,
+      "recall": 0.057971014492753624,
+      "f1": 0.1095890410958904,
+      "val_50_50_fp": 0.0
+    }
+  },
+  "sensitivity": {
+    "rows": 92,
+    "paired_sweep_points": 46,
+    "paired_sweep_points_by_model": {
+      "mstc_phase2_1_v1": 23,
+      "mstc_phase2_2_v1": 23
+    },
+    "unique_config_dataset_rows": 84,
+    "unique_configs_across_models": 42,
+    "frozen_center_rows": 12,
+    "frozen_center_rows_per_model_dataset": [
+      {
+        "model_source": "mstc_phase2_1_v1",
+        "dataset": "THEIA_E3",
+        "rows": 3
+      },
+      {
+        "model_source": "mstc_phase2_1_v1",
+        "dataset": "THEIA_E5",
+        "rows": 3
+      },
+      {
+        "model_source": "mstc_phase2_2_v1",
+        "dataset": "THEIA_E3",
+        "rows": 3
+      },
+      {
+        "model_source": "mstc_phase2_2_v1",
+        "dataset": "THEIA_E5",
+        "rows": 3
+      }
+    ],
+    "val_counts": {
+      "val_50_50_fp": {
+        "0": 92
+      },
+      "val_50_50_fp_subgraphs": {
+        "0": 92
+      }
+    },
+    "all_zero": true,
+    "frozen_plateau_sampled_thresholds": [
+      180,
+      200,
+      220
+    ],
+    "stable_over_100_220": false
+  },
+  "renderer_qa": {
+    "fig2_pareto_efficiency": {
+      "text_items": 47,
+      "minimum_font_pt": 5.6,
+      "outside": [],
+      "collisions": []
+    },
+    "fig3_tail_forensics": {
+      "text_items": 73,
+      "minimum_font_pt": 6.0,
+      "outside": [],
+      "collisions": []
+    },
+    "fig4_ablation_and_sensitivity": {
+      "text_items": 77,
+      "minimum_font_pt": 5.7,
+      "outside": [],
+      "collisions": []
+    }
+  },
+  "generator_seconds": 1.162949529942125,
+  "delivery_qa": {
+    "png_and_pdf": {
+      "fig2_pareto_efficiency": {
+        "pdf_points": [
+          515.906,
+          297.638
+        ],
+        "pdf_mm": [
+          182.0,
+          105.0
+        ],
+        "png_pixels": [
+          2149,
+          1240
+        ],
+        "png_dpi": [
+          299.9994,
+          299.9994
+        ],
+        "pdf_fonts": [
+          "ECACOO+DejaVuSerif-Bold",
+          "BXGEVL+DejaVuSerif"
+        ],
+        "pdf_raster_images": 0,
+        "pdf_text_is_extractable": true,
+        "visual_qa": "两图均使用 500–500,000 events/s 对数横轴。两种基线与四个骨干可辨认。虚线箭头和数值标签相互独立，插图分开展示近零点，空心浅灰标记说明未定义 MCC。"
+      },
+      "fig3_tail_forensics": {
+        "pdf_points": [
+          515.906,
+          439.37
+        ],
+        "pdf_mm": [
+          182.0,
+          155.0
+        ],
+        "png_pixels": [
+          2149,
+          1830
+        ],
+        "png_dpi": [
+          299.9994,
+          299.9994
+        ],
+        "pdf_fonts": [
+          "ECACOO+DejaVuSerif-Bold",
+          "BXGEVL+DejaVuSerif"
+        ],
+        "pdf_raster_images": 0,
+        "pdf_text_is_extractable": true,
+        "visual_qa": "纵轴上限为 1.42。带 p99.9 前缀的标注高于柱顶并避开 1.05 虚线。E5 三项 N/A 无柱。横排行名含 TEST TP 或 VAL 50/50 FP，数值与规则对齐。"
+      },
+      "fig4_ablation_and_sensitivity": {
+        "pdf_points": [
+          515.906,
+          408.189
+        ],
+        "pdf_mm": [
+          182.0,
+          144.0
+        ],
+        "png_pixels": [
+          2149,
+          1700
+        ],
+        "png_dpi": [
+          299.9994,
+          299.9994
+        ],
+        "pdf_fonts": [
+          "ECACOO+DejaVuSerif-Bold",
+          "HCDTYZ+DejaVuSerif-Italic",
+          "BXGEVL+DejaVuSerif"
+        ],
+        "pdf_raster_images": 0,
+        "pdf_text_is_extractable": true,
+        "visual_qa": "易碰撞的柱顶文字分层排放，E5 的 0.0000、N/A 及邻近 AUPRC 可分别读出。轴名使用学术名称及数学符号，180–220 峰值平台与 100–220 采样表现分别标注。"
+      }
+    },
+    "table_latex_classes_compiled_without_box_warnings": [
+      "IEEEtran journal",
+      "elsarticle 5p twocolumn"
+    ],
+    "table_data_rows": 24,
+    "table_columns": 13,
+    "original_table_core_data_rows_reconciled": 24,
+    "undefined_delta_previously_formatted_as_numbers": [
+      {
+        "dataset": "THEIA_E3",
+        "backbone": "GraphSAGE",
+        "field": "delta_mcc",
+        "original_latex_value": "-0.0920",
+        "enhanced_value": null
+      },
+      {
+        "dataset": "THEIA_E3",
+        "backbone": "GraphSAGE",
+        "field": "delta_precision",
+        "original_latex_value": "-0.5000",
+        "enhanced_value": null
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GATv2",
+        "field": "delta_mcc",
+        "original_latex_value": "+0.0000",
+        "enhanced_value": null
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GATv2",
+        "field": "delta_precision",
+        "original_latex_value": "+0.0000",
+        "enhanced_value": null
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GraphTransformer",
+        "field": "delta_mcc",
+        "original_latex_value": "-0.0000",
+        "enhanced_value": null
+      },
+      {
+        "dataset": "THEIA_E5",
+        "backbone": "GraphTransformer",
+        "field": "delta_precision",
+        "original_latex_value": "+0.0000",
+        "enhanced_value": null
+      }
+    ],
+    "source_data_rows_by_figure": {
+      "Figure 2": 13,
+      "Figure 4": 102,
+      "Table 4": 24,
+      "Figure 3": 56
+    },
+    "input_sha256_files_verified": 10,
+    "git_status_unchanged_outside_deliverables": true,
+    "visual_status": "PASS"
+  }
+}

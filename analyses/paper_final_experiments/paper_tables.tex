@@ -1,0 +1,199 @@
+% Auto-generated SCI Paper Tables (IEEE / Elsevier booktabs format)
+% Strict Zero-Leakage Protocol 1 (train_only), Formal FROZEN_FRAMEWORK_SPEC v2.2
+% Note: Accuracy is intentionally omitted due to extreme class imbalance (~0.01% attack nodes).
+
+\begin{table*}[t]
+\centering
+\caption{Main detection comparison on DARPA THEIA E3 and E5. Upper block cites literature-protocol baselines ($\dagger$); lower block compares all methods strictly under zero-leakage Protocol~1 (\texttt{train\_only}, seed=0) with identical dataset splits and label sets. Same-protocol best values are highlighted in \textbf{bold}.}
+\label{tab:main_comparison}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l|cccccccc|c}
+\toprule
+\textbf{Method / Rule} & \textbf{TP} & \textbf{FP} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{VAL 50/50 FP} \\
+\midrule
+\multicolumn{10}{l}{\textit{Panel A: DARPA THEIA E3 (118 attack nodes)}} \\
+\midrule
+$Kairos^\dagger$ & 4 & 0 & 1.00 & -- & -- & 0.18 & -- & -- & -- \\
+$ThreaTrace^\dagger$ & 88 & 672k & 0.00 & -- & -- & -0.01 & -- & -- & -- \\
+$SIGL^\dagger$ & 1 & 29 & 0.03 & -- & -- & 0.02 & -- & -- & -- \\
+$MAGIC^\dagger$ & 115 & 395k & 0.00 & -- & -- & 0.01 & -- & -- & -- \\
+$Flash^\dagger$ & 22 & 32k & 0.00 & -- & -- & 0.01 & -- & -- & -- \\
+$ORTHRUS-ano^\dagger$ & 8 & 0 & 1.00 & -- & -- & 0.26 & -- & -- & -- \\
+\midrule
+Native\_ORTHRUS (VMax+KM) & 4 & 20 & 0.1667 & 0.0339 & 0.0563 & 0.0751 & 0.7605 & 0.0250 & -- \\
+Native\_ORTHRUS (VMaxOnly) & 10 & 44 & 0.1852 & 0.0847 & 0.1163 & 0.1252 & 0.7605 & 0.0250 & -- \\
+Vanilla MSTC (VMax+KM) & 1 & 8 & 0.1111 & 0.0085 & 0.0157 & 0.0306 & 0.6445 & 0.0183 & 0 \\
+Vanilla MSTC (VMaxOnly) & 3 & 41 & 0.0682 & 0.0254 & 0.0370 & 0.0415 & 0.6445 & 0.0183 & 0 \\
+Ours (MSTC + Frozen v2.2) & 18 & 2 & \textbf{0.9000} & \textbf{0.1525} & \textbf{0.2609} & \textbf{0.3705} & \textbf{0.8594} & \textbf{0.1874} & 0 \\
+\midrule
+\multicolumn{10}{l}{\textit{Panel B: DARPA THEIA E5 (69 attack nodes)}} \\
+\midrule
+$Kairos^\dagger$ & 0 & 2 & 0.00 & -- & -- & 0.00 & -- & -- & -- \\
+$ThreaTrace^\dagger$ & 66 & 739k & 0.00 & -- & -- & 0.00 & -- & -- & -- \\
+$SIGL^\dagger$ & 0 & 23 & 0.00 & -- & -- & 0.00 & -- & -- & -- \\
+$MAGIC^\dagger$ & 1 & 297k & 0.00 & -- & -- & -0.01 & -- & -- & -- \\
+$Flash^\dagger$ & 43 & 296k & 0.00 & -- & -- & 0.00 & -- & -- & -- \\
+$ORTHRUS-ano^\dagger$ & 2 & 0 & 1.00 & -- & -- & 0.17 & -- & -- & -- \\
+\midrule
+Native\_ORTHRUS (VMax+KM) & 0 & 4 & 0.0000 & 0.0000 & -- & -0.0000 & 0.8080 & 0.0069 & -- \\
+Native\_ORTHRUS (VMaxOnly) & 2 & 7 & 0.2222 & 0.0290 & 0.0513 & 0.0802 & 0.8080 & 0.0069 & -- \\
+Vanilla MSTC (VMax+KM) & 0 & 2 & 0.0000 & 0.0000 & -- & -0.0000 & 0.7851 & 0.0102 & 2 \\
+Vanilla MSTC (VMaxOnly) & 0 & 4 & 0.0000 & 0.0000 & -- & -0.0000 & 0.7851 & 0.0102 & 2 \\
+Ours (MSTC + Frozen v2.2) & 4 & 0 & \textbf{1.0000} & \textbf{0.0580} & \textbf{0.1096} & \textbf{0.2408} & \textbf{0.8417} & \textbf{0.0217} & 0 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\vspace{4pt}
+$\dagger$ Literature values cited directly from ORTHRUS (USENIX Sec'25) under original full-corpus/paper settings. Lower block enforces strict zero-leakage Protocol~1 (\texttt{train\_only}, \texttt{type\_label\_smoothing=0.0}). \texttt{Vanilla MSTC} uses fast representation-only training without RCD negative sampling (matched in architecture/optimizer to MSTC). \texttt{Native\_ORTHRUS} VAL 50/50 raw per-event score arrays were not exported by the reference pipeline (--).
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{System runtime throughput and peak CUDA memory efficiency on NVIDIA GeForce RTX~4090 across DARPA THEIA E3 and E5.}
+\label{tab:system_efficiency}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ll|rrrrrrr}
+\toprule
+\textbf{Dataset} & \textbf{Model} & \textbf{Train ev/s} & \textbf{Train Spd.} & \textbf{Infer ev/s} & \textbf{Infer Spd.} & \textbf{Time/Ep (s)} & \textbf{Total (min)} & \textbf{VRAM (MiB)} \\
+\midrule
+THEIA\_E3 & Native\_ORTHRUS\_seed0 (6ep, RCD neg) & 1,032.5 & 1.0$\times$ & 1,058.4 & 1.0$\times$ & 3935.5 & 415.7 & 1,874.7 \\
+THEIA\_E3 & Ours (GraphSAGE, 12ep) & \textbf{117,477.9} & 113.8$\times$ & \textbf{393,238.6} & 371.5$\times$ & 34.6 & 7.1 & \textbf{566.6} \\
+THEIA\_E3 & Ours (GATv2, 12ep) & 75,758.2 & 73.4$\times$ & 333,509.2 & 315.1$\times$ & 53.6 & 11.1 & 1,619.4 \\
+THEIA\_E3 & Ours (GraphTransformer, 12ep) & 81,112.2 & 78.6$\times$ & 352,955.8 & 333.5$\times$ & 50.1 & 10.4 & 1,768.0 \\
+THEIA\_E3 & Ours (MSTC, 12ep) & 51,849.3 & 50.2$\times$ & 220,773.3 & 208.6$\times$ & 78.4 & 16.1 & 901.4 \\
+\midrule
+THEIA\_E5 & Native\_ORTHRUS\_seed0 (6ep, RCD neg) & 1,674.5 & 1.0$\times$ & 942.1 & 1.0$\times$ & 7396.4 & 932.6 & 2,072.1 \\
+THEIA\_E5 & Ours (GraphSAGE, 12ep) & \textbf{104,304.5} & 62.3$\times$ & \textbf{278,727.1} & 295.8$\times$ & 118.7 & 27.9 & \textbf{1,307.4} \\
+THEIA\_E5 & Ours (GATv2, 12ep) & 53,622.0 & 32.0$\times$ & 210,145.7 & 223.1$\times$ & 231.0 & 55.4 & 3,143.6 \\
+THEIA\_E5 & Ours (GraphTransformer, 12ep) & 56,821.0 & 33.9$\times$ & 220,382.7 & 233.9$\times$ & 218.0 & 51.7 & 3,240.1 \\
+THEIA\_E5 & Ours (MSTC, 12ep) & 43,645.9 & 26.1$\times$ & 161,530.6 & 171.4$\times$ & 283.8 & 66.4 & 1,623.8 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\vspace{4pt}
+Measured on NVIDIA GeForce RTX~4090 (24~GiB) with identical physical core affinity (GPU~0, symmetric 4~P-core + 8~E-core slice \texttt{0-7,16-23}, \texttt{torch.set\_num\_threads(2)}, \texttt{PYTORCH\_CUDA\_ALLOC\_CONF=expandable\_segments:True}). \texttt{Native\_ORTHRUS\_seed0} runs 6 epochs with RCD negative sampling; all \texttt{+ Ours} backbones run 12 epochs (Total train time scales standardized 1-epoch train+val wall time to 12 epochs). VRAM reports peak allocated CUDA memory (\texttt{max(train, infer)}).
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Ablation study on the MSTC backbone under strict Protocol~1 (\texttt{train\_only}, \texttt{type\_label\_smoothing=0.0}) and identical formal v2.2 post-processing parameters.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l|cccccccc|cc}
+\toprule
+\textbf{Variant} & \textbf{TP} & \textbf{FP} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{VAL50 FP} & \textbf{Subg.} \\
+\midrule
+\multicolumn{11}{l}{\textit{THEIA\_E3}} \\
+\midrule
+Full Framework (Ours) & 18 & 2 & \textbf{0.9000} & \textbf{0.1525} & \textbf{0.2609} & \textbf{0.3705} & \textbf{0.8594} & 0.1874 & 0 & 2 \\
+w/o Norm \& Cold-Drop & 18 & 10 & 0.6429 & \textbf{0.1525} & 0.2466 & 0.3131 & 0.7804 & \textbf{0.2021} & 0 & 4 \\
+w/o SemHead$^{\ddagger}$ & 6 & 7 & 0.4615 & 0.0508 & 0.0916 & 0.1532 & 0.7323 & 0.1649 & 0 & 2 \\
+w/o AsymAttr & 5 & 2 & 0.7143 & 0.0424 & 0.0800 & 0.1739 & 0.7438 & 0.0424 & 0 & 1 \\
+w/o CoSubgraph & 2 & 13 & 0.1333 & 0.0169 & 0.0301 & 0.0475 & 0.8589 & 0.0151 & 0 & -- \\
+\midrule
+\multicolumn{11}{l}{\textit{THEIA\_E5}} \\
+\midrule
+Full Framework (Ours) & 4 & 0 & \textbf{1.0000} & \textbf{0.0580} & \textbf{0.1096} & \textbf{0.2408} & 0.8417 & 0.0217 & 0 & 1 \\
+w/o Norm \& Cold-Drop & 0 & 3 & 0.0000 & 0.0000 & -- & -0.0000 & 0.8094 & 0.0006 & 0 & 1 \\
+w/o SemHead$^{\ddagger}$ & 0 & 0 & -- & 0.0000 & -- & -- & \textbf{0.8841} & 0.0016 & 0 & 0 \\
+w/o AsymAttr & 4 & 0 & \textbf{1.0000} & \textbf{0.0580} & \textbf{0.1096} & \textbf{0.2408} & 0.8259 & \textbf{0.0263} & 0 & 1 \\
+w/o CoSubgraph & 2 & 2 & 0.5000 & 0.0290 & 0.0548 & 0.1204 & 0.8417 & 0.0174 & 0 & -- \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\vspace{4pt}
+$\ddagger$ \texttt{w/o SemHead} keeps Cold-Drop enabled (\texttt{node\_dropout=0.25}, \texttt{history\_drop\_prob=0.15}) while removing the SemanticHead branch and loss; standardized GPU~0 (\texttt{0-7,16-23}) training throughput is 54,897.2 ev/s (E3) and 45,716.7 ev/s (E5).
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-backbone generalizability across four message-passing/attention encoders under Protocol~1 (\texttt{train\_only}, seed=0) with zero parameter re-tuning across backbones. $\Delta$ measures \texttt{+ Ours} relative to \texttt{Vanilla (VMax+KM)}.}
+\label{tab:backbone_matrix}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{ll|cccccc|c}
+\toprule
+\textbf{Backbone / Variant} & \textbf{Rule} & \textbf{TP/FP} & \textbf{Prec} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{$\Delta$MCC / $\Delta$Prec} & \textbf{VAL50 FP} \\
+\midrule
+\multicolumn{9}{l}{\textit{THEIA\_E3}} \\
+\midrule
+GraphSAGE (Vanilla) & VMax+KM & 2/2 & 0.5000 & 0.0920 & 0.7610 & 0.0829 & -- & 2 \\
+GraphSAGE (Vanilla) & VMaxOnly & 18/67 & 0.2118 & 0.1796 & 0.7610 & 0.0829 & -- & 2 \\
+\textbf{GraphSAGE (+ Ours)} & Frozen v2.2 & 0/0 & -- & -- & 0.9221 & 0.1087 & -0.0920 / -0.5000 & 0 \\
+\midrule
+GATv2 (Vanilla) & VMax+KM & 0/2 & 0.0000 & -0.0000 & 0.8095 & 0.0094 & -- & 2 \\
+GATv2 (Vanilla) & VMaxOnly & 0/4 & 0.0000 & -0.0000 & 0.8095 & 0.0094 & -- & 2 \\
+\textbf{GATv2 (+ Ours)} & Frozen v2.2 & 0/3 & 0.0000 & -0.0000 & 0.9284 & 0.0305 & -0.0000 / +0.0000 & 0 \\
+\midrule
+GraphTransformer (Vanilla) & VMax+KM & 2/7 & 0.2222 & 0.0613 & 0.7489 & 0.0212 & -- & 0 \\
+GraphTransformer (Vanilla) & VMaxOnly & 4/30 & 0.1176 & 0.0631 & 0.7489 & 0.0212 & -- & 0 \\
+\textbf{GraphTransformer (+ Ours)} & Frozen v2.2 & 0/8 & 0.0000 & -0.0000 & 0.8814 & 0.1402 & -0.0614 / -0.2222 & 0 \\
+\midrule
+MSTC (Vanilla) & VMax+KM & 1/8 & 0.1111 & 0.0306 & 0.6445 & 0.0183 & -- & 0 \\
+MSTC (Vanilla) & VMaxOnly & 3/41 & 0.0682 & 0.0415 & 0.6445 & 0.0183 & -- & 0 \\
+\textbf{MSTC (+ Ours)} & Frozen v2.2 & 18/2 & \textbf{0.9000} & \textbf{0.3705} & 0.8594 & 0.1874 & +0.3398 / +0.7889 & 0 \\
+\midrule
+\multicolumn{9}{l}{\textit{THEIA\_E5}} \\
+\midrule
+GraphSAGE (Vanilla) & VMax+KM & 2/0 & 1.0000 & 0.1702 & 0.7810 & 0.0294 & -- & 0 \\
+GraphSAGE (Vanilla) & VMaxOnly & 2/2 & 0.5000 & 0.1204 & 0.7810 & 0.0294 & -- & 0 \\
+\textbf{GraphSAGE (+ Ours)} & Frozen v2.2 & 0/44 & 0.0000 & -0.0001 & 0.8256 & 0.0007 & -0.1703 / -1.0000 & 0 \\
+\midrule
+GATv2 (Vanilla) & VMax+KM & 0/14 & 0.0000 & -0.0000 & 0.7782 & 0.0006 & -- & 0 \\
+GATv2 (Vanilla) & VMaxOnly & 0/23 & 0.0000 & -0.0001 & 0.7782 & 0.0006 & -- & 0 \\
+\textbf{GATv2 (+ Ours)} & Frozen v2.2 & 0/0 & -- & -- & 0.8380 & 0.0004 & +0.0000 / +0.0000 & 0 \\
+\midrule
+GraphTransformer (Vanilla) & VMax+KM & 0/0 & -- & -- & 0.7891 & 0.0028 & -- & 0 \\
+GraphTransformer (Vanilla) & VMaxOnly & 0/0 & -- & -- & 0.7891 & 0.0028 & -- & 0 \\
+\textbf{GraphTransformer (+ Ours)} & Frozen v2.2 & 0/7 & 0.0000 & -0.0000 & 0.8283 & 0.0016 & -0.0000 / +0.0000 & 0 \\
+\midrule
+MSTC (Vanilla) & VMax+KM & 0/2 & 0.0000 & -0.0000 & 0.7851 & 0.0102 & -- & 2 \\
+MSTC (Vanilla) & VMaxOnly & 0/4 & 0.0000 & -0.0000 & 0.7851 & 0.0102 & -- & 2 \\
+\textbf{MSTC (+ Ours)} & Frozen v2.2 & 4/0 & \textbf{1.0000} & \textbf{0.2408} & 0.8417 & 0.0217 & +0.2408 / +1.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\vspace{4pt}
+All \texttt{Vanilla} baselines omit Norm+Cold-Drop and SemHead (same fast single-pass architecture/optimizer) and use node-level \texttt{VMax+KM}/\texttt{VMaxOnly}. All \texttt{+ Ours} models strictly share the exact same frozen \texttt{FROZEN\_FRAMEWORK\_SPEC.json} parameters without backbone-specific tuning. Undefined precision/MCC (zero predicted positives) is treated as 0.0000 when computing $\Delta$.
+\end{minipage}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Anti-leakage protocol comparison, label-smoothing tail calibration control, and post-processing parameter sensitivity plateau (formal v2.2 detector).}
+\label{tab:protocol_and_sensitivity}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ll|cccccc|c}
+\toprule
+\textbf{Study / Setting} & \textbf{Dataset} & \textbf{TP/FP} & \textbf{Prec} & \textbf{Rec} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{VAL50 FP} \\
+\midrule
+Protocol 1 (\texttt{train\_only}, \texttt{type\_ls=0.0}, Ours) & THEIA\_E3 & 18/2 & 0.9000 & 0.1525 & 0.3705 & 0.8594 & 0.1874 & 0 \\
+Protocol 1 (\texttt{train\_only}, \texttt{type\_ls=0.0}, Ours) & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+Protocol 2 (\texttt{paper\_w2v} reuse, Frozen v2.2) & THEIA\_E3 & 0/0 & -- & 0.0000 & -- & 0.8498 & 0.1583 & 0 \\
+Protocol 2 (\texttt{paper\_w2v} reuse, Frozen v2.2) & THEIA\_E5 & 0/0 & -- & 0.0000 & -- & 0.8452 & 0.0014 & 0 \\
+P2.2 Control (\texttt{train\_only}, \texttt{type\_ls=0.01}) & THEIA\_E3 & 18/2 & 0.9000 & 0.1525 & 0.3705 & 0.8130 & 0.2019 & 0 \\
+P2.2 Control (\texttt{train\_only}, \texttt{type\_ls=0.01}) & THEIA\_E5 & 0/0 & -- & 0.0000 & -- & 0.9241 & 0.0019 & 0 \\
+\midrule
+\multicolumn{9}{l}{\textit{Selected \texttt{hub\_degree\_threshold} sweep on Protocol 1 (P2.1, identical E3/E5 parameter)}} \\
+\midrule
+\texttt{hub\_degree\_threshold=80} & THEIA\_E3 & 17/2 & 0.8947 & 0.1441 & 0.3590 & 0.8594 & 0.1799 & 0 \\
+\texttt{hub\_degree\_threshold=80} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=100} & THEIA\_E3 & 17/2 & 0.8947 & 0.1441 & 0.3590 & 0.8594 & 0.1798 & 0 \\
+\texttt{hub\_degree\_threshold=100} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=120} & THEIA\_E3 & 17/2 & 0.8947 & 0.1441 & 0.3590 & 0.8594 & 0.1798 & 0 \\
+\texttt{hub\_degree\_threshold=120} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=150} & THEIA\_E3 & 17/2 & 0.8947 & 0.1441 & 0.3590 & 0.8594 & 0.1796 & 0 \\
+\texttt{hub\_degree\_threshold=150} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=180} & THEIA\_E3 & 18/2 & 0.9000 & 0.1525 & 0.3705 & 0.8594 & 0.1874 & 0 \\
+\texttt{hub\_degree\_threshold=180} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=200} (frozen) & THEIA\_E3 & 18/2 & 0.9000 & 0.1525 & 0.3705 & 0.8594 & 0.1874 & 0 \\
+\texttt{hub\_degree\_threshold=200} (frozen) & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=220} & THEIA\_E3 & 18/2 & 0.9000 & 0.1525 & 0.3705 & 0.8594 & 0.1874 & 0 \\
+\texttt{hub\_degree\_threshold=220} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0217 & 0 \\
+\texttt{hub\_degree\_threshold=250} & THEIA\_E3 & 18/9 & 0.6667 & 0.1525 & 0.3188 & 0.8594 & 0.1872 & 0 \\
+\texttt{hub\_degree\_threshold=250} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0092 & 0 \\
+\texttt{hub\_degree\_threshold=300} & THEIA\_E3 & 18/9 & 0.6667 & 0.1525 & 0.3188 & 0.8594 & 0.1856 & 0 \\
+\texttt{hub\_degree\_threshold=300} & THEIA\_E5 & 4/0 & 1.0000 & 0.0580 & 0.2408 & 0.8417 & 0.0092 & 0 \\
+\texttt{hub\_degree\_threshold=500} & THEIA\_E3 & 18/22 & 0.4500 & 0.1525 & 0.2619 & 0.8594 & 0.1692 & 0 \\
+\texttt{hub\_degree\_threshold=500} & THEIA\_E5 & 4/11 & 0.2667 & 0.0580 & 0.1243 & 0.8417 & 0.0067 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

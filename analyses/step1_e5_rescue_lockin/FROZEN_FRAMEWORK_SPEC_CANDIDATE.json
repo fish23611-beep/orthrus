@@ -1,0 +1,175 @@
+{
+  "spec_version": "mstc_frozen_framework_candidate_step1_20261124",
+  "status": "NO_GO_E5_BELOW_NATIVE_0.0802_PENDING_HUMAN_DECISION",
+  "lockin_gate_passed": false,
+  "evidence_tier": "EXPLORATORY_LOCKIN_VERIFICATION",
+  "selection_summary": {
+    "selection_status": "NO_CONFIG_EXCEEDED_E5_NATIVE_0.0802__BEST_UNDER_VAL_GATE_AND_E3_GT_0.30",
+    "selection_rule": "PASS_VAL_GATE (E3_VAL_FP == 0 & E5_VAL_FP == 0) AND E3_MCC > 0.30 AND highest E5_MCC (target > Native_ORTHRUS_seed0 VMaxOnly 0.0802)",
+    "e5_native_reference_mcc": 0.080228,
+    "e5_target_met": false,
+    "selected_config_id": "mstc_phase2_2_v1__z_fused__with_bridge__log1p",
+    "all_configs_passing_val_gate_count": 16,
+    "all_configs_passing_val_gate_and_e3_gt_0_30": [
+      {
+        "config_id": "mstc_phase2_2_v1__z_fused__with_bridge__log1p",
+        "e3_mcc": 0.309301,
+        "e3_tp": 24,
+        "e3_fp": 27,
+        "e5_mcc": 0.011518,
+        "e5_tp": 3,
+        "e5_fp": 926
+      },
+      {
+        "config_id": "mstc_phase2_1_v1__loss_type__with_bridge__raw",
+        "e3_mcc": 0.360714,
+        "e3_tp": 38,
+        "e3_fp": 56,
+        "e5_mcc": -7.7e-05,
+        "e5_tp": 0,
+        "e5_fp": 48
+      },
+      {
+        "config_id": "mstc_phase2_2_v1__loss_type__with_bridge__raw",
+        "e3_mcc": 0.306373,
+        "e3_tp": 26,
+        "e3_fp": 35,
+        "e5_mcc": -0.000324,
+        "e5_tp": 0,
+        "e5_fp": 848
+      },
+      {
+        "config_id": "mstc_phase2_2_v1__z_fused__with_bridge__raw",
+        "e3_mcc": 0.336864,
+        "e3_tp": 24,
+        "e3_fp": 19,
+        "e5_mcc": -0.000335,
+        "e5_tp": 0,
+        "e5_fp": 905
+      }
+    ],
+    "key_alternatives_for_human_review": {
+      "best_e3_mcc_and_e5_rank2_pure_chain": {
+        "config_id": "mstc_phase2_1_v1__loss_type__with_bridge__raw",
+        "e3_mcc": 0.360714,
+        "e3_tp": 38,
+        "e3_fp": 56,
+        "e5_mcc": -7.7e-05,
+        "e5_tp": 0,
+        "e5_fp": 48,
+        "note": "Highest E3 MCC (0.3607), highest E3 AUPRC (0.2589), and E5 pure 4-node attack chain at Rank #2 (raw=11.57), blocked only by Rank #1 blueman spike (raw=30.87, FP=48)."
+      },
+      "best_e5_mcc_overall_fails_e3_gt_0_30": {
+        "config_id": "mstc_phase2_1_v1__z_fused__no_bridge__raw",
+        "e3_mcc": 0.133912,
+        "e3_tp": 6,
+        "e3_fp": 11,
+        "e5_mcc": 0.042952,
+        "e5_tp": 4,
+        "e5_fp": 121,
+        "note": "Highest E5 MCC (0.0430, TP=4, FP=121) among all 16 configs, but fails both E3 > 0.30 (0.1339) and E5 > 0.0802."
+      }
+    },
+    "val_50_50_gate": {
+      "status": "PASS_VAL_GATE",
+      "e3_val_50_50_fp": 0,
+      "e5_val_50_50_fp": 0
+    },
+    "protocol1_train_only_metrics": {
+      "THEIA_E3": {
+        "tp": 24,
+        "fp": 27,
+        "precision": 0.47058823529411764,
+        "recall": 0.2033898305084746,
+        "mcc": 0.3093013936322161,
+        "auroc": 0.7552282534698241,
+        "auprc": 0.14353681545959318,
+        "n_alerted_subgraphs": 5,
+        "n_candidate_subgraphs": 15
+      },
+      "THEIA_E5": {
+        "tp": 3,
+        "fp": 926,
+        "precision": 0.0032292787944025836,
+        "recall": 0.043478260869565216,
+        "mcc": 0.011518160165899237,
+        "auroc": 0.9085889300263119,
+        "auprc": 0.0012081168914635202,
+        "n_alerted_subgraphs": 13,
+        "n_candidate_subgraphs": 25
+      }
+    }
+  },
+  "protocol1_train_only_config": {
+    "model_source": "mstc_phase2_2_v1",
+    "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/mstc_phase2_2_v1.yml",
+    "w2v_corpus_scope": "train_only",
+    "cache_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache",
+    "artifact_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1"
+  },
+  "shared_backbone_and_training": {
+    "backbone_default": "MSTC (MultiScaleOrthrusEncoder)",
+    "num_epochs": 12,
+    "lr": 0.0001,
+    "lr_min": 1e-05,
+    "lr_scheduler": "cosine",
+    "weight_decay": 1e-05,
+    "batch_size": 1024,
+    "node_hid_dim": 128,
+    "node_out_dim": 64,
+    "emb_dim": 64,
+    "feature_dim": 67,
+    "clusters_per_type": {
+      "subject": 64,
+      "file": 128,
+      "netflow": 64
+    },
+    "total_clusters": 256,
+    "bidirectional": false,
+    "semantic_weight": 0.25,
+    "label_smoothing_semantic": 0.05,
+    "type_label_smoothing_train_only": 0.01,
+    "triplet_weight_on_type": false,
+    "endpoint_independent_gate": true,
+    "node_dropout": 0.25,
+    "history_drop_prob": 0.15,
+    "fast_vectorized_history": true,
+    "rcd_enabled": false,
+    "seed": 0
+  },
+  "shared_co_anomaly_head_v2_1": {
+    "default_signal": "z_fused",
+    "semantic_head_inference_role": "val_z_fused_inference_signal",
+    "z_fusion_alpha": 0.25,
+    "z_fusion_clip": [
+      0.0,
+      10.0
+    ],
+    "decision_rule": "Subgraph_VMax+KM",
+    "kmeans_energy_transform": "log1p",
+    "use_asym_attr": true,
+    "use_co_subgraph": true,
+    "decay_positive_only": true,
+    "edge_familiarity_damping": true,
+    "use_template_dedup": true,
+    "energy_mode": "topm_log",
+    "energy_top_m": 2,
+    "energy_eta": 0.25,
+    "energy_c_max": 10,
+    "enable_causal_bridge": true,
+    "bridge_max_deg": 50,
+    "bridge_subject_or_unseen_only": true,
+    "max_component_span_sec": 900.0,
+    "beta": 1.0,
+    "threshold_mode": "hourly_rate",
+    "q_ev": 0.9995,
+    "val_events_per_hour": 15.0,
+    "window_seconds": 900.0,
+    "time_unit": "ns",
+    "hub_train_count_threshold": 1000,
+    "hub_degree_threshold": 500,
+    "min_unique_edges": 2,
+    "min_active_nodes": 3,
+    "kmeans_random_state": 0
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "spec_version": "mstc_frozen_framework_v1_20261122",
+  "evidence_tier": "EXPLORATORY_POST_TEST_DIAGNOSTIC_ONLY",
+  "selection_summary": {
+    "primary_threshold_mode": "hourly_rate",
+    "candidate_comparison": [
+      {
+        "threshold_preset": "hourly_15.0",
+        "method_group": "CoSubgraph_v2_1_hourly_15.0_with_bridge",
+        "avg_mcc_across_4_runs": 0.147227,
+        "p1_e3": {
+          "tp": 24,
+          "fp": 19,
+          "mcc": 0.33686406776914446
+        },
+        "p1_e5": {
+          "tp": 0,
+          "fp": 905,
+          "mcc": -0.0003345404602837429
+        },
+        "p2_e3": {
+          "tp": 25,
+          "fp": 58,
+          "mcc": 0.2525102485436577
+        },
+        "p2_e5": {
+          "tp": 0,
+          "fp": 141,
+          "mcc": -0.0001319811191468997
+        }
+      },
+      {
+        "threshold_preset": "quantile_0.9995",
+        "method_group": "CoSubgraph_v2_1_quantile_0.9995_with_bridge",
+        "avg_mcc_across_4_runs": 0.147226,
+        "p1_e3": {
+          "tp": 24,
+          "fp": 19,
+          "mcc": 0.33686406776914446
+        },
+        "p1_e5": {
+          "tp": 0,
+          "fp": 922,
+          "mcc": -0.00033767177897337593
+        },
+        "p2_e3": {
+          "tp": 25,
+          "fp": 58,
+          "mcc": 0.2525102485436577
+        },
+        "p2_e5": {
+          "tp": 0,
+          "fp": 141,
+          "mcc": -0.0001319811191468997
+        }
+      }
+    ],
+    "val_holdout_fp_all_configs": "0/0 (verified on normal VAL 50/50 holdout under both protocols)"
+  },
+  "dual_protocol_configs": {
+    "protocol1_train_only": {
+      "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/mstc_phase2_2_v1.yml",
+      "w2v_corpus_scope": "train_only",
+      "cache_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache",
+      "artifact_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1"
+    },
+    "protocol2_paper_w2v_aligned": {
+      "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/mstc_phase2_2_paper_w2v.yml",
+      "w2v_corpus_scope": "full_attributes",
+      "cache_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1/features_cache_full_w2v",
+      "artifact_root": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1"
+    }
+  },
+  "shared_backbone_and_training": {
+    "backbone_default": "MSTC (MultiScaleOrthrusEncoder)",
+    "num_epochs": 12,
+    "lr": 0.0001,
+    "lr_min": 1e-05,
+    "lr_scheduler": "cosine",
+    "weight_decay": 1e-05,
+    "batch_size": 1024,
+    "node_hid_dim": 128,
+    "node_out_dim": 64,
+    "emb_dim": 64,
+    "feature_dim": 67,
+    "clusters_per_type": {
+      "subject": 64,
+      "file": 128,
+      "netflow": 64
+    },
+    "total_clusters": 256,
+    "bidirectional": false,
+    "semantic_weight": 0.25,
+    "label_smoothing_semantic": 0.05,
+    "type_label_smoothing_train_only": 0.01,
+    "triplet_weight_on_type": false,
+    "endpoint_independent_gate": true,
+    "node_dropout": 0.25,
+    "history_drop_prob": 0.15,
+    "fast_vectorized_history": true,
+    "rcd_enabled": false,
+    "seed": 0
+  },
+  "shared_co_anomaly_head_v2_1": {
+    "default_signal": "z_fused",
+    "z_fusion_alpha": 0.25,
+    "z_fusion_clip": [
+      0.0,
+      10.0
+    ],
+    "decision_rule": "Subgraph_VMax+KM",
+    "use_asym_attr": true,
+    "use_co_subgraph": true,
+    "decay_positive_only": true,
+    "edge_familiarity_damping": true,
+    "use_template_dedup": true,
+    "energy_mode": "topm_log",
+    "energy_top_m": 2,
+    "energy_eta": 0.25,
+    "energy_c_max": 10,
+    "enable_causal_bridge": true,
+    "bridge_max_deg": 50,
+    "bridge_subject_or_unseen_only": true,
+    "max_component_span_sec": 900.0,
+    "beta": 1.0,
+    "threshold_mode": "hourly_rate",
+    "q_ev": 0.9995,
+    "val_events_per_hour": 15.0,
+    "window_seconds": 900.0,
+    "time_unit": "ns",
+    "hub_train_count_threshold": 1000,
+    "hub_degree_threshold": 500,
+    "min_unique_edges": 2,
+    "min_active_nodes": 3,
+    "kmeans_random_state": 0
+  },
+  "next_stage_experiment_matrix": {
+    "ablations_retrain": [
+      "w/o SemHead (loss_type only)",
+      "w/o TypeLabelSmoothing (Phase 2.1)"
+    ],
+    "ablations_cpu": [
+      "w/o AsymAttr",
+      "w/o CoSubgraph"
+    ],
+    "cross_backbone_universal": [
+      "GraphSAGE",
+      "GATv2",
+      "GraphTransformer",
+      "MSTC"
+    ]
+  }
+}

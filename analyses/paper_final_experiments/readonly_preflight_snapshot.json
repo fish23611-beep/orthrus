@@ -1,0 +1,74 @@
+{
+  "/tmp/orthrus-nta-p0-20261120": {
+    "file_count": 726,
+    "tree_meta_sha256": "b55dd17167f59d26d7492e7a069fbbc5b80351f8da6da10860d103ecc6940723",
+    "manifest_hashes": {
+      "analyses/dual_protocol_freeze_20261122/FROZEN_FRAMEWORK_SPEC.json": "caacb82fd28eb05b7d6bf0c5712d8435a0ddab63b109e13cbf02a9909c96666a"
+    }
+  },
+  "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_p0_seed0": {
+    "file_count": 277,
+    "tree_meta_sha256": "5640be358301c11be3cdec9027fda0ca2f28b0b23e9706ff5b7dc5a01bdd862d",
+    "manifest_hashes": {
+      "THEIA_E3/seed0-6epoch-p0-20261120-131810/train/frozen_evaluation.json": "5b6fd6085dcd89e6a31a4e75584d85048e2772559dc2e8d14ef5e664b634766e",
+      "THEIA_E5/seed0-6epoch-p0-20261120-131810/train/frozen_evaluation.json": "07e9676e1583d0b012fdf930edcd6ff658aabaf10a0d781ef2ec5f60576b105f"
+    }
+  },
+  "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_v1": {
+    "file_count": 80,
+    "tree_meta_sha256": "dbf5cd66af9bbb43bd59443697feafb4bf4f5592fa26b331869f4c5f55302b5d",
+    "manifest_hashes": {
+      "features_cache/THEIA_E3/cache_manifest.json": "23ca53273495c3a6db22a48144a84e25bf4350b0ef6482ed7030458a53b90699",
+      "features_cache/THEIA_E5/cache_manifest.json": "44114a85419a34b421d2a03598abc430731a39d680de1b8117e3348ac1cc149b",
+      "pilot_e3/frozen_val_manifest.json": "859fc56c006c87eeee3519b406b26eb065c0917a22cdcff4a81cc6e3b8c00135",
+      "smoke_e3/frozen_val_manifest.json": "98bcaf86ad0b01cb5e824b5623ae81a51a2c43dbb9cad5a59ece013dbdcc6357",
+      "smoke_e3/smoke_cache/THEIA_E3/cache_manifest.json": "cba045ef8d2194df8de5688fd99098cc93a85bb4084a87fa6420517464a15f1e",
+      "smoke_e3/test_eval/dual_track_metrics.json": "acacd61dd6fe1b1a805c064356eaf60aba3083dbceb887e853aff7ce174fe754",
+      "THEIA_E3/seed0-6epoch-20261122/frozen_val_manifest.json": "302791c9ff4d6813e9969150746e6716927877eb89abc13308624ac5397a7a99",
+      "THEIA_E3/seed0-6epoch-20261122/test_eval/dual_track_metrics.json": "8924f0e93f58b23fe1c1a2a7895cfe35b4f5e387e0927ad2b478e8913fdec2c0",
+      "THEIA_E5/seed0-6epoch-20261122/frozen_val_manifest.json": "5a2d5d4ee20e9aa226983ce260dc53bff81aa33b20dd635b12ab73bdf401b34b",
+      "THEIA_E5/seed0-6epoch-20261122/test_eval/dual_track_metrics.json": "81a55522209df6a8542e1c12a655b139f5cddccd08e1329cfc21ef3dc84c900b"
+    }
+  },
+  "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1": {
+    "file_count": 82,
+    "tree_meta_sha256": "10f4d2c8bfa1d472fd227b19b9543dd52b0bda5879956ee287915af262eabfb4",
+    "manifest_hashes": {
+      "features_cache/THEIA_E3/cache_manifest.json": "a804db84517ee5576c2a3128298c18219af2ef2faa2338fd3e492e3c13396363",
+      "features_cache/THEIA_E5/cache_manifest.json": "78c1f06bf76418699107a6216feff3526e470d69a97691a2b1fa71fc6168bc33",
+      "smoke_e3_20261122/frozen_val_manifest.json": "a9858459a8504076067dc91e038af95fda3261b73c4b9db9d1293519da6c2a32",
+      "smoke_e3_20261122/smoke_cache/THEIA_E3/cache_manifest.json": "c53aae1e62405082068e0124ffb73b7c29ba19bbf90303e99efb8e6947f16fd4",
+      "smoke_e3_20261122/test_eval/dual_track_metrics.json": "572c6ecf125c0fc73a38d32871ace27e62f288e5ed38dea02fd58613357ad735",
+      "THEIA_E3/seed0-12epoch-20261122/frozen_val_manifest.json": "064560fc4bc625b0e1ee21c9b689c2fa3fe62c1d3c8c98249a13c288e98a36e1",
+      "THEIA_E3/seed0-12epoch-20261122/test_eval/dual_track_metrics.json": "217c43267f70ca145767407ba564ecfb9d55ed596df8a23c28fce376034d2402",
+      "THEIA_E5/seed0-12epoch-20261122/frozen_val_manifest.json": "f0fc7b637ed039ba0fad979d15b6374fbb80498f671f56d38a2424ecb6c80078",
+      "THEIA_E5/seed0-12epoch-20261122/test_eval/dual_track_metrics.json": "3520dddc5a028488e08011e6119b072498976de5c88438abc4049a49625832d4"
+    }
+  },
+  "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1": {
+    "file_count": 58,
+    "tree_meta_sha256": "7b7ff6594d0a0f78e989f66899b8c477ce55301de3d9314d27534677d6b2d7eb",
+    "manifest_hashes": {
+      "smoke_e3_20261122/frozen_val_manifest.json": "310604d12a068a6e06b83c92c318e2cecb10f5cfeeae316213e54254d3a56f61",
+      "smoke_e3_20261122/test_eval/dual_track_metrics.json": "72ebd487a28ccf11e82b603130916ca3a8864cc4dc014965cb47231dabd4643b",
+      "THEIA_E3/seed0-12epoch-20261122/frozen_val_manifest.json": "3765ef30f7661fd58ff5e1db0417b1b131894dbb1c7665a5b8dc4152c58c59d1",
+      "THEIA_E3/seed0-12epoch-20261122/test_eval/dual_track_metrics.json": "e991983318b3a995beb752203a281a3ed4b1de26c60e1668e183ee4023e82861",
+      "THEIA_E5/seed0-12epoch-20261122/frozen_val_manifest.json": "7ddf310b0b55d3917a18d515c938131053e1b6a4476287d65e86860823c9f1ec",
+      "THEIA_E5/seed0-12epoch-20261122/test_eval/dual_track_metrics.json": "c79a584460699c05d0c2d0c0de1d967be5e9c82214aeeadebed12f5ee2ac795b"
+    }
+  },
+  "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1": {
+    "file_count": 78,
+    "tree_meta_sha256": "7c60d9587925c6a40e5295b948f4784fcf955d1a1317553260814db30237e4bc",
+    "manifest_hashes": {
+      "features_cache_full_w2v/THEIA_E3/cache_manifest.json": "f5375ac9317cda31055bc02abd1af1a1114b4610580841ac790967245845de4c",
+      "features_cache_full_w2v/THEIA_E5/cache_manifest.json": "6358d9cf28cdbf6a97280522393a3aa4cc9b62d3f7449a479735a51edc070c9d",
+      "smoke_e3_paper_w2v/frozen_val_manifest.json": "aff1e1f8ffea83ece2d8e752cfd538a155bd859d72f3489a47b7f6a2d948a202",
+      "smoke_e3_paper_w2v/test_eval/dual_track_metrics.json": "950cfa2c82a5667b7b1380f91a6d14ce71fda074f1745274a25b1460d78ff43c",
+      "THEIA_E3/seed0-12epoch-paper-w2v/frozen_val_manifest.json": "150db4c407b191d901586211615888329c11d6fa79afb953443c5d489dce7f08",
+      "THEIA_E3/seed0-12epoch-paper-w2v/test_eval/dual_track_metrics.json": "35fb1e2ad855d2dc2550a37de07ca976e679a2cdeb960a1a869c5c8318e08e16",
+      "THEIA_E5/seed0-12epoch-paper-w2v/frozen_val_manifest.json": "5d25fc8ce540bf6057dd2d39838b1d6d06b6ba768e3b9c18490cf9d808b60bb5",
+      "THEIA_E5/seed0-12epoch-paper-w2v/test_eval/dual_track_metrics.json": "c733c7d7f1544dc60086e6226e640b3270b911f8ddda8c3183964180918d005b"
+    }
+  }
+}
