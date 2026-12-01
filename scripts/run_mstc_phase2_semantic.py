@@ -68,6 +68,7 @@ DEFAULT_PHASE2_2_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_pha
 DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1")
 DEFAULT_DUAL_PROTOCOL_CACHE_ROOT = DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT / "features_cache_full_w2v"
 DEFAULT_PAPER_FINAL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1")
+DEFAULT_PLAN_A_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_plan_a_alpha100_final")
 OVERLAY_PATH = ROOT / "config/experiments/mstc_phase2_semantic_v1.yml"
 SUPPORTED_OVERLAY_VERSIONS = (
     "mstc_phase2_semantic_v1",
@@ -75,6 +76,7 @@ SUPPORTED_OVERLAY_VERSIONS = (
     "mstc_phase2_2_v1",
     "mstc_phase2_2_paper_w2v",
     "mstc_paper_final_v1",
+    "mstc_plan_a_alpha100_final",
 )
 ARTIFACT_ROOT_BY_VERSION = {
     "mstc_phase2_semantic_v1": DEFAULT_ARTIFACT_ROOT,
@@ -82,6 +84,7 @@ ARTIFACT_ROOT_BY_VERSION = {
     "mstc_phase2_2_v1": DEFAULT_PHASE2_2_ARTIFACT_ROOT,
     "mstc_phase2_2_paper_w2v": DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT,
     "mstc_paper_final_v1": DEFAULT_PAPER_FINAL_ARTIFACT_ROOT,
+    "mstc_plan_a_alpha100_final": DEFAULT_PLAN_A_ARTIFACT_ROOT,
 }
 
 
@@ -200,14 +203,16 @@ def load_phase2_cfg(
             cfg.detection.gnn_training.encoder.context.multiscale.enabled = bool(ov_ms.enabled)
 
     cfg.phase2_semantic = overlay.phase2_semantic.clone()
+    if getattr(overlay, "co_anomaly_head", None) is not None:
+        cfg.co_anomaly_head = overlay.co_anomaly_head.clone()
     cfg.experiment_identity.semantics_version = overlay.version
-    if str(overlay.version) == "mstc_paper_final_v1":
+    if str(overlay.version) in ("mstc_paper_final_v1", "mstc_plan_a_alpha100_final"):
         ls_val = float(getattr(cfg.phase2_semantic, "type_label_smoothing", 0.0))
         scope_val = str(getattr(cfg.phase2_semantic, "w2v_corpus_scope", "train_only"))
         if ls_val != 0.0:
-            raise ValueError(f"mstc_paper_final_v1 requires type_label_smoothing == 0.0, got {ls_val}")
+            raise ValueError(f"{overlay.version} requires type_label_smoothing == 0.0, got {ls_val}")
         if scope_val != "train_only":
-            raise ValueError(f"mstc_paper_final_v1 requires w2v_corpus_scope == 'train_only', got {scope_val!r}")
+            raise ValueError(f"{overlay.version} requires w2v_corpus_scope == 'train_only', got {scope_val!r}")
     cfg.freeze()
     return cfg
 
@@ -912,7 +917,7 @@ def main() -> None:
     overlay_w2v_scope = _overlay_w2v_corpus_scope(resolved_overlay)
     if overlay_ver == "mstc_phase2_2_paper_w2v":
         default_cache_root = DEFAULT_DUAL_PROTOCOL_CACHE_ROOT
-    elif overlay_ver in ("mstc_phase2_1_v1", "mstc_phase2_2_v1", "mstc_paper_final_v1"):
+    elif overlay_ver in ("mstc_phase2_1_v1", "mstc_phase2_2_v1", "mstc_paper_final_v1", "mstc_plan_a_alpha100_final"):
         default_cache_root = DEFAULT_PHASE2_1_CACHE_ROOT
     else:
         default_cache_root = DEFAULT_CACHE_ROOT

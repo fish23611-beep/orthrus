@@ -1,0 +1,85 @@
+version: mstc_plan_a_alpha100_final
+base_config: mstc_rcd_aux.yml
+
+rcd:
+  enabled: false
+
+detection:
+  gnn_training:
+    num_epochs: 12
+    lr: 1.0e-4
+    lr_min: 1.0e-5
+    lr_scheduler: cosine
+    weight_decay: 1.0e-5
+    node_hid_dim: 128
+    node_out_dim: 64
+    encoder:
+      batch_size: 1024
+      edge_features: edge_type
+
+phase2_semantic:
+  enabled: true
+  w2v_corpus_scope: train_only
+  type_label_smoothing: 0.0
+  emb_dim: 64
+  feature_dim: 67
+  clusters_per_type:
+    subject: 64
+    file: 128
+    netflow: 64
+  total_clusters: 256
+  cluster_batch_size: 4096
+  bidirectional: false
+  label_smoothing: 0.05
+  semantic_weight: 0.25
+  head_hidden_dim: 128
+  rel_emb_dim: 32
+  head_dropout: 0.1
+  triplet_weight_on_type: false
+  triplet_weight_power: 0.5
+  triplet_weight_clip_min: 0.25
+  triplet_weight_clip_max: 5.0
+  triplet_weight_smoothing: 100.0
+  node_dropout: 0.25
+  history_drop_prob: 0.15
+  endpoint_independent_gate: true
+  fast_vectorized_history: true
+  orthrus_head:
+    topk: 5
+    kmeans_top_K: 20
+    kmeans_random_state: 0
+    z_fusion_alpha: 0.25
+    z_fusion_clip_low: 0.0
+    z_fusion_clip_high: 10.0
+
+co_anomaly_head:
+  score_channel: loss_type
+  use_asym_attr: true
+  use_co_subgraph: true
+  decay_positive_only: true
+  edge_familiarity_damping: true
+  use_template_dedup: true
+  energy_mode: topm_log
+  energy_top_m: 2
+  energy_eta: 0.25
+  energy_c_max: 10
+  enable_causal_bridge: true
+  bridge_max_deg: 5
+  bridge_subject_or_unseen_only: true
+  window_seconds: 900.0
+  max_component_span_sec: 900.0
+  time_unit: ns
+  beta: 1.0
+  threshold_mode: hourly_rate
+  val_events_per_hour: 1.0
+  k_min: 30
+  q_ev: 0.9995
+  hub_train_count_threshold: 1000
+  hub_degree_threshold: 200
+  min_unique_edges: 2
+  min_active_nodes: 3
+  subgraph_gating_mode: peak_anchor_asym
+  peak_anchor_alpha: 1.00
+  sensitivity_alpha_ref: 1.05
+  robust_anchor_ref: val_top2
+  random_state: 0
