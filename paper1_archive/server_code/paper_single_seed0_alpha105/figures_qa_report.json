@@ -1,0 +1,132 @@
+{
+  "fig1": {
+    "figure": "fig1_framework_architecture",
+    "text_items": 57,
+    "minimum_font_pt": 6.7,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "zero_standalone_gb": true,
+    "qa_pass": true,
+    "outputs": {
+      "pdf": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig1_framework_architecture.pdf",
+        "bytes": 44670
+      },
+      "png": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig1_framework_architecture.png",
+        "bytes": 688386,
+        "width_px": 3111,
+        "height_px": 2533,
+        "dpi": [
+          400.0,
+          400.0
+        ]
+      }
+    }
+  },
+  "fig2": {
+    "figure": "fig2_pareto_efficiency",
+    "text_items": 39,
+    "minimum_font_pt": 5.85,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "zero_standalone_gb": true,
+    "qa_pass": true,
+    "outputs": {
+      "pdf": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig2_pareto_efficiency.pdf",
+        "bytes": 36978
+      },
+      "png": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig2_pareto_efficiency.png",
+        "bytes": 530598,
+        "width_px": 3000,
+        "height_px": 1672,
+        "dpi": [
+          400.0,
+          400.0
+        ]
+      }
+    }
+  },
+  "fig3": {
+    "figure": "fig3_tail_forensics",
+    "text_items": 74,
+    "minimum_font_pt": 5.9,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "zero_standalone_gb": true,
+    "qa_pass": true,
+    "outputs": {
+      "pdf": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig3_tail_forensics.pdf",
+        "bytes": 36182
+      },
+      "png": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig3_tail_forensics.png",
+        "bytes": 428715,
+        "width_px": 2880,
+        "height_px": 2480,
+        "dpi": [
+          400.0,
+          400.0
+        ]
+      }
+    }
+  },
+  "fig4": {
+    "figure": "fig4_ablation_and_sensitivity",
+    "text_items": 91,
+    "minimum_font_pt": 5.8,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "zero_standalone_gb": true,
+    "qa_pass": true,
+    "outputs": {
+      "pdf": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig4_ablation_and_sensitivity.pdf",
+        "bytes": 36901
+      },
+      "png": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig4_ablation_and_sensitivity.png",
+        "bytes": 469579,
+        "width_px": 2960,
+        "height_px": 2420,
+        "dpi": [
+          400.0,
+          400.0
+        ]
+      }
+    }
+  },
+  "fig5": {
+    "figure": "fig5_case_study_subgraphs",
+    "text_items": 59,
+    "minimum_font_pt": 7.1,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "zero_standalone_gb": true,
+    "qa_pass": true,
+    "outputs": {
+      "pdf": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig5_case_study_subgraphs.pdf",
+        "bytes": 39320
+      },
+      "png": {
+        "path": "/home/yby/mstc/code/orthrus/analyses/paper_single_seed0_alpha105/fig5_case_study_subgraphs.png",
+        "bytes": 706305,
+        "width_px": 4760,
+        "height_px": 2180,
+        "dpi": [
+          400.0,
+          400.0
+        ]
+      }
+    }
+  }
+}

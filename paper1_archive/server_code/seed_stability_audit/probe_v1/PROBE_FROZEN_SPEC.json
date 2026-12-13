@@ -1,0 +1,156 @@
+{
+  "spec_version": "probe_stability_v1_frozen_20261208",
+  "purpose": "Composite stabilization feasibility probe (Path C) on THEIA_E5 Seeds 1 and 2 (8 epochs). NOT a single-factor causal ablation; NOT an independent closed-book validation set.",
+  "zero_leakage_contract": {
+    "stage1_train_and_val_freeze": "Zero TEST split access (enforced via Phase2FastHistory.test_opened == False). All cluster centroids, triplet weights, model selection scores J_val(ep), and VAL/VAL1 thresholds are computed strictly from TRAIN and VAL.",
+    "stage2_test_prediction_freeze": "Verifies Stage 1 SHA-256 manifest, runs TEST forward inference (bs=2048, unsmoothed loss_type) and CoAnomalyDetector gating across all 4 pre-registered gates, and freezes all binary predictions y_hat + continuous node/subgraph scores + SHA-256 to disk BEFORE any ground-truth label file is opened.",
+    "stage3_gt_scoring": "Separate read-only evaluation script reads frozen prediction manifests + ground_truth_nodes.pkl. Diagnostic checkpoints (ep04/06/08_ema, best_ep_raw, ep08_raw) and non-primary gates are strictly diagnostic controls and are NEVER used to retroactively alter the formal checkpoint or formal gate."
+  },
+  "isolation": {
+    "frozen_repo_read_only": "/home/yby/mstc/code/orthrus-next",
+    "ground_truth_root_read_only": "/home/yby/mstc/code/orthrus/Ground_Truth/darpa/",
+    "features_cache_read_only": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache/THEIA_E5",
+    "metadata_dir_read_only": "/mnt/datadisk/yby/mstc/artifacts/u4090_e5/graph_construction/THEIA_E5/build_graphs/3eb70eba13d9538396c158583c8370762c55ba1c3a9228ca8f30b5d9f5dbeddc/metadata",
+    "probe_code_dir": "/home/yby/mstc/code/orthrus/analyses/seed_stability_audit/probe_v1",
+    "probe_output_root": "/mnt/datadisk/yby/mstc/probe_stability_v1"
+  },
+  "dataset": "THEIA_E5",
+  "seeds": [1, 2],
+  "gpu_assignment": {
+    "seed1": "cuda:0",
+    "seed2": "cuda:1"
+  },
+  "training": {
+    "base_overlay_read_only": "/home/yby/mstc/code/orthrus-next/config/experiments/mstc_phase2_1_v1.yml",
+    "num_epochs": 8,
+    "optimizer": "AdamW",
+    "lr": 1.0e-4,
+    "lr_min": 1.0e-5,
+    "lr_scheduler": "cosine",
+    "lr_scheduler_T_max": 8,
+    "weight_decay": 1.0e-5,
+    "grad_clip_norm": 5.0,
+    "train_batch_size": 1024,
+    "val_infer_batch_size": 2048,
+    "test_infer_batch_size": 2048,
+    "replay_commit_batch_size": 8192,
+    "semantic_weight": 0.25,
+    "label_smoothing_semantic_train": 0.05,
+    "label_smoothing_semantic_eval": 0.0,
+    "type_label_smoothing_train": 1.0e-4,
+    "type_label_smoothing_eval": 0.0,
+    "triplet_weight_on_type": false,
+    "node_dropout": 0.25,
+    "history_drop_prob": 0.15,
+    "endpoint_independent_gate": true,
+    "fast_vectorized_history": true,
+    "determinism": {
+      "cublas_workspace_config": ":4096:8",
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false,
+      "torch_use_deterministic_algorithms": true
+    }
+  },
+  "deterministic_prototype_clustering": {
+    "fit_scope": "train_unique_nodes_only",
+    "algorithm": "MiniBatchKMeans",
+    "clusters_per_type": {
+      "subject": 64,
+      "file": 128,
+      "netflow": 64
+    },
+    "batch_size": 4096,
+    "fixed_random_state": 0,
+    "per_type_seed_formula": "fixed_random_state + node_type_id",
+    "n_init": 10,
+    "use_w2v_slice_only": true,
+    "identical_across_training_seeds": true
+  },
+  "ema": {
+    "enabled": true,
+    "decay": 0.995,
+    "param_scope": "all floating-point learnable tensors in model.named_parameters() (MSTCPhase2SemanticOrthrus has zero BatchNorm layers; immutable buffers triplet_weights and semantic_head.type_cluster_mask are copied verbatim from model.state_dict())",
+    "init_timing": "Exact deep clone of model.named_parameters() immediately after build_phase2_model_from_cache, prior to Epoch 1 Step 1.",
+    "update_timing": "Online after every optimizer.step() (every training batch): ema_p.mul_(0.995).add_(p.detach(), alpha=0.005).",
+    "checkpoint_saving": "At the end of every epoch ep in 1..8, save BOTH checkpoints/epoch_{ep:03d}_raw.pt (live optimizer weights) AND checkpoints/epoch_{ep:03d}_ema.pt (EMA shadow weights + constant buffers).",
+    "validation_weight_source": "Formal end-of-epoch VAL inference (bs=2048, model.eval(), inference=True, unsmoothed loss_type, on post-TRAIN causal history) uses EMA weights loaded temporarily into model; live raw weights are restored immediately before starting epoch ep+1."
+  },
+  "checkpoint_selection_val_only": {
+    "weight_source": "ema",
+    "candidate_epochs": [2, 3, 4, 5, 6, 7, 8],
+    "excluded_warmup_epochs": [1],
+    "signal_for_selection": "unsmoothed VAL loss_type + Plan A AsymAttr node-max scores (fit_train_familiarity strictly on TRAIN)",
+    "formula": "J_val(ep) = val_lt_mean(ep) * (1.0 + lambda_tail * max(0.0, tail_ratio(ep) - r0))",
+    "tail_ratio_definition": "val_top1_asym(ep) / max(val_top2_asym(ep), 1e-6)",
+    "constants": {
+      "r0": 1.15,
+      "lambda_tail": 0.02
+    },
+    "optimization_direction": "minimize",
+    "tie_breaking": "If |J_val(e1) - J_val(e2)| <= 1e-9, prefer smaller tail_ratio, then larger epoch.",
+    "formal_primary_checkpoint": "best_checkpoint_ema.pt (epoch_{best_ep:03d}_ema.pt)",
+    "diagnostic_control_checkpoints": [
+      "ep04_ema",
+      "ep06_ema",
+      "ep08_ema",
+      "best_ep_raw",
+      "ep08_raw"
+    ]
+  },
+  "co_anomaly_detector_plan_a_params": {
+    "score_channel": "loss_type",
+    "use_asym_attr": true,
+    "use_co_subgraph": true,
+    "decay_positive_only": true,
+    "edge_familiarity_damping": true,
+    "use_template_dedup": true,
+    "energy_mode": "topm_log",
+    "energy_top_m": 2,
+    "energy_eta": 0.25,
+    "energy_c_max": 10,
+    "enable_causal_bridge": true,
+    "bridge_max_deg": 5,
+    "bridge_subject_or_unseen_only": true,
+    "window_seconds": 900.0,
+    "max_component_span_sec": 900.0,
+    "time_unit": "ns",
+    "beta": 1.0,
+    "threshold_mode": "hourly_rate",
+    "val_events_per_hour": 1.0,
+    "k_min": 30,
+    "q_ev": 0.9995,
+    "hub_train_count_threshold": 1000,
+    "hub_degree_threshold": 200,
+    "min_unique_edges": 2,
+    "min_active_nodes": 3,
+    "topk": 5,
+    "subgraph_gating_mode": "peak_anchor_asym",
+    "peak_anchor_alpha": 1.0,
+    "random_state": 0
+  },
+  "pre_registered_unified_gates": {
+    "G1_val_max_1.00": {
+      "formula": "1.00 * val_top1_asym",
+      "role": "Plan A baseline reference"
+    },
+    "G2_val_top2_1.00": {
+      "formula": "1.00 * val_top2_asym",
+      "role": "Formal primary robust val_top2 gate for Path C Go evaluation"
+    },
+    "G3_val_top2_1.05": {
+      "formula": "1.05 * val_top2_asym",
+      "role": "Conservative +5% val_top2 robust gate reference"
+    },
+    "G4_mean_top1_3_1.05": {
+      "formula": "1.05 * mean(val_top1_asym, val_top2_asym, val_top3_asym)",
+      "role": "Trimmed top-3 mean robust gate reference"
+    }
+  },
+  "go_no_go_criteria": {
+    "evaluated_on": "formal primary checkpoint (best_checkpoint_ema.pt) for BOTH THEIA_E5 Seed 1 and THEIA_E5 Seed 2",
+    "rank_condition": "GT attack subgraph recovers to rank #1 among qualifying subgraphs (best_gt_sg_peak > best_benign_sg_peak) on BOTH Seed 1 and Seed 2.",
+    "gating_condition": "Under a single unified val_top2-family gate (primary G2_val_top2_1.00, or conservative G3_val_top2_1.05 applied identically to both seeds), BOTH Seed 1 and Seed 2 achieve TP > 0 AND VAL 50/50 FP == 0.",
+    "on_go": "Report Path B full-retrain scope & GPU time estimate (E5 S0 + E3 S0/1/2 + ablations S0) and STOP awaiting user confirmation.",
+    "on_no_go": "Strictly STOP with zero extra tuning or retraining; recommend converging back to Path A."
+  }
+}

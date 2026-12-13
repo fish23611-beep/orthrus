@@ -1,0 +1,2121 @@
+{
+  "protocol": {
+    "datasets": {
+      "THEIA_E3": {
+        "test_nodes": 699295,
+        "gt_in_test": 118,
+        "num_attacks": 2,
+        "raw_test_events": 4977126
+      },
+      "THEIA_E5": {
+        "test_nodes": 747452,
+        "gt_in_test": 69,
+        "num_attacks": 1,
+        "raw_test_events": 14605144
+      }
+    },
+    "ground_truth": "Original ORTHRUS UUID ground truth (THEIA_E3: 118 across 2 attacks; THEIA_E5: 69 in TEST across 1 attack)",
+    "adp_rule": "Strictly label-free trapezoid ADP with deterministic node_uuid tie-break (ZERO y_true peeking). ProvFusion follows §5.1.3 (vote_count desc, max_view_norm_score desc). MSTC-PIDS follows stratified (y_hat desc, asym_score desc).",
+    "std_ddof": 1
+  },
+  "datasets": {
+    "THEIA_E3": {
+      "Native_ORTHRUS (VMO)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 10,
+            "fp": 44,
+            "prec": 0.18518518518518517,
+            "rec": 0.0847457627118644,
+            "f1": 0.11627906976744186,
+            "mcc": 0.12517558194406303,
+            "auroc": 0.7605283892735581,
+            "auprc": 0.02503405326500079,
+            "adp": 0.2808377287042026,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 907.86,
+              "train_wall_min": 15.13,
+              "infer_sec": 154.37,
+              "infer_ev_s": 32241.64,
+              "infer_wall_sec_total": 222.14,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          },
+          {
+            "seed": 1,
+            "tp": 10,
+            "fp": 44,
+            "prec": 0.18518518518518517,
+            "rec": 0.0847457627118644,
+            "f1": 0.11627906976744186,
+            "mcc": 0.12517558194406303,
+            "auroc": 0.7784525258910338,
+            "auprc": 0.050130098139853675,
+            "adp": 0.634233940672989,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 764.34,
+              "train_wall_min": 12.74,
+              "infer_sec": 154.29,
+              "infer_ev_s": 32259.14,
+              "infer_wall_sec_total": 214.97,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          },
+          {
+            "seed": 2,
+            "tp": 11,
+            "fp": 46,
+            "prec": 0.19298245614035087,
+            "rec": 0.09322033898305085,
+            "f1": 0.12571428571428572,
+            "mcc": 0.1340258873946877,
+            "auroc": 0.7716572423902843,
+            "auprc": 0.06258937378068619,
+            "adp": 0.776106105502855,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 1413.17,
+              "train_wall_min": 23.55,
+              "infer_sec": 154.03,
+              "infer_ev_s": 32311.83,
+              "infer_wall_sec_total": 214.72,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 10.333333333333334,
+            "std": 0.5773502691896257,
+            "n": 3,
+            "min": 10.0,
+            "max": 11.0
+          },
+          "fp": {
+            "mean": 44.666666666666664,
+            "std": 1.1547005383792517,
+            "n": 3,
+            "min": 44.0,
+            "max": 46.0
+          },
+          "prec": {
+            "mean": 0.18778427550357377,
+            "std": 0.004501756484909363,
+            "n": 3,
+            "min": 0.18518518518518517,
+            "max": 0.19298245614035087
+          },
+          "rec": {
+            "mean": 0.08757062146892654,
+            "std": 0.004892798891437509,
+            "n": 3,
+            "min": 0.0847457627118644,
+            "max": 0.09322033898305085
+          },
+          "f1": {
+            "mean": 0.11942414174972316,
+            "std": 0.005447424466772555,
+            "n": 3,
+            "min": 0.11627906976744186,
+            "max": 0.12571428571428572
+          },
+          "mcc": {
+            "mean": 0.12812568376093791,
+            "std": 0.005109726234328571,
+            "n": 3,
+            "min": 0.12517558194406303,
+            "max": 0.1340258873946877
+          },
+          "auroc": {
+            "mean": 0.7702127191849587,
+            "std": 0.009048958715704561,
+            "n": 3,
+            "min": 0.7605283892735581,
+            "max": 0.7784525258910338
+          },
+          "auprc": {
+            "mean": 0.04591784172851355,
+            "std": 0.019128718012849738,
+            "n": 3,
+            "min": 0.02503405326500079,
+            "max": 0.06258937378068619
+          },
+          "adp": {
+            "mean": 0.5637259249600155,
+            "std": 0.2550514192746801,
+            "n": 3,
+            "min": 0.2808377287042026,
+            "max": 0.776106105502855
+          }
+        },
+        "best_seed": {
+          "seed": 2,
+          "tp": 11,
+          "fp": 46,
+          "prec": 0.19298245614035087,
+          "rec": 0.09322033898305085,
+          "f1": 0.12571428571428572,
+          "mcc": 0.1340258873946877,
+          "auroc": 0.7716572423902843,
+          "auprc": 0.06258937378068619,
+          "adp": 0.776106105502855,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 699295,
+          "intersection_rate": 1.0,
+          "efficiency": {
+            "train_wall_sec": 1413.17,
+            "train_wall_min": 23.55,
+            "infer_sec": 154.03,
+            "infer_ev_s": 32311.83,
+            "infer_wall_sec_total": 214.72,
+            "peak_vram_train_alloc_mib": 2310.71,
+            "peak_vram_train_resv_mib": 4596.0,
+            "peak_vram_infer_alloc_mib": 2674.39,
+            "peak_vram_infer_resv_mib": 7918.0,
+            "peak_vram_mib": 2674.39
+          }
+        }
+      },
+      "VELOX": {
+        "seeds": [
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E3_seed0_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 700902,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9977072400991864,
+            "tp": 0,
+            "fp": 6,
+            "fn": 118,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -3.805350931182239e-05,
+            "auroc": 0.8462368455813776,
+            "auprc": 0.0018867438784789378,
+            "adp": 0.0070567058089023435,
+            "adp_tiebreak_reverse": 0.007052381691008855,
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 0,
+              "embed_nodes_seed": 0,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.18715059757232666,
+              "num_epochs": 8,
+              "train_wall_sec": 82.4599,
+              "train_epoch_mean_sec": 10.3075,
+              "infer_test_compute_sec": 0.4521,
+              "infer_test_wall_sec": 35.1719,
+              "test_num_edges": 5002043,
+              "infer_ev_s_compute": 11064051.55,
+              "infer_ev_s_wall": 142216.86,
+              "peak_train_gpu_alloc_mib": 1040.45,
+              "peak_train_gpu_resv_mib": 1232.0,
+              "peak_infer_gpu_alloc_mib": 5078.61,
+              "peak_infer_gpu_resv_mib": 5120.0
+            },
+            "seed": 0,
+            "peak_host_rss_gib": null
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E3_seed1_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 700902,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9977072400991864,
+            "tp": 0,
+            "fp": 2,
+            "fn": 118,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -2.1970141009225914e-05,
+            "auroc": 0.8452983511388923,
+            "auprc": 0.001668882256990735,
+            "adp": 0.006902061288645796,
+            "adp_tiebreak_reverse": 0.006902061288645796,
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 1,
+              "embed_nodes_seed": 1,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.20066148042678833,
+              "num_epochs": 8,
+              "train_wall_sec": 68.8886,
+              "train_epoch_mean_sec": 8.6111,
+              "infer_test_compute_sec": 0.436,
+              "infer_test_wall_sec": 34.5061,
+              "test_num_edges": 5002043,
+              "infer_ev_s_compute": 11471774.69,
+              "infer_ev_s_wall": 144961.05,
+              "peak_train_gpu_alloc_mib": 1040.45,
+              "peak_train_gpu_resv_mib": 1232.0,
+              "peak_infer_gpu_alloc_mib": 5078.61,
+              "peak_infer_gpu_resv_mib": 5120.0
+            },
+            "seed": 1,
+            "peak_host_rss_gib": null
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E3_seed2_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 700902,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9977072400991864,
+            "tp": 16,
+            "fp": 450,
+            "fn": 102,
+            "prec": 0.034334763948497854,
+            "rec": 0.13559322033898305,
+            "f1": 0.0547945205479452,
+            "mcc": 0.06792470719802203,
+            "auroc": 0.8781688982370871,
+            "auprc": 0.05723437270180757,
+            "adp": 0.3491749591821868,
+            "adp_tiebreak_reverse": 0.33727019727742497,
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 2,
+              "embed_nodes_seed": 2,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.20402973890304565,
+              "num_epochs": 8,
+              "train_wall_sec": 68.8832,
+              "train_epoch_mean_sec": 8.6104,
+              "infer_test_compute_sec": 0.4457,
+              "infer_test_wall_sec": 34.7422,
+              "test_num_edges": 5002043,
+              "infer_ev_s_compute": 11222273.85,
+              "infer_ev_s_wall": 143975.95,
+              "peak_train_gpu_alloc_mib": 1040.45,
+              "peak_train_gpu_resv_mib": 1232.0,
+              "peak_infer_gpu_alloc_mib": 5078.61,
+              "peak_infer_gpu_resv_mib": 5120.0
+            },
+            "seed": 2,
+            "peak_host_rss_gib": null
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 5.333333333333333,
+            "std": 9.237604307034013,
+            "n": 3,
+            "min": 0.0,
+            "max": 16.0
+          },
+          "fp": {
+            "mean": 152.66666666666666,
+            "std": 257.5059869854162,
+            "n": 3,
+            "min": 2.0,
+            "max": 450.0
+          },
+          "prec": {
+            "mean": 0.011444921316165951,
+            "std": 0.019823185208227494,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.034334763948497854
+          },
+          "rec": {
+            "mean": 0.04519774011299435,
+            "std": 0.0782847822630001,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.13559322033898305
+          },
+          "f1": {
+            "mean": 0.0182648401826484,
+            "std": 0.031635631188472645,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.0547945205479452
+          },
+          "mcc": {
+            "mean": 0.02262156118256699,
+            "std": 0.03923367614488749,
+            "n": 3,
+            "min": -3.805350931182239e-05,
+            "max": 0.06792470719802203
+          },
+          "auroc": {
+            "mean": 0.8565680316524523,
+            "std": 0.018712783621365303,
+            "n": 3,
+            "min": 0.8452983511388923,
+            "max": 0.8781688982370871
+          },
+          "auprc": {
+            "mean": 0.02026333294575908,
+            "std": 0.03201804493413078,
+            "n": 3,
+            "min": 0.001668882256990735,
+            "max": 0.05723437270180757
+          },
+          "adp": {
+            "mean": 0.1210445754265783,
+            "std": 0.1975667228383687,
+            "n": 3,
+            "min": 0.006902061288645796,
+            "max": 0.3491749591821868
+          }
+        },
+        "best_seed": {
+          "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E3_seed2_export.npz",
+          "model_epoch_dir": "model_epoch_7",
+          "exported_nodes": 700902,
+          "ref_nodes": 699295,
+          "intersection_nodes": 699295,
+          "intersection_rate_vs_ref": 1.0,
+          "intersection_rate_vs_export": 0.9977072400991864,
+          "tp": 16,
+          "fp": 450,
+          "fn": 102,
+          "prec": 0.034334763948497854,
+          "rec": 0.13559322033898305,
+          "f1": 0.0547945205479452,
+          "mcc": 0.06792470719802203,
+          "auroc": 0.8781688982370871,
+          "auprc": 0.05723437270180757,
+          "adp": 0.3491749591821868,
+          "adp_tiebreak_reverse": 0.33727019727742497,
+          "timing": {
+            "dataset": "THEIA_E3",
+            "seed": 2,
+            "embed_nodes_seed": 2,
+            "run_evaluation": "best_epoch",
+            "best_epoch": 7,
+            "best_val_ap": 0.20402973890304565,
+            "num_epochs": 8,
+            "train_wall_sec": 68.8832,
+            "train_epoch_mean_sec": 8.6104,
+            "infer_test_compute_sec": 0.4457,
+            "infer_test_wall_sec": 34.7422,
+            "test_num_edges": 5002043,
+            "infer_ev_s_compute": 11222273.85,
+            "infer_ev_s_wall": 143975.95,
+            "peak_train_gpu_alloc_mib": 1040.45,
+            "peak_train_gpu_resv_mib": 1232.0,
+            "peak_infer_gpu_alloc_mib": 5078.61,
+            "peak_infer_gpu_resv_mib": 5120.0
+          },
+          "seed": 2,
+          "peak_host_rss_gib": null
+        }
+      },
+      "MSTC-PIDS (Frozen α=1.05×val_max)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 18,
+            "fp": 2,
+            "prec": 0.9,
+            "rec": 0.15254237288135594,
+            "f1": 0.2608695652173913,
+            "mcc": 0.37049122416852537,
+            "auroc": 0.8594435532836997,
+            "auprc": 0.18735743916804376,
+            "adp": 0.9732963597363569,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 1813.03,
+              "train_wall_min": 30.22,
+              "infer_sec": 234.96,
+              "infer_ev_s": 21183.07,
+              "peak_vram_train_alloc_mib": 903.59,
+              "peak_vram_train_resv_mib": 1834.0,
+              "peak_vram_infer_alloc_mib": 867.73,
+              "peak_vram_infer_resv_mib": 2920.0,
+              "peak_vram_mib": 903.59
+            }
+          },
+          {
+            "seed": 1,
+            "tp": 0,
+            "fp": 0,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "auroc": 0.842672412695963,
+            "auprc": 0.1894061098678664,
+            "adp": 0.999916331396322,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 995.0,
+              "train_wall_min": 16.58,
+              "infer_sec": 34.34,
+              "infer_ev_s": 144926.05,
+              "peak_vram_train_alloc_mib": 901.44,
+              "peak_vram_train_resv_mib": 960.0,
+              "peak_vram_infer_alloc_mib": 1999.37,
+              "peak_vram_infer_resv_mib": 2100.0,
+              "peak_vram_mib": 1999.37
+            }
+          },
+          {
+            "seed": 2,
+            "tp": 0,
+            "fp": 0,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "auroc": 0.8582427165032749,
+            "auprc": 0.16443013414229907,
+            "adp": 0.9260767914977349,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 4970.87,
+              "train_wall_min": 82.85,
+              "infer_sec": 32.02,
+              "infer_ev_s": 155440.21,
+              "peak_vram_train_alloc_mib": 901.44,
+              "peak_vram_train_resv_mib": 960.0,
+              "peak_vram_infer_alloc_mib": 1999.37,
+              "peak_vram_infer_resv_mib": 2100.0,
+              "peak_vram_mib": 1999.37
+            }
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 6.0,
+            "std": 10.392304845413264,
+            "n": 3,
+            "min": 0.0,
+            "max": 18.0
+          },
+          "fp": {
+            "mean": 0.6666666666666666,
+            "std": 1.1547005383792517,
+            "n": 3,
+            "min": 0.0,
+            "max": 2.0
+          },
+          "prec": {
+            "mean": 0.3,
+            "std": 0.5196152422706632,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.9
+          },
+          "rec": {
+            "mean": 0.05084745762711865,
+            "std": 0.08807038004587513,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.15254237288135594
+          },
+          "f1": {
+            "mean": 0.08695652173913043,
+            "std": 0.15061311370164152,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.2608695652173913
+          },
+          "mcc": {
+            "mean": 0.12349707472284178,
+            "std": 0.2139032080060921,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.37049122416852537
+          },
+          "auroc": {
+            "mean": 0.8534528941609792,
+            "std": 0.00935545764281326,
+            "n": 3,
+            "min": 0.842672412695963,
+            "max": 0.8594435532836997
+          },
+          "auprc": {
+            "mean": 0.18039789439273637,
+            "std": 0.013866372577955026,
+            "n": 3,
+            "min": 0.16443013414229907,
+            "max": 0.1894061098678664
+          },
+          "adp": {
+            "mean": 0.9664298275434713,
+            "std": 0.03739560617740683,
+            "n": 3,
+            "min": 0.9260767914977349,
+            "max": 0.999916331396322
+          }
+        },
+        "best_seed": {
+          "seed": 0,
+          "tp": 18,
+          "fp": 2,
+          "prec": 0.9,
+          "rec": 0.15254237288135594,
+          "f1": 0.2608695652173913,
+          "mcc": 0.37049122416852537,
+          "auroc": 0.8594435532836997,
+          "auprc": 0.18735743916804376,
+          "adp": 0.9732963597363569,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 699295,
+          "intersection_rate": 1.0,
+          "efficiency": {
+            "train_wall_sec": 1813.03,
+            "train_wall_min": 30.22,
+            "infer_sec": 234.96,
+            "infer_ev_s": 21183.07,
+            "peak_vram_train_alloc_mib": 903.59,
+            "peak_vram_train_resv_mib": 1834.0,
+            "peak_vram_infer_alloc_mib": 867.73,
+            "peak_vram_infer_resv_mib": 2920.0,
+            "peak_vram_mib": 903.59
+          }
+        }
+      },
+      "MSTC-PIDS (val_top2 稳健锚定)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 24,
+            "fp": 7,
+            "prec": 0.7741935483870968,
+            "rec": 0.2033898305084746,
+            "f1": 0.3221476510067114,
+            "mcc": 0.39677197959114885,
+            "auroc": 0.8594435532836997,
+            "auprc": 0.18735743916804376,
+            "adp": 0.9732963597363569,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0
+          },
+          {
+            "seed": 1,
+            "tp": 23,
+            "fp": 9,
+            "prec": 0.71875,
+            "rec": 0.19491525423728814,
+            "f1": 0.30666666666666664,
+            "mcc": 0.3742453848986062,
+            "auroc": 0.842672412695963,
+            "auprc": 0.1894061098678664,
+            "adp": 0.999916331396322,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0
+          },
+          {
+            "seed": 2,
+            "tp": 17,
+            "fp": 7,
+            "prec": 0.7083333333333334,
+            "rec": 0.1440677966101695,
+            "f1": 0.23943661971830985,
+            "mcc": 0.31940589189652363,
+            "auroc": 0.8582427165032749,
+            "auprc": 0.16443013414229907,
+            "adp": 0.9260767914977349,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 699295,
+            "intersection_rate": 1.0
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 21.333333333333332,
+            "std": 3.7859388972001824,
+            "n": 3,
+            "min": 17.0,
+            "max": 24.0
+          },
+          "fp": {
+            "mean": 7.666666666666667,
+            "std": 1.1547005383792517,
+            "n": 3,
+            "min": 7.0,
+            "max": 9.0
+          },
+          "prec": {
+            "mean": 0.7337589605734767,
+            "std": 0.03540259390008201,
+            "n": 3,
+            "min": 0.7083333333333334,
+            "max": 0.7741935483870968
+          },
+          "rec": {
+            "mean": 0.18079096045197743,
+            "std": 0.032084227942374435,
+            "n": 3,
+            "min": 0.1440677966101695,
+            "max": 0.2033898305084746
+          },
+          "f1": {
+            "mean": 0.28941697913056263,
+            "std": 0.0439709274892815,
+            "n": 3,
+            "min": 0.23943661971830985,
+            "max": 0.3221476510067114
+          },
+          "mcc": {
+            "mean": 0.36347441879542625,
+            "std": 0.03979181026781766,
+            "n": 3,
+            "min": 0.31940589189652363,
+            "max": 0.39677197959114885
+          },
+          "auroc": {
+            "mean": 0.8534528941609792,
+            "std": 0.00935545764281326,
+            "n": 3,
+            "min": 0.842672412695963,
+            "max": 0.8594435532836997
+          },
+          "auprc": {
+            "mean": 0.18039789439273637,
+            "std": 0.013866372577955026,
+            "n": 3,
+            "min": 0.16443013414229907,
+            "max": 0.1894061098678664
+          },
+          "adp": {
+            "mean": 0.9664298275434713,
+            "std": 0.03739560617740683,
+            "n": 3,
+            "min": 0.9260767914977349,
+            "max": 0.999916331396322
+          }
+        },
+        "best_seed": {
+          "seed": 0,
+          "tp": 24,
+          "fp": 7,
+          "prec": 0.7741935483870968,
+          "rec": 0.2033898305084746,
+          "f1": 0.3221476510067114,
+          "mcc": 0.39677197959114885,
+          "auroc": 0.8594435532836997,
+          "auprc": 0.18735743916804376,
+          "adp": 0.9732963597363569,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 699295,
+          "intersection_rate": 1.0
+        }
+      },
+      "ProvFusion": {
+        "seeds": [
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E3_seed0_export.npz",
+            "exported_nodes": 699295,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 77,
+            "fp": 19,
+            "fn": 41,
+            "prec": 0.8020833333333334,
+            "rec": 0.652542372881356,
+            "f1": 0.719626168224299,
+            "mcc": 0.7234177925594556,
+            "auroc": 0.9891819784340635,
+            "auprc": 0.5767342432063698,
+            "adp": 0.9837667184736806,
+            "adp_tiebreak_reverse": 0.9828476008266217,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.9880306793146606,
+              "auprc_max_view_norm": 0.38625270915184107,
+              "auroc_score_fused_max": 0.9889270115956913,
+              "auprc_score_fused_max": 0.42916120319586226,
+              "adp_vote_then_fused": 0.9842906293123788
+            },
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 0,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E3_seed0_loss_sce_dim_64_nhd_8_nh_0.3_nl_2_lr_0.0015_lsf_0.001_mp_20_mpf_50_wd_0.001_wdf_1e-05_gatedge_gat.pt",
+              "mae_train_sec": 80.6129,
+              "embed_sec": 1.0757,
+              "link_pred_train_and_infer_sec": 640.1841,
+              "knn_sec": 37.2897,
+              "agg_sec": 0.1163,
+              "eval_voting_sec": 29.4544,
+              "total_wall_sec": 793.603,
+              "peak_vram_mae_train_alloc_mib": 3947.72,
+              "peak_vram_mae_train_resv_mib": 4184.0,
+              "peak_vram_infer_alloc_mib": 4128.19,
+              "peak_vram_infer_resv_mib": 6294.0,
+              "peak_vram_overall_alloc_mib": 4128.19,
+              "peak_vram_overall_resv_mib": 6294.0,
+              "num_test_dgl_edges": 3471750,
+              "num_train_dgl_edges": 2276165,
+              "num_val_dgl_edges": 178400
+            },
+            "seed": 0,
+            "lp_timing": {
+              "lp_train_sec": 631.8836,
+              "lp_infer_test_sec": 6.9722,
+              "lp_infer_val_sec": 0.7895
+            },
+            "peak_host_rss_gib": null
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E3_seed1_export.npz",
+            "exported_nodes": 699295,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 87,
+            "fp": 61,
+            "fn": 31,
+            "prec": 0.5878378378378378,
+            "rec": 0.7372881355932204,
+            "f1": 0.6541353383458647,
+            "mcc": 0.6582718967297648,
+            "auroc": 0.986771183980158,
+            "auprc": 0.7092715288921583,
+            "adp": 0.9999156293123788,
+            "adp_tiebreak_reverse": 0.9999156293123788,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.9858573977642431,
+              "auprc_max_view_norm": 0.6394333397747515,
+              "auroc_score_fused_max": 0.9865549491202041,
+              "auprc_score_fused_max": 0.6882774483946477,
+              "adp_vote_then_fused": 0.9999156293123788
+            },
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 1,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E3_seed1_loss_sce_dim_64_nhd_8_nh_0.3_nl_2_lr_0.0015_lsf_0.001_mp_20_mpf_50_wd_0.001_wdf_1e-05_gatedge_gat.pt",
+              "mae_train_sec": 7.0397,
+              "embed_sec": 1.0335,
+              "link_pred_train_and_infer_sec": 243.106,
+              "knn_sec": 37.1368,
+              "agg_sec": 0.0746,
+              "eval_voting_sec": 5.5654,
+              "total_wall_sec": 299.0467,
+              "peak_vram_mae_train_alloc_mib": 3947.72,
+              "peak_vram_mae_train_resv_mib": 4184.0,
+              "peak_vram_infer_alloc_mib": 4128.19,
+              "peak_vram_infer_resv_mib": 6294.0,
+              "peak_vram_overall_alloc_mib": 4128.19,
+              "peak_vram_overall_resv_mib": 6294.0,
+              "num_test_dgl_edges": 3471750,
+              "num_train_dgl_edges": 2276165,
+              "num_val_dgl_edges": 178400
+            },
+            "seed": 1,
+            "lp_timing": {
+              "lp_train_sec": 235.8171,
+              "lp_infer_test_sec": 6.3751,
+              "lp_infer_val_sec": 0.7375
+            },
+            "peak_host_rss_gib": null
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E3_seed2_export.npz",
+            "exported_nodes": 699295,
+            "ref_nodes": 699295,
+            "intersection_nodes": 699295,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 85,
+            "fp": 27,
+            "fn": 33,
+            "prec": 0.7589285714285714,
+            "rec": 0.7203389830508474,
+            "f1": 0.7391304347826086,
+            "mcc": 0.7393392531432995,
+            "auroc": 0.9862253182270496,
+            "auprc": 0.6470592028638109,
+            "adp": 0.999915629312379,
+            "adp_tiebreak_reverse": 0.999915629312379,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.9857409533528319,
+              "auprc_max_view_norm": 0.5117374328782749,
+              "auroc_score_fused_max": 0.9909875879978308,
+              "auprc_score_fused_max": 0.5636061818911472,
+              "adp_vote_then_fused": 0.9999156293123788
+            },
+            "timing": {
+              "dataset": "THEIA_E3",
+              "seed": 2,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E3_seed2_loss_sce_dim_64_nhd_8_nh_0.3_nl_2_lr_0.0015_lsf_0.001_mp_20_mpf_50_wd_0.001_wdf_1e-05_gatedge_gat.pt",
+              "mae_train_sec": 6.8706,
+              "embed_sec": 1.0367,
+              "link_pred_train_and_infer_sec": 218.3504,
+              "knn_sec": 37.1516,
+              "agg_sec": 0.0725,
+              "eval_voting_sec": 5.2717,
+              "total_wall_sec": 273.7243,
+              "peak_vram_mae_train_alloc_mib": 3947.72,
+              "peak_vram_mae_train_resv_mib": 4184.0,
+              "peak_vram_infer_alloc_mib": 4128.19,
+              "peak_vram_infer_resv_mib": 6294.0,
+              "peak_vram_overall_alloc_mib": 4128.19,
+              "peak_vram_overall_resv_mib": 6294.0,
+              "num_test_dgl_edges": 3471750,
+              "num_train_dgl_edges": 2276165,
+              "num_val_dgl_edges": 178400
+            },
+            "seed": 2,
+            "lp_timing": {
+              "lp_train_sec": 210.9795,
+              "lp_infer_test_sec": 6.3872,
+              "lp_infer_val_sec": 0.7971
+            },
+            "peak_host_rss_gib": null
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 83.0,
+            "std": 5.291502622129181,
+            "n": 3,
+            "min": 77.0,
+            "max": 87.0
+          },
+          "fp": {
+            "mean": 35.666666666666664,
+            "std": 22.300971578236975,
+            "n": 3,
+            "min": 19.0,
+            "max": 61.0
+          },
+          "prec": {
+            "mean": 0.7162832475332476,
+            "std": 0.11331041797924148,
+            "n": 3,
+            "min": 0.5878378378378378,
+            "max": 0.8020833333333334
+          },
+          "rec": {
+            "mean": 0.7033898305084746,
+            "std": 0.044843242560416774,
+            "n": 3,
+            "min": 0.652542372881356,
+            "max": 0.7372881355932204
+          },
+          "f1": {
+            "mean": 0.7042973137842573,
+            "std": 0.04452271261284333,
+            "n": 3,
+            "min": 0.6541353383458647,
+            "max": 0.7391304347826086
+          },
+          "mcc": {
+            "mean": 0.7070096474775066,
+            "std": 0.042952293160464436,
+            "n": 3,
+            "min": 0.6582718967297648,
+            "max": 0.7393392531432995
+          },
+          "auroc": {
+            "mean": 0.9873928268804236,
+            "std": 0.0015733053792963989,
+            "n": 3,
+            "min": 0.9862253182270496,
+            "max": 0.9891819784340635
+          },
+          "auprc": {
+            "mean": 0.644354991654113,
+            "std": 0.06631001125726846,
+            "n": 3,
+            "min": 0.5767342432063698,
+            "max": 0.7092715288921583
+          },
+          "adp": {
+            "mean": 0.9945326590328127,
+            "std": 0.009323578019841725,
+            "n": 3,
+            "min": 0.9837667184736806,
+            "max": 0.999915629312379
+          }
+        },
+        "best_seed": {
+          "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E3_seed2_export.npz",
+          "exported_nodes": 699295,
+          "ref_nodes": 699295,
+          "intersection_nodes": 699295,
+          "intersection_rate_vs_ref": 1.0,
+          "intersection_rate_vs_export": 1.0,
+          "tp": 85,
+          "fp": 27,
+          "fn": 33,
+          "prec": 0.7589285714285714,
+          "rec": 0.7203389830508474,
+          "f1": 0.7391304347826086,
+          "mcc": 0.7393392531432995,
+          "auroc": 0.9862253182270496,
+          "auprc": 0.6470592028638109,
+          "adp": 0.999915629312379,
+          "adp_tiebreak_reverse": 0.999915629312379,
+          "diagnostics": {
+            "auroc_max_view_norm": 0.9857409533528319,
+            "auprc_max_view_norm": 0.5117374328782749,
+            "auroc_score_fused_max": 0.9909875879978308,
+            "auprc_score_fused_max": 0.5636061818911472,
+            "adp_vote_then_fused": 0.9999156293123788
+          },
+          "timing": {
+            "dataset": "THEIA_E3",
+            "seed": 2,
+            "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E3_seed2_loss_sce_dim_64_nhd_8_nh_0.3_nl_2_lr_0.0015_lsf_0.001_mp_20_mpf_50_wd_0.001_wdf_1e-05_gatedge_gat.pt",
+            "mae_train_sec": 6.8706,
+            "embed_sec": 1.0367,
+            "link_pred_train_and_infer_sec": 218.3504,
+            "knn_sec": 37.1516,
+            "agg_sec": 0.0725,
+            "eval_voting_sec": 5.2717,
+            "total_wall_sec": 273.7243,
+            "peak_vram_mae_train_alloc_mib": 3947.72,
+            "peak_vram_mae_train_resv_mib": 4184.0,
+            "peak_vram_infer_alloc_mib": 4128.19,
+            "peak_vram_infer_resv_mib": 6294.0,
+            "peak_vram_overall_alloc_mib": 4128.19,
+            "peak_vram_overall_resv_mib": 6294.0,
+            "num_test_dgl_edges": 3471750,
+            "num_train_dgl_edges": 2276165,
+            "num_val_dgl_edges": 178400
+          },
+          "seed": 2,
+          "lp_timing": {
+            "lp_train_sec": 210.9795,
+            "lp_infer_test_sec": 6.3872,
+            "lp_infer_val_sec": 0.7971
+          },
+          "peak_host_rss_gib": null
+        }
+      }
+    },
+    "THEIA_E5": {
+      "Native_ORTHRUS (VMO)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 2,
+            "fp": 7,
+            "prec": 0.2222222222222222,
+            "rec": 0.028985507246376812,
+            "f1": 0.05128205128205128,
+            "mcc": 0.08022808177516885,
+            "auroc": 0.8080217082885175,
+            "auprc": 0.006936040995231758,
+            "adp": 0.22217606541215282,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 3937.54,
+              "train_wall_min": 65.63,
+              "infer_sec": 1996.91,
+              "infer_ev_s": 7313.86,
+              "infer_wall_sec_total": 2253.58,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          },
+          {
+            "seed": 1,
+            "tp": 0,
+            "fp": 4,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -2.22275932751491e-05,
+            "auroc": 0.8072005531494464,
+            "auprc": 0.006940855465448554,
+            "adp": 0.22217606541215282,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 8865.48,
+              "train_wall_min": 147.76,
+              "infer_sec": 656.19,
+              "infer_ev_s": 22257.51,
+              "infer_wall_sec_total": 3280.76,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          },
+          {
+            "seed": 2,
+            "tp": 0,
+            "fp": 2,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -1.5717260906429693e-05,
+            "auroc": 0.8180483370505552,
+            "auprc": 0.0032039545293180193,
+            "adp": 0.09519193842802581,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 8783.87,
+              "train_wall_min": 146.4,
+              "infer_sec": 1131.09,
+              "infer_ev_s": 12912.47,
+              "infer_wall_sec_total": 2219.11,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 0.6666666666666666,
+            "std": 1.1547005383792517,
+            "n": 3,
+            "min": 0.0,
+            "max": 2.0
+          },
+          "fp": {
+            "mean": 4.333333333333333,
+            "std": 2.516611478423583,
+            "n": 3,
+            "min": 2.0,
+            "max": 7.0
+          },
+          "prec": {
+            "mean": 0.07407407407407407,
+            "std": 0.12830005981991682,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.2222222222222222
+          },
+          "rec": {
+            "mean": 0.00966183574879227,
+            "std": 0.016734790411293502,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.028985507246376812
+          },
+          "f1": {
+            "mean": 0.017094017094017092,
+            "std": 0.029607706112288502,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.05128205128205128
+          },
+          "mcc": {
+            "mean": 0.02673004564032909,
+            "std": 0.04633065845970217,
+            "n": 3,
+            "min": -2.22275932751491e-05,
+            "max": 0.08022808177516885
+          },
+          "auroc": {
+            "mean": 0.811090199496173,
+            "std": 0.006039895082688412,
+            "n": 3,
+            "min": 0.8072005531494464,
+            "max": 0.8180483370505552
+          },
+          "auprc": {
+            "mean": 0.00569361699666611,
+            "std": 0.002156112287375638,
+            "n": 3,
+            "min": 0.0032039545293180193,
+            "max": 0.006940855465448554
+          },
+          "adp": {
+            "mean": 0.1798480230841105,
+            "std": 0.07331431989709535,
+            "n": 3,
+            "min": 0.09519193842802581,
+            "max": 0.22217606541215282
+          }
+        },
+        "best_seed": {
+          "seed": 0,
+          "tp": 2,
+          "fp": 7,
+          "prec": 0.2222222222222222,
+          "rec": 0.028985507246376812,
+          "f1": 0.05128205128205128,
+          "mcc": 0.08022808177516885,
+          "auroc": 0.8080217082885175,
+          "auprc": 0.006936040995231758,
+          "adp": 0.22217606541215282,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 747452,
+          "intersection_rate": 1.0,
+          "efficiency": {
+            "train_wall_sec": 3937.54,
+            "train_wall_min": 65.63,
+            "infer_sec": 1996.91,
+            "infer_ev_s": 7313.86,
+            "infer_wall_sec_total": 2253.58,
+            "peak_vram_train_alloc_mib": 4148.86,
+            "peak_vram_train_resv_mib": 11688.0,
+            "peak_vram_infer_alloc_mib": 4033.33,
+            "peak_vram_infer_resv_mib": 11640.0,
+            "peak_vram_mib": 4148.86
+          }
+        }
+      },
+      "VELOX": {
+        "seeds": [
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E5_seed0_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 749962,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9966531637602972,
+            "tp": 2,
+            "fp": 4,
+            "fn": 67,
+            "prec": 0.3333333333333333,
+            "rec": 0.028985507246376812,
+            "f1": 0.05333333333333334,
+            "mcc": 0.09827234608981063,
+            "auroc": 0.8593226855128717,
+            "auprc": 0.029835620374399005,
+            "adp": 0.9999538431899306,
+            "adp_tiebreak_reverse": 0.9999538431899307,
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 0,
+              "embed_nodes_seed": 0,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.49117714166641235,
+              "num_epochs": 8,
+              "train_wall_sec": 180.6682,
+              "train_epoch_mean_sec": 22.5835,
+              "infer_test_compute_sec": 0.3507,
+              "infer_test_wall_sec": 95.9529,
+              "test_num_edges": 14652027,
+              "infer_ev_s_compute": 41781291.08,
+              "infer_ev_s_wall": 152700.22,
+              "peak_train_gpu_alloc_mib": 2001.89,
+              "peak_train_gpu_resv_mib": 2280.0,
+              "peak_infer_gpu_alloc_mib": 2838.47,
+              "peak_infer_gpu_resv_mib": 2892.0
+            },
+            "seed": 0,
+            "peak_host_rss_gib": 43.77
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E5_seed1_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 749962,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9966531637602972,
+            "tp": 2,
+            "fp": 0,
+            "fn": 67,
+            "prec": 1.0,
+            "rec": 0.028985507246376812,
+            "f1": 0.056338028169014086,
+            "mcc": 0.1702436754786977,
+            "auroc": 0.848023733131648,
+            "auprc": 0.029727960641889102,
+            "adp": 0.9999538431899307,
+            "adp_tiebreak_reverse": 0.9999538431899307,
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 1,
+              "embed_nodes_seed": 1,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.48979687690734863,
+              "num_epochs": 8,
+              "train_wall_sec": 172.8761,
+              "train_epoch_mean_sec": 21.6095,
+              "infer_test_compute_sec": 0.3412,
+              "infer_test_wall_sec": 490.2671,
+              "test_num_edges": 14652027,
+              "infer_ev_s_compute": 42938214.64,
+              "infer_ev_s_wall": 29885.8,
+              "peak_train_gpu_alloc_mib": 2001.89,
+              "peak_train_gpu_resv_mib": 2280.0,
+              "peak_infer_gpu_alloc_mib": 2838.47,
+              "peak_infer_gpu_resv_mib": 2892.0
+            },
+            "seed": 1,
+            "peak_host_rss_gib": 43.51
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E5_seed2_export.npz",
+            "model_epoch_dir": "model_epoch_7",
+            "exported_nodes": 749962,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 0.9966531637602972,
+            "tp": 2,
+            "fp": 6,
+            "fn": 67,
+            "prec": 0.25,
+            "rec": 0.028985507246376812,
+            "f1": 0.05194805194805195,
+            "mcc": 0.08509860340437767,
+            "auroc": 0.8559986520695683,
+            "auprc": 0.030515023003953527,
+            "adp": 0.9999538431899304,
+            "adp_tiebreak_reverse": 0.9999538431899307,
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 2,
+              "embed_nodes_seed": 2,
+              "run_evaluation": "best_epoch",
+              "best_epoch": 7,
+              "best_val_ap": 0.4976564049720764,
+              "num_epochs": 8,
+              "train_wall_sec": 171.7433,
+              "train_epoch_mean_sec": 21.4679,
+              "infer_test_compute_sec": 0.3387,
+              "infer_test_wall_sec": 96.0081,
+              "test_num_edges": 14652027,
+              "infer_ev_s_compute": 43260825.97,
+              "infer_ev_s_wall": 152612.4,
+              "peak_train_gpu_alloc_mib": 2001.89,
+              "peak_train_gpu_resv_mib": 2280.0,
+              "peak_infer_gpu_alloc_mib": 2838.47,
+              "peak_infer_gpu_resv_mib": 2892.0
+            },
+            "seed": 2,
+            "peak_host_rss_gib": 43.21
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 2.0,
+            "std": 0.0,
+            "n": 3,
+            "min": 2.0,
+            "max": 2.0
+          },
+          "fp": {
+            "mean": 3.3333333333333335,
+            "std": 3.0550504633038935,
+            "n": 3,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "prec": {
+            "mean": 0.5277777777777778,
+            "std": 0.4110735718596873,
+            "n": 3,
+            "min": 0.25,
+            "max": 1.0
+          },
+          "rec": {
+            "mean": 0.028985507246376812,
+            "std": 0.0,
+            "n": 3,
+            "min": 0.028985507246376812,
+            "max": 0.028985507246376812
+          },
+          "f1": {
+            "mean": 0.05387313781679979,
+            "std": 0.002244218007554326,
+            "n": 3,
+            "min": 0.05194805194805195,
+            "max": 0.056338028169014086
+          },
+          "mcc": {
+            "mean": 0.11787154165762866,
+            "std": 0.04583139944202525,
+            "n": 3,
+            "min": 0.08509860340437767,
+            "max": 0.1702436754786977
+          },
+          "auroc": {
+            "mean": 0.854448356904696,
+            "std": 0.005806818625715795,
+            "n": 3,
+            "min": 0.848023733131648,
+            "max": 0.8593226855128717
+          },
+          "auprc": {
+            "mean": 0.030026201340080546,
+            "std": 0.0004267406926983754,
+            "n": 3,
+            "min": 0.029727960641889102,
+            "max": 0.030515023003953527
+          },
+          "adp": {
+            "mean": 0.9999538431899305,
+            "std": 1.9229626863835638e-16,
+            "n": 3,
+            "min": 0.9999538431899304,
+            "max": 0.9999538431899307
+          }
+        },
+        "best_seed": {
+          "export_path": "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E5_seed1_export.npz",
+          "model_epoch_dir": "model_epoch_7",
+          "exported_nodes": 749962,
+          "ref_nodes": 747452,
+          "intersection_nodes": 747452,
+          "intersection_rate_vs_ref": 1.0,
+          "intersection_rate_vs_export": 0.9966531637602972,
+          "tp": 2,
+          "fp": 0,
+          "fn": 67,
+          "prec": 1.0,
+          "rec": 0.028985507246376812,
+          "f1": 0.056338028169014086,
+          "mcc": 0.1702436754786977,
+          "auroc": 0.848023733131648,
+          "auprc": 0.029727960641889102,
+          "adp": 0.9999538431899307,
+          "adp_tiebreak_reverse": 0.9999538431899307,
+          "timing": {
+            "dataset": "THEIA_E5",
+            "seed": 1,
+            "embed_nodes_seed": 1,
+            "run_evaluation": "best_epoch",
+            "best_epoch": 7,
+            "best_val_ap": 0.48979687690734863,
+            "num_epochs": 8,
+            "train_wall_sec": 172.8761,
+            "train_epoch_mean_sec": 21.6095,
+            "infer_test_compute_sec": 0.3412,
+            "infer_test_wall_sec": 490.2671,
+            "test_num_edges": 14652027,
+            "infer_ev_s_compute": 42938214.64,
+            "infer_ev_s_wall": 29885.8,
+            "peak_train_gpu_alloc_mib": 2001.89,
+            "peak_train_gpu_resv_mib": 2280.0,
+            "peak_infer_gpu_alloc_mib": 2838.47,
+            "peak_infer_gpu_resv_mib": 2892.0
+          },
+          "seed": 1,
+          "peak_host_rss_gib": 43.51
+        }
+      },
+      "MSTC-PIDS (Frozen α=1.05×val_max)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 4,
+            "fp": 0,
+            "prec": 1.0,
+            "rec": 0.057971014492753624,
+            "f1": 0.1095890410958904,
+            "mcc": 0.24076123688059073,
+            "auroc": 0.841708343976752,
+            "auprc": 0.0216600442952372,
+            "adp": 0.9999538431899306,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 6112.86,
+              "train_wall_min": 101.88,
+              "infer_sec": 302.04,
+              "infer_ev_s": 48354.78,
+              "peak_vram_train_alloc_mib": 1626.06,
+              "peak_vram_train_resv_mib": 2522.0,
+              "peak_vram_infer_alloc_mib": 1167.71,
+              "peak_vram_infer_resv_mib": 1742.0,
+              "peak_vram_mib": 1626.06
+            }
+          },
+          {
+            "seed": 1,
+            "tp": 0,
+            "fp": 26,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -5.667029993346211e-05,
+            "auroc": 0.8204505840252985,
+            "auprc": 0.004931774005245132,
+            "adp": 0.07687692011300754,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 11636.03,
+              "train_wall_min": 193.93,
+              "infer_sec": 159.76,
+              "infer_ev_s": 91421.85,
+              "peak_vram_train_alloc_mib": 1623.85,
+              "peak_vram_train_resv_mib": 1720.0,
+              "peak_vram_infer_alloc_mib": 2299.5,
+              "peak_vram_infer_resv_mib": 2400.0,
+              "peak_vram_mib": 2299.5
+            }
+          },
+          {
+            "seed": 2,
+            "tp": 0,
+            "fp": 0,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "auroc": 0.8300286039633522,
+            "auprc": 0.001263639552551344,
+            "adp": 0.012075055311142713,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0,
+            "efficiency": {
+              "train_wall_sec": 8071.35,
+              "train_wall_min": 134.52,
+              "infer_sec": 202.07,
+              "infer_ev_s": 72276.12,
+              "peak_vram_train_alloc_mib": 1623.85,
+              "peak_vram_train_resv_mib": 1720.0,
+              "peak_vram_infer_alloc_mib": 2299.5,
+              "peak_vram_infer_resv_mib": 2400.0,
+              "peak_vram_mib": 2299.5
+            }
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 1.3333333333333333,
+            "std": 2.3094010767585034,
+            "n": 3,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "fp": {
+            "mean": 8.666666666666666,
+            "std": 15.01110699893027,
+            "n": 3,
+            "min": 0.0,
+            "max": 26.0
+          },
+          "prec": {
+            "mean": 0.3333333333333333,
+            "std": 0.5773502691896258,
+            "n": 3,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "rec": {
+            "mean": 0.01932367149758454,
+            "std": 0.033469580822587004,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.057971014492753624
+          },
+          "f1": {
+            "mean": 0.0365296803652968,
+            "std": 0.06327126237694529,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.1095890410958904
+          },
+          "mcc": {
+            "mean": 0.08023485552688575,
+            "std": 0.13901992711754332,
+            "n": 3,
+            "min": -5.667029993346211e-05,
+            "max": 0.24076123688059073
+          },
+          "auroc": {
+            "mean": 0.830729177321801,
+            "std": 0.010646182029785668,
+            "n": 3,
+            "min": 0.8204505840252985,
+            "max": 0.841708343976752
+          },
+          "auprc": {
+            "mean": 0.009285152617677891,
+            "std": 0.010872776122695379,
+            "n": 3,
+            "min": 0.001263639552551344,
+            "max": 0.0216600442952372
+          },
+          "adp": {
+            "mean": 0.36296860620469357,
+            "std": 0.5525961133805627,
+            "n": 3,
+            "min": 0.012075055311142713,
+            "max": 0.9999538431899306
+          }
+        },
+        "best_seed": {
+          "seed": 0,
+          "tp": 4,
+          "fp": 0,
+          "prec": 1.0,
+          "rec": 0.057971014492753624,
+          "f1": 0.1095890410958904,
+          "mcc": 0.24076123688059073,
+          "auroc": 0.841708343976752,
+          "auprc": 0.0216600442952372,
+          "adp": 0.9999538431899306,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 747452,
+          "intersection_rate": 1.0,
+          "efficiency": {
+            "train_wall_sec": 6112.86,
+            "train_wall_min": 101.88,
+            "infer_sec": 302.04,
+            "infer_ev_s": 48354.78,
+            "peak_vram_train_alloc_mib": 1626.06,
+            "peak_vram_train_resv_mib": 2522.0,
+            "peak_vram_infer_alloc_mib": 1167.71,
+            "peak_vram_infer_resv_mib": 1742.0,
+            "peak_vram_mib": 1626.06
+          }
+        }
+      },
+      "MSTC-PIDS (val_top2 稳健锚定)": {
+        "seeds": [
+          {
+            "seed": 0,
+            "tp": 4,
+            "fp": 13,
+            "prec": 0.23529411764705882,
+            "rec": 0.057971014492753624,
+            "f1": 0.09302325581395349,
+            "mcc": 0.11675232806440733,
+            "auroc": 0.841708343976752,
+            "auprc": 0.0216600442952372,
+            "adp": 0.36359020682629434,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0
+          },
+          {
+            "seed": 1,
+            "tp": 0,
+            "fp": 31,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -6.188011850962797e-05,
+            "auroc": 0.8204505840252985,
+            "auprc": 0.004931774005245132,
+            "adp": 0.07687692011300754,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0
+          },
+          {
+            "seed": 2,
+            "tp": 0,
+            "fp": 0,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "auroc": 0.8300286039633522,
+            "auprc": 0.001263639552551344,
+            "adp": 0.012075055311142713,
+            "val_50_50_fp": 0,
+            "intersection_nodes": 747452,
+            "intersection_rate": 1.0
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 1.3333333333333333,
+            "std": 2.3094010767585034,
+            "n": 3,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "fp": {
+            "mean": 14.666666666666666,
+            "std": 15.56705923844749,
+            "n": 3,
+            "min": 0.0,
+            "max": 31.0
+          },
+          "prec": {
+            "mean": 0.0784313725490196,
+            "std": 0.13584712216226488,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.23529411764705882
+          },
+          "rec": {
+            "mean": 0.01932367149758454,
+            "std": 0.033469580822587004,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.057971014492753624
+          },
+          "f1": {
+            "mean": 0.031007751937984496,
+            "std": 0.05370700178508147,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.09302325581395349
+          },
+          "mcc": {
+            "mean": 0.0388968159819659,
+            "std": 0.06742485838696033,
+            "n": 3,
+            "min": -6.188011850962797e-05,
+            "max": 0.11675232806440733
+          },
+          "auroc": {
+            "mean": 0.830729177321801,
+            "std": 0.010646182029785668,
+            "n": 3,
+            "min": 0.8204505840252985,
+            "max": 0.841708343976752
+          },
+          "auprc": {
+            "mean": 0.009285152617677891,
+            "std": 0.010872776122695379,
+            "n": 3,
+            "min": 0.001263639552551344,
+            "max": 0.0216600442952372
+          },
+          "adp": {
+            "mean": 0.15084739408348155,
+            "std": 0.18706803227901456,
+            "n": 3,
+            "min": 0.012075055311142713,
+            "max": 0.36359020682629434
+          }
+        },
+        "best_seed": {
+          "seed": 0,
+          "tp": 4,
+          "fp": 13,
+          "prec": 0.23529411764705882,
+          "rec": 0.057971014492753624,
+          "f1": 0.09302325581395349,
+          "mcc": 0.11675232806440733,
+          "auroc": 0.841708343976752,
+          "auprc": 0.0216600442952372,
+          "adp": 0.36359020682629434,
+          "val_50_50_fp": 0,
+          "intersection_nodes": 747452,
+          "intersection_rate": 1.0
+        }
+      },
+      "ProvFusion": {
+        "seeds": [
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E5_seed0_export.npz",
+            "exported_nodes": 747452,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 11,
+            "fp": 5,
+            "fn": 58,
+            "prec": 0.6875,
+            "rec": 0.15942028985507245,
+            "f1": 0.25882352941176473,
+            "mcc": 0.33103546580140103,
+            "auroc": 0.8179878554787898,
+            "auprc": 0.13926551039848917,
+            "adp": 0.9999546363069003,
+            "adp_tiebreak_reverse": 0.9999538431899306,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.8179875064347719,
+              "auprc_max_view_norm": 0.1135791396034227,
+              "auroc_score_fused_max": 0.7861576007039984,
+              "auprc_score_fused_max": 0.0927617300739637,
+              "adp_vote_then_fused": 0.9999590671607237
+            },
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 0,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E5_seed0_loss_sce_dim_64_nhd_8_nh_0.1_nl_2_lr_0.0015_lsf_0.0005_mp_500_mpf_10_wd_0.0001_wdf_5e-06_gatedge_gat.pt",
+              "mae_train_sec": 909.8943,
+              "embed_sec": 3.0364,
+              "link_pred_train_and_infer_sec": 212.5636,
+              "knn_sec": 89.5837,
+              "agg_sec": 0.1172,
+              "eval_voting_sec": 83.3724,
+              "total_wall_sec": 1304.2384,
+              "peak_vram_mae_train_alloc_mib": 10812.25,
+              "peak_vram_mae_train_resv_mib": 13604.0,
+              "peak_vram_infer_alloc_mib": 13051.82,
+              "peak_vram_infer_resv_mib": 20376.0,
+              "peak_vram_overall_alloc_mib": 13051.82,
+              "peak_vram_overall_resv_mib": 20376.0,
+              "num_test_dgl_edges": 11388781,
+              "num_train_dgl_edges": 8663773,
+              "num_val_dgl_edges": 2729646
+            },
+            "seed": 0,
+            "lp_timing": {
+              "lp_train_sec": 179.6811,
+              "lp_infer_test_sec": 25.1671,
+              "lp_infer_val_sec": 6.7662
+            },
+            "peak_host_rss_gib": null
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E5_seed1_export.npz",
+            "exported_nodes": 747452,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 0,
+            "fp": 38,
+            "fn": 69,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": -6.851160186832045e-05,
+            "auroc": 0.8232118227724343,
+            "auprc": 0.006982054832641257,
+            "adp": 0.060931043312061686,
+            "adp_tiebreak_reverse": 0.06092945294602815,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.8231012436884357,
+              "auprc_max_view_norm": 0.0029141868426096245,
+              "auroc_score_fused_max": 0.7749519206408867,
+              "auprc_score_fused_max": 0.002624904125743924,
+              "adp_vote_then_fused": 0.06093667720606923
+            },
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 1,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E5_seed1_loss_sce_dim_64_nhd_8_nh_0.1_nl_2_lr_0.0015_lsf_0.0005_mp_500_mpf_10_wd_0.0001_wdf_5e-06_gatedge_gat.pt",
+              "mae_train_sec": 911.6367,
+              "embed_sec": 2.8617,
+              "link_pred_train_and_infer_sec": 202.7478,
+              "knn_sec": 89.7327,
+              "agg_sec": 0.1742,
+              "eval_voting_sec": 11.2948,
+              "total_wall_sec": 1224.0944,
+              "peak_vram_mae_train_alloc_mib": 10812.62,
+              "peak_vram_mae_train_resv_mib": 13604.0,
+              "peak_vram_infer_alloc_mib": 13051.82,
+              "peak_vram_infer_resv_mib": 20376.0,
+              "peak_vram_overall_alloc_mib": 13051.82,
+              "peak_vram_overall_resv_mib": 20376.0,
+              "num_test_dgl_edges": 11388781,
+              "num_train_dgl_edges": 8663773,
+              "num_val_dgl_edges": 2729646
+            },
+            "seed": 1,
+            "lp_timing": {
+              "lp_train_sec": 172.2325,
+              "lp_infer_test_sec": 23.7615,
+              "lp_infer_val_sec": 5.5906
+            },
+            "peak_host_rss_gib": 23.13
+          },
+          {
+            "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E5_seed2_export.npz",
+            "exported_nodes": 747452,
+            "ref_nodes": 747452,
+            "intersection_nodes": 747452,
+            "intersection_rate_vs_ref": 1.0,
+            "intersection_rate_vs_export": 1.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 69,
+            "prec": 0.0,
+            "rec": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "auroc": 0.8560192068839548,
+            "auprc": 0.004554544982011916,
+            "adp": 0.012119843635875678,
+            "adp_tiebreak_reverse": 0.013019191696825092,
+            "diagnostics": {
+              "auroc_max_view_norm": 0.8560192068839548,
+              "auprc_max_view_norm": 0.004554544982011916,
+              "auroc_score_fused_max": 0.85480956575298,
+              "auprc_score_fused_max": 0.0028482704834223013,
+              "adp_vote_then_fused": 0.009187769318521562
+            },
+            "timing": {
+              "dataset": "THEIA_E5",
+              "seed": 2,
+              "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E5_seed2_loss_sce_dim_64_nhd_8_nh_0.1_nl_2_lr_0.0015_lsf_0.0005_mp_500_mpf_10_wd_0.0001_wdf_5e-06_gatedge_gat.pt",
+              "mae_train_sec": 915.8915,
+              "embed_sec": 3.226,
+              "link_pred_train_and_infer_sec": 212.8841,
+              "knn_sec": 89.3442,
+              "agg_sec": 0.122,
+              "eval_voting_sec": 6.8678,
+              "total_wall_sec": 1233.8159,
+              "peak_vram_mae_train_alloc_mib": 10812.5,
+              "peak_vram_mae_train_resv_mib": 12606.0,
+              "peak_vram_infer_alloc_mib": 13051.82,
+              "peak_vram_infer_resv_mib": 20376.0,
+              "peak_vram_overall_alloc_mib": 13051.82,
+              "peak_vram_overall_resv_mib": 20376.0,
+              "num_test_dgl_edges": 11388781,
+              "num_train_dgl_edges": 8663773,
+              "num_val_dgl_edges": 2729646
+            },
+            "seed": 2,
+            "lp_timing": {
+              "lp_train_sec": 183.5871,
+              "lp_infer_test_sec": 21.2613,
+              "lp_infer_val_sec": 6.0816
+            },
+            "peak_host_rss_gib": 23.15
+          }
+        ],
+        "aggregate": {
+          "tp": {
+            "mean": 3.6666666666666665,
+            "std": 6.3508529610858835,
+            "n": 3,
+            "min": 0.0,
+            "max": 11.0
+          },
+          "fp": {
+            "mean": 14.333333333333334,
+            "std": 20.647840887931437,
+            "n": 3,
+            "min": 0.0,
+            "max": 38.0
+          },
+          "prec": {
+            "mean": 0.22916666666666666,
+            "std": 0.3969283100678677,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.6875
+          },
+          "rec": {
+            "mean": 0.05314009661835748,
+            "std": 0.09204134726211426,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.15942028985507245
+          },
+          "f1": {
+            "mean": 0.08627450980392158,
+            "std": 0.1494318343784914,
+            "n": 3,
+            "min": 0.0,
+            "max": 0.25882352941176473
+          },
+          "mcc": {
+            "mean": 0.1103223180665109,
+            "std": 0.19114319595722595,
+            "n": 3,
+            "min": -6.851160186832045e-05,
+            "max": 0.33103546580140103
+          },
+          "auroc": {
+            "mean": 0.8324062950450597,
+            "std": 0.020615519947477522,
+            "n": 3,
+            "min": 0.8179878554787898,
+            "max": 0.8560192068839548
+          },
+          "auprc": {
+            "mean": 0.050267370071047444,
+            "std": 0.07708420679572425,
+            "n": 3,
+            "min": 0.004554544982011916,
+            "max": 0.13926551039848917
+          },
+          "adp": {
+            "mean": 0.3576685077516126,
+            "std": 0.5567712604870709,
+            "n": 3,
+            "min": 0.012119843635875678,
+            "max": 0.9999546363069003
+          }
+        },
+        "best_seed": {
+          "export_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E5_seed0_export.npz",
+          "exported_nodes": 747452,
+          "ref_nodes": 747452,
+          "intersection_nodes": 747452,
+          "intersection_rate_vs_ref": 1.0,
+          "intersection_rate_vs_export": 1.0,
+          "tp": 11,
+          "fp": 5,
+          "fn": 58,
+          "prec": 0.6875,
+          "rec": 0.15942028985507245,
+          "f1": 0.25882352941176473,
+          "mcc": 0.33103546580140103,
+          "auroc": 0.8179878554787898,
+          "auprc": 0.13926551039848917,
+          "adp": 0.9999546363069003,
+          "adp_tiebreak_reverse": 0.9999538431899306,
+          "diagnostics": {
+            "auroc_max_view_norm": 0.8179875064347719,
+            "auprc_max_view_norm": 0.1135791396034227,
+            "auroc_score_fused_max": 0.7861576007039984,
+            "auprc_score_fused_max": 0.0927617300739637,
+            "adp_vote_then_fused": 0.9999590671607237
+          },
+          "timing": {
+            "dataset": "THEIA_E5",
+            "seed": 0,
+            "results_path": "/mnt/datadisk/yby/baselines/provfusion_artifacts/middle_results/THEIA_E5_seed0_loss_sce_dim_64_nhd_8_nh_0.1_nl_2_lr_0.0015_lsf_0.0005_mp_500_mpf_10_wd_0.0001_wdf_5e-06_gatedge_gat.pt",
+            "mae_train_sec": 909.8943,
+            "embed_sec": 3.0364,
+            "link_pred_train_and_infer_sec": 212.5636,
+            "knn_sec": 89.5837,
+            "agg_sec": 0.1172,
+            "eval_voting_sec": 83.3724,
+            "total_wall_sec": 1304.2384,
+            "peak_vram_mae_train_alloc_mib": 10812.25,
+            "peak_vram_mae_train_resv_mib": 13604.0,
+            "peak_vram_infer_alloc_mib": 13051.82,
+            "peak_vram_infer_resv_mib": 20376.0,
+            "peak_vram_overall_alloc_mib": 13051.82,
+            "peak_vram_overall_resv_mib": 20376.0,
+            "num_test_dgl_edges": 11388781,
+            "num_train_dgl_edges": 8663773,
+            "num_val_dgl_edges": 2729646
+          },
+          "seed": 0,
+          "lp_timing": {
+            "lp_train_sec": 179.6811,
+            "lp_infer_test_sec": 25.1671,
+            "lp_infer_val_sec": 6.7662
+          },
+          "peak_host_rss_gib": null
+        }
+      }
+    }
+  },
+  "efficiency": {
+    "THEIA_E3": {
+      "Native_ORTHRUS (VMO)": {
+        "train_sec_mean": 1028.4566666666667,
+        "infer_sec_mean": 154.23,
+        "infer_ev_s_mean": 32270.87,
+        "peak_vram_train_alloc_mib": 2310.71,
+        "peak_vram_infer_alloc_mib": 2674.39,
+        "note": "3-seed 均值（独立进程评测；Seed 0/1/2）"
+      },
+      "VELOX": {
+        "train_sec_mean": 73.41056666666667,
+        "infer_compute_sec_mean": 0.44460000000000005,
+        "infer_wall_sec_mean": 34.806733333333334,
+        "infer_ev_s_compute_mean": 11252700.030000001,
+        "infer_ev_s_wall_mean": 143717.95333333334,
+        "peak_vram_train_alloc_mib": 1040.45,
+        "peak_vram_infer_alloc_mib": 5078.61,
+        "peak_host_rss_gib_max": null,
+        "note": "3-seed 均值（单卡独享；GPU 纯前向 compute / 含 CSV 落盘 wall）"
+      },
+      "MSTC-PIDS (Ours)": {
+        "train_sec_mean": 2592.9666666666667,
+        "infer_sec_s12_mean": 33.18000000000001,
+        "infer_ev_s_s12_mean": 150183.13,
+        "infer_sec_iso_bench": null,
+        "infer_ev_s_iso_bench": null,
+        "peak_vram_train_alloc_mib": 903.59,
+        "peak_vram_infer_alloc_mib_isolated": 867.73,
+        "peak_vram_infer_alloc_mib_same_proc_s12": 1999.37,
+        "note": "训练 3-seed 均值；推理显存按独立子进程口径（同进程 Seed1/2 叠加 +1132.8 MiB 见法医诊断）"
+      },
+      "ProvFusion": {
+        "mae_train_sec_mean": 31.50773333333333,
+        "lp_train_sec_mean": 359.56006666666667,
+        "train_sec_total_mean": 391.0678,
+        "infer_sec_mean": 44.9073,
+        "total_wall_sec_mean": 455.458,
+        "infer_ev_s_raw_mean": 110839.28022832626,
+        "infer_ev_s_dgl_mean": 77314.95468121396,
+        "peak_vram_overall_alloc_mib": 4128.19,
+        "peak_vram_overall_resv_mib": 6294.0,
+        "peak_host_rss_gib_max": null,
+        "note": "3-seed 原生 FP32（未改 gatedge.py；推理耗时含 embed + EdgeMLP test infer + GPU kNN + scatter agg）"
+      }
+    },
+    "THEIA_E5": {
+      "Native_ORTHRUS (VMO)": {
+        "train_sec_mean": 7195.63,
+        "infer_sec_mean": 1261.3966666666668,
+        "infer_ev_s_mean": 14161.279999999999,
+        "peak_vram_train_alloc_mib": 4148.86,
+        "peak_vram_infer_alloc_mib": 4033.33,
+        "note": "3-seed 均值（独立进程评测；Seed 0/1/2）"
+      },
+      "VELOX": {
+        "train_sec_mean": 175.09586666666667,
+        "infer_compute_sec_mean": 0.3435333333333333,
+        "infer_wall_sec_mean": 227.40936666666667,
+        "infer_ev_s_compute_mean": 42660110.56333333,
+        "infer_ev_s_wall_mean": 111732.80666666666,
+        "peak_vram_train_alloc_mib": 2001.89,
+        "peak_vram_infer_alloc_mib": 2838.47,
+        "peak_host_rss_gib_max": 43.77,
+        "note": "3-seed 均值（单卡独享；GPU 纯前向 compute / 含 CSV 落盘 wall）"
+      },
+      "MSTC-PIDS (Ours)": {
+        "train_sec_mean": 8606.746666666666,
+        "infer_sec_s12_mean": 180.915,
+        "infer_ev_s_s12_mean": 81848.985,
+        "infer_sec_iso_bench": null,
+        "infer_ev_s_iso_bench": null,
+        "peak_vram_train_alloc_mib": 1626.06,
+        "peak_vram_infer_alloc_mib_isolated": 1167.71,
+        "peak_vram_infer_alloc_mib_same_proc_s12": 2299.5,
+        "note": "训练 3-seed 均值；推理显存按独立子进程口径（同进程 Seed1/2 叠加 +1132.8 MiB 见法医诊断）"
+      },
+      "ProvFusion": {
+        "mae_train_sec_mean": 912.4741666666665,
+        "lp_train_sec_mean": 178.5002333333333,
+        "train_sec_total_mean": 1090.9743999999998,
+        "infer_sec_mean": 116.12933333333332,
+        "total_wall_sec_mean": 1254.0495666666668,
+        "infer_ev_s_raw_mean": 125791.33413791841,
+        "infer_ev_s_dgl_mean": 98089.40988151687,
+        "peak_vram_overall_alloc_mib": 13051.82,
+        "peak_vram_overall_resv_mib": 20376.0,
+        "peak_host_rss_gib_max": 23.15,
+        "note": "3-seed 原生 FP32（未改 gatedge.py；推理耗时含 embed + EdgeMLP test infer + GPU kNN + scatter agg）"
+      }
+    }
+  }
+}

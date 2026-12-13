@@ -1,0 +1,327 @@
+>>> [1/5] Creating Python 3.12 base env in /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000 via micromamba...
+Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (2.2 sec)
+Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (4.4 sec)
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+warning  libmamba Failed to fetch shard https://conda.anaconda.org/conda-forge/linux-64/b99ae7fbc57d9e92b837d4f489239a93c6ffc6bfdab8fa240095812726559c00.msgpack.zst for package bzip2: Download error (35) SSL connect error [https://conda.anaconda.org/conda-forge/linux-64/b99ae7fbc57d9e92b837d4f489239a93c6ffc6bfdab8fa240095812726559c00.msgpack.zst]
+    TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+warning  libmamba Failed to fetch shard https://conda.anaconda.org/conda-forge/noarch/6dc058e3e933b5078ed23010ed83925281a6f4efb24468a91c20983c953775fc.msgpack.zst for package wheel: Download error (35) SSL connect error [https://conda.anaconda.org/conda-forge/noarch/6dc058e3e933b5078ed23010ed83925281a6f4efb24468a91c20983c953775fc.msgpack.zst]
+    TLS connect error: error:0A000126:SSL routines::unexpected eof while reading
+Fetching and Parsing Packages' Shards                                                    ✔ Done (51.7 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.1 sec)
+
+Transaction
+
+  Prefix: /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000
+
+  Updating specs:
+
+   - python=3.12
+   - pip
+
+
+  Package                Version  Build                 Channel          Size
+───────────────────────────────────────────────────────────────────────────────
+  Install:
+───────────────────────────────────────────────────────────────────────────────
+
+  + _openmp_mutex            4.5  20_gnu                conda-forge      29kB
+  + bzip2                  1.0.8  hda65f42_10           conda-forge     258kB
+  + ca-certificates   2026.11.20  hbd8a1cb_0            conda-forge     124kB
+  + ld_impl_linux-64      2.46.1  default_hbd61a6d_103  conda-forge     742kB
+  + libexpat              2.11.0  hd2095e1_0            conda-forge      84kB
+  + libffi                 3.7.0  h81df57d_1            conda-forge      68kB
+  + libgcc                16.2.0  ha9f2e26_7            conda-forge       1MB
+  + libgomp               16.2.0  he0feb66_7            conda-forge     641kB
+  + liblzma                5.8.5  h7cc23a3_0            conda-forge     116kB
+  + libnsl                 2.0.1  hb9d3cd8_1            conda-forge      34kB
+  + libpython            3.12.16  ha57cdbe_0_cpython    conda-forge       9MB
+  + libsqlite             3.55.0  h0737f62_100          conda-forge     998kB
+  + libuuid               2.42.4  hcfc3c73_1            conda-forge      36kB
+  + libxcrypt             4.4.38  h280c20c_0            conda-forge     102kB
+  + libzlib                1.3.2  hc0fcb76_4            conda-forge      64kB
+  + ncurses                  6.6  hdb14827_1            conda-forge     911kB
+  + openssl                3.6.5  h781a0a9_0            conda-forge       3MB
+  + packaging               26.4  pyhc364b38_0          conda-forge     123kB
+  + pip                     26.3  pyh8b19718_0          conda-forge       1MB
+  + python               3.12.16  h5f976f7_0_cpython    conda-forge      23MB
+  + readline                 8.3  hd6e31c0_1            conda-forge     349kB
+  + setuptools            84.2.1  pyhe730653_0          conda-forge     567kB
+  + tk                    8.6.13  noxft_h1df4ec4_4      conda-forge       4MB
+  + tzdata                 2026e  h5d301ff_0            conda-forge     119kB
+  + wheel                 0.48.0  pyhd8ed1ab_0          conda-forge      35kB
+  + zstd                   1.5.7  hb78ec9c_7            conda-forge     601kB
+
+  Summary:
+
+  Install: 26 packages
+
+  Total download: 47MB
+
+───────────────────────────────────────────────────────────────────────────────
+
+
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+
+Transaction starting
+Linking ca-certificates-2026.11.20-hbd8a1cb_0
+Linking tzdata-2026e-h5d301ff_0
+Linking libzlib-1.3.2-hc0fcb76_4
+Linking libgomp-16.2.0-he0feb66_7
+Linking zstd-1.5.7-hb78ec9c_7
+Linking _openmp_mutex-4.5-20_gnu
+Linking ld_impl_linux-64-2.46.1-default_hbd61a6d_103
+Linking libgcc-16.2.0-ha9f2e26_7
+Linking bzip2-1.0.8-hda65f42_10
+Linking libnsl-2.0.1-hb9d3cd8_1
+Linking libexpat-2.11.0-hd2095e1_0
+Linking libuuid-2.42.4-hcfc3c73_1
+Linking openssl-3.6.5-h781a0a9_0
+Linking libffi-3.7.0-h81df57d_1
+Linking libsqlite-3.55.0-h0737f62_100
+Linking liblzma-5.8.5-h7cc23a3_0
+Linking ncurses-6.6-hdb14827_1
+Linking tk-8.6.13-noxft_h1df4ec4_4
+Linking libpython-3.12.16-ha57cdbe_0_cpython
+Linking libxcrypt-4.4.38-h280c20c_0
+Linking readline-8.3-hd6e31c0_1
+Linking python-3.12.16-h5f976f7_0_cpython
+Linking packaging-26.4-pyhc364b38_0
+Linking setuptools-84.2.1-pyhe730653_0
+Linking wheel-0.48.0-pyhd8ed1ab_0
+Linking pip-26.3-pyh8b19718_0
+
+Transaction finished
+
+
+To activate this environment, use:
+
+    micromamba activate /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000
+
+Or to execute a single command in this environment, use:
+
+    micromamba run -p /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000 mycommand
+
+>>> [2/5] Installing PIDSMaker 6.0.0 pinned dependencies via uv pip...
+Extracted 23 dependencies from pyproject.toml
+Using Python 3.12.16 environment at: /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000
+Resolved 117 packages in 8.90s
+Downloading scikit-learn (8.7MiB)
+Downloading fonttools (6.4MiB)
+Downloading sympy (6.0MiB)
+Downloading hf-xet (4.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading networkx (2.0MiB)
+Downloading aiohttp (1.8MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading nltk (1.6MiB)
+Downloading pygments (1.2MiB)
+Downloading nvidia-cusparse (139.2MiB)
+Downloading nvidia-cuda-cupti (10.2MiB)
+Downloading matplotlib (9.4MiB)
+Downloading pillow (6.8MiB)
+Downloading nvidia-cuda-runtime (2.1MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading nvidia-cufile (1.2MiB)
+Downloading wandb (19.9MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading pandas (11.5MiB)
+Downloading torch-geometric (1.3MiB)
+Downloading igraph (5.4MiB)
+Downloading nvidia-cuda-nvrtc (86.0MiB)
+Downloading nvidia-cusolver (191.6MiB)
+Downloading nvidia-curand (56.8MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading nvidia-nvjitlink (45.1MiB)
+Downloading nvidia-cufft (204.2MiB)
+Downloading numpy (15.9MiB)
+Downloading scipy (33.6MiB)
+Downloading duckdb (23.8MiB)
+Downloading nvidia-cublas (403.5MiB)
+Downloading nvidia-nvshmem-cu13 (57.6MiB)
+Downloading transformers (12.9MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading torch (528.9MiB)
+Downloading pyarrow (52.5MiB)
+Downloading triton (236.5MiB)
+Downloading nvidia-cudnn-cu13 (527.5MiB)
+Downloading gensim (26.6MiB)
+ Downloaded nvidia-cufile
+ Downloaded pygments
+ Downloaded torch-geometric
+   Building wget==3.2
+ Downloaded kiwisolver
+      Built wget==3.2
+ Downloaded nltk
+ Downloaded aiohttp
+ Downloaded networkx
+ Downloaded nvidia-cuda-runtime
+ Downloaded pydantic-core
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded igraph
+ Downloaded sympy
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded scikit-learn
+ Downloaded matplotlib
+ Downloaded nvidia-cuda-cupti
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded wandb
+ Downloaded duckdb
+ Downloaded gensim
+ Downloaded scipy
+ Downloaded nvidia-nvjitlink
+ Downloaded pyarrow
+ Downloaded nvidia-curand
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cusolver
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cufft
+ Downloaded triton
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Prepared 115 packages in 5m 51s
+Installed 115 packages in 34ms
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + attrs==26.1.0
+ + blinker==1.9.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + contourpy==1.4.0
+ + cuda-bindings==13.5.1
+ + cuda-pathfinder==1.9.1
+ + cuda-toolkit==13.0.3.0
+ + cwevals==0.0.1b3
+ + cycler==0.12.1
+ + defusedxml==0.7.1
+ + distro==1.9.0
+ + duckdb==2.0.1
+ + filelock==4.4.1
+ + flask==3.1.3
+ + fonttools==4.69.1
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + gensim==4.4.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore==1.0.9
+ + httpcore2==2.18.1
+ + httpx==0.29.0
+ + httpx2==2.18.1
+ + huggingface-hub==2.6.0
+ + idna==3.21
+ + igraph==1.0.0
+ + itsdangerous==2.2.0
+ + jinja2==3.1.6
+ + joblib==1.6.0
+ + kiwisolver==1.5.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib==3.11.2
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + multidict==7.2.1
+ + narwhals==2.31.0
+ + networkx==3.6.1
+ + nltk==3.10.4
+ + numpy==2.4.6
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.24.0.43
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.79
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + opentelemetry-api==1.46.1
+ + opentelemetry-exporter-otlp-proto-common==1.46.1
+ + opentelemetry-proto==1.46.1
+ + opentelemetry-sdk==1.46.1
+ + opentelemetry-semantic-conventions==0.67b1
+ + pandas==3.1.1
+ + pillow==13.0.0
+ + platformdirs==4.14.10
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + pyarrow==26.0.1
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pyparsing==3.3.3
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + pyyaml==6.0.4
+ + regex==2026.12.8
+ + requests==2.34.2
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.17.1
+ + shellingham==1.5.4
+ + smart-open==10.0.3
+ + sniffio==1.3.1
+ + sympy==1.14.0
+ + texttable==1.7.5
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + torch==2.14.1
+ + torch-geometric==2.8.1
+ + tqdm==4.70.1
+ + transformers==5.24.1
+ + triton==3.8.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + urllib3==2.8.0
+ + wandb==0.31.3
+ + werkzeug==3.1.9
+ + wget==3.2
+ + wrapt==2.5.2
+ + xxhash==4.1.0
+ + yacs==0.1.8
+ + yarl==1.25.1
+>>> [3/5] Downloading NLTK punkt_tab into POSIX /dev/shm/yby_pm6_xdg (0755) and backing up to data disk...
+[nltk_data] Downloading package punkt_tab to
+[nltk_data]     /dev/shm/yby_pm6_xdg/pidsmaker/nltk_data...
+[nltk_data]   Unzipping tokenizers/punkt_tab.zip.
+Verified NLTK punkt_tab at: /dev/shm/yby_pm6_xdg/pidsmaker/nltk_data/tokenizers/punkt_tab
+Tokenize smoke: ['/usr/bin/bash', '-c', "'", 'echo', 'hello', "'"]
+-rwxrwxrwx 1 root root 8.3M 12月  9 16:04 /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/cache/nltk_punkt_tab.tar.gz
+>>> [4/5] Rewriting equal-length prefix /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000 -> /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6...
+Patched 74 prefix references.
+>>> [5/5] Copying /dev/shm/yby_pm6_stage_env_00000000000000000000000000000000000000 -> /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6 (fuseblk-safe, 0 chmod calls)...
+Synced 38798 files and 1154 symlinks to /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6
+=== ENV BUILD COMPLETE ===
+6.2G	/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  170G   98% /mnt/datadisk
+tmpfs            63G  6.4G   57G   11% /dev/shm

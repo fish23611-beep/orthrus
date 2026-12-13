@@ -1,0 +1,213 @@
+─── Wednesday 2026-12-09 ───
+17:10:35  PIDSMaker  ·  magic on THEIA_E5
+17:10:35    dataset    /mnt/datadisk/yby/pidsmaker/datasets/theia_e5
+17:10:35    artifacts  /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E5/magic
+17:10:35    device     cuda (NVIDIA GeForce RTX 4090)
+
+17:10:35  ▶ construction  e313d0de
+17:10:35    time_window_size 15.0
+17:10:35    Cleaning methods: dedup_window_edges
+17:10:40    Number of netflow nodes: 36747
+17:10:40    Number of subject nodes: 1264440
+17:10:40    Number of file nodes: 984937
+17:10:41    Building graphs...
+17:12:28    Check nodes in train set...
+17:12:28    Check nodes in val set...
+17:12:28    Check nodes in test set...
+17:12:28    Saving split2nodes to disk...
+17:12:29    Saving indexid2msg to disk...
+17:12:31    Cleaning report:
+17:12:31      used_methods: ['dedup_window_edges']
+17:12:31      stats: {'events.input': 56148937, 'events.removed.window_duplicates': 28678583}
+17:12:31      nodes_in_events: 1550195
+17:12:31      nodes_lost: 0
+17:12:31      ground_truth_nodes_in_events: 69
+17:12:31      ground_truth_nodes_lost: 0
+17:12:32  ✓ construction  done in 1m 56s
+
+17:12:32  ▶ transformation  8427fba8
+17:12:32    used_methods none
+17:12:32    Linked transformation/THEIA_E5/transformation/8427fba8/nx -> construction/THEIA_E5/construction/e313d0de/nx
+17:12:32  ✓ transformation  done in 0.0s
+
+17:12:32  ▶ featurization  af229ea8
+17:12:32    used_method only_type   tokenization none
+17:12:32  ✓ featurization  done in 0.0s
+
+17:12:32  ▶ feat_inference  4d2f33ea
+17:12:32    Computing edge embeddings...
+17:12:51  ✓ feat_inference  done in 19.7s
+
+17:12:51  ▶ batching  5a8b7d2c
+17:12:51    node_features node_type   edge_features edge_type
+17:12:51    global_batching none   intra_graph_batching none   inter_graph_batching none
+17:12:51    Skipping task to save storage.
+17:12:51  ✓ batching  done in 0.0s
+
+17:12:51  ▶ training  abf4d6a5
+17:12:51    num_epochs 12   patience 3   lr 0.001   weight_decay 0.0005   node_hid_dim 64   node_out_dim 64
+17:12:51    grad_accumulation 1
+17:12:51    encoder magic_gat   objective reconstruct_masked_features, predict_masked_struct
+17:12:51    decoder magic_gat, node_mlp
+17:13:09    Node features stored once in a shared table (0.06 GB)
+17:13:09    Max node in THEIA_E5: 2286055
+17:13:09    split   graphs   edges/graph  [min, max]   nodes/graph  [min, max]
+17:13:09    train      251     42844  [1349, 307004]       15301  [93, 118496]
+17:13:09    val         92     37532  [3096, 165217]       15731  [671, 92264]
+17:13:09    test       177    74934  [10308, 552580]     33908  [1926, 160529]
+17:13:09    Reindexing graphs...
+17:13:10    Graph data loaded.
+
+17:13:10    Training...
+17:13:24    epoch 00  train  loss 0.3653  14.0s  CPU 6.84 GB  GPU 1.46 GB
+
+17:13:37    epoch 01  train  loss 0.2708  13.7s  CPU 6.90 GB  GPU 1.46 GB
+
+17:13:51    epoch 02  train  loss 0.2448  13.6s  CPU 6.90 GB  GPU 1.46 GB
+
+17:14:05    epoch 03  train  loss 0.2370  13.6s  CPU 6.90 GB  GPU 1.46 GB
+
+17:14:18    epoch 04  train  loss 0.2246  13.5s  CPU 6.90 GB  GPU 1.46 GB
+
+17:14:32    epoch 05  train  loss 0.2173  13.8s  CPU 6.90 GB  GPU 1.46 GB
+
+17:14:45    epoch 06  train  loss 0.2109  13.3s  CPU 6.90 GB  GPU 1.46 GB
+
+17:14:58    epoch 07  train  loss 0.2078  13.3s  CPU 6.90 GB  GPU 1.46 GB
+
+17:15:12    epoch 08  train  loss 0.2087  13.5s  CPU 6.90 GB  GPU 1.46 GB
+
+17:15:25    epoch 09  train  loss 0.2071  13.4s  CPU 6.90 GB  GPU 1.46 GB
+
+17:15:39    epoch 10  train  loss 0.2047  13.6s  CPU 6.90 GB  GPU 1.46 GB
+
+17:15:52    epoch 11  train  loss 0.2024  13.3s  CPU 6.90 GB  GPU 1.46 GB
+17:15:59    MAGIC k-NN detector fitted on 3,840,721 of 3,840,721 benign training node embeddings (32,504 distinct, k=10, mean distance 0.0023) in 6.9s
+17:15:59    Validation...
+17:16:04    epoch 11  val    loss 0.0000
+17:16:04    Testing...
+17:16:26    epoch 11  test   loss 0.0000
+17:16:26  ✓ training  done in 3m 35s
+
+17:16:27  ▶ evaluation  c9ddf3cb
+17:16:27    best_model_selection last_epoch   used_method node_evaluation
+17:16:27    threshold_method magic
+17:16:27    Node GT: found 35564 event timestamps with malicious activity
+17:16:27    Matched 35183/35564 event timestamps to test time windows.
+17:16:27    Total distinct malicious nodes across time windows: 70 / 70 ground-truth nodes
+
+17:16:27    epoch 11
+17:16:27    threshold 1.994  (magic, val-calibrated)
+17:16:27    Compute labels...
+17:17:01    adp_score 0.085  discrimination -0.1614  ap 0.0183  auc 0.9361  tp 62  fp 181 709  fn 7  mcc 0.0147  precision 3.40e-04  recall 0.8985
+
+17:17:01    Best epoch: 11  (selection: last_epoch)
+17:17:01    Malicious nodes
+17:17:01      TP  node 93983    loss 17.969   /usr/sbin/sshd
+17:17:01      TP  node 32155    loss 6825.183 128.55.12.110:40837->208.203.20.42:80
+17:17:01      TP  node 32184    loss 1003.975 128.55.12.110:22->128.55.12.167:58983
+17:17:01      TP  node 32186    loss 1003.975 128.55.12.110:22->128.55.12.167:58984
+17:17:01      TP  node 32188    loss 953.861  128.55.12.110:22->128.55.12.167:58985
+17:17:01      TP  node 706579   loss 3268.261 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 706580   loss 4435.841 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 707106   loss 6302.289 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 707413   loss 6302.289 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 707441   loss 6292.008 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 707444   loss 1787.215 /usr/sbin/sshd
+17:17:01      TP  node 707445   loss 2843.229 /usr/sbin/sshd
+17:17:01      TP  node 707446   loss 6292.008 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 707538   loss 1802.700 /usr/sbin/sshd
+17:17:01      TP  node 707539   loss 2446.548 /usr/sbin/sshd
+17:17:01      TP  node 707540   loss 1818.308 /usr/sbin/sshd
+17:17:01      TP  node 707695   loss 1875.054 /usr/sbin/sshd
+17:17:01      TP  node 707696   loss 1445.337 /usr/sbin/sshd
+17:17:01      TP  node 707697   loss 1802.700 /usr/sbin/sshd
+17:17:01      TP  node 707698   loss 2446.548 /usr/sbin/sshd
+17:17:01      TP  node 707699   loss 1818.308 /usr/sbin/sshd
+17:17:01      TP  node 707895   loss 1875.054 /usr/sbin/sshd
+17:17:01      TP  node 707896   loss 1445.337 /usr/sbin/sshd
+17:17:01      TP  node 707897   loss 1734.536 /usr/sbin/sshd
+17:17:01      TP  node 707898   loss 2354.917 /usr/sbin/sshd
+17:17:01      TP  node 707899   loss 1826.700 /usr/sbin/sshd
+17:17:01      TP  node 707900   loss 2520.481 /usr/sbin/sshd
+17:17:01      TP  node 707901   loss 1917.779 /usr/sbin/sshd
+17:17:01      TP  node 707932   loss 1827.315 /usr/sbin/sshd
+17:17:01      TP  node 708172   loss 1904.380 /usr/sbin/sshd
+17:17:01      TP  node 708201   loss 1830.498 /usr/sbin/sshd
+17:17:01      TP  node 708205   loss 2516.156 /usr/sbin/sshd
+17:17:01      TP  node 708213   loss 1528.994 /usr/sbin/sshd
+17:17:01      TP  node 708214   loss 17.702   /usr/sbin/sshd
+17:17:01      TP  node 708464   loss 1903.045 /usr/sbin/sshd
+17:17:01      TP  node 708465   loss 44.561   /usr/sbin/sshd
+17:17:01      TP  node 708489   loss 6292.008 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 708492   loss 2945.147 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 708495   loss 1734.690 /usr/sbin/sshd
+17:17:01      TP  node 708496   loss 2351.281 /usr/sbin/sshd
+17:17:01      TP  node 708497   loss 1781.376 /usr/sbin/sshd
+17:17:01      TP  node 708650   loss 1528.561 /usr/sbin/sshd
+17:17:01      TP  node 708651   loss 17.158   /usr/sbin/sshd
+17:17:01      TP  node 708758   loss 1734.690 /usr/sbin/sshd
+17:17:01      TP  node 708759   loss 2351.281 /usr/sbin/sshd
+17:17:01      TP  node 708760   loss 1781.373 /usr/sbin/sshd
+17:17:01      TP  node 708915   loss 1528.561 /usr/sbin/sshd
+17:17:01      TP  node 708916   loss 9.633    /usr/sbin/sshd
+17:17:01      TP  node 709013   loss 6302.289 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 709016   loss 1734.690 /usr/sbin/sshd
+17:17:01      TP  node 709017   loss 2351.281 /usr/sbin/sshd
+17:17:01      TP  node 709018   loss 1781.373 /usr/sbin/sshd
+17:17:01      TP  node 709173   loss 1528.561 /usr/sbin/sshd
+17:17:01      TP  node 709174   loss 9.633    /usr/sbin/sshd
+17:17:01      TP  node 709278   loss 6302.289 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 709279   loss 6302.289 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 709280   loss 6292.008 /usr/local/lib/firefox-54.0.1/firefox
+17:17:01      TP  node 1901451  loss 1237.130 /run/shm/lc
+17:17:01      FN  node 1901700  loss 0.000    /var/log/sshdlog
+17:17:01      TP  node 709548   loss 82.535   /usr/sbin/sshd
+17:17:01      FN  node 709549   loss 0.000    /usr/sbin/sshd
+17:17:01      FN  node 709550   loss 0.000    /usr/sbin/sshd
+17:17:01      FN  node 709703   loss 0.000    /usr/sbin/sshd
+17:17:01      TP  node 709704   loss 597.583  /usr/sbin/sshd
+17:17:01      TP  node 709719   loss 39.415   /usr/sbin/sshd
+17:17:01      FN  node 709720   loss 0.000    /usr/sbin/sshd
+17:17:01      FN  node 709721   loss 1.159    /usr/sbin/sshd
+17:17:01      FN  node 709874   loss 0.000    /usr/sbin/sshd
+17:17:01      TP  node 709875   loss 96.588   /usr/sbin/sshd
+17:17:01    TPs per attack
+17:17:01      attack 0: 62
+17:17:01    adp_score                         0.085    ap                                  0.0183
+17:17:01    auc                              0.9361    mcc                                 0.0147
+17:17:01    precision                      3.40e-04    recall                              0.8985
+17:17:01    tp                                   62    fp                                 181 709
+17:17:01    tn                              568 184    fn                                       7
+17:17:01    fpr                              0.2423    fscore                            6.80e-04
+17:17:01    accuracy                         0.7577    balanced_acc                        0.8281
+17:17:01    lr(+)                             3.708    dor                                   27.7
+17:17:01    precision@10                          0    recall@10                                0
+17:17:01    ap@10                                 0    precision@50                          0.02
+17:17:01    recall@50                        0.0145    ap@50                               0.0015
+17:17:01    precision@100                      0.01    recall@100                          0.0145
+17:17:01    ap@100                           0.0011    fp_in_malicious_tw_ratio                 0
+17:17:01    percent_detected_attacks              1    fps_if_all_attacks_detected             12
+17:17:01    tps_if_all_attacks_detected           0    precision_if_all_attacks_detected        0
+17:17:01    recall_if_all_attacks_detected        0    threshold                            1.994
+17:17:01    discrim_score_att_0             -0.1614    discrimination                     -0.1614
+17:17:01    discrim_tp_att_0                      0    tp_att_0                                 0
+17:17:01    val_score                             0    val_loss                                 0
+17:17:01    scores  evaluation/evaluation/c9ddf3cb/THEIA_E5/precision_recall_dir/scores_model_epoch_11.pkl
+17:17:01    model   training/training/abf4d6a5/THEIA_E5/trained_models/model_epoch_11
+17:17:01  ✓ evaluation  done in 34.7s
+17:17:01  ✓ triage  already done  d69108b4
+
+17:17:01  task               time
+17:17:01  construction     1m 56s
+17:17:01  transformation     0.0s
+17:17:01  featurization      0.0s
+17:17:01  feat_inference    19.7s
+17:17:01  batching           0.0s
+17:17:01  training         3m 35s
+17:17:01  evaluation        34.7s
+17:17:01  total            6m 26s
+17:17:01  Pruned per-epoch outputs except ['model_epoch_11']: freed 0.00 GB
+
+17:17:01  ✓ Run finished in 6m 26s
+17:17:01    results    /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E5/magic/evaluation/evaluation/c9ddf3cb2edaae933b42036dfaab01b84375e209a8ecc545bdd81c7053f846c1/THEIA_E5

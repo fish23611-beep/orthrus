@@ -1,0 +1,5689 @@
+{
+  "evidence_tier": "EXPLORATORY_POST_TEST_DIAGNOSTIC_ONLY",
+  "dataset": "THEIA_E5",
+  "z_fusion_stats": {
+    "loss_type_mean": 0.4232555487792083,
+    "loss_type_std": 0.3548188457918738,
+    "loss_fwd_mean": 0.0,
+    "loss_fwd_std": 1e-06,
+    "alpha": 0.25,
+    "clip_low": 0.0,
+    "clip_high": 10.0
+  },
+  "track1_orthrus_val_max_kmeans": {
+    "score_phase2": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 9.027578353881836,
+        "n_candidates": 10,
+        "centers": [
+          9.580138683319092,
+          11.865265846252441
+        ],
+        "high_cluster_threshold": 11.865265846252441,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "val_max": 4.513866120716557,
+        "n_candidates": 7,
+        "centers": [
+          4.88724144299825,
+          6.005713701248169
+        ],
+        "high_cluster_threshold": 6.005713701248169,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 8.590624809265137,
+        "n_candidates": 1,
+        "centers": null,
+        "high_cluster_threshold": 8.681961059570312,
+        "edge_case": "single_candidate_above_val_max"
+      }
+    },
+    "loss_type": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 9.027578353881836,
+        "n_candidates": 10,
+        "centers": [
+          9.580138683319092,
+          11.865265846252441
+        ],
+        "high_cluster_threshold": 11.865265846252441,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "val_max": 4.513866120716557,
+        "n_candidates": 7,
+        "centers": [
+          4.88724144299825,
+          6.005713701248169
+        ],
+        "high_cluster_threshold": 6.005713701248169,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 8.590624809265137,
+        "n_candidates": 1,
+        "centers": null,
+        "high_cluster_threshold": 8.681961059570312,
+        "edge_case": "single_candidate_above_val_max"
+      }
+    },
+    "loss_semantic": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      }
+    },
+    "loss_fwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      }
+    },
+    "loss_bwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0,
+        "n_candidates": 0,
+        "centers": null,
+        "high_cluster_threshold": null,
+        "edge_case": "zero_candidates_above_val_max"
+      }
+    },
+    "z_fused": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 24.249903597707064,
+        "n_candidates": 10,
+        "centers": [
+          25.807206249442117,
+          32.24747059851713
+        ],
+        "high_cluster_threshold": 32.24747059851713,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006177434651998158,
+        "auroc": 0.7829688218176246,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.07246376811594203
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.001
+        },
+        "val_max": 11.528729717574606,
+        "n_candidates": 7,
+        "centers": [
+          12.581028170205778,
+          15.733262814748741
+        ],
+        "high_cluster_threshold": 15.733262814748741,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006547550932278648,
+        "auroc": 0.8031684354375317,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 23.01842012438283,
+        "n_candidates": 1,
+        "centers": null,
+        "high_cluster_threshold": 23.275836694613098,
+        "edge_case": "single_candidate_above_val_max"
+      }
+    }
+  },
+  "track1_orthrus_exact_kmeans_top20": {
+    "score_phase2": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "k_used": 20,
+        "centers": [
+          9.216531541612413,
+          11.865265846252441
+        ],
+        "high_cluster_threshold": 11.865265846252441,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "k_used": 20,
+        "centers": [
+          4.176707127489722,
+          5.04702319417681
+        ],
+        "high_cluster_threshold": 4.734255790710449,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 6,
+        "tn": 747377,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.722316728862796e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 8.028012411307188e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 6,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "k_used": 20,
+        "centers": [
+          6.618513774871826,
+          8.243036540349324
+        ],
+        "high_cluster_threshold": 7.5283863067626955,
+        "edge_case": null
+      }
+    },
+    "loss_type": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "k_used": 20,
+        "centers": [
+          9.216531541612413,
+          11.865265846252441
+        ],
+        "high_cluster_threshold": 11.865265846252441,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "k_used": 20,
+        "centers": [
+          4.176707127489722,
+          5.04702319417681
+        ],
+        "high_cluster_threshold": 4.734255790710449,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 6,
+        "tn": 747377,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.722316728862796e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 8.028012411307188e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 6,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "k_used": 20,
+        "centers": [
+          6.618513774871826,
+          8.243036540349324
+        ],
+        "high_cluster_threshold": 7.5283863067626955,
+        "edge_case": null
+      }
+    },
+    "loss_semantic": {
+      "node_max": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      }
+    },
+    "loss_fwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      }
+    },
+    "loss_bwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 20,
+        "tn": 747363,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.970294151714007e-05,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 2.6760041371023958e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 20,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "k_used": 20,
+        "centers": null,
+        "high_cluster_threshold": 0.0,
+        "edge_case": "identical_topk_scores"
+      }
+    },
+    "z_fused": {
+      "node_max": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 747381,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.5717260906429693e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 2.676004137102396e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 2,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "k_used": 20,
+        "centers": [
+          24.782437847146035,
+          32.24747059851713
+        ],
+        "high_cluster_threshold": 32.24747059851713,
+        "edge_case": null
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006177434651998158,
+        "auroc": 0.7829688218176246,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.07246376811594203
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.001
+        },
+        "k_used": 20,
+        "centers": [
+          10.57850117995762,
+          13.031347405140487
+        ],
+        "high_cluster_threshold": 12.14986264979234,
+        "edge_case": null
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 6,
+        "tn": 747377,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.722316728862796e-05,
+        "auprc": 0.0006547550932278648,
+        "auroc": 0.8031684354375317,
+        "fpr": 8.028012411307188e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 6,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "k_used": 20,
+        "centers": [
+          17.46034152233208,
+          22.03879834554197
+        ],
+        "high_cluster_threshold": 20.02467129989527,
+        "edge_case": null
+      }
+    }
+  },
+  "track1_orthrus_val_max_only": {
+    "score_phase2": {
+      "node_max": {
+        "tp": 0,
+        "fp": 10,
+        "tn": 747373,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -3.5145051887127885e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 1.3380020685511979e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 10,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 9.027578353881836
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "val_max": 4.513866120716557
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 8.590624809265137
+      }
+    },
+    "loss_type": {
+      "node_max": {
+        "tp": 0,
+        "fp": 10,
+        "tn": 747373,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -3.5145051887127885e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 1.3380020685511979e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 10,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 9.027578353881836
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006470249063764943,
+        "auroc": 0.783076530984143,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.18840579710144928
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0026
+        },
+        "val_max": 4.513866120716557
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006569488327258372,
+        "auroc": 0.8032673603296,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 8.590624809265137
+      }
+    },
+    "loss_semantic": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      }
+    },
+    "loss_fwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      }
+    },
+    "loss_bwd": {
+      "node_max": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auprc": 9.231362013881828e-05,
+        "auroc": 0.5,
+        "fpr": 0.0,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 0,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0
+        },
+        "val_max": 0.0
+      }
+    },
+    "z_fused": {
+      "node_max": {
+        "tp": 0,
+        "fp": 10,
+        "tn": 747373,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -3.5145051887127885e-05,
+        "auprc": 0.001730031768460862,
+        "auroc": 0.8957380212892418,
+        "fpr": 1.3380020685511979e-05,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 10,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.028985507246376812,
+          "1000": 0.028985507246376812,
+          "5000": 0.10144927536231885
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.004,
+          "1000": 0.002,
+          "5000": 0.0014
+        },
+        "val_max": 24.249903597707064
+      },
+      "node_mean": {
+        "tp": 0,
+        "fp": 7,
+        "tn": 747376,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -2.940440103441936e-05,
+        "auprc": 0.0006177434651998158,
+        "auroc": 0.7829688218176246,
+        "fpr": 9.366014479858386e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 7,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.07246376811594203
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.001
+        },
+        "val_max": 11.528729717574606
+      },
+      "top5_mean": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 747382,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -1.111377433415709e-05,
+        "auprc": 0.0006547550932278648,
+        "auroc": 0.8031684354375317,
+        "fpr": 1.338002068551198e-06,
+        "nodes": 747452,
+        "positives": 69,
+        "predicted_positives": 1,
+        "recall_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.08695652173913043
+        },
+        "precision_at_k": {
+          "10": 0.0,
+          "50": 0.0,
+          "100": 0.0,
+          "500": 0.0,
+          "1000": 0.0,
+          "5000": 0.0012
+        },
+        "val_max": 23.01842012438283
+      }
+    }
+  },
+  "track2_p0_calibrated": {
+    "field": "score_phase2",
+    "threshold": 6.636065189074725,
+    "node_metrics": {
+      "tp": 1,
+      "fp": 728,
+      "tn": 746655,
+      "fn": 68,
+      "precision": 0.0013717421124828531,
+      "recall": 0.014492753623188406,
+      "f1": 0.002506265664160401,
+      "mcc": 0.004160898993827476,
+      "auprc": 0.0006865291287000447,
+      "auroc": 0.9108288812284068,
+      "fpr": 0.0009740655059052721,
+      "nodes": 747452,
+      "positives": 69,
+      "predicted_positives": 729,
+      "recall_at_k": {
+        "10": 0.0,
+        "50": 0.0,
+        "100": 0.0,
+        "500": 0.014492753623188406,
+        "1000": 0.014492753623188406,
+        "5000": 0.043478260869565216
+      },
+      "precision_at_k": {
+        "10": 0.0,
+        "50": 0.0,
+        "100": 0.0,
+        "500": 0.002,
+        "1000": 0.001,
+        "5000": 0.0006
+      }
+    },
+    "within_type_activity": {
+      "strata": {
+        "subject:1": {
+          "nodes": 32374,
+          "positives": 0,
+          "negatives": 32374,
+          "fp": 101,
+          "fpr": 0.0031197874837832827,
+          "auroc": null,
+          "auprc": null
+        },
+        "subject:2-4": {
+          "nodes": 49850,
+          "positives": 21,
+          "negatives": 49829,
+          "fp": 31,
+          "fpr": 0.0006221276766541572,
+          "auroc": 0.9322329987605228,
+          "auprc": 0.009283535576663447
+        },
+        "subject:5-19": {
+          "nodes": 229423,
+          "positives": 19,
+          "negatives": 229404,
+          "fp": 226,
+          "fpr": 0.000985161549057558,
+          "auroc": 0.8498978818338412,
+          "auprc": 0.00034014302883473234
+        },
+        "subject:20-99": {
+          "nodes": 20032,
+          "positives": 4,
+          "negatives": 20028,
+          "fp": 30,
+          "fpr": 0.0014979029358897543,
+          "auroc": 0.8059966047533453,
+          "auprc": 0.028269729820471257
+        },
+        "subject:100+": {
+          "nodes": 6219,
+          "positives": 19,
+          "negatives": 6200,
+          "fp": 217,
+          "fpr": 0.035,
+          "auroc": 0.3227504244482173,
+          "auprc": 0.00229389896963441
+        },
+        "file:1": {
+          "nodes": 116196,
+          "positives": 1,
+          "negatives": 116195,
+          "fp": 14,
+          "fpr": 0.00012048711218210767,
+          "auroc": 0.9537587675889667,
+          "auprc": 0.00018608113137327876
+        },
+        "file:2-4": {
+          "nodes": 61302,
+          "positives": 0,
+          "negatives": 61302,
+          "fp": 6,
+          "fpr": 9.78760888714887e-05,
+          "auroc": null,
+          "auprc": null
+        },
+        "file:5-19": {
+          "nodes": 78655,
+          "positives": 1,
+          "negatives": 78654,
+          "fp": 21,
+          "fpr": 0.00026699214280265465,
+          "auroc": 0.9993770183334605,
+          "auprc": 0.02
+        },
+        "file:20-99": {
+          "nodes": 129740,
+          "positives": 0,
+          "negatives": 129740,
+          "fp": 13,
+          "fpr": 0.0001002004008016032,
+          "auroc": null,
+          "auprc": null
+        },
+        "file:100+": {
+          "nodes": 2549,
+          "positives": 0,
+          "negatives": 2549,
+          "fp": 56,
+          "fpr": 0.021969399764613574,
+          "auroc": null,
+          "auprc": null
+        },
+        "netflow:1": {
+          "nodes": 2,
+          "positives": 0,
+          "negatives": 2,
+          "fp": 1,
+          "fpr": 0.5,
+          "auroc": null,
+          "auprc": null
+        },
+        "netflow:2-4": {
+          "nodes": 18710,
+          "positives": 0,
+          "negatives": 18710,
+          "fp": 11,
+          "fpr": 0.0005879208979155531,
+          "auroc": null,
+          "auprc": null
+        },
+        "netflow:5-19": {
+          "nodes": 2384,
+          "positives": 4,
+          "negatives": 2380,
+          "fp": 0,
+          "fpr": 0.0,
+          "auroc": 0.649579831932773,
+          "auprc": 0.25225056264066015
+        },
+        "netflow:20-99": {
+          "nodes": 12,
+          "positives": 0,
+          "negatives": 12,
+          "fp": 0,
+          "fpr": 0.0,
+          "auroc": null,
+          "auprc": null
+        },
+        "netflow:100+": {
+          "nodes": 4,
+          "positives": 0,
+          "negatives": 4,
+          "fp": 1,
+          "fpr": 0.25,
+          "auroc": null,
+          "auprc": null
+        }
+      },
+      "macro_stratum_auroc": 0.7876562182358752
+    }
+  },
+  "track2_raw_score_phase2_top5_within_type_activity": {
+    "strata": {
+      "subject:1": {
+        "nodes": 32374,
+        "positives": 0,
+        "negatives": 32374,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "subject:2-4": {
+        "nodes": 49850,
+        "positives": 21,
+        "negatives": 49829,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.960287516640243,
+        "auprc": 0.008506134333039688
+      },
+      "subject:5-19": {
+        "nodes": 229423,
+        "positives": 19,
+        "negatives": 229404,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.10076798550752569,
+        "auprc": 4.654366409345932e-05
+      },
+      "subject:20-99": {
+        "nodes": 20032,
+        "positives": 4,
+        "negatives": 20028,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.8567942380667066,
+        "auprc": 0.014508352054219718
+      },
+      "subject:100+": {
+        "nodes": 6219,
+        "positives": 19,
+        "negatives": 6200,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.38115449915110355,
+        "auprc": 0.0023893482929369146
+      },
+      "file:1": {
+        "nodes": 116196,
+        "positives": 1,
+        "negatives": 116195,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.9540427729248245,
+        "auprc": 0.0001872308556450103
+      },
+      "file:2-4": {
+        "nodes": 61302,
+        "positives": 0,
+        "negatives": 61302,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "file:5-19": {
+        "nodes": 78655,
+        "positives": 1,
+        "negatives": 78654,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.9996440104762632,
+        "auprc": 0.034482758620689655
+      },
+      "file:20-99": {
+        "nodes": 129740,
+        "positives": 0,
+        "negatives": 129740,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "file:100+": {
+        "nodes": 2549,
+        "positives": 0,
+        "negatives": 2549,
+        "fp": 1,
+        "fpr": 0.00039231071008238524,
+        "auroc": null,
+        "auprc": null
+      },
+      "netflow:1": {
+        "nodes": 2,
+        "positives": 0,
+        "negatives": 2,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "netflow:2-4": {
+        "nodes": 18710,
+        "positives": 0,
+        "negatives": 18710,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "netflow:5-19": {
+        "nodes": 2384,
+        "positives": 4,
+        "negatives": 2380,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": 0.5773634453781512,
+        "auprc": 0.0029197589317829804
+      },
+      "netflow:20-99": {
+        "nodes": 12,
+        "positives": 0,
+        "negatives": 12,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      },
+      "netflow:100+": {
+        "nodes": 4,
+        "positives": 0,
+        "negatives": 4,
+        "fp": 0,
+        "fpr": 0.0,
+        "auroc": null,
+        "auprc": null
+      }
+    },
+    "macro_stratum_auroc": 0.6900077811635453
+  },
+  "event_level_auroc": {
+    "score_phase2": {
+      "auroc": 0.6707695432523926,
+      "auprc": 0.0010810753539661649
+    },
+    "loss_type": {
+      "auroc": 0.6707695432523926,
+      "auprc": 0.0010810753539661649
+    },
+    "loss_semantic": {
+      "auroc": 0.5,
+      "auprc": 0.0007263194392331907
+    },
+    "loss_fwd": {
+      "auroc": 0.5,
+      "auprc": 0.0007263194392331907
+    },
+    "z_fused": {
+      "auroc": 0.6707695432523926,
+      "auprc": 0.0010810753539661649
+    }
+  },
+  "semantic_cluster_hits": {},
+  "forensics": {
+    "raw_score_phase2_node_mean": {
+      "top15_false_positives": [
+        {
+          "rank": 1,
+          "node_id": 28346,
+          "score": 6.005713701248169,
+          "endpoint_count": 2,
+          "y_hat": 1,
+          "msg": "netflow:127.0.0.1:0->131.239.255.255:0"
+        },
+        {
+          "rank": 2,
+          "node_id": 1303633,
+          "score": 5.072534561157227,
+          "endpoint_count": 1,
+          "y_hat": 0,
+          "msg": "file:/usr/lib/x86_64-linux-gnu/gconf/gconfd-2"
+        },
+        {
+          "rank": 3,
+          "node_id": 1303480,
+          "score": 5.058380603790283,
+          "endpoint_count": 1,
+          "y_hat": 0,
+          "msg": "file:/usr/lib/x86_64-linux-gnu/tumbler-1/tumblerd"
+        },
+        {
+          "rank": 4,
+          "node_id": 1303394,
+          "score": 4.940662860870361,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/usr/lib/x86_64-linux-gnu/gstreamer0.10/gstreamer-0.10/gst-plugin-scanner"
+        },
+        {
+          "rank": 5,
+          "node_id": 457730,
+          "score": 4.783359050750732,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "subject:/sbin/udevd /sbin/udevd --daemon"
+        },
+        {
+          "rank": 6,
+          "node_id": 28347,
+          "score": 4.734255790710449,
+          "endpoint_count": 1,
+          "y_hat": 0,
+          "msg": "netflow:127.0.0.1:0->109.1.0.0:0"
+        },
+        {
+          "rank": 7,
+          "node_id": 151802,
+          "score": 4.734255790710449,
+          "endpoint_count": 1,
+          "y_hat": 0,
+          "msg": "subject:/sbin/upstart-udev-bridge upstart-udev-bridge --daemon"
+        },
+        {
+          "rank": 8,
+          "node_id": 1683289,
+          "score": 4.386374582536519,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/235279/fd"
+        },
+        {
+          "rank": 9,
+          "node_id": 1717974,
+          "score": 4.373218048363924,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/246480/fd"
+        },
+        {
+          "rank": 10,
+          "node_id": 1673834,
+          "score": 4.338935844600201,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/206804/fd"
+        },
+        {
+          "rank": 11,
+          "node_id": 1683311,
+          "score": 4.332813369110227,
+          "endpoint_count": 6,
+          "y_hat": 0,
+          "msg": "file:/proc/235411/fd"
+        },
+        {
+          "rank": 12,
+          "node_id": 1683196,
+          "score": 4.326436801813543,
+          "endpoint_count": 6,
+          "y_hat": 0,
+          "msg": "file:/proc/234426/fd"
+        },
+        {
+          "rank": 13,
+          "node_id": 1667170,
+          "score": 4.323789224028587,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/195543/fd"
+        },
+        {
+          "rank": 14,
+          "node_id": 1683456,
+          "score": 4.296811095438898,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/236886/fd"
+        },
+        {
+          "rank": 15,
+          "node_id": 1682705,
+          "score": 4.291308036074042,
+          "endpoint_count": 2,
+          "y_hat": 0,
+          "msg": "file:/proc/229064/fd"
+        }
+      ],
+      "key_entity_diagnostics": {
+        "-contentproc": {
+          "gt_count": 0,
+          "gt_best_rank": null,
+          "gt_median_rank": null,
+          "gt_best_score": null,
+          "gt_sample": null,
+          "normal_count": 1256,
+          "normal_best_rank": 1816,
+          "normal_max_score": 2.0281450112350283,
+          "normal_sample": {
+            "rank": 1816,
+            "node_id": 429121,
+            "score": 2.0281450112350283,
+            "act": 5,
+            "y_hat": 0,
+            "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox /usr/local/lib/firefox-54.0.1/firefox -contentproc -childID 1 -isForBrowser -intPrefs 5:50|6:-"
+          }
+        },
+        "/bin/bash -bash": {
+          "gt_count": 0,
+          "gt_best_rank": null,
+          "gt_median_rank": null,
+          "gt_best_score": null,
+          "gt_sample": null,
+          "normal_count": 104307,
+          "normal_best_rank": 685,
+          "normal_max_score": 3.0654261112213135,
+          "normal_sample": {
+            "rank": 685,
+            "node_id": 84081,
+            "score": 3.0654261112213135,
+            "act": 1,
+            "y_hat": 0,
+            "msg": "subject:/bin/bash -bash"
+          }
+        },
+        "sshd": {
+          "gt_count": 52,
+          "gt_best_rank": 4964,
+          "gt_median_rank": 87074.5,
+          "gt_best_score": 1.036819957351933,
+          "gt_sample": {
+            "rank": 4964,
+            "node_id": 707539,
+            "score": 1.036819957351933,
+            "act": 3,
+            "y_hat": 0,
+            "msg": "subject:/usr/sbin/sshd sshd: [accepted]    "
+          },
+          "normal_count": 7053,
+          "normal_best_rank": 2665,
+          "normal_max_score": 1.3112721015641,
+          "normal_sample": {
+            "rank": 2665,
+            "node_id": 383274,
+            "score": 1.3112721015641,
+            "act": 4,
+            "y_hat": 0,
+            "msg": "subject:/usr/sbin/sshd sshd: [accepted]    "
+          }
+        },
+        "/run/shm/lc": {
+          "gt_count": 1,
+          "gt_best_rank": 1831,
+          "gt_median_rank": 1831.0,
+          "gt_best_score": 1.9876377623528243,
+          "gt_sample": {
+            "rank": 1831,
+            "node_id": 1901451,
+            "score": 1.9876377623528243,
+            "act": 5,
+            "y_hat": 0,
+            "msg": "file:/run/shm/lc"
+          },
+          "normal_count": 0,
+          "normal_best_rank": null,
+          "normal_max_score": null,
+          "normal_sample": null
+        },
+        "208.203.20.42": {
+          "gt_count": 1,
+          "gt_best_rank": 2386,
+          "gt_median_rank": 2386.0,
+          "gt_best_score": 1.6705999076366425,
+          "gt_sample": {
+            "rank": 2386,
+            "node_id": 32155,
+            "score": 1.6705999076366425,
+            "act": 14,
+            "y_hat": 0,
+            "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+          },
+          "normal_count": 0,
+          "normal_best_rank": null,
+          "normal_max_score": null,
+          "normal_sample": null
+        },
+        "firefox": {
+          "gt_count": 12,
+          "gt_best_rank": 10955,
+          "gt_median_rank": 216956.0,
+          "gt_best_score": 0.7660397100262344,
+          "gt_sample": {
+            "rank": 10955,
+            "node_id": 706580,
+            "score": 0.7660397100262344,
+            "act": 3,
+            "y_hat": 0,
+            "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+          },
+          "normal_count": 4618,
+          "normal_best_rank": 35,
+          "normal_max_score": 3.513552103191614,
+          "normal_sample": {
+            "rank": 35,
+            "node_id": 1717982,
+            "score": 3.513552103191614,
+            "act": 2,
+            "y_hat": 0,
+            "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/crashes/store.json.mozlz4.tmp"
+          }
+        }
+      }
+    },
+    "calibrated_score_phase2_top5": {
+      "top15_false_positives": [
+        {
+          "rank": 1,
+          "node_id": 1301317,
+          "score": 14.751560386270285,
+          "endpoint_count": 753,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/ConsoleKit/run-session.d/pam-foreground-compat.ck"
+        },
+        {
+          "rank": 2,
+          "node_id": 1301396,
+          "score": 14.751560386270285,
+          "endpoint_count": 4166,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/00-header"
+        },
+        {
+          "rank": 3,
+          "node_id": 1301399,
+          "score": 14.751560386270285,
+          "endpoint_count": 4165,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/10-help-text"
+        },
+        {
+          "rank": 4,
+          "node_id": 1301401,
+          "score": 14.751560386270285,
+          "endpoint_count": 4204,
+          "y_hat": 1,
+          "msg": "file:/usr/share/landscape/landscape-sysinfo.wrapper"
+        },
+        {
+          "rank": 5,
+          "node_id": 1301813,
+          "score": 14.751560386270285,
+          "endpoint_count": 7206,
+          "y_hat": 1,
+          "msg": "file:/sbin/ldconfig"
+        },
+        {
+          "rank": 6,
+          "node_id": 1302335,
+          "score": 14.751560386270285,
+          "endpoint_count": 4160,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/90-updates-available"
+        },
+        {
+          "rank": 7,
+          "node_id": 1302336,
+          "score": 14.751560386270285,
+          "endpoint_count": 4168,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/update-notifier/update-motd-updates-available"
+        },
+        {
+          "rank": 8,
+          "node_id": 1302363,
+          "score": 14.751560386270285,
+          "endpoint_count": 4162,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/91-release-upgrade"
+        },
+        {
+          "rank": 9,
+          "node_id": 1302364,
+          "score": 14.751560386270285,
+          "endpoint_count": 4164,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/update-manager/release-upgrade-motd"
+        },
+        {
+          "rank": 10,
+          "node_id": 1302366,
+          "score": 14.751560386270285,
+          "endpoint_count": 4163,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/95-hwe-eol"
+        },
+        {
+          "rank": 11,
+          "node_id": 1302367,
+          "score": 14.751560386270285,
+          "endpoint_count": 4165,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/update-notifier/update-motd-hwe-eol"
+        },
+        {
+          "rank": 12,
+          "node_id": 1302372,
+          "score": 14.751560386270285,
+          "endpoint_count": 4164,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/98-fsck-at-reboot"
+        },
+        {
+          "rank": 13,
+          "node_id": 1302373,
+          "score": 14.751560386270285,
+          "endpoint_count": 4164,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/update-notifier/update-motd-fsck-at-reboot"
+        },
+        {
+          "rank": 14,
+          "node_id": 1302375,
+          "score": 14.751560386270285,
+          "endpoint_count": 4161,
+          "y_hat": 1,
+          "msg": "file:/etc/update-motd.d/98-reboot-required"
+        },
+        {
+          "rank": 15,
+          "node_id": 1302376,
+          "score": 14.751560386270285,
+          "endpoint_count": 4161,
+          "y_hat": 1,
+          "msg": "file:/usr/lib/update-notifier/update-motd-reboot-required"
+        }
+      ],
+      "key_entity_diagnostics": {
+        "-contentproc": {
+          "gt_count": 0,
+          "gt_best_rank": null,
+          "gt_median_rank": null,
+          "gt_best_score": null,
+          "gt_sample": null,
+          "normal_count": 1256,
+          "normal_best_rank": 12686,
+          "normal_max_score": 4.358448620885611,
+          "normal_sample": {
+            "rank": 12686,
+            "node_id": 429122,
+            "score": 4.358448620885611,
+            "act": 1,
+            "y_hat": 0,
+            "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox /usr/local/lib/firefox-54.0.1/firefox -contentproc -childID 1 -isForBrowser -intPrefs 5:50|6:-"
+          }
+        },
+        "/bin/bash -bash": {
+          "gt_count": 0,
+          "gt_best_rank": null,
+          "gt_median_rank": null,
+          "gt_best_score": null,
+          "gt_sample": null,
+          "normal_count": 104307,
+          "normal_best_rank": 29,
+          "normal_max_score": 11.49652165514999,
+          "normal_sample": {
+            "rank": 29,
+            "node_id": 83988,
+            "score": 11.49652165514999,
+            "act": 2,
+            "y_hat": 1,
+            "msg": "subject:/bin/bash -bash"
+          }
+        },
+        "sshd": {
+          "gt_count": 52,
+          "gt_best_rank": 1485,
+          "gt_median_rank": 49434.5,
+          "gt_best_score": 5.949304341524839,
+          "gt_sample": {
+            "rank": 1485,
+            "node_id": 708214,
+            "score": 5.949304341524839,
+            "act": 890,
+            "y_hat": 0,
+            "msg": "subject:/usr/sbin/sshd sshd: admin@pts/3   "
+          },
+          "normal_count": 7053,
+          "normal_best_rank": 28,
+          "normal_max_score": 11.49652165514999,
+          "normal_sample": {
+            "rank": 28,
+            "node_id": 83987,
+            "score": 11.49652165514999,
+            "act": 882,
+            "y_hat": 1,
+            "msg": "subject:/usr/sbin/sshd sshd: admin@pts/0   "
+          }
+        },
+        "/run/shm/lc": {
+          "gt_count": 1,
+          "gt_best_rank": 1599,
+          "gt_median_rank": 1599.0,
+          "gt_best_score": 5.846584748476744,
+          "gt_sample": {
+            "rank": 1599,
+            "node_id": 1901451,
+            "score": 5.846584748476744,
+            "act": 5,
+            "y_hat": 0,
+            "msg": "file:/run/shm/lc"
+          },
+          "normal_count": 0,
+          "normal_best_rank": null,
+          "normal_max_score": null,
+          "normal_sample": null
+        },
+        "208.203.20.42": {
+          "gt_count": 1,
+          "gt_best_rank": 10024,
+          "gt_median_rank": 10024.0,
+          "gt_best_score": 5.209953254483116,
+          "gt_sample": {
+            "rank": 10024,
+            "node_id": 32155,
+            "score": 5.209953254483116,
+            "act": 14,
+            "y_hat": 0,
+            "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+          },
+          "normal_count": 0,
+          "normal_best_rank": null,
+          "normal_max_score": null,
+          "normal_sample": null
+        },
+        "firefox": {
+          "gt_count": 12,
+          "gt_best_rank": 324,
+          "gt_median_rank": 45031.0,
+          "gt_best_score": 7.926099493727088,
+          "gt_sample": {
+            "rank": 324,
+            "node_id": 706579,
+            "score": 7.926099493727088,
+            "act": 23,
+            "y_hat": 1,
+            "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+          },
+          "normal_count": 4618,
+          "normal_best_rank": 17,
+          "normal_max_score": 14.751560386270285,
+          "normal_sample": {
+            "rank": 17,
+            "node_id": 1717777,
+            "score": 14.751560386270285,
+            "act": 90,
+            "y_hat": 1,
+            "msg": "file:/usr/local/lib/firefox-54.0.1/firefox"
+          }
+        }
+      }
+    },
+    "top20_gap_forensics": {
+      "loss_type": {
+        "node_max": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 11.865265846252441,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 2,
+              "node_id": 1900172,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 11.865265846252441,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/xulstore.json.tmp"
+            },
+            {
+              "rank": 3,
+              "node_id": 697702,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.926871299743652,
+              "endpoint_count": 122,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4,
+              "node_id": 1898322,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.926871299743652,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/crashes/store.json.mozlz4.tmp"
+            },
+            {
+              "rank": 5,
+              "node_id": 643018,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.882216453552246,
+              "endpoint_count": 797,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 6,
+              "node_id": 1304114,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.882216453552246,
+              "endpoint_count": 22,
+              "msg": "file:/usr/lib/blueman/blueman-mechanism"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.26408863067627,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1558705,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.26408863067627,
+              "endpoint_count": 9,
+              "msg": "file:/home/admin/nodeexporter"
+            },
+            {
+              "rank": 9,
+              "node_id": 642553,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.2473783493042,
+              "endpoint_count": 416,
+              "msg": "subject:/usr/bin/xfce4-session xfce4-session"
+            },
+            {
+              "rank": 10,
+              "node_id": 1303714,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.2473783493042,
+              "endpoint_count": 54,
+              "msg": "file:/tmp"
+            },
+            {
+              "rank": 11,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.017939567565918,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 12,
+              "node_id": 698206,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.013386726379395,
+              "endpoint_count": 9,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 13,
+              "node_id": 1803239,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.013386726379395,
+              "endpoint_count": 7,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 14,
+              "node_id": 457594,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.991204261779785,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/bin/sudo sudo less /var/log/syslog"
+            },
+            {
+              "rank": 15,
+              "node_id": 1687441,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.991204261779785,
+              "endpoint_count": 3,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 16,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.96900749206543,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 17,
+              "node_id": 1303715,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.96900749206543,
+              "endpoint_count": 28,
+              "msg": "file:/var/tmp"
+            },
+            {
+              "rank": 18,
+              "node_id": 418308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.772549629211426,
+              "endpoint_count": 676,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 19,
+              "node_id": 1683289,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.772549629211426,
+              "endpoint_count": 2,
+              "msg": "file:/proc/235279/fd"
+            },
+            {
+              "rank": 20,
+              "node_id": 429121,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.746222496032715,
+              "endpoint_count": 5,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox /usr/local/lib/firefox-54.0.1/firefox -contentproc -childID 1 -isForBrowser -intPrefs 5:50|6:-1|18:0|28:1000|33:20"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 4.009424686431885,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 2.289644956588745,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 4.009424686431885,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 2.289644956588745,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 11.865265846252441,
+          "top20_benign_score": 8.746222496032715,
+          "top1_attack_score": 7.017719268798828,
+          "gap_top1_attack_minus_top1_benign": -4.847546577453613
+        },
+        "top5_mean": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 8.681961059570312,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 2,
+              "node_id": 1301308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.513774490356445,
+              "endpoint_count": 2501,
+              "msg": "file:/dev/tty"
+            },
+            {
+              "rank": 3,
+              "node_id": 642931,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.462944984436035,
+              "endpoint_count": 799,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 4,
+              "node_id": 389236,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.331192970275879,
+              "endpoint_count": 1599,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 5,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 7.93995943069458,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 6,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 7.5283863067626955,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.889534568786621,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1302364,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.6819788932800295,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-manager/release-upgrade-motd"
+            },
+            {
+              "rank": 9,
+              "node_id": 1302367,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.672993183135986,
+              "endpoint_count": 4165,
+              "msg": "file:/usr/lib/update-notifier/update-motd-hwe-eol"
+            },
+            {
+              "rank": 10,
+              "node_id": 1302336,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.670681953430176,
+              "endpoint_count": 4168,
+              "msg": "file:/usr/lib/update-notifier/update-motd-updates-available"
+            },
+            {
+              "rank": 11,
+              "node_id": 1302376,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.669364547729492,
+              "endpoint_count": 4161,
+              "msg": "file:/usr/lib/update-notifier/update-motd-reboot-required"
+            },
+            {
+              "rank": 12,
+              "node_id": 1302373,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.664110851287842,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-notifier/update-motd-fsck-at-reboot"
+            },
+            {
+              "rank": 13,
+              "node_id": 1717777,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.593792533874511,
+              "endpoint_count": 90,
+              "msg": "file:/usr/local/lib/firefox-54.0.1/firefox"
+            },
+            {
+              "rank": 14,
+              "node_id": 1303406,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.563943195343017,
+              "endpoint_count": 18,
+              "msg": "file:/usr/share/pyshared/dbus/_dbus.py"
+            },
+            {
+              "rank": 15,
+              "node_id": 1301399,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.551727390289306,
+              "endpoint_count": 4165,
+              "msg": "file:/etc/update-motd.d/10-help-text"
+            },
+            {
+              "rank": 16,
+              "node_id": 1301396,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.550897312164307,
+              "endpoint_count": 4166,
+              "msg": "file:/etc/update-motd.d/00-header"
+            },
+            {
+              "rank": 17,
+              "node_id": 1301401,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.538682270050049,
+              "endpoint_count": 4204,
+              "msg": "file:/usr/share/landscape/landscape-sysinfo.wrapper"
+            },
+            {
+              "rank": 18,
+              "node_id": 1302366,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.537910842895508,
+              "endpoint_count": 4163,
+              "msg": "file:/etc/update-motd.d/95-hwe-eol"
+            },
+            {
+              "rank": 19,
+              "node_id": 1302335,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.537692260742188,
+              "endpoint_count": 4160,
+              "msg": "file:/etc/update-motd.d/90-updates-available"
+            },
+            {
+              "rank": 20,
+              "node_id": 1302377,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.535883045196533,
+              "endpoint_count": 4164,
+              "msg": "file:/etc/update-motd.d/99-footer"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 2.96744042634964,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 2.3080635547637938,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 1.9876377623528243,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4829,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4830,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4831,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 1.1611839056015014,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 1.1421688079833985,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 1.1420150995254517,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.0909983396530152,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 2.96744042634964,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 2.3080635547637938,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 1.9876377623528243,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4829,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4830,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4831,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 1.1611839056015014,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 1.1421688079833985,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 1.1420150995254517,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.0909983396530152,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 8.681961059570312,
+          "top20_benign_score": 6.535883045196533,
+          "top1_attack_score": 2.96744042634964,
+          "gap_top1_attack_minus_top1_benign": -5.714520633220673
+        }
+      },
+      "loss_fwd": {
+        "node_max": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 1,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:37003->128.55.12.10:53"
+            },
+            {
+              "rank": 2,
+              "node_id": 2,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:35557->128.55.12.10:53"
+            },
+            {
+              "rank": 3,
+              "node_id": 3,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:42601->128.55.12.10:53"
+            },
+            {
+              "rank": 4,
+              "node_id": 5,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:60302->128.55.12.10:53"
+            },
+            {
+              "rank": 5,
+              "node_id": 7,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "netflow:128.55.12.110:33974->128.55.12.10:53"
+            },
+            {
+              "rank": 6,
+              "node_id": 8,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:32993->128.55.12.10:53"
+            },
+            {
+              "rank": 7,
+              "node_id": 10,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:51932->128.55.12.10:53"
+            },
+            {
+              "rank": 8,
+              "node_id": 13,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:55369->128.55.12.10:53"
+            },
+            {
+              "rank": 9,
+              "node_id": 14,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "netflow:128.55.12.110:36560->128.55.12.10:53"
+            },
+            {
+              "rank": 10,
+              "node_id": 15,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:40757->128.55.12.10:53"
+            },
+            {
+              "rank": 11,
+              "node_id": 17,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:38543->128.55.12.10:53"
+            },
+            {
+              "rank": 12,
+              "node_id": 21,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 10,
+              "msg": "netflow:127.0.0.1:0->128.55.12.119:5353"
+            },
+            {
+              "rank": 13,
+              "node_id": 22,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 10,
+              "msg": "netflow:127.0.0.1:0->10.0.6.69:5353"
+            },
+            {
+              "rank": 14,
+              "node_id": 23,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:36510->128.55.12.10:53"
+            },
+            {
+              "rank": 15,
+              "node_id": 24,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:46498->128.55.12.10:53"
+            },
+            {
+              "rank": 16,
+              "node_id": 25,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:48230->128.55.12.10:53"
+            },
+            {
+              "rank": 17,
+              "node_id": 26,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->10.0.6.7:5353"
+            },
+            {
+              "rank": 18,
+              "node_id": 27,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->128.55.12.57:5353"
+            },
+            {
+              "rank": 19,
+              "node_id": 28,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->10.0.6.183:5353"
+            },
+            {
+              "rank": 20,
+              "node_id": 31,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:39136->128.55.12.10:53"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 20630,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 20659,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 20661,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 20663,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 21241,
+              "node_id": 93983,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 1474,
+              "msg": "subject:/usr/sbin/sshd"
+            },
+            {
+              "rank": 297312,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297313,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297837,
+              "node_id": 707106,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298142,
+              "node_id": 707413,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298169,
+              "node_id": 707441,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 20630,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 20659,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 20661,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 20663,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 21241,
+              "node_id": 93983,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 1474,
+              "msg": "subject:/usr/sbin/sshd"
+            },
+            {
+              "rank": 297312,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297313,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297837,
+              "node_id": 707106,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298142,
+              "node_id": 707413,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298169,
+              "node_id": 707441,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ],
+          "top1_benign_score": 0.0,
+          "top20_benign_score": 0.0,
+          "top1_attack_score": 0.0,
+          "gap_top1_attack_minus_top1_benign": 0.0
+        },
+        "top5_mean": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 1,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:37003->128.55.12.10:53"
+            },
+            {
+              "rank": 2,
+              "node_id": 2,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:35557->128.55.12.10:53"
+            },
+            {
+              "rank": 3,
+              "node_id": 3,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:42601->128.55.12.10:53"
+            },
+            {
+              "rank": 4,
+              "node_id": 5,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:60302->128.55.12.10:53"
+            },
+            {
+              "rank": 5,
+              "node_id": 7,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "netflow:128.55.12.110:33974->128.55.12.10:53"
+            },
+            {
+              "rank": 6,
+              "node_id": 8,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:32993->128.55.12.10:53"
+            },
+            {
+              "rank": 7,
+              "node_id": 10,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:51932->128.55.12.10:53"
+            },
+            {
+              "rank": 8,
+              "node_id": 13,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:55369->128.55.12.10:53"
+            },
+            {
+              "rank": 9,
+              "node_id": 14,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "netflow:128.55.12.110:36560->128.55.12.10:53"
+            },
+            {
+              "rank": 10,
+              "node_id": 15,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:40757->128.55.12.10:53"
+            },
+            {
+              "rank": 11,
+              "node_id": 17,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:38543->128.55.12.10:53"
+            },
+            {
+              "rank": 12,
+              "node_id": 21,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 10,
+              "msg": "netflow:127.0.0.1:0->128.55.12.119:5353"
+            },
+            {
+              "rank": 13,
+              "node_id": 22,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 10,
+              "msg": "netflow:127.0.0.1:0->10.0.6.69:5353"
+            },
+            {
+              "rank": 14,
+              "node_id": 23,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:36510->128.55.12.10:53"
+            },
+            {
+              "rank": 15,
+              "node_id": 24,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:46498->128.55.12.10:53"
+            },
+            {
+              "rank": 16,
+              "node_id": 25,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:48230->128.55.12.10:53"
+            },
+            {
+              "rank": 17,
+              "node_id": 26,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->10.0.6.7:5353"
+            },
+            {
+              "rank": 18,
+              "node_id": 27,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->128.55.12.57:5353"
+            },
+            {
+              "rank": 19,
+              "node_id": 28,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 11,
+              "msg": "netflow:127.0.0.1:0->10.0.6.183:5353"
+            },
+            {
+              "rank": 20,
+              "node_id": 31,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 2,
+              "msg": "netflow:128.55.12.110:39136->128.55.12.10:53"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 20630,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 20659,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 20661,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 20663,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 21241,
+              "node_id": 93983,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 1474,
+              "msg": "subject:/usr/sbin/sshd"
+            },
+            {
+              "rank": 297312,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297313,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297837,
+              "node_id": 707106,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298142,
+              "node_id": 707413,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298169,
+              "node_id": 707441,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 20630,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 20659,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 20661,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 20663,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 21241,
+              "node_id": 93983,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 1474,
+              "msg": "subject:/usr/sbin/sshd"
+            },
+            {
+              "rank": 297312,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297313,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 297837,
+              "node_id": 707106,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298142,
+              "node_id": 707413,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 298169,
+              "node_id": 707441,
+              "y_hat": 0,
+              "score": 0.0,
+              "endpoint_count": 4,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ],
+          "top1_benign_score": 0.0,
+          "top20_benign_score": 0.0,
+          "top1_attack_score": 0.0,
+          "gap_top1_attack_minus_top1_benign": 0.0
+        }
+      },
+      "z_fused": {
+        "node_max": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 32.24747059851713,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 2,
+              "node_id": 1900172,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 32.24747059851713,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/xulstore.json.tmp"
+            },
+            {
+              "rank": 3,
+              "node_id": 697702,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 26.784416509090907,
+              "endpoint_count": 122,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4,
+              "node_id": 1898322,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 26.784416509090907,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/crashes/store.json.mozlz4.tmp"
+            },
+            {
+              "rank": 5,
+              "node_id": 643018,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 26.65856398823129,
+              "endpoint_count": 797,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 6,
+              "node_id": 1304114,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 26.65856398823129,
+              "endpoint_count": 22,
+              "msg": "file:/usr/lib/blueman/blueman-mechanism"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.916469873989815,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1558705,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.916469873989815,
+              "endpoint_count": 9,
+              "msg": "file:/home/admin/nodeexporter"
+            },
+            {
+              "rank": 9,
+              "node_id": 642553,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.869374626456455,
+              "endpoint_count": 416,
+              "msg": "subject:/usr/bin/xfce4-session xfce4-session"
+            },
+            {
+              "rank": 10,
+              "node_id": 1303714,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.869374626456455,
+              "endpoint_count": 54,
+              "msg": "file:/tmp"
+            },
+            {
+              "rank": 11,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.222738224643503,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 12,
+              "node_id": 698206,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.209906772085333,
+              "endpoint_count": 9,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 13,
+              "node_id": 1803239,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.209906772085333,
+              "endpoint_count": 7,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 14,
+              "node_id": 457594,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.14738905392382,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/bin/sudo sudo less /var/log/syslog"
+            },
+            {
+              "rank": 15,
+              "node_id": 1687441,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.14738905392382,
+              "endpoint_count": 3,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 16,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.084831019091094,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 17,
+              "node_id": 1303715,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 24.084831019091094,
+              "endpoint_count": 28,
+              "msg": "file:/var/tmp"
+            },
+            {
+              "rank": 18,
+              "node_id": 418308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 23.53114604664958,
+              "endpoint_count": 676,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 19,
+              "node_id": 1683289,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 23.53114604664958,
+              "endpoint_count": 2,
+              "msg": "file:/proc/235279/fd"
+            },
+            {
+              "rank": 20,
+              "node_id": 429121,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 23.45694724494852,
+              "endpoint_count": 5,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox /usr/local/lib/firefox-54.0.1/firefox -contentproc -childID 1 -isForBrowser -intPrefs 5:50|6:-1|18:0|28:1000|33:20"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 18.585438170011233,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 18.585438170011233,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 10.107042453309306,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 5.260119156422445,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 18.585438170011233,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 18.585438170011233,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 10.107042453309306,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 5.260119156422445,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 4.8952976302799005,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 32.24747059851713,
+          "top20_benign_score": 23.45694724494852,
+          "top1_attack_score": 18.585438170011233,
+          "gap_top1_attack_minus_top1_benign": -13.6620324285059
+        },
+        "top5_mean": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 23.275836694613098,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 2,
+              "node_id": 1301308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 22.8018298282288,
+              "endpoint_count": 2501,
+              "msg": "file:/dev/tty"
+            },
+            {
+              "rank": 3,
+              "node_id": 642931,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 22.658575019799173,
+              "endpoint_count": 799,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 4,
+              "node_id": 389236,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 22.287253101926762,
+              "endpoint_count": 1599,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 5,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 21.18462412878871,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 6,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 20.02467129989527,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 18.22417015528772,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1302364,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.639207778219134,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-manager/release-upgrade-motd"
+            },
+            {
+              "rank": 9,
+              "node_id": 1302367,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.61388299567625,
+              "endpoint_count": 4165,
+              "msg": "file:/usr/lib/update-notifier/update-motd-hwe-eol"
+            },
+            {
+              "rank": 10,
+              "node_id": 1302336,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.607369165401906,
+              "endpoint_count": 4168,
+              "msg": "file:/usr/lib/update-notifier/update-motd-updates-available"
+            },
+            {
+              "rank": 11,
+              "node_id": 1302376,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.603656268771736,
+              "endpoint_count": 4161,
+              "msg": "file:/usr/lib/update-notifier/update-motd-reboot-required"
+            },
+            {
+              "rank": 12,
+              "node_id": 1302373,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.588849567994476,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-notifier/update-motd-fsck-at-reboot"
+            },
+            {
+              "rank": 13,
+              "node_id": 1717777,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.390668670088054,
+              "endpoint_count": 90,
+              "msg": "file:/usr/local/lib/firefox-54.0.1/firefox"
+            },
+            {
+              "rank": 14,
+              "node_id": 1303406,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.306543097645044,
+              "endpoint_count": 18,
+              "msg": "file:/usr/share/pyshared/dbus/_dbus.py"
+            },
+            {
+              "rank": 15,
+              "node_id": 1301399,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.272114810626952,
+              "endpoint_count": 4165,
+              "msg": "file:/etc/update-motd.d/10-help-text"
+            },
+            {
+              "rank": 16,
+              "node_id": 1301396,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.269775368459523,
+              "endpoint_count": 4166,
+              "msg": "file:/etc/update-motd.d/00-header"
+            },
+            {
+              "rank": 17,
+              "node_id": 1301401,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.235349231678992,
+              "endpoint_count": 4204,
+              "msg": "file:/usr/share/landscape/landscape-sysinfo.wrapper"
+            },
+            {
+              "rank": 18,
+              "node_id": 1302366,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.233175088092686,
+              "endpoint_count": 4163,
+              "msg": "file:/etc/update-motd.d/95-hwe-eol"
+            },
+            {
+              "rank": 19,
+              "node_id": 1302335,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.23255904922262,
+              "endpoint_count": 4160,
+              "msg": "file:/etc/update-motd.d/90-updates-available"
+            },
+            {
+              "rank": 20,
+              "node_id": 1302377,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 17.227460065484046,
+              "endpoint_count": 4164,
+              "msg": "file:/etc/update-motd.d/99-footer"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.1703769620507956,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 5.312029020828777,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 4.408960324712098,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4535,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4536,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4537,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.0797327019274237,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.0261416995897887,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.0257084969431163,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.881925942748785,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.1703769620507956,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 5.312029020828777,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 4.408960324712098,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4535,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4536,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4537,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.7103684583620633,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.0797327019274237,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.0261416995897887,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.0257084969431163,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.881925942748785,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 23.275836694613098,
+          "top20_benign_score": 17.227460065484046,
+          "top1_attack_score": 7.1703769620507956,
+          "gap_top1_attack_minus_top1_benign": -16.105459732562302
+        }
+      },
+      "score_phase2": {
+        "node_max": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 11.865265846252441,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 2,
+              "node_id": 1900172,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 11.865265846252441,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/xulstore.json.tmp"
+            },
+            {
+              "rank": 3,
+              "node_id": 697702,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.926871299743652,
+              "endpoint_count": 122,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4,
+              "node_id": 1898322,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.926871299743652,
+              "endpoint_count": 4,
+              "msg": "file:/home/admin/.mozilla/firefox/9x3km7z4.default/crashes/store.json.mozlz4.tmp"
+            },
+            {
+              "rank": 5,
+              "node_id": 643018,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.882216453552246,
+              "endpoint_count": 797,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 6,
+              "node_id": 1304114,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.882216453552246,
+              "endpoint_count": 22,
+              "msg": "file:/usr/lib/blueman/blueman-mechanism"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.26408863067627,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1558705,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.26408863067627,
+              "endpoint_count": 9,
+              "msg": "file:/home/admin/nodeexporter"
+            },
+            {
+              "rank": 9,
+              "node_id": 642553,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.2473783493042,
+              "endpoint_count": 416,
+              "msg": "subject:/usr/bin/xfce4-session xfce4-session"
+            },
+            {
+              "rank": 10,
+              "node_id": 1303714,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.2473783493042,
+              "endpoint_count": 54,
+              "msg": "file:/tmp"
+            },
+            {
+              "rank": 11,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.017939567565918,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 12,
+              "node_id": 698206,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.013386726379395,
+              "endpoint_count": 9,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 13,
+              "node_id": 1803239,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 9.013386726379395,
+              "endpoint_count": 7,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 14,
+              "node_id": 457594,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.991204261779785,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/bin/sudo sudo less /var/log/syslog"
+            },
+            {
+              "rank": 15,
+              "node_id": 1687441,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.991204261779785,
+              "endpoint_count": 3,
+              "msg": "file:/var/log/syslog.1"
+            },
+            {
+              "rank": 16,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.96900749206543,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 17,
+              "node_id": 1303715,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.96900749206543,
+              "endpoint_count": 28,
+              "msg": "file:/var/tmp"
+            },
+            {
+              "rank": 18,
+              "node_id": 418308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.772549629211426,
+              "endpoint_count": 676,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 19,
+              "node_id": 1683289,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.772549629211426,
+              "endpoint_count": 2,
+              "msg": "file:/proc/235279/fd"
+            },
+            {
+              "rank": 20,
+              "node_id": 429121,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.746222496032715,
+              "endpoint_count": 5,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox /usr/local/lib/firefox-54.0.1/firefox -contentproc -childID 1 -isForBrowser -intPrefs 5:50|6:-1|18:0|28:1000|33:20"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 4.009424686431885,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 2.289644956588745,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 208,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 209,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 7.017719268798828,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 2457,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 4.009424686431885,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 3408,
+              "node_id": 706580,
+              "y_hat": 0,
+              "score": 2.289644956588745,
+              "endpoint_count": 3,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 4613,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4614,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4615,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 5854,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5855,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 5856,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 2.1601994037628174,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 11.865265846252441,
+          "top20_benign_score": 8.746222496032715,
+          "top1_attack_score": 7.017719268798828,
+          "gap_top1_attack_minus_top1_benign": -4.847546577453613
+        },
+        "top5_mean": {
+          "top20_nodes": [
+            {
+              "rank": 1,
+              "node_id": 1301196,
+              "y_true": 0,
+              "y_hat": 1,
+              "score": 8.681961059570312,
+              "endpoint_count": 6057,
+              "msg": "file:/etc/passwd"
+            },
+            {
+              "rank": 2,
+              "node_id": 1301308,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.513774490356445,
+              "endpoint_count": 2501,
+              "msg": "file:/dev/tty"
+            },
+            {
+              "rank": 3,
+              "node_id": 642931,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.462944984436035,
+              "endpoint_count": 799,
+              "msg": "subject:/bin/dbus-daemon dbus-daemon --system --fork --activation=upstart"
+            },
+            {
+              "rank": 4,
+              "node_id": 389236,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 8.331192970275879,
+              "endpoint_count": 1599,
+              "msg": "subject:/bin/bash -bash"
+            },
+            {
+              "rank": 5,
+              "node_id": 706496,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 7.93995943069458,
+              "endpoint_count": 1133,
+              "msg": "subject:/bin/bash bash"
+            },
+            {
+              "rank": 6,
+              "node_id": 428804,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 7.5283863067626955,
+              "endpoint_count": 2367,
+              "msg": "subject:/usr/bin/xfrun4 /usr/bin/xfrun4 --daemon"
+            },
+            {
+              "rank": 7,
+              "node_id": 440773,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.889534568786621,
+              "endpoint_count": 76,
+              "msg": "subject:/usr/bin/Thunar Thunar --sm-client-id 25324d5b1-d537-4d7a-abe6-65bf0c8fd899 --daemon"
+            },
+            {
+              "rank": 8,
+              "node_id": 1302364,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.6819788932800295,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-manager/release-upgrade-motd"
+            },
+            {
+              "rank": 9,
+              "node_id": 1302367,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.672993183135986,
+              "endpoint_count": 4165,
+              "msg": "file:/usr/lib/update-notifier/update-motd-hwe-eol"
+            },
+            {
+              "rank": 10,
+              "node_id": 1302336,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.670681953430176,
+              "endpoint_count": 4168,
+              "msg": "file:/usr/lib/update-notifier/update-motd-updates-available"
+            },
+            {
+              "rank": 11,
+              "node_id": 1302376,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.669364547729492,
+              "endpoint_count": 4161,
+              "msg": "file:/usr/lib/update-notifier/update-motd-reboot-required"
+            },
+            {
+              "rank": 12,
+              "node_id": 1302373,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.664110851287842,
+              "endpoint_count": 4164,
+              "msg": "file:/usr/lib/update-notifier/update-motd-fsck-at-reboot"
+            },
+            {
+              "rank": 13,
+              "node_id": 1717777,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.593792533874511,
+              "endpoint_count": 90,
+              "msg": "file:/usr/local/lib/firefox-54.0.1/firefox"
+            },
+            {
+              "rank": 14,
+              "node_id": 1303406,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.563943195343017,
+              "endpoint_count": 18,
+              "msg": "file:/usr/share/pyshared/dbus/_dbus.py"
+            },
+            {
+              "rank": 15,
+              "node_id": 1301399,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.551727390289306,
+              "endpoint_count": 4165,
+              "msg": "file:/etc/update-motd.d/10-help-text"
+            },
+            {
+              "rank": 16,
+              "node_id": 1301396,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.550897312164307,
+              "endpoint_count": 4166,
+              "msg": "file:/etc/update-motd.d/00-header"
+            },
+            {
+              "rank": 17,
+              "node_id": 1301401,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.538682270050049,
+              "endpoint_count": 4204,
+              "msg": "file:/usr/share/landscape/landscape-sysinfo.wrapper"
+            },
+            {
+              "rank": 18,
+              "node_id": 1302366,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.537910842895508,
+              "endpoint_count": 4163,
+              "msg": "file:/etc/update-motd.d/95-hwe-eol"
+            },
+            {
+              "rank": 19,
+              "node_id": 1302335,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.537692260742188,
+              "endpoint_count": 4160,
+              "msg": "file:/etc/update-motd.d/90-updates-available"
+            },
+            {
+              "rank": 20,
+              "node_id": 1302377,
+              "y_true": 0,
+              "y_hat": 0,
+              "score": 6.535883045196533,
+              "endpoint_count": 4164,
+              "msg": "file:/etc/update-motd.d/99-footer"
+            }
+          ],
+          "top10_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 2.96744042634964,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 2.3080635547637938,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 1.9876377623528243,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4829,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4830,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4831,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 1.1611839056015014,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 1.1421688079833985,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 1.1420150995254517,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.0909983396530152,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top10_missed_attack_nodes": [
+            {
+              "rank": 1007,
+              "node_id": 706579,
+              "y_hat": 0,
+              "score": 2.96744042634964,
+              "endpoint_count": 23,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "rank": 2290,
+              "node_id": 32155,
+              "y_hat": 0,
+              "score": 2.3080635547637938,
+              "endpoint_count": 14,
+              "msg": "netflow:128.55.12.110:40837->208.203.20.42:80"
+            },
+            {
+              "rank": 2509,
+              "node_id": 1901451,
+              "y_hat": 0,
+              "score": 1.9876377623528243,
+              "endpoint_count": 5,
+              "msg": "file:/run/shm/lc"
+            },
+            {
+              "rank": 4829,
+              "node_id": 32184,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58983"
+            },
+            {
+              "rank": 4830,
+              "node_id": 32186,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58984"
+            },
+            {
+              "rank": 4831,
+              "node_id": 32188,
+              "y_hat": 0,
+              "score": 1.3849453568458556,
+              "endpoint_count": 6,
+              "msg": "netflow:128.55.12.110:22->128.55.12.167:58985"
+            },
+            {
+              "rank": 12161,
+              "node_id": 707444,
+              "y_hat": 0,
+              "score": 1.1611839056015014,
+              "endpoint_count": 149,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12361,
+              "node_id": 707538,
+              "y_hat": 0,
+              "score": 1.1421688079833985,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12364,
+              "node_id": 707697,
+              "y_hat": 0,
+              "score": 1.1420150995254517,
+              "endpoint_count": 180,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            },
+            {
+              "rank": 12771,
+              "node_id": 707899,
+              "y_hat": 0,
+              "score": 1.0909983396530152,
+              "endpoint_count": 173,
+              "msg": "subject:/usr/sbin/sshd /usr/sbin/sshd -D"
+            }
+          ],
+          "top1_benign_score": 8.681961059570312,
+          "top20_benign_score": 6.535883045196533,
+          "top1_attack_score": 2.96744042634964,
+          "gap_top1_attack_minus_top1_benign": -5.714520633220673
+        }
+      }
+    }
+  },
+  "version": "mstc_paper_final_v1",
+  "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/paper_final/ablation_wo_semhead.yml",
+  "runtime": {
+    "replay_counts": {
+      "train": 12385364,
+      "val": 3965758
+    },
+    "replay_seconds": 21.451,
+    "test_events": 14605144,
+    "test_seconds": 87.484,
+    "test_events_per_sec": 166946.52,
+    "total_eval_seconds": 171.688,
+    "peak_rss_mib": 10210.16,
+    "peak_cuda_allocated_mib": 1166.31,
+    "peak_cuda_reserved_mib": 1182.0,
+    "cuda_device": "NVIDIA GeForce RTX 4090"
+  },
+  "frozen_manifest_sha256": "5ba643c22783f04269b2143a1f96289775057d7bac86bbbf120482a75be3afa3"
+}

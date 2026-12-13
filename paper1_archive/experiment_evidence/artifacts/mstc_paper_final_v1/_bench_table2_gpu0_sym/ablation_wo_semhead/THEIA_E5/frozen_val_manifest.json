@@ -1,0 +1,126 @@
+{
+  "stage": "FROZEN_NORMAL_VAL",
+  "version": "mstc_paper_final_v1",
+  "w2v_corpus_scope": "train_only",
+  "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/paper_final/ablation_wo_semhead.yml",
+  "dataset": "THEIA_E5",
+  "cache_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache/THEIA_E5",
+  "test_read": false,
+  "best_epoch": 1,
+  "backbone": "graph_transformer",
+  "context_mode": "multiscale",
+  "neighbor_size": 24,
+  "use_semantic_head": false,
+  "use_normalization": true,
+  "node_dropout": 0.25,
+  "history_drop_prob": 0.15,
+  "type_label_smoothing": 0.0,
+  "best_checkpoint": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/best_checkpoint.pt",
+  "clusterer_path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/clusterer.json",
+  "triplet_weights_path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/triplet_weights.npy",
+  "normal_val_raw_path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/frozen/normal_val_raw.npz",
+  "track2_calibrator_path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/frozen/track2_calibrator.pkl",
+  "track2_threshold_path": "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1/_bench_table2_gpu0_sym/ablation_wo_semhead/THEIA_E5/frozen/track2_node_threshold.json",
+  "track1_val_max_thresholds": {
+    "score_phase2": {
+      "node_max": 9.027578353881836,
+      "node_mean": 4.513866120716557,
+      "top5_mean": 8.590624809265137,
+      "node_max_p999": 4.18854284286499,
+      "node_mean_p999": 2.1167699098587036,
+      "top5_mean_p999": 2.4194746017456055
+    },
+    "loss_type": {
+      "node_max": 9.027578353881836,
+      "node_mean": 4.513866120716557,
+      "top5_mean": 8.590624809265137,
+      "node_max_p999": 4.18854284286499,
+      "node_mean_p999": 2.1167699098587036,
+      "top5_mean_p999": 2.4194746017456055
+    },
+    "loss_semantic": {
+      "node_max": 0.0,
+      "node_mean": 0.0,
+      "top5_mean": 0.0,
+      "node_max_p999": 0.0,
+      "node_mean_p999": 0.0,
+      "top5_mean_p999": 0.0
+    },
+    "loss_fwd": {
+      "node_max": 0.0,
+      "node_mean": 0.0,
+      "top5_mean": 0.0,
+      "node_max_p999": 0.0,
+      "node_mean_p999": 0.0,
+      "top5_mean_p999": 0.0
+    },
+    "loss_bwd": {
+      "node_max": 0.0,
+      "node_mean": 0.0,
+      "top5_mean": 0.0,
+      "node_max_p999": 0.0,
+      "node_mean_p999": 0.0,
+      "top5_mean_p999": 0.0
+    },
+    "z_fused": {
+      "node_max": 24.249903597707064,
+      "node_mean": 11.528729717574606,
+      "top5_mean": 23.01842012438283,
+      "node_max_p999": 10.61185824468407,
+      "node_mean_p999": 4.772898568281562,
+      "top5_mean_p999": 5.626023185186568
+    }
+  },
+  "z_fusion_stats": {
+    "loss_type_mean": 0.4232555487792083,
+    "loss_type_std": 0.3548188457918738,
+    "loss_fwd_mean": 0.0,
+    "loss_fwd_std": 1e-06,
+    "alpha": 0.25,
+    "clip_low": 0.0,
+    "clip_high": 10.0
+  },
+  "val_events": 3965758,
+  "epochs_history": [
+    {
+      "epoch": 1,
+      "lr": 0.0001,
+      "train_events": 12385364,
+      "train_seconds": 270.915,
+      "train_events_per_sec": 45716.71,
+      "val_events": 3965758,
+      "val_seconds": 46.613,
+      "val_events_per_sec": 85078.61,
+      "train_weighted_loss": 0.47563811848002757,
+      "train_loss_type": 0.47563811848002757,
+      "train_loss_semantic": 0.0,
+      "train_loss_fwd": 0.0,
+      "train_loss_bwd": 0.0,
+      "train_score_phase2": 0.47563811848002757,
+      "val_loss_type": 0.4232555627822876,
+      "val_loss_semantic": 0.0,
+      "val_loss_fwd": 0.0,
+      "val_loss_bwd": 0.0,
+      "val_score_phase2": 0.4232555627822876,
+      "peak_rss_mib": 6153.86,
+      "peak_cuda_allocated_mib": 1623.03,
+      "peak_cuda_reserved_mib": 1714.0,
+      "cuda_device": "NVIDIA GeForce RTX 4090"
+    }
+  ],
+  "sha256": {
+    "best_checkpoint": "8db3dae5f49c317a8932185c25858400ebb7b3aee5adb13f69589ed765bf475f",
+    "clusterer": "72b2977b8ccf748a39b65cd79bf2da64a35735b99d5a9c5d4c7c5718964db1d9",
+    "triplet_weights": "470fc9c582611b28410e98e19bc210fb4cbcf53ae73d36d785bb195298872106",
+    "normal_val_raw": "742258638e9762d99b368295ac28735f97cd0692e252b88b9b69764d6de4dd99",
+    "track2_calibrator": "44ee82d44b09deb8560d283936e713499b867a2c2430b2499131a27c2c45ff6a",
+    "track2_threshold": "78ae7066a6c4327a1df4cc6284767ed36ecd3d5910a4a37e503d4e93d079ee34"
+  },
+  "total_wall_seconds": 328.599,
+  "memory_stats": {
+    "peak_rss_mib": 6687.39,
+    "peak_cuda_allocated_mib": 1623.03,
+    "peak_cuda_reserved_mib": 1714.0,
+    "cuda_device": "NVIDIA GeForce RTX 4090"
+  }
+}

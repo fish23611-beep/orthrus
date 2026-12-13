@@ -1,0 +1,393 @@
+{
+  "stage": "STAGE2_FROZEN_TEST_PREDICTIONS",
+  "spec_version": "probe_stability_v1_frozen_20261208",
+  "spec_sha256": "762c92cae9a6fb8d7a2681633e2e73a453d2a7b381d9c3fb077dca1729cf49f5",
+  "dataset": "THEIA_E5",
+  "seed": 1,
+  "frozen_val_manifest_sha256": "35425c698fef80add05653e2f9749073c22c6740973521d8c2b6ee4006e70671",
+  "ground_truth_opened": false,
+  "best_epoch": 8,
+  "checkpoints": {
+    "best_ema": {
+      "label": "best_ema",
+      "is_formal_primary": true,
+      "alias_of": null,
+      "epoch": 8,
+      "weight_source": "ema",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/best_checkpoint_ema.pt",
+      "checkpoint_sha256": "e41e7ccee8577a4bc937eeb1f65d21ad47c971842e5cde949a643a47bdd5f087",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ema_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ema_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": 0.0,
+      "val_lt_mean": 0.4210653157019068,
+      "test_lt_mean": 0.32485095131094405,
+      "tau_ev_full_val": 2.8039675539120124,
+      "n_qualifying_subgraphs_test": 44,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 9.796384811401367,
+        "val_top2_asym": 9.650556564331055,
+        "val_top3_asym": 9.3356294631958,
+        "val_mean_top1_3_asym": 9.59419027964274,
+        "val_q99_9_asym": 2.018270492553711,
+        "val_q99_99_asym": 7.948561588525831,
+        "tail_ratio_top1_over_top2": 1.0151108639277138
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 9.796384811401367,
+          "tau_high_val1": 9.650556564331055,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 9.650556564331055,
+          "tau_high_val1": 9.3356294631958,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 10.133084392547607,
+          "tau_high_val1": 9.80241093635559,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 10.073899793624877,
+          "tau_high_val1": 9.780806970596315,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 231.28
+    },
+    "ep04_ema": {
+      "label": "ep04_ema",
+      "is_formal_primary": false,
+      "alias_of": null,
+      "epoch": 4,
+      "weight_source": "ema",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/checkpoints/epoch_004_ema.pt",
+      "checkpoint_sha256": "2c5c16beae1c08680f05fbf49ffdb44745ad9847b81648f249ba106a454ee390",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/ep04_ema_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/ep04_ema_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": null,
+      "val_lt_mean": 0.4212090821420541,
+      "test_lt_mean": 0.325216419795998,
+      "tau_ev_full_val": 3.173662099732663,
+      "n_qualifying_subgraphs_test": 47,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 8.97376537322998,
+        "val_top2_asym": 8.964396476745605,
+        "val_top3_asym": 8.916440963745117,
+        "val_mean_top1_3_asym": 8.951534271240234,
+        "val_q99_9_asym": 3.156123161315918,
+        "val_q99_99_asym": 7.946227039337191,
+        "tail_ratio_top1_over_top2": 1.0010451229492894
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 8.97376537322998,
+          "tau_high_val1": 8.97376537322998,
+          "test_n_predicted_positive_nodes": 130,
+          "test_n_alerted_subgraphs": 29,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 8.964396476745605,
+          "tau_high_val1": 8.964396476745605,
+          "test_n_predicted_positive_nodes": 130,
+          "test_n_alerted_subgraphs": 29,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 9.412616300582886,
+          "tau_high_val1": 9.412616300582886,
+          "test_n_predicted_positive_nodes": 130,
+          "test_n_alerted_subgraphs": 29,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 9.399110984802247,
+          "tau_high_val1": 9.399110984802247,
+          "test_n_predicted_positive_nodes": 130,
+          "test_n_alerted_subgraphs": 29,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 231.51
+    },
+    "ep06_ema": {
+      "label": "ep06_ema",
+      "is_formal_primary": false,
+      "alias_of": null,
+      "epoch": 6,
+      "weight_source": "ema",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/checkpoints/epoch_006_ema.pt",
+      "checkpoint_sha256": "e7ad1e4fa310b41a45456c21208466d1250a1ca853a628cfda43dfba8a4ab25f",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/ep06_ema_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/ep06_ema_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": null,
+      "val_lt_mean": 0.4210694145495946,
+      "test_lt_mean": 0.3249350688287566,
+      "tau_ev_full_val": 2.999639290612891,
+      "n_qualifying_subgraphs_test": 46,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 9.40030288696289,
+        "val_top2_asym": 9.258098602294922,
+        "val_top3_asym": 8.887782096862793,
+        "val_mean_top1_3_asym": 9.182061195373535,
+        "val_q99_9_asym": 2.9250307083129883,
+        "val_q99_99_asym": 7.7206373875141905,
+        "tail_ratio_top1_over_top2": 1.0153599881332782
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 9.40030288696289,
+          "tau_high_val1": 9.40030288696289,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 9.258098602294922,
+          "tau_high_val1": 9.258098602294922,
+          "test_n_predicted_positive_nodes": 8,
+          "test_n_alerted_subgraphs": 2,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 9.721003532409668,
+          "tau_high_val1": 9.721003532409668,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 9.641164255142213,
+          "tau_high_val1": 9.641164255142213,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 230.11
+    },
+    "ep08_ema": {
+      "label": "ep08_ema",
+      "is_formal_primary": false,
+      "alias_of": "best_ema",
+      "epoch": 8,
+      "weight_source": "ema",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/best_checkpoint_ema.pt",
+      "checkpoint_sha256": "e41e7ccee8577a4bc937eeb1f65d21ad47c971842e5cde949a643a47bdd5f087",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ema_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ema_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": 0.0,
+      "val_lt_mean": 0.4210653157019068,
+      "test_lt_mean": 0.32485095131094405,
+      "tau_ev_full_val": 2.8039675539120124,
+      "n_qualifying_subgraphs_test": 44,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 9.796384811401367,
+        "val_top2_asym": 9.650556564331055,
+        "val_top3_asym": 9.3356294631958,
+        "val_mean_top1_3_asym": 9.59419027964274,
+        "val_q99_9_asym": 2.018270492553711,
+        "val_q99_99_asym": 7.948561588525831,
+        "tail_ratio_top1_over_top2": 1.0151108639277138
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 9.796384811401367,
+          "tau_high_val1": 9.650556564331055,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 9.650556564331055,
+          "tau_high_val1": 9.3356294631958,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 10.133084392547607,
+          "tau_high_val1": 9.80241093635559,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 10.073899793624877,
+          "tau_high_val1": 9.780806970596315,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 231.28
+    },
+    "best_ep_raw": {
+      "label": "best_ep_raw",
+      "is_formal_primary": false,
+      "alias_of": null,
+      "epoch": 8,
+      "weight_source": "raw",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/checkpoints/epoch_008_raw.pt",
+      "checkpoint_sha256": "b34485e5fb1b7c0733ef5225d592e0aeb63b5a9dcd71fc376f1985fdf720d551",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ep_raw_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ep_raw_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": null,
+      "val_lt_mean": 0.42117779739436123,
+      "test_lt_mean": 0.3249267116401308,
+      "tau_ev_full_val": 3.0557226978144905,
+      "n_qualifying_subgraphs_test": 44,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 10.27149486541748,
+        "val_top2_asym": 10.113268852233887,
+        "val_top3_asym": 9.768733978271484,
+        "val_mean_top1_3_asym": 10.051165898640951,
+        "val_q99_9_asym": 2.1971988677978516,
+        "val_q99_99_asym": 8.466975049019048,
+        "tail_ratio_top1_over_top2": 1.015645387806401
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 10.27149486541748,
+          "tau_high_val1": 10.113268852233887,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 10.113268852233887,
+          "tau_high_val1": 9.768733978271484,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 10.618932294845582,
+          "tau_high_val1": 10.257170677185059,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 10.553724193572998,
+          "tau_high_val1": 10.258011484146119,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 229.82
+    },
+    "ep08_raw": {
+      "label": "ep08_raw",
+      "is_formal_primary": false,
+      "alias_of": "best_ep_raw",
+      "epoch": 8,
+      "weight_source": "raw",
+      "checkpoint_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/checkpoints/epoch_008_raw.pt",
+      "checkpoint_sha256": "b34485e5fb1b7c0733ef5225d592e0aeb63b5a9dcd71fc376f1985fdf720d551",
+      "predictions_npz_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ep_raw_predictions.npz",
+      "subgraphs_json_path": "/mnt/datadisk/yby/mstc/probe_stability_v1/THEIA_E5/seed1-8epoch/frozen_predictions/best_ep_raw_subgraphs.json",
+      "replay_val_max_diff_vs_stage1": null,
+      "val_lt_mean": 0.42117779739436123,
+      "test_lt_mean": 0.3249267116401308,
+      "tau_ev_full_val": 3.0557226978144905,
+      "n_qualifying_subgraphs_test": 44,
+      "val_tail_stats_full": {
+        "n_val_nodes": 234896,
+        "val_top1_asym": 10.27149486541748,
+        "val_top2_asym": 10.113268852233887,
+        "val_top3_asym": 9.768733978271484,
+        "val_mean_top1_3_asym": 10.051165898640951,
+        "val_q99_9_asym": 2.1971988677978516,
+        "val_q99_99_asym": 8.466975049019048,
+        "tail_ratio_top1_over_top2": 1.015645387806401
+      },
+      "gate_summary_label_free": {
+        "G1_val_max_1.00": {
+          "tau_high_full_val": 10.27149486541748,
+          "tau_high_val1": 10.113268852233887,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G2_val_top2_1.00": {
+          "tau_high_full_val": 10.113268852233887,
+          "tau_high_val1": 9.768733978271484,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G3_val_top2_1.05": {
+          "tau_high_full_val": 10.618932294845582,
+          "tau_high_val1": 10.257170677185059,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        },
+        "G4_mean_top1_3_1.05": {
+          "tau_high_full_val": 10.553724193572998,
+          "tau_high_val1": 10.258011484146119,
+          "test_n_predicted_positive_nodes": 4,
+          "test_n_alerted_subgraphs": 1,
+          "val_50_50_fp_nodes": 0,
+          "val_50_50_alerted_subgraphs": 0
+        }
+      },
+      "elapsed_seconds": 229.82
+    }
+  },
+  "sha256": {
+    "best_ema_test_event_scores": "1d56309e5f3df9f9312cd22274d22861df13e95b846a2e729decb224e46499b3",
+    "best_ema_predictions_npz": "1c88c633ef8bd33933d3c25f902b97570a0c8eab9589604b6db86d7839346df4",
+    "best_ema_subgraphs_json": "e3f153a5f50693d65502759dce04003a4db2f51be0ad4f7ae830b031b30b970a",
+    "ep04_ema_event_loss_type": "bafca0d5141644b626082414870fcc64dac64d07825dd2f778e72d8628fe1791",
+    "ep04_ema_predictions_npz": "e151cbf54a54a133f93fb4b6aa6848509a60f82323b3297f2ae81286a137302a",
+    "ep04_ema_subgraphs_json": "22ef4fa6d2fed6ad98647dca508a6bf7d60e6307ae06d196a1ca223a1bd252da",
+    "ep06_ema_event_loss_type": "1443359065fc993030a573a571ff247cab25b08a092365d5d4cf3b88780512d4",
+    "ep06_ema_predictions_npz": "6d0c536c9237b3e4d38fe57b7c591810b8b349b07c811d3ab5e510c88f2ae6eb",
+    "ep06_ema_subgraphs_json": "bebe4221e3e9dc3b25932c85ab2e7106962959a46a5653c5776c7ffc08e9d8d2",
+    "best_ep_raw_event_loss_type": "a1b719ab87f0d29e3f793555e8960cbea26ae300d016bcc508c6f0cfab710a76",
+    "best_ep_raw_predictions_npz": "ab788e718251559b92a1fe9d2780d5b267617c7e83b3bf5de374bb5da05232dc",
+    "best_ep_raw_subgraphs_json": "36fac1fcd15d1174c04e4266b9e18bc277e85eafebe7ce0f8def7b40058e0b21"
+  },
+  "total_stage2_wall_seconds": 932.907
+}

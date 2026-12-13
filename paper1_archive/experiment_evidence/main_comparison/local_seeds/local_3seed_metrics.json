@@ -1,0 +1,1113 @@
+{
+  "protocol": "train_only_zero_leakage_pure_detection",
+  "std_ddof": 1,
+  "adp_definition": {
+    "integral": "trapezoidal AUC of (% detected attacks vs precision), identical to PIDSMaker/ProvFusion",
+    "tie_breaking": "strictly label-free deterministic (ascending node_id), zero y_true peeking",
+    "mstc_pids_stratification": "ProvFusion §5.1.3 stratified ranking: primary y_hat desc, secondary node_scores desc (raw unstratified also saved as adp_raw_score)"
+  },
+  "methods": {
+    "MSTC-PIDS": {
+      "THEIA_E3": {
+        "complete_3seed": true,
+        "seeds": [
+          {
+            "seed": 0,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E3/seed0-12epoch-20261122",
+            "best_epoch": 12,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 18,
+              "fp": 2,
+              "tn": 699175,
+              "fn": 100,
+              "precision": 0.9,
+              "recall": 0.15254237288135594,
+              "f1": 0.2608695652173913,
+              "mcc": 0.37049122416852537,
+              "auroc": 0.8594435532836997,
+              "auprc": 0.18735743916804376,
+              "adp": 0.9732963597363569,
+              "adp_raw_score": 0.9732963597363569,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 2
+            },
+            "efficiency": {
+              "train_wall_sec": 1813.03,
+              "train_wall_min": 30.22,
+              "infer_sec": 234.96,
+              "infer_ev_s": 21183.07,
+              "peak_vram_train_alloc_mib": 903.59,
+              "peak_vram_train_resv_mib": 1834.0,
+              "peak_vram_infer_alloc_mib": 867.73,
+              "peak_vram_infer_resv_mib": 2920.0,
+              "peak_vram_mib": 903.59
+            }
+          },
+          {
+            "seed": 1,
+            "run_dir": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E3/seed1-12epoch",
+            "best_epoch": 8,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 699177,
+              "fn": 118,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": 0.0,
+              "auroc": 0.842672412695963,
+              "auprc": 0.1894061098678664,
+              "adp": 0.999916331396322,
+              "adp_raw_score": 0.999916331396322,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 995.0,
+              "train_wall_min": 16.58,
+              "infer_sec": 34.34,
+              "infer_ev_s": 144926.05,
+              "peak_vram_train_alloc_mib": 901.44,
+              "peak_vram_train_resv_mib": 960.0,
+              "peak_vram_infer_alloc_mib": 1999.37,
+              "peak_vram_infer_resv_mib": 2100.0,
+              "peak_vram_mib": 1999.37
+            }
+          },
+          {
+            "seed": 2,
+            "run_dir": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E3/seed2-12epoch",
+            "best_epoch": 12,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 699177,
+              "fn": 118,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": 0.0,
+              "auroc": 0.8582427165032749,
+              "auprc": 0.16443013414229907,
+              "adp": 0.9260767914977349,
+              "adp_raw_score": 0.9260767914977349,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 4970.87,
+              "train_wall_min": 82.85,
+              "infer_sec": 32.02,
+              "infer_ev_s": 155440.21,
+              "peak_vram_train_alloc_mib": 901.44,
+              "peak_vram_train_resv_mib": 960.0,
+              "peak_vram_infer_alloc_mib": 1999.37,
+              "peak_vram_infer_resv_mib": 2100.0,
+              "peak_vram_mib": 1999.37
+            }
+          }
+        ],
+        "summary_metrics": {
+          "tp": {
+            "mean": 6.0,
+            "std": 10.392304845413264,
+            "values": [
+              18.0,
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "mean": 0.6666666666666666,
+            "std": 1.1547005383792517,
+            "values": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "precision": {
+            "mean": 0.3,
+            "std": 0.5196152422706632,
+            "values": [
+              0.9,
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "mean": 0.05084745762711865,
+            "std": 0.08807038004587513,
+            "values": [
+              0.15254237288135594,
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "mean": 0.08695652173913043,
+            "std": 0.15061311370164152,
+            "values": [
+              0.2608695652173913,
+              0.0,
+              0.0
+            ]
+          },
+          "mcc": {
+            "mean": 0.12349707472284178,
+            "std": 0.2139032080060921,
+            "values": [
+              0.37049122416852537,
+              0.0,
+              0.0
+            ]
+          },
+          "auroc": {
+            "mean": 0.8534528941609792,
+            "std": 0.00935545764281326,
+            "values": [
+              0.8594435532836997,
+              0.842672412695963,
+              0.8582427165032749
+            ]
+          },
+          "auprc": {
+            "mean": 0.18039789439273637,
+            "std": 0.013866372577955026,
+            "values": [
+              0.18735743916804376,
+              0.1894061098678664,
+              0.16443013414229907
+            ]
+          },
+          "adp": {
+            "mean": 0.9664298275434713,
+            "std": 0.03739560617740683,
+            "values": [
+              0.9732963597363569,
+              0.999916331396322,
+              0.9260767914977349
+            ]
+          },
+          "adp_raw_score": {
+            "mean": 0.9664298275434713,
+            "std": 0.03739560617740683,
+            "values": [
+              0.9732963597363569,
+              0.999916331396322,
+              0.9260767914977349
+            ]
+          },
+          "val_50_50_fp": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "summary_efficiency": {
+          "train_wall_sec": {
+            "mean": 2592.9666666666667,
+            "std": 2099.550301191504,
+            "values": [
+              1813.03,
+              995.0,
+              4970.87
+            ]
+          },
+          "infer_sec": {
+            "mean": 100.44,
+            "std": 116.50351239340384,
+            "values": [
+              234.96,
+              34.34,
+              32.02
+            ]
+          },
+          "infer_ev_s": {
+            "mean": 107183.10999999999,
+            "std": 74663.52556722457,
+            "values": [
+              21183.07,
+              144926.05,
+              155440.21
+            ]
+          },
+          "peak_vram_train_alloc_mib": {
+            "mean": 902.1566666666668,
+            "std": 1.2413030787576822,
+            "values": [
+              903.59,
+              901.44,
+              901.44
+            ]
+          },
+          "peak_vram_infer_alloc_mib": {
+            "mean": 1622.1566666666665,
+            "std": 653.3526586257481,
+            "values": [
+              867.73,
+              1999.37,
+              1999.37
+            ]
+          },
+          "peak_vram_mib": {
+            "mean": 1634.11,
+            "std": 632.648877972608,
+            "values": [
+              903.59,
+              1999.37,
+              1999.37
+            ]
+          }
+        }
+      },
+      "THEIA_E5": {
+        "complete_3seed": true,
+        "seeds": [
+          {
+            "seed": 0,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E5/seed0-12epoch-20261122",
+            "best_epoch": 12,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 4,
+              "fp": 0,
+              "tn": 747383,
+              "fn": 65,
+              "precision": 1.0,
+              "recall": 0.057971014492753624,
+              "f1": 0.1095890410958904,
+              "mcc": 0.24076123688059073,
+              "auroc": 0.841708343976752,
+              "auprc": 0.0216600442952372,
+              "adp": 0.9999538431899306,
+              "adp_raw_score": 0.36359020682629434,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 1
+            },
+            "efficiency": {
+              "train_wall_sec": 6112.86,
+              "train_wall_min": 101.88,
+              "infer_sec": 302.04,
+              "infer_ev_s": 48354.78,
+              "peak_vram_train_alloc_mib": 1626.06,
+              "peak_vram_train_resv_mib": 2522.0,
+              "peak_vram_infer_alloc_mib": 1167.71,
+              "peak_vram_infer_resv_mib": 1742.0,
+              "peak_vram_mib": 1626.06
+            }
+          },
+          {
+            "seed": 1,
+            "run_dir": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E5/seed1-12epoch",
+            "best_epoch": 11,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 26,
+              "tn": 747357,
+              "fn": 69,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -5.667029993346211e-05,
+              "auroc": 0.8204505840252985,
+              "auprc": 0.004931774005245132,
+              "adp": 0.07687692011300754,
+              "adp_raw_score": 0.07687692011300754,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 2
+            },
+            "efficiency": {
+              "train_wall_sec": 11636.03,
+              "train_wall_min": 193.93,
+              "infer_sec": 159.76,
+              "infer_ev_s": 91421.85,
+              "peak_vram_train_alloc_mib": 1623.85,
+              "peak_vram_train_resv_mib": 1720.0,
+              "peak_vram_infer_alloc_mib": 2299.5,
+              "peak_vram_infer_resv_mib": 2400.0,
+              "peak_vram_mib": 2299.5
+            }
+          },
+          {
+            "seed": 2,
+            "run_dir": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E5/seed2-12epoch",
+            "best_epoch": 10,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 747383,
+              "fn": 69,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": 0.0,
+              "auroc": 0.8300286039633522,
+              "auprc": 0.001263639552551344,
+              "adp": 0.012075055311142713,
+              "adp_raw_score": 0.012075055311142713,
+              "val_50_50_fp": 0,
+              "alert_subgraphs": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 8071.35,
+              "train_wall_min": 134.52,
+              "infer_sec": 202.07,
+              "infer_ev_s": 72276.12,
+              "peak_vram_train_alloc_mib": 1623.85,
+              "peak_vram_train_resv_mib": 1720.0,
+              "peak_vram_infer_alloc_mib": 2299.5,
+              "peak_vram_infer_resv_mib": 2400.0,
+              "peak_vram_mib": 2299.5
+            }
+          }
+        ],
+        "summary_metrics": {
+          "tp": {
+            "mean": 1.3333333333333333,
+            "std": 2.3094010767585034,
+            "values": [
+              4.0,
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "mean": 8.666666666666666,
+            "std": 15.01110699893027,
+            "values": [
+              0.0,
+              26.0,
+              0.0
+            ]
+          },
+          "precision": {
+            "mean": 0.3333333333333333,
+            "std": 0.5773502691896258,
+            "values": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "mean": 0.01932367149758454,
+            "std": 0.033469580822587004,
+            "values": [
+              0.057971014492753624,
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "mean": 0.0365296803652968,
+            "std": 0.06327126237694529,
+            "values": [
+              0.1095890410958904,
+              0.0,
+              0.0
+            ]
+          },
+          "mcc": {
+            "mean": 0.08023485552688575,
+            "std": 0.13901992711754332,
+            "values": [
+              0.24076123688059073,
+              -5.667029993346211e-05,
+              0.0
+            ]
+          },
+          "auroc": {
+            "mean": 0.830729177321801,
+            "std": 0.010646182029785668,
+            "values": [
+              0.841708343976752,
+              0.8204505840252985,
+              0.8300286039633522
+            ]
+          },
+          "auprc": {
+            "mean": 0.009285152617677891,
+            "std": 0.010872776122695379,
+            "values": [
+              0.0216600442952372,
+              0.004931774005245132,
+              0.001263639552551344
+            ]
+          },
+          "adp": {
+            "mean": 0.36296860620469357,
+            "std": 0.5525961133805627,
+            "values": [
+              0.9999538431899306,
+              0.07687692011300754,
+              0.012075055311142713
+            ]
+          },
+          "adp_raw_score": {
+            "mean": 0.15084739408348155,
+            "std": 0.18706803227901456,
+            "values": [
+              0.36359020682629434,
+              0.07687692011300754,
+              0.012075055311142713
+            ]
+          },
+          "val_50_50_fp": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "summary_efficiency": {
+          "train_wall_sec": {
+            "mean": 8606.746666666666,
+            "std": 2800.239080013229,
+            "values": [
+              6112.86,
+              11636.03,
+              8071.35
+            ]
+          },
+          "infer_sec": {
+            "mean": 221.29,
+            "std": 73.06131602975684,
+            "values": [
+              302.04,
+              159.76,
+              202.07
+            ]
+          },
+          "infer_ev_s": {
+            "mean": 70684.25,
+            "std": 21577.619589957092,
+            "values": [
+              48354.78,
+              91421.85,
+              72276.12
+            ]
+          },
+          "peak_vram_train_alloc_mib": {
+            "mean": 1624.5866666666668,
+            "std": 1.2759440949090939,
+            "values": [
+              1626.06,
+              1623.85,
+              1623.85
+            ]
+          },
+          "peak_vram_infer_alloc_mib": {
+            "mean": 1922.2366666666667,
+            "std": 653.4392611661266,
+            "values": [
+              1167.71,
+              2299.5,
+              2299.5
+            ]
+          },
+          "peak_vram_mib": {
+            "mean": 2075.02,
+            "std": 388.8107652830616,
+            "values": [
+              1626.06,
+              2299.5,
+              2299.5
+            ]
+          }
+        }
+      }
+    },
+    "Native_ORTHRUS_VMO": {
+      "THEIA_E3": {
+        "complete_3seed": true,
+        "seeds": [
+          {
+            "seed": 0,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_p5_2_orthrus_common_eval_attempt_uuid_20261108_201634/E3_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed0",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4d304a7b47e3ecad7c8e76b074893f9e7507faa64e41b6e5d25b69098fa6d605",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 10,
+              "fp": 44,
+              "tn": 699133,
+              "fn": 108,
+              "precision": 0.18518518518518517,
+              "recall": 0.0847457627118644,
+              "f1": 0.11627906976744186,
+              "mcc": 0.12517558194406303,
+              "auroc": 0.7605283892735581,
+              "auprc": 0.02503405326500079,
+              "adp": 0.2808377287042026,
+              "val_50_50_fp": 0,
+              "val_max": 5.661364
+            },
+            "ref_vmax_km": {
+              "tp": 4,
+              "fp": 20,
+              "precision": 0.16666666666666666,
+              "recall": 0.03389830508474576,
+              "f1": 0.056338028169014086,
+              "mcc": 0.07509612727118017,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 907.86,
+              "train_wall_min": 15.13,
+              "infer_sec": 154.37,
+              "infer_ev_s": 32241.64,
+              "infer_wall_sec_total": 222.14,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          },
+          {
+            "seed": 1,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E3_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed1",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4d304a7b47e3ecad7c8e76b074893f9e7507faa64e41b6e5d25b69098fa6d605",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 10,
+              "fp": 44,
+              "tn": 699133,
+              "fn": 108,
+              "precision": 0.18518518518518517,
+              "recall": 0.0847457627118644,
+              "f1": 0.11627906976744186,
+              "mcc": 0.12517558194406303,
+              "auroc": 0.7784525258910338,
+              "auprc": 0.050130098139853675,
+              "adp": 0.634233940672989,
+              "val_50_50_fp": 0,
+              "val_max": 6.032505
+            },
+            "ref_vmax_km": {
+              "tp": 6,
+              "fp": 22,
+              "precision": 0.21428571428571427,
+              "recall": 0.05084745762711865,
+              "f1": 0.0821917808219178,
+              "mcc": 0.10431204184779028,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 764.34,
+              "train_wall_min": 12.74,
+              "infer_sec": 154.29,
+              "infer_ev_s": 32259.14,
+              "infer_wall_sec_total": 214.97,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          },
+          {
+            "seed": 2,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E3_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed2",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4d304a7b47e3ecad7c8e76b074893f9e7507faa64e41b6e5d25b69098fa6d605",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 11,
+              "fp": 46,
+              "tn": 699131,
+              "fn": 107,
+              "precision": 0.19298245614035087,
+              "recall": 0.09322033898305085,
+              "f1": 0.12571428571428572,
+              "mcc": 0.1340258873946877,
+              "auroc": 0.7716572423902843,
+              "auprc": 0.06258937378068619,
+              "adp": 0.776106105502855,
+              "val_50_50_fp": 0,
+              "val_max": 6.660047
+            },
+            "ref_vmax_km": {
+              "tp": 4,
+              "fp": 4,
+              "precision": 0.5,
+              "recall": 0.03389830508474576,
+              "f1": 0.06349206349206349,
+              "mcc": 0.1301567007844093,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 1413.17,
+              "train_wall_min": 23.55,
+              "infer_sec": 154.03,
+              "infer_ev_s": 32311.83,
+              "infer_wall_sec_total": 214.72,
+              "peak_vram_train_alloc_mib": 2310.71,
+              "peak_vram_train_resv_mib": 4596.0,
+              "peak_vram_infer_alloc_mib": 2674.39,
+              "peak_vram_infer_resv_mib": 7918.0,
+              "peak_vram_mib": 2674.39
+            }
+          }
+        ],
+        "summary_metrics": {
+          "tp": {
+            "mean": 10.333333333333334,
+            "std": 0.5773502691896257,
+            "values": [
+              10.0,
+              10.0,
+              11.0
+            ]
+          },
+          "fp": {
+            "mean": 44.666666666666664,
+            "std": 1.1547005383792517,
+            "values": [
+              44.0,
+              44.0,
+              46.0
+            ]
+          },
+          "precision": {
+            "mean": 0.18778427550357377,
+            "std": 0.004501756484909363,
+            "values": [
+              0.18518518518518517,
+              0.18518518518518517,
+              0.19298245614035087
+            ]
+          },
+          "recall": {
+            "mean": 0.08757062146892654,
+            "std": 0.004892798891437509,
+            "values": [
+              0.0847457627118644,
+              0.0847457627118644,
+              0.09322033898305085
+            ]
+          },
+          "f1": {
+            "mean": 0.11942414174972316,
+            "std": 0.005447424466772555,
+            "values": [
+              0.11627906976744186,
+              0.11627906976744186,
+              0.12571428571428572
+            ]
+          },
+          "mcc": {
+            "mean": 0.12812568376093791,
+            "std": 0.005109726234328571,
+            "values": [
+              0.12517558194406303,
+              0.12517558194406303,
+              0.1340258873946877
+            ]
+          },
+          "auroc": {
+            "mean": 0.7702127191849587,
+            "std": 0.009048958715704561,
+            "values": [
+              0.7605283892735581,
+              0.7784525258910338,
+              0.7716572423902843
+            ]
+          },
+          "auprc": {
+            "mean": 0.04591784172851355,
+            "std": 0.019128718012849738,
+            "values": [
+              0.02503405326500079,
+              0.050130098139853675,
+              0.06258937378068619
+            ]
+          },
+          "adp": {
+            "mean": 0.5637259249600155,
+            "std": 0.2550514192746801,
+            "values": [
+              0.2808377287042026,
+              0.634233940672989,
+              0.776106105502855
+            ]
+          },
+          "val_50_50_fp": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "summary_efficiency": {
+          "train_wall_sec": {
+            "mean": 1028.4566666666667,
+            "std": 340.81191181256173,
+            "values": [
+              907.86,
+              764.34,
+              1413.17
+            ]
+          },
+          "infer_sec": {
+            "mean": 154.23,
+            "std": 0.1777638883463116,
+            "values": [
+              154.37,
+              154.29,
+              154.03
+            ]
+          },
+          "infer_ev_s": {
+            "mean": 32270.87,
+            "std": 36.535649713671376,
+            "values": [
+              32241.64,
+              32259.14,
+              32311.83
+            ]
+          },
+          "peak_vram_train_alloc_mib": {
+            "mean": 2310.71,
+            "std": 0.0,
+            "values": [
+              2310.71,
+              2310.71,
+              2310.71
+            ]
+          },
+          "peak_vram_infer_alloc_mib": {
+            "mean": 2674.39,
+            "std": 0.0,
+            "values": [
+              2674.39,
+              2674.39,
+              2674.39
+            ]
+          },
+          "peak_vram_mib": {
+            "mean": 2674.39,
+            "std": 0.0,
+            "values": [
+              2674.39,
+              2674.39,
+              2674.39
+            ]
+          }
+        }
+      },
+      "THEIA_E5": {
+        "complete_3seed": true,
+        "seeds": [
+          {
+            "seed": 0,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed0",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4543cfb1b1666b1346c1cf72c6489778d2461b9874dba5a16c6bd2b4bf45d5bc",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 2,
+              "fp": 7,
+              "tn": 747376,
+              "fn": 67,
+              "precision": 0.2222222222222222,
+              "recall": 0.028985507246376812,
+              "f1": 0.05128205128205128,
+              "mcc": 0.08022808177516885,
+              "auroc": 0.8080217082885175,
+              "auprc": 0.006936040995231758,
+              "adp": 0.22217606541215282,
+              "val_50_50_fp": 0,
+              "val_max": 10.18014
+            },
+            "ref_vmax_km": {
+              "tp": 0,
+              "fp": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -2.22275932751491e-05,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 3937.54,
+              "train_wall_min": 65.63,
+              "infer_sec": 1996.91,
+              "infer_ev_s": 7313.86,
+              "infer_wall_sec_total": 2253.58,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          },
+          {
+            "seed": 1,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed1",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4543cfb1b1666b1346c1cf72c6489778d2461b9874dba5a16c6bd2b4bf45d5bc",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 4,
+              "tn": 747379,
+              "fn": 69,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -2.22275932751491e-05,
+              "auroc": 0.8072005531494464,
+              "auprc": 0.006940855465448554,
+              "adp": 0.22217606541215282,
+              "val_50_50_fp": 0,
+              "val_max": 10.758266
+            },
+            "ref_vmax_km": {
+              "tp": 0,
+              "fp": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -1.5717260906429693e-05,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 8865.48,
+              "train_wall_min": 147.76,
+              "infer_sec": 656.19,
+              "infer_ev_s": 22257.51,
+              "infer_wall_sec_total": 3280.76,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          },
+          {
+            "seed": 2,
+            "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed2",
+            "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+            "data_manifest_sha256": "4543cfb1b1666b1346c1cf72c6489778d2461b9874dba5a16c6bd2b4bf45d5bc",
+            "selected_epoch": 6,
+            "sha256_verified": true,
+            "nan_count": 0,
+            "metrics": {
+              "tp": 0,
+              "fp": 2,
+              "tn": 747381,
+              "fn": 69,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -1.5717260906429693e-05,
+              "auroc": 0.8180483370505552,
+              "auprc": 0.0032039545293180193,
+              "adp": 0.09519193842802581,
+              "val_50_50_fp": 0,
+              "val_max": 10.291758
+            },
+            "ref_vmax_km": {
+              "tp": 0,
+              "fp": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "mcc": -1.5717260906429693e-05,
+              "val_50_50_fp": 0
+            },
+            "efficiency": {
+              "train_wall_sec": 8783.87,
+              "train_wall_min": 146.4,
+              "infer_sec": 1131.09,
+              "infer_ev_s": 12912.47,
+              "infer_wall_sec_total": 2219.11,
+              "peak_vram_train_alloc_mib": 4148.86,
+              "peak_vram_train_resv_mib": 11688.0,
+              "peak_vram_infer_alloc_mib": 4033.33,
+              "peak_vram_infer_resv_mib": 11640.0,
+              "peak_vram_mib": 4148.86
+            }
+          }
+        ],
+        "summary_metrics": {
+          "tp": {
+            "mean": 0.6666666666666666,
+            "std": 1.1547005383792517,
+            "values": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "fp": {
+            "mean": 4.333333333333333,
+            "std": 2.516611478423583,
+            "values": [
+              7.0,
+              4.0,
+              2.0
+            ]
+          },
+          "precision": {
+            "mean": 0.07407407407407407,
+            "std": 0.12830005981991682,
+            "values": [
+              0.2222222222222222,
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "mean": 0.00966183574879227,
+            "std": 0.016734790411293502,
+            "values": [
+              0.028985507246376812,
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "mean": 0.017094017094017092,
+            "std": 0.029607706112288502,
+            "values": [
+              0.05128205128205128,
+              0.0,
+              0.0
+            ]
+          },
+          "mcc": {
+            "mean": 0.02673004564032909,
+            "std": 0.04633065845970217,
+            "values": [
+              0.08022808177516885,
+              -2.22275932751491e-05,
+              -1.5717260906429693e-05
+            ]
+          },
+          "auroc": {
+            "mean": 0.811090199496173,
+            "std": 0.006039895082688412,
+            "values": [
+              0.8080217082885175,
+              0.8072005531494464,
+              0.8180483370505552
+            ]
+          },
+          "auprc": {
+            "mean": 0.00569361699666611,
+            "std": 0.002156112287375638,
+            "values": [
+              0.006936040995231758,
+              0.006940855465448554,
+              0.0032039545293180193
+            ]
+          },
+          "adp": {
+            "mean": 0.1798480230841105,
+            "std": 0.07331431989709535,
+            "values": [
+              0.22217606541215282,
+              0.22217606541215282,
+              0.09519193842802581
+            ]
+          },
+          "val_50_50_fp": {
+            "mean": 0.0,
+            "std": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "summary_efficiency": {
+          "train_wall_sec": {
+            "mean": 7195.63,
+            "std": 2821.883747446021,
+            "values": [
+              3937.54,
+              8865.48,
+              8783.87
+            ]
+          },
+          "infer_sec": {
+            "mean": 1261.3966666666668,
+            "std": 679.7921742218966,
+            "values": [
+              1996.91,
+              656.19,
+              1131.09
+            ]
+          },
+          "infer_ev_s": {
+            "mean": 14161.279999999999,
+            "std": 7549.689638832843,
+            "values": [
+              7313.86,
+              22257.51,
+              12912.47
+            ]
+          },
+          "peak_vram_train_alloc_mib": {
+            "mean": 4148.86,
+            "std": 0.0,
+            "values": [
+              4148.86,
+              4148.86,
+              4148.86
+            ]
+          },
+          "peak_vram_infer_alloc_mib": {
+            "mean": 4033.33,
+            "std": 0.0,
+            "values": [
+              4033.33,
+              4033.33,
+              4033.33
+            ]
+          },
+          "peak_vram_mib": {
+            "mean": 4148.86,
+            "std": 0.0,
+            "values": [
+              4148.86,
+              4148.86,
+              4148.86
+            ]
+          }
+        }
+      }
+    }
+  }
+}

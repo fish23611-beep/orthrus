@@ -1,0 +1,1352 @@
+{
+  "module1_cpp_history_equiv": {
+    "status": "PASS",
+    "cases_tested": 40,
+    "mismatches": [],
+    "native_backend": "<module 'mstc._rcd_native' from '/tmp/orthrus-mstc-phase2-20261122/src/mstc/_rcd_native.cpython-310-x86_64-linux-gnu.so'>"
+  },
+  "module1_whitelist_and_metrics": {
+    "supported_overlay_versions": [
+      "mstc_phase2_semantic_v1",
+      "mstc_phase2_1_v1",
+      "mstc_phase2_2_v1",
+      "mstc_phase2_2_paper_w2v",
+      "mstc_paper_final_v1",
+      "mstc_plan_a_alpha100_final"
+    ],
+    "artifact_root_keys": [
+      "mstc_phase2_semantic_v1",
+      "mstc_phase2_1_v1",
+      "mstc_phase2_2_v1",
+      "mstc_phase2_2_paper_w2v",
+      "mstc_paper_final_v1",
+      "mstc_plan_a_alpha100_final"
+    ],
+    "plan_a_yml_whitelist_check": null,
+    "metrics_all_neg_pred": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 2,
+      "fn": 2,
+      "precision": "NaN",
+      "recall": 0.0,
+      "f1": "NaN",
+      "mcc": "NaN",
+      "auprc": 0.8333333333333333,
+      "auroc": 0.75,
+      "fpr": 0.0
+    },
+    "metrics_tp0_fp1": {
+      "tp": 0,
+      "fp": 1,
+      "tn": 1,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": "NaN",
+      "mcc": -0.5773502691896258,
+      "auprc": 0.5833333333333333,
+      "auroc": 0.5,
+      "fpr": 0.5
+    },
+    "metrics_normal": {
+      "tp": 1,
+      "fp": 1,
+      "tn": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "mcc": 0.0,
+      "auprc": 0.8333333333333333,
+      "auroc": 0.75,
+      "fpr": 0.5
+    },
+    "metrics_keys": [
+      "tp",
+      "fp",
+      "tn",
+      "fn",
+      "precision",
+      "recall",
+      "f1",
+      "mcc",
+      "auprc",
+      "auroc",
+      "fpr"
+    ],
+    "has_accuracy_key": false
+  },
+  "module1_orthrus_adp_tiebreak": {
+    "per_dataset": {
+      "THEIA_E3": [
+        {
+          "seed": 0,
+          "stored_adp": 0.2808377287042026,
+          "adp_node_id": 0.2808377287042026,
+          "adp_uuid_asc": 0.2808377235957775,
+          "adp_uuid_desc": 0.28083772079804337,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 5.108425071842504e-09,
+          "diff_uuid_vs_rev": 2.7977341554574764e-09
+        },
+        {
+          "seed": 1,
+          "stored_adp": 0.634233940672989,
+          "adp_node_id": 0.634233940672989,
+          "adp_uuid_asc": 0.634233940672989,
+          "adp_uuid_desc": 0.634233940672989,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 0.0,
+          "diff_uuid_vs_rev": 0.0
+        },
+        {
+          "seed": 2,
+          "stored_adp": 0.776106105502855,
+          "adp_node_id": 0.776106105502855,
+          "adp_uuid_asc": 0.7761061055028552,
+          "adp_uuid_desc": 0.776106105502855,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 2.220446049250313e-16,
+          "diff_uuid_vs_rev": 2.220446049250313e-16
+        }
+      ],
+      "THEIA_E5": [
+        {
+          "seed": 0,
+          "stored_adp": 0.22217606541215282,
+          "adp_node_id": 0.22217606541215282,
+          "adp_uuid_asc": 0.22217606541215276,
+          "adp_uuid_desc": 0.2221760654121528,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 5.551115123125783e-17,
+          "diff_uuid_vs_rev": 2.7755575615628914e-17
+        },
+        {
+          "seed": 1,
+          "stored_adp": 0.22217606541215282,
+          "adp_node_id": 0.22217606541215282,
+          "adp_uuid_asc": 0.22217606541215282,
+          "adp_uuid_desc": 0.22217606541215282,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 0.0,
+          "diff_uuid_vs_rev": 0.0
+        },
+        {
+          "seed": 2,
+          "stored_adp": 0.09519193842802581,
+          "adp_node_id": 0.09519193842802581,
+          "adp_uuid_asc": 0.09519193842802584,
+          "adp_uuid_desc": 0.09519193842802584,
+          "diff_stored_vs_nid": 0.0,
+          "diff_nid_vs_uuid": 2.7755575615628914e-17,
+          "diff_uuid_vs_rev": 0.0
+        }
+      ]
+    },
+    "max_diff_nid_vs_uuid": 5.108425071842504e-09,
+    "max_diff_uuid_vs_rev": 2.7977341554574764e-09
+  },
+  "module2_defaults_and_norm": {
+    "co_anomaly_default_vs_yaml_diffs": [
+      {
+        "param": "bridge_max_deg",
+        "class_default": 50,
+        "plan_a_yaml": 5
+      },
+      {
+        "param": "threshold_mode",
+        "class_default": "quantile",
+        "plan_a_yaml": "hourly_rate"
+      },
+      {
+        "param": "val_events_per_hour",
+        "class_default": 15.0,
+        "plan_a_yaml": 1.0
+      },
+      {
+        "param": "hub_degree_threshold",
+        "class_default": 500,
+        "plan_a_yaml": 200
+      },
+      {
+        "param": "subgraph_gating_mode",
+        "class_default": "kmeans",
+        "plan_a_yaml": "peak_anchor_asym"
+      },
+      {
+        "param": "peak_anchor_alpha",
+        "class_default": 1.05,
+        "plan_a_yaml": 1.0
+      }
+    ],
+    "co_anomaly_extra_yaml_keys": [
+      {
+        "yaml_key": "score_channel",
+        "value": "loss_type"
+      },
+      {
+        "yaml_key": "k_min",
+        "value": 30
+      },
+      {
+        "yaml_key": "sensitivity_alpha_ref",
+        "value": 1.05
+      },
+      {
+        "yaml_key": "robust_anchor_ref",
+        "value": "val_top2"
+      }
+    ],
+    "co_anomaly_defaults_not_in_yaml_co_block": [
+      {
+        "param": "topk",
+        "class_default": 5
+      },
+      {
+        "param": "kmeans_top_K",
+        "class_default": 20
+      },
+      {
+        "param": "kmeans_energy_transform",
+        "class_default": "raw"
+      }
+    ],
+    "spec_vs_yaml_peak_anchor_alpha": {
+      "spec_frozen": 1.0,
+      "spec_head": 1.0,
+      "yaml": 1.0
+    },
+    "deliverables_neural_norm_hits": []
+  },
+  "module3_tables": {
+    "forbidden_accuracy_md_lines": [],
+    "forbidden_accuracy_tex_lines": [],
+    "kdd26_table1_checks": [
+      {
+        "ds": "THEIA_E3",
+        "method": "THREATRACE",
+        "f1_calc": 0.000337,
+        "f1_str": "0.0003*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "NODLINK",
+        "f1_calc": 0.000422,
+        "f1_str": "0.0004*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "MAGIC",
+        "f1_calc": 0.000754,
+        "f1_str": "0.0008*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "FLASH",
+        "f1_calc": 0.000739,
+        "f1_str": "0.0007*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "KAIROS",
+        "f1_calc": 0.008753,
+        "f1_str": "0.0088*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "THREATRACE",
+        "f1_calc": 0.000177,
+        "f1_str": "0.0002*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "NODLINK",
+        "f1_calc": 0.000417,
+        "f1_str": "0.0004*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "MAGIC",
+        "f1_calc": 0.000306,
+        "f1_str": "0.0003*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "FLASH",
+        "f1_calc": 0.000199,
+        "f1_str": "0.0002*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "KAIROS",
+        "f1_calc": 0.046512,
+        "f1_str": "0.0465*",
+        "ok_f1": true,
+        "ok_md": true,
+        "ok_tex": true
+      }
+    ],
+    "intermediate_json_old_sec25_pidsmaker_rows": [],
+    "table1_local_3seed_checks": [
+      {
+        "ds": "THEIA_E3",
+        "method": "ORTHRUS",
+        "ok": true,
+        "best_seed": 2
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "VELOX",
+        "ok": true,
+        "best_seed": 2
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "MSTC-PIDS (Ours)",
+        "ok": true,
+        "best_seed": 2
+      },
+      {
+        "ds": "THEIA_E3",
+        "method": "ProvFusion",
+        "ok": true,
+        "best_seed": 2
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "ORTHRUS",
+        "ok": true,
+        "best_seed": 0
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "VELOX",
+        "ok": true,
+        "best_seed": 1
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "MSTC-PIDS (Ours)",
+        "ok": true,
+        "best_seed": 0
+      },
+      {
+        "ds": "THEIA_E5",
+        "method": "ProvFusion",
+        "ok": true,
+        "best_seed": 0
+      }
+    ],
+    "table2_audit": {
+      "THEIA_E3": {
+        "mstc_isolated_bench_exact_match": true,
+        "recomputed_ratios": {
+          "pf_train_alloc_x": 4.5796,
+          "pf_eval_alloc_x": 4.7639,
+          "pf_train_resv_x": 6.5563,
+          "pf_eval_resv_x": 6.9778,
+          "pf_infer_ev_s_x": 1.9918,
+          "pf_infer_time_x": 1.992,
+          "vmo_infer_ev_s_x": 6.8413,
+          "vmo_infer_time_x": 6.8413,
+          "vmo_eval_alloc_x": 3.0863,
+          "vlx_eval_alloc_x": 5.8607,
+          "vlx_wall_ev_s_x": 1.5362
+        },
+        "vmo_per_seed_infer": [
+          {
+            "seed": 0,
+            "infer_sec": 154.37,
+            "infer_ev_s": 32241.64
+          },
+          {
+            "seed": 1,
+            "infer_sec": 154.29,
+            "infer_ev_s": 32259.14
+          },
+          {
+            "seed": 2,
+            "infer_sec": 154.03,
+            "infer_ev_s": 32311.83
+          }
+        ]
+      },
+      "THEIA_E5": {
+        "mstc_isolated_bench_exact_match": true,
+        "recomputed_ratios": {
+          "pf_train_alloc_x": 8.0376,
+          "pf_eval_alloc_x": 11.1879,
+          "pf_train_resv_x": 11.8465,
+          "pf_eval_resv_x": 17.2386,
+          "pf_infer_ev_s_x": 1.2841,
+          "pf_infer_time_x": 1.2844,
+          "vmo_infer_ev_s_x": 11.4065,
+          "vmo_infer_time_x": 13.9509,
+          "vmo_eval_alloc_x": 3.4573,
+          "vlx_eval_alloc_x": 2.4331,
+          "vlx_wall_ev_s_x": 1.4457
+        },
+        "vmo_per_seed_infer": [
+          {
+            "seed": 0,
+            "infer_sec": 1996.91,
+            "infer_ev_s": 7313.86
+          },
+          {
+            "seed": 1,
+            "infer_sec": 656.19,
+            "infer_ev_s": 22257.51
+          },
+          {
+            "seed": 2,
+            "infer_sec": 1131.09,
+            "infer_ev_s": 12912.47
+          }
+        ]
+      }
+    },
+    "table2_ratio_checks": [
+      {
+        "label": "E5 PF Train Alloc",
+        "claimed": 8.0,
+        "exact": 8.0376,
+        "diff": 0.0376,
+        "pass": true
+      },
+      {
+        "label": "E5 PF Eval Alloc",
+        "claimed": 11.2,
+        "exact": 11.1879,
+        "diff": 0.0121,
+        "pass": true
+      },
+      {
+        "label": "E5 PF Train Resv",
+        "claimed": 11.8,
+        "exact": 11.8465,
+        "diff": 0.0465,
+        "pass": true
+      },
+      {
+        "label": "E5 PF Eval Resv",
+        "claimed": 17.2,
+        "exact": 17.2386,
+        "diff": 0.0386,
+        "pass": true
+      },
+      {
+        "label": "E5 PF Infer ev/s",
+        "claimed": 1.3,
+        "exact": 1.2841,
+        "diff": 0.0159,
+        "pass": true
+      },
+      {
+        "label": "E3 PF Train Alloc",
+        "claimed": 4.6,
+        "exact": 4.5796,
+        "diff": 0.0204,
+        "pass": true
+      },
+      {
+        "label": "E3 PF Eval Alloc",
+        "claimed": 4.8,
+        "exact": 4.7639,
+        "diff": 0.0361,
+        "pass": true
+      },
+      {
+        "label": "E3 PF Train Resv",
+        "claimed": 6.6,
+        "exact": 6.5563,
+        "diff": 0.0437,
+        "pass": true
+      },
+      {
+        "label": "E3 PF Eval Resv",
+        "claimed": 7.0,
+        "exact": 6.9778,
+        "diff": 0.0222,
+        "pass": true
+      },
+      {
+        "label": "E3 PF Infer ev/s",
+        "claimed": 2.0,
+        "exact": 1.9918,
+        "diff": 0.0082,
+        "pass": true
+      },
+      {
+        "label": "E3 VMO Infer ev/s",
+        "claimed": 6.8,
+        "exact": 6.8413,
+        "diff": 0.0413,
+        "pass": true
+      },
+      {
+        "label": "E5 VMO Infer ev/s",
+        "claimed": 11.4,
+        "exact": 11.4065,
+        "diff": 0.0065,
+        "pass": true
+      },
+      {
+        "label": "E5 VMO Wall Time Ratio",
+        "claimed": 14.0,
+        "exact": 13.9509,
+        "diff": 0.0491,
+        "pass": true
+      },
+      {
+        "label": "E3 VMO Eval Alloc",
+        "claimed": 3.1,
+        "exact": 3.0863,
+        "diff": 0.0137,
+        "pass": true
+      },
+      {
+        "label": "E5 VMO Eval Alloc",
+        "claimed": 3.5,
+        "exact": 3.4573,
+        "diff": 0.0427,
+        "pass": true
+      },
+      {
+        "label": "E3 VELOX Eval Alloc",
+        "claimed": 5.9,
+        "exact": 5.8607,
+        "diff": 0.0393,
+        "pass": true
+      },
+      {
+        "label": "E5 VELOX Eval Alloc",
+        "claimed": 2.4,
+        "exact": 2.4331,
+        "diff": 0.0331,
+        "pass": true
+      },
+      {
+        "label": "E3 VELOX Wall ev/s",
+        "claimed": 1.5,
+        "exact": 1.5362,
+        "diff": 0.0362,
+        "pass": true
+      },
+      {
+        "label": "E5 VELOX Wall ev/s",
+        "claimed": 1.4,
+        "exact": 1.4457,
+        "diff": 0.0457,
+        "pass": true
+      }
+    ],
+    "table3_key_checks": {
+      "e3_wo_semhead_tp_fp": [
+        24,
+        19
+      ],
+      "e3_wo_semhead_mcc": 0.3369,
+      "e3_wo_semhead_fp_ratio": 2.71,
+      "e3_wo_semhead_prec_diff_pp": -16.19,
+      "e3_wo_semhead_auroc_diff": -0.1271,
+      "e3_wo_semhead_auprc_diff": -0.0224,
+      "e5_wo_semhead_tp_fp": [
+        0,
+        0
+      ]
+    },
+    "table4_single_scale_checks": [
+      {
+        "ds": "THEIA_E3",
+        "backbone": "GraphSAGE",
+        "a100_tp_fp": [
+          0,
+          0
+        ],
+        "a105_tp_fp": [
+          0,
+          0
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "backbone": "GATv2",
+        "a100_tp_fp": [
+          0,
+          3
+        ],
+        "a105_tp_fp": [
+          0,
+          3
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      },
+      {
+        "ds": "THEIA_E3",
+        "backbone": "GraphTransformer",
+        "a100_tp_fp": [
+          0,
+          8
+        ],
+        "a105_tp_fp": [
+          0,
+          8
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "backbone": "GraphSAGE",
+        "a100_tp_fp": [
+          0,
+          44
+        ],
+        "a105_tp_fp": [
+          0,
+          44
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "backbone": "GATv2",
+        "a100_tp_fp": [
+          0,
+          0
+        ],
+        "a105_tp_fp": [
+          0,
+          0
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      },
+      {
+        "ds": "THEIA_E5",
+        "backbone": "GraphTransformer",
+        "a100_tp_fp": [
+          0,
+          7
+        ],
+        "a105_tp_fp": [
+          0,
+          7
+        ],
+        "identical_100_105": true,
+        "tp_is_zero": true
+      }
+    ],
+    "table5_protocol2_alpha100": {
+      "THEIA_E3_tp_fp": [
+        19,
+        3
+      ],
+      "THEIA_E3_mcc": 0.3729,
+      "THEIA_E5_tp_fp": [
+        0,
+        0
+      ]
+    },
+    "route2_summary": {
+      "E3_gamma025": {
+        "a100_tp_fp": [
+          24,
+          9
+        ],
+        "a105_tp_fp": [
+          0,
+          0
+        ]
+      },
+      "E3_gamma050": {
+        "a100_tp_fp": [
+          24,
+          25
+        ],
+        "a105_tp_fp": [
+          24,
+          14
+        ]
+      },
+      "E5_gamma025": {
+        "a100_tp_fp": [
+          0,
+          3
+        ],
+        "a105_tp_fp": [
+          0,
+          0
+        ]
+      },
+      "E5_gamma050": {
+        "a100_tp_fp": [
+          0,
+          21
+        ],
+        "a105_tp_fp": [
+          0,
+          18
+        ]
+      }
+    },
+    "deep_cell_mismatches": [],
+    "latex_tabular_count": 6,
+    "latex_booktabs_counts": {
+      "toprule": 6,
+      "midrule": 13,
+      "bottomrule": 6
+    },
+    "latex_col_errors": [],
+    "latex_escape_errors": [],
+    "cosmetic_neg_zero_md_lines": [],
+    "cosmetic_neg_zero_tex_lines": [],
+    "issues": []
+  },
+  "module4_figures": {
+    "figures": {
+      "fig1": {
+        "stem": "fig1_framework_architecture",
+        "png": {
+          "width_px": 2333,
+          "height_px": 1900,
+          "dpi_x": 300.0,
+          "dpi_y": 300.0,
+          "bytes": 507253,
+          "kb": 495.4
+        },
+        "svg_bytes": 30810,
+        "pdf_bytes": 44001,
+        "qa_report": {
+          "qa_pass": true,
+          "text_items": 57,
+          "minimum_font_pt": 6.9,
+          "outside_canvas": [],
+          "collisions": []
+        },
+        "svg_text_count": 71,
+        "svg_accuracy_hits": [],
+        "svg_neural_norm_hits": [],
+        "svg_garbled_hits": [],
+        "svg_legacy_18_2_hits": [],
+        "svg_texts_sample": [
+          "Offline Calibration (Plan A: Zero Empirical Multiplier)",
+          "TRAIN & VAL Only · Zero TEST Read",
+          "TRAIN",
+          "VAL (Full Split)",
+          "Semantic Prototypes (K=256)",
+          "Template Freq (tpl)\n      c\n      train",
+          "τk\n      lowmin\n       (hourly rate = 1.0/h, =30)",
+          "τs\n      highVALasym\n      =1.00⋅max",
+          "Strict Zero-Leakage Boundary",
+          "Calibration never reads TEST vocabulary, node degrees, or score distributions",
+          "Stage 1",
+          "Cold-Start Robust",
+          "Frontend",
+          "Raw provenance stream",
+          "(,,,)\n      urvt",
+          "Static Entity Template",
+          "Normalization",
+          "Strips high-entropy PIDs,",
+          "ephemeral ports & args",
+          "Reduces OOV false alerts",
+          "Cold-Start",
+          "Regularization",
+          "Training only",
+          "node dropout = 0.25",
+          "history drop = 0.15",
+          "Stage 2",
+          "Multi-Scale Temporal",
+          "Context & Semantic",
+          "Regularization",
+          "MSTC Encoder",
+          "Temporal buckets [8, 8, 8]",
+          "Short",
+          "Mid",
+          "Long",
+          "No Negative Sampling",
+          "Forward Conditional",
+          "Semantic Head",
+          "Pchr\n      (∣,)\n      dstsrc",
+          "Train-only regularizer",
+          "~5% train · 0% infer cost",
+          "Stage 3",
+          "Peak-Anchored",
+          "Co-Anomaly Verification",
+          "AsymAttr Attenuation",
+          "Subjects & unseen objects: =1.0\n      γ",
+          "Familiar passive objects:",
+          "γβcβ\n      =1/(1+ln(1+))  (=1.0)\n      train",
+          "Unsupervised Hub Isolation",
+          "& Tight Bridging",
+          "Isolate: deg>200 or obj >1000\n      c\n      train",
+          "Bridge: deg≤5, Δ≤900s\n      t",
+          "Subject/unseen only · never alerted",
+          "Full-Split Peak-Anchored Gating",
+          "Cluster at : ||≥2, ||≥3\n      τEV\n      lowtplact",
+          "Plan A: \n      peak>1.00⋅max\n      VALasym\n      s",
+          "Stage-6 Output",
+          "High-Purity",
+          "Active Seed",
+          "Micro-Subgraphs",
+          "VV\n      activeseed\n      k\n      ⊆",
+          "Pure Node-Level",
+          "Detection Boundary",
+          "(No Stage-7 attack-",
+          "chain tracing)",
+          "Edge loss",
+          "()\n      \n      type",
+          "Unbiased",
+          "score",
+          "Online detection path",
+          "Training-only path",
+          "Frozen offline artifact (TRAIN/VAL only)"
+        ]
+      },
+      "fig2": {
+        "stem": "fig2_pareto_efficiency",
+        "png": {
+          "width_px": 2220,
+          "height_px": 1155,
+          "dpi_x": 300.0,
+          "dpi_y": 300.0,
+          "bytes": 364627,
+          "kb": 356.1
+        },
+        "svg_bytes": 46572,
+        "pdf_bytes": 35484,
+        "qa_report": {
+          "qa_pass": true,
+          "text_items": 44,
+          "minimum_font_pt": 6.3,
+          "outside_canvas": [],
+          "collisions": []
+        },
+        "svg_text_count": 64,
+        "svg_accuracy_hits": [],
+        "svg_neural_norm_hits": [],
+        "svg_garbled_hits": [],
+        "svg_legacy_18_2_hits": [],
+        "svg_texts_sample": [
+          "0.6",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16",
+          "24",
+          "32",
+          "0.0",
+          "0.2",
+          "0.4",
+          "0.6",
+          "0.8",
+          "Node-Level Detection MCC",
+          "RTX 4090",
+          "24 GB",
+          "KAIROS†",
+          "29 GB",
+          "(OOM)",
+          "MSTC-PIDS (Ours)",
+          "0.87 GB · 220.8k ev/s",
+          "Best 0.359 (Mean 0.230)",
+          "ORTHRUS",
+          "2.67 GB · 32.3k/s",
+          "VELOX",
+          "5.08 GB · 143.7k/s (w)",
+          "ProvFusion (Group B)",
+          "4.13 GB Alloc / 6.29 Resv",
+          "Best 0.739 (Mean 0.707)",
+          "(a)\n        THEIA E3",
+          "0.6",
+          "1",
+          "2",
+          "4",
+          "8",
+          "16",
+          "24",
+          "32",
+          "RTX 4090",
+          "24 GB",
+          "KAIROS†",
+          "29 GB",
+          "(OOM)",
+          "MSTC-PIDS (Ours)",
+          "1.17 GB · 161.5k ev/s",
+          "Best 0.241 (11.2× less Alloc)",
+          "VELOX",
+          "2.84 GB VRAM",
+          "43.8 GiB RAM",
+          "ORTHRUS",
+          "4.03 GB · 14.2k/s",
+          "ProvFusion (Group B)",
+          "13.05 GB Alloc / 20.38 Resv",
+          "Best 0.331 (Mean 0.110)",
+          "(b)\n        THEIA E5",
+          "Peak Eval GPU Memory Alloc (GB, log scale; 1 GB = 1,000 MiB)",
+          "Single RTX 4090 (24 GB). Filled markers: Best-Seed MCC; open markers: 3-Seed Mean MCC; halo scales with infer ev/s.",
+          "KAIROS† 29 GB peak GPU memory from PIDSMaker exceeds 24 GB RTX 4090 capacity (OOM).",
+          "MSTC-PIDS (Ours, α=1.00)",
+          "ORTHRUS",
+          "VELOX",
+          "ProvFusion (Group B FP32)",
+          "Open: 3-seed Mean MCC",
+          "Memory–MCC Pareto Frontier"
+        ]
+      },
+      "fig3": {
+        "stem": "fig3_tail_forensics",
+        "png": {
+          "width_px": 2160,
+          "height_px": 1860,
+          "dpi_x": 300.0,
+          "dpi_y": 300.0,
+          "bytes": 303033,
+          "kb": 295.9
+        },
+        "svg_bytes": 37163,
+        "pdf_bytes": 36113,
+        "qa_report": {
+          "qa_pass": true,
+          "text_items": 74,
+          "minimum_font_pt": 5.9,
+          "outside_canvas": [],
+          "collisions": []
+        },
+        "svg_text_count": 91,
+        "svg_accuracy_hits": [],
+        "svg_neural_norm_hits": [],
+        "svg_garbled_hits": [],
+        "svg_legacy_18_2_hits": [],
+        "svg_texts_sample": [
+          "GraphSAGE",
+          "GATv2",
+          "GraphTransformer",
+          "MSTC",
+          "0.00",
+          "0.25",
+          "0.50",
+          "0.75",
+          "1.00",
+          "1.25",
+          "Candidate peak / VAL\n       max",
+          "0.847×",
+          "AUC 0.922",
+          "p99.9=5.2",
+          "0.826×",
+          "AUC 0.928",
+          "p99.9=8.8",
+          "0.931×",
+          "AUC 0.881",
+          "p99.9=2.5",
+          "1.085×",
+          "AUC 0.859",
+          "p99.9=2.8",
+          "No GT",
+          "Subgraph",
+          "(C2 collapse)",
+          "AUC 0.826",
+          "No GT",
+          "Subgraph",
+          "(C2 collapse)",
+          "AUC 0.838",
+          "No GT",
+          "Subgraph",
+          "(C2 collapse)",
+          "AUC 0.828",
+          "1.075×",
+          "AUC 0.842",
+          "p99.9=2.0",
+          "(a)\n        GT-containing candidate subgraphs (Plan A: =1.00×VAL)\n      α\n      max",
+          "THEIA_E3",
+          "THEIA_E5",
+          "Plan A Gate (1.00×)",
+          "Margin Ref (1.05×)",
+          "0.0",
+          "0.5",
+          "1.0",
+          "Score",
+          "(b)\n        THEIA_E5 counterfactual gating (all 3 single-scale GNNs stay TP = 0 across every rule)",
+          "MSTC Precision",
+          "MSTC MCC",
+          "PA",
+          "0.90",
+          "PA",
+          "0.95",
+          "PA 1.00",
+          "(Plan A)",
+          "PA",
+          "1.05",
+          "val_top2",
+          "(1.00)",
+          "val_top3",
+          "(1.00)",
+          "GraphSAGE (TEST TP)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "GATv2 (TEST TP)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "GraphTransformer (TEST TP)",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "VAL 50/50 FP*",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "* Held-out VAL 50/50 FP nodes across all 4 backbones. Protocol 1 (train_only), Seed 0."
+        ]
+      },
+      "fig4": {
+        "stem": "fig4_ablation_and_sensitivity",
+        "png": {
+          "width_px": 2220,
+          "height_px": 1800,
+          "dpi_x": 300.0,
+          "dpi_y": 300.0,
+          "bytes": 314549,
+          "kb": 307.2
+        },
+        "svg_bytes": 68296,
+        "pdf_bytes": 35412,
+        "qa_report": {
+          "qa_pass": true,
+          "text_items": 91,
+          "minimum_font_pt": 5.9,
+          "outside_canvas": [],
+          "collisions": []
+        },
+        "svg_text_count": 104,
+        "svg_accuracy_hits": [],
+        "svg_neural_norm_hits": [],
+        "svg_garbled_hits": [],
+        "svg_legacy_18_2_hits": [],
+        "svg_texts_sample": [
+          "Full",
+          "(α=1.00)",
+          "w/o Norm",
+          "& Drop",
+          "w/o",
+          "SemHead",
+          "w/o",
+          "AsymAttr",
+          "w/o",
+          "CoSubg.",
+          "0.00",
+          "0.25",
+          "0.50",
+          "0.75",
+          "1.00",
+          "Score",
+          "0.33",
+          "0.31",
+          "0.34",
+          "0.17",
+          "0.05",
+          "0.72",
+          "0.64",
+          "0.56",
+          "0.71",
+          "0.13",
+          "(a)\n        THEIA_E3 ablation (Plan A, α=1.00)",
+          "Full",
+          "(α=1.00)",
+          "w/o Norm",
+          "& Drop",
+          "w/o",
+          "SemHead",
+          "w/o",
+          "AsymAttr",
+          "w/o",
+          "CoSubg.",
+          "0.24",
+          "0.00",
+          "N/A",
+          "0.24",
+          "0.12",
+          "1.00",
+          "0.00",
+          "N/A",
+          "1.00",
+          "0.50",
+          "(b)\n        THEIA_E5 ablation (Plan A, α=1.00)",
+          "80",
+          "200",
+          "300",
+          "500",
+          "τ\n       deg",
+          "0.0",
+          "0.1",
+          "0.2",
+          "0.3",
+          "0.4",
+          "MCC (Seed 0)",
+          "Def. 200",
+          "[180–220]",
+          "(c)\n      1\n        Hub threshold ()\n      τ\n      deg",
+          "E3",
+          "E5",
+          "2",
+          "3",
+          "5",
+          "10",
+          "20",
+          "50",
+          "d\n       bridge\n        (log)",
+          "Def. 5",
+          "[3–5] opt",
+          "(c)\n      2\n        Bridge deg ()\n      d\n      br",
+          "0.90",
+          "0.95",
+          "1.00*",
+          "1.05",
+          "1.10",
+          "top2",
+          "Anchor (×val_max / val_top2)\n       α",
+          "0.0",
+          "0.1",
+          "0.2",
+          "0.3",
+          "0.4",
+          "3-Seed Mean MCC",
+          "Plan A",
+          "Ref 1.05",
+          "(d)\n         sweep (3-Seed) & val_top2\n      α",
+          "0.00",
+          "0.25",
+          "0.50",
+          "0.75",
+          "1.00",
+          "3-Seed Mean Precision",
+          "All sensitivity points yield VAL 50/50 FP = 0 on E3 & E5.",
+          "*Plan A default (α=1.00); diamonds = val_top2 robust anchor.",
+          "MCC",
+          "Precision",
+          "E3 MCC",
+          "E5 MCC",
+          "E3 Prec",
+          "E5 Prec"
+        ]
+      },
+      "fig5": {
+        "stem": "fig5_case_study_subgraphs",
+        "png": {
+          "width_px": 3570,
+          "height_px": 1590,
+          "dpi_x": 300.0,
+          "dpi_y": 300.0,
+          "bytes": 519843,
+          "kb": 507.7
+        },
+        "svg_bytes": 32054,
+        "pdf_bytes": 39663,
+        "qa_report": {
+          "qa_pass": true,
+          "text_items": 59,
+          "minimum_font_pt": 7.1,
+          "outside_canvas": [],
+          "collisions": []
+        },
+        "svg_text_count": 59,
+        "svg_accuracy_hits": [],
+        "svg_neural_norm_hits": [],
+        "svg_garbled_hits": [],
+        "svg_legacy_18_2_hits": [],
+        "svg_texts_sample": [
+          "(a)  THEIA_E3",
+          "Attack Micro-Subgraph Attribution",
+          "MSTC precision = 72.0%   ·   18 TP / 7 FP",
+          "EXECUTE",
+          "EXECUTE",
+          "CONNECT",
+          "EXECUTE",
+          "READ",
+          "EXECUTE",
+          "OPEN",
+          "CLONE",
+          "firefox",
+          "216082",
+          "file:…/pass_mgr",
+          "511272",
+          "firefox",
+          "216083",
+          "141.43:80",
+          "17139",
+          "firefox",
+          "216308",
+          "file:…/gtcache",
+          "512168",
+          "file:/etc/group",
+          "643146",
+          "gtcache",
+          "216323",
+          "sh -c ./gtcache",
+          "216310",
+          "s\n      asymmaxmax\n       = 14.80  (1.083×  > 1.00× )\n      VALVAL",
+          "Excerpt from the gtcache alert (12 GT / 2 benign active nodes)",
+          "GraphTransformer at the same node: 10.25  (0.931× VAL)\n      max",
+          "(b)  THEIA_E5",
+          "Attack Micro-Subgraph & Multi-Scale Advantage",
+          "MSTC precision = 100.0%   ·   4 TP / 0 FP",
+          "firefox",
+          "706579",
+          "file:/run/shm/lc",
+          "1901451",
+          "Payload execution  ·  EXECUTE",
+          "14.79 = 1.075× \n      VAL\n      max",
+          "firefox",
+          "706580",
+          "208.203:80",
+          "32155",
+          "Secondary C2  ·  RECVFROM",
+          "8.95 >  = 2.99\n      τ\n      ev",
+          "RECVFROM  ·  3.56 > \n      τ\n      ev",
+          "Single-scale GNNs smooth the C2 event below \n      τ\n      ev",
+          "GraphSAGE  2.35 < 5.67   ·   GraphTransformer  0.10 < 2.95",
+          "2 GT seed nodes / 1 template edge  →  0 GT subgraphs",
+          "Process / subject",
+          "File",
+          "Netflow",
+          "Benign neighbor",
+          "Green = GT",
+          "Seed event",
+          "Bridge event",
+          "Plan A gating (α = 1.00 × VAL_max, Protocol 1 train_only, Seed 0; E3 Best Seed 2 reaches 89.5% precision, 17 TP / 2 FP)."
+        ]
+      }
+    },
+    "fig5_e3_clusters_check": {
+      "alerted_clusters_alpha105_archive": [
+        {
+          "rank": 1,
+          "energy": 10.7679,
+          "n_active_nodes": 14,
+          "tp": 12,
+          "fp": 2,
+          "cluster_precision": 0.8571,
+          "n_template_edges": 6,
+          "duration_seconds": 738.13,
+          "max_active_node_score": 14.8004,
+          "peak_anchor_ratio": 1.0835,
+          "n_peak_anchor_nodes": 1,
+          "top_templates": [
+            {
+              "template": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+              "count": 4
+            },
+            {
+              "template": "subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+              "count": 3
+            },
+            {
+              "template": "netflow:ip_pub_128_55:port_EPHEM->ip_pub_141_43:port_80",
+              "count": 2
+            },
+            {
+              "template": "file:/etc/firefox/native-messaging-hosts/gtcache",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "energy": 8.6022,
+          "n_active_nodes": 7,
+          "tp": 6,
+          "fp": 1,
+          "cluster_precision": 0.8571,
+          "n_template_edges": 4,
+          "duration_seconds": 247.178,
+          "max_active_node_score": 14.8236,
+          "peak_anchor_ratio": 1.0852,
+          "n_peak_anchor_nodes": 1,
+          "top_templates": [
+            {
+              "template": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+              "count": 2
+            },
+            {
+              "template": "file:/etc/group",
+              "count": 1
+            },
+            {
+              "template": "file:/home/admin/clean",
+              "count": 1
+            },
+            {
+              "template": "netflow:ip_pub_128_55:port_EPHEM->ip_pub_146_153:port_80",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "table4_best_gt_sg_peak": 14.82364273071289,
+      "table4_val_max": 13.6599702835083,
+      "table4_ratio": 1.085188505029875,
+      "gtcache_cluster0_peak": 14.8004,
+      "gtcache_cluster0_ratio": 1.083487
+    },
+    "fig2_data_check": {
+      "E3_MSTC": {
+        "eval_alloc_gb": 0.87,
+        "infer_k_ev_s": 220.8,
+        "best_mcc": 0.359,
+        "mean_mcc": 0.23
+      },
+      "E5_MSTC": {
+        "eval_alloc_gb": 1.17,
+        "infer_k_ev_s": 161.5,
+        "best_mcc": 0.241,
+        "mean_mcc": 0.08
+      },
+      "E5_VELOX_host_rss_gib": 43.77
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "seed": 2,
+  "run_dir": "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed2",
+  "source_lock_sha256": "a2af9c4f51bfc1c064e150a28e2c1cb192c0c8265e2c29ce6a5a86ec568cdda6",
+  "data_manifest_sha256": "4543cfb1b1666b1346c1cf72c6489778d2461b9874dba5a16c6bd2b4bf45d5bc",
+  "selected_epoch": 6,
+  "sha256_verified": true,
+  "nan_count": 0,
+  "metrics": {
+    "tp": 0,
+    "fp": 2,
+    "tn": 747381,
+    "fn": 69,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "mcc": -1.5717260906429693e-05,
+    "auroc": 0.8180483370505552,
+    "auprc": 0.0032039545293180193,
+    "adp": 0.09519193842802581,
+    "val_50_50_fp": 0,
+    "val_max": 10.291758
+  },
+  "ref_vmax_km": {
+    "tp": 0,
+    "fp": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "mcc": -1.5717260906429693e-05,
+    "val_50_50_fp": 0
+  },
+  "efficiency": {
+    "train_wall_sec": 8783.87,
+    "train_wall_min": 146.4,
+    "infer_sec": 1131.09,
+    "infer_ev_s": 12912.47,
+    "infer_wall_sec_total": 2219.11,
+    "peak_vram_train_alloc_mib": 4148.86,
+    "peak_vram_train_resv_mib": 11688.0,
+    "peak_vram_infer_alloc_mib": 4033.33,
+    "peak_vram_infer_resv_mib": 11640.0,
+    "peak_vram_mib": 4148.86
+  }
+}

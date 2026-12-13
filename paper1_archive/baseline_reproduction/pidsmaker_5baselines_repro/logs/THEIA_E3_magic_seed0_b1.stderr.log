@@ -1,0 +1,3 @@
+Running as unit: run-r8484a62d02ed440ea5b53128beb0577b.scope; invocation ID: 551e2bdf46044e119407a1ce1d5e500d
+/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(

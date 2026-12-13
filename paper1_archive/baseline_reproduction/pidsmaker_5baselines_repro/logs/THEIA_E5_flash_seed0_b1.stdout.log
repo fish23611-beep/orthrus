@@ -1,0 +1,229 @@
+─── Wednesday 2026-12-09 ───
+17:33:46  PIDSMaker  ·  flash on THEIA_E5
+17:33:46    dataset    /mnt/datadisk/yby/pidsmaker/datasets/theia_e5
+17:33:46    artifacts  /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E5/flash
+17:33:46    device     cuda (NVIDIA GeForce RTX 4090)
+
+17:33:46  ▶ construction  c6a0a176
+17:33:46    time_window_size 15.0
+17:33:51    Number of netflow nodes: 36747
+17:33:51    Number of subject nodes: 1264440
+17:33:51    Number of file nodes: 984937
+17:33:51    Building graphs...
+17:35:37    Check nodes in train set...
+17:35:37    Check nodes in val set...
+17:35:37    Check nodes in test set...
+17:35:37    Saving split2nodes to disk...
+17:35:38    Saving indexid2msg to disk...
+17:35:39  ✓ construction  done in 1m 53s
+
+17:35:39  ▶ transformation  604d8d51
+17:35:39    used_methods none
+17:35:39    Linked transformation/THEIA_E5/transformation/604d8d51/nx -> construction/THEIA_E5/construction/c6a0a176/nx
+17:35:39  ✓ transformation  done in 0.0s
+
+17:35:39  ▶ featurization  79abddff
+17:35:39    used_method flash   emb_dim 30   epochs 10   tokenization nltk
+17:35:40    Loading training data for ['train']...
+17:35:46    Tokenizing corpus...
+17:36:23    Training word2vec model...
+17:44:56  ✓ featurization  done in 9m 17s
+
+17:44:56  ▶ feat_inference  90e3ddac
+17:44:58    FLASH Scheme C1 causal feat_inference: train (251 graphs)
+17:44:58    FLASH causal corpus [train]...
+17:45:42    Embedding FLASH [train]...
+17:46:04    Computing edge embeddings...
+17:46:18    FLASH Scheme C1 causal feat_inference: val (92 graphs)
+17:46:18    FLASH causal corpus [val]...
+17:46:39    Embedding FLASH [val]...
+17:46:58    FLASH Scheme C1 causal feat_inference: test day 2019-05-14 (92 graphs)
+17:46:58    FLASH causal corpus [test 2019-05-14]...
+17:47:48    Embedding FLASH [test 2019-05-14]...
+17:48:23    FLASH Scheme C1 causal feat_inference: test day 2019-05-15 (85 graphs)
+17:48:23    FLASH causal corpus [test 2019-05-15]...
+17:49:01    Embedding FLASH [test 2019-05-15]...
+17:49:36  ✓ feat_inference  done in 4m 40s
+
+17:49:36  ▶ batching  f06449b0
+17:49:36    node_features node_emb   edge_features none
+17:49:36    global_batching none   intra_graph_batching none   inter_graph_batching none
+17:49:36    Skipping task to save storage.
+17:49:36  ✓ batching  done in 0.0s
+
+17:49:36  ▶ training  f2d54573
+17:49:36    num_epochs 12   patience 3   lr 0.01   weight_decay 0.0005   node_hid_dim 30   node_out_dim 3
+17:49:36    grad_accumulation 1
+17:49:36    encoder sage   objective predict_node_type   decoder none
+17:49:43    Max node in THEIA_E5: 2286055
+17:49:43    split   graphs   edges/graph  [min, max]   nodes/graph  [min, max]
+17:49:43    train      251     49423  [1886, 342113]       15301  [93, 118496]
+17:49:43    val         92     43171  [4757, 172530]       15731  [671, 92264]
+17:49:43    test       177    82779  [13171, 568543]     33908  [1926, 160529]
+17:49:43    Reindexing graphs...
+17:49:52    Graph data loaded.
+
+17:49:52    Training...
+17:49:56    FLASH round 0: 6046/3840721 training nodes still misclassified
+17:49:56    epoch 00  train  loss 0.1147  4.7s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:01    FLASH round 1: 1815/3840721 training nodes still misclassified
+17:50:01    epoch 01  train  loss 0.8612  4.3s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:04    FLASH round 2: 23/3840721 training nodes still misclassified
+17:50:04    epoch 02  train  loss 0.3951  3.1s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:04    FLASH round 3: 23/3840721 training nodes still misclassified
+17:50:04    epoch 03  train  loss 0.2093  0.4s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:04    FLASH round 4: 23/3840721 training nodes still misclassified
+17:50:04    epoch 04  train  loss 0.1342  0.4s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 5: 0/3840721 training nodes still misclassified
+17:50:05    epoch 05  train  loss 0.0801  0.4s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 6: 0/3840721 training nodes still misclassified
+17:50:05    epoch 06  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 7: 0/3840721 training nodes still misclassified
+17:50:05    epoch 07  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 8: 0/3840721 training nodes still misclassified
+17:50:05    epoch 08  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 9: 0/3840721 training nodes still misclassified
+17:50:05    epoch 09  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 10: 0/3840721 training nodes still misclassified
+17:50:05    epoch 10  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+
+17:50:05    FLASH round 11: 0/3840721 training nodes still misclassified
+17:50:05    epoch 11  train  loss 0.0000  0.0s  CPU 11.24 GB  GPU 0.28 GB
+17:50:05    Validation...
+17:50:13    epoch 11  val    loss 1.9807
+17:50:13    Testing...
+17:50:44    epoch 11  test   loss 1.9859
+17:50:44  ✓ training  done in 1m 08s
+
+17:50:44  ▶ evaluation  251a57a2
+17:50:44    best_model_selection last_epoch   used_method node_evaluation
+17:50:44    threshold_method flash
+17:50:46    Node GT: found 35564 event timestamps with malicious activity
+17:50:46    Matched 35183/35564 event timestamps to test time windows.
+17:50:46    Total distinct malicious nodes across time windows: 70 / 70 ground-truth nodes
+
+17:50:46    epoch 11
+17:50:46    threshold 0.530  (flash, val-calibrated)
+17:50:46    Compute labels...
+17:51:35    adp_score 0.005  discrimination -0.2593  ap 0.0013  auc 0.371  tp 17  fp 3677  fn 52  mcc 0.0331  precision 0.0046  recall 0.2464
+
+17:51:35    Best epoch: 11  (selection: last_epoch)
+17:51:35    Malicious nodes
+17:51:35      FN  node 93983    loss 0.161    /usr/sbin/sshd
+17:51:35      FN  node 32155    loss 0.024    128.55.12.110:40837->208.203.20.42:80
+17:51:35      FN  node 32184    loss 0.017    128.55.12.110:22->128.55.12.167:58983
+17:51:35      FN  node 32186    loss 0.017    128.55.12.110:22->128.55.12.167:58984
+17:51:35      FN  node 32188    loss 0.017    128.55.12.110:22->128.55.12.167:58985
+17:51:35      FN  node 706579   loss 0.220    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      TP  node 706580   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      TP  node 707106   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      TP  node 707413   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 707441   loss 0.020    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 707444   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 707445   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 707446   loss 0.020    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 707538   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 707539   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 707540   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707695   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707696   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707697   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 707698   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 707699   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707895   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707896   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707897   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 707898   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 707899   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 707900   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 707901   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 707932   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708172   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708201   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 708205   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 708213   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708214   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708464   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708465   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708489   loss 0.020    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 708492   loss 0.015    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 708495   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 708496   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 708497   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708650   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708651   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708758   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 708759   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 708760   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708915   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 708916   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 709013   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 709016   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 709017   loss 0.697    /usr/sbin/sshd
+17:51:35      FN  node 709018   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 709173   loss 0.015    /usr/sbin/sshd
+17:51:35      FN  node 709174   loss 0.015    /usr/sbin/sshd
+17:51:35      TP  node 709278   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      TP  node 709279   loss 0.697    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 709280   loss 0.020    /usr/local/lib/firefox-54.0.1/firefox
+17:51:35      FN  node 1901451  loss 0.429    /run/shm/lc
+17:51:35      FN  node 1901700  loss 0.015    /var/log/sshdlog
+17:51:35      FN  node 709548   loss 0.059    /usr/sbin/sshd
+17:51:35      TP  node 709549   loss 0.728    /usr/sbin/sshd
+17:51:35      FN  node 709550   loss 0.059    /usr/sbin/sshd
+17:51:35      FN  node 709703   loss 0.060    /usr/sbin/sshd
+17:51:35      FN  node 709704   loss 0.068    /usr/sbin/sshd
+17:51:35      FN  node 709719   loss 0.059    /usr/sbin/sshd
+17:51:35      TP  node 709720   loss 0.728    /usr/sbin/sshd
+17:51:35      FN  node 709721   loss 0.059    /usr/sbin/sshd
+17:51:35      FN  node 709874   loss 0.060    /usr/sbin/sshd
+17:51:35      FN  node 709875   loss 0.059    /usr/sbin/sshd
+17:51:35    TPs per attack
+17:51:35      attack 0: 17
+17:51:35    adp_score                        0.005    ap                                 0.0013
+17:51:35    auc                              0.371    mcc                                0.0331
+17:51:35    precision                       0.0046    recall                             0.2464
+17:51:35    tp                                  17    fp                                   3677
+17:51:35    tn                             746 216    fn                                     52
+17:51:35    fpr                             0.0049    fscore                              0.009
+17:51:35    accuracy                         0.995    balanced_acc                       0.6207
+17:51:35    lr(+)                            50.25    dor                                 66.35
+17:51:35    precision@10                         0    recall@10                               0
+17:51:35    ap@10                                0    precision@50                            0
+17:51:35    recall@50                            0    ap@50                                   0
+17:51:35    precision@100                        0    recall@100                              0
+17:51:35    ap@100                               0    fp_in_malicious_tw_ratio            0.048
+17:51:35    percent_detected_attacks             1    fps_if_all_attacks_detected          1247
+17:51:35    tps_if_all_attacks_detected          0    precision_if_all_attacks_detected       0
+17:51:35    recall_if_all_attacks_detected       0    threshold                            0.53
+17:51:35    discrim_score_att_0            -0.2593    discrimination                    -0.2593
+17:51:35    discrim_tp_att_0                     0    tp_att_0                               17
+17:51:35    val_score                            0    val_loss                            1.981
+17:51:35    scores  evaluation/evaluation/251a57a2/THEIA_E5/precision_recall_dir/scores_model_epoch_11.pkl
+17:51:35    model   training/training/f2d54573/THEIA_E5/trained_models/model_epoch_11
+17:51:35  ✓ evaluation  done in 50.6s
+17:51:35  ✓ triage  already done  5cb63a8c
+
+17:51:35  task                time
+17:51:35  construction      1m 53s
+17:51:35  transformation      0.0s
+17:51:35  featurization     9m 17s
+17:51:35  feat_inference    4m 40s
+17:51:35  batching            0.0s
+17:51:35  training          1m 08s
+17:51:35  evaluation         50.6s
+17:51:35  total            17m 48s
+17:51:35  Pruned per-epoch outputs except ['model_epoch_11']: freed 0.00 GB
+
+17:51:35  ✓ Run finished in 17m 48s
+17:51:35    results    /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E5/flash/evaluation/evaluation/251a57a219c55e4e35f61f7c3b58f03d04646b9ca9081dfe03fc94de70e7d718/THEIA_E5

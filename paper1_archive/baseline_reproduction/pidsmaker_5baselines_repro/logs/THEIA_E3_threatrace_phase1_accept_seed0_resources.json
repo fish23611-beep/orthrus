@@ -1,0 +1,137 @@
+{
+  "run_id": "THEIA_E3_threatrace_phase1_accept_seed0",
+  "dataset": "THEIA_E3",
+  "method": "threatrace",
+  "seed": 0,
+  "gpu_idx": 0,
+  "gpu_exclusive_idle_at_start": false,
+  "gpu_before": {
+    "gpu_idx": 0,
+    "uuid": "GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34",
+    "name": "NVIDIA GeForce RTX 4090",
+    "memory_used_mib": 4497,
+    "memory_free_mib": 19585,
+    "memory_total_mib": 24564,
+    "external_compute_apps": [
+      {
+        "pid": 34627,
+        "name": "/mnt/datadisk/zzz/project8/lg/.venv/bin/python",
+        "used_mib": 4448
+      }
+    ],
+    "is_exclusive_idle": false
+  },
+  "cpu_mask": "0-7,16-23",
+  "best_model_selection": "last_epoch",
+  "exit_code": 0,
+  "e2e_wall_s": 119.4851,
+  "gnu_time": {
+    "ru_maxrss_kib": 4701332,
+    "ru_maxrss_gib": 4.4835,
+    "user_time_s": 355.04,
+    "sys_time_s": 7.07,
+    "elapsed_str": "1:59.41"
+  },
+  "host_ram": {
+    "ru_maxrss_gib": 4.4835,
+    "tree_pss_peak_gib": 4.6518,
+    "tree_rss_peak_gib": 4.6626,
+    "max_proc_rss_gib": 4.6611,
+    "cgroup_peak_gib": 4.8696,
+    "cgroup_anon_peak_gib": 4.2083,
+    "samples": 466
+  },
+  "gpu_vram": {
+    "nvml_proc_peak_mib": 934,
+    "train_alloc_peak_mib": 250.854,
+    "train_reserved_peak_mib": 284.0,
+    "val_alloc_peak_mib": 80.049,
+    "val_reserved_peak_mib": 284.0,
+    "test_alloc_peak_mib": 268.788,
+    "test_reserved_peak_mib": 420.0
+  },
+  "phase_telemetry": {
+    "export": {
+      "missing_uuid_map": 0,
+      "num_exported_test_nodes": 700902,
+      "num_exported_val_nodes": 34388,
+      "path": "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/exports/THEIA_E3/THEIA_E3_threatrace_phase1_accept_seed0_node_preds.npz",
+      "selected_epoch": 0,
+      "threshold_native": 0.0,
+      "val_thresholds": {
+        "val_max": 1.6091668605804443,
+        "val_mean": -335.9620327028779,
+        "val_p90": -4.827704429626465,
+        "val_p99": -0.174495667219162,
+        "val_p995": -0.174495667219162,
+        "val_p999": -0.11177578568458557
+      }
+    },
+    "inference": {
+      "test_selected": {
+        "epoch": 0,
+        "mean_loss": 0.0604805,
+        "peak_vram_alloc_mib": 268.788,
+        "peak_vram_reserved_mib": 420.0,
+        "pure_infer_s": 2.420679,
+        "scorer_prepare_s": 0.0,
+        "wall_s": 3.003909
+      },
+      "val_by_epoch": {
+        "0": {
+          "epoch": 0,
+          "mean_loss": 0.04892487,
+          "peak_vram_alloc_mib": 80.049,
+          "peak_vram_reserved_mib": 284.0,
+          "pure_infer_s": 0.162234,
+          "scorer_prepare_s": 6e-06,
+          "wall_s": 0.212082
+        }
+      },
+      "val_last": {
+        "epoch": 0,
+        "mean_loss": 0.04892487,
+        "peak_vram_alloc_mib": 80.049,
+        "peak_vram_reserved_mib": 284.0,
+        "pure_infer_s": 0.162234,
+        "scorer_prepare_s": 6e-06,
+        "wall_s": 0.212082
+      }
+    },
+    "postproc": {
+      "evaluation_fn_total_s": 28.438119,
+      "node_agg_thresh_export_s": 22.984921
+    },
+    "task_times_s": {
+      "time_batching": 0.0089,
+      "time_construction": 51.15,
+      "time_evaluation": 30.37,
+      "time_feat_inference": 7.1838,
+      "time_featurization": 0.0095,
+      "time_pipeline_total": 108.423,
+      "time_preprocess_total": 58.3669,
+      "time_training": 19.6732,
+      "time_transformation": 0.0147,
+      "time_triage": 0.0128
+    },
+    "training": {
+      "best_model_selection": "threatrace_single_ensemble",
+      "num_submodels": 5,
+      "peak_train_cpu_gb": 4.223,
+      "peak_train_vram_alloc_mib": 250.854,
+      "peak_train_vram_reserved_mib": 284.0,
+      "selected_epoch": 0,
+      "train_pure_s": 11.143508,
+      "val_selection_total_pure_s": 0.162234,
+      "val_selection_total_wall_s": 0.212082
+    }
+  },
+  "disk": {
+    "artifact_bytes_before_prune": 892083685,
+    "artifact_gib_before_prune": 0.8308,
+    "root_used_delta_bytes": -262144,
+    "datadisk_avail_gib_after": 168.52,
+    "pruned_heavy_cache_gib": 0.7695,
+    "datadisk_avail_gib_after_prune": 169.262
+  }
+}

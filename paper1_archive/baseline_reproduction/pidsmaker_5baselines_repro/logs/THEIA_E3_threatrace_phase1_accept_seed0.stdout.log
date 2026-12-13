@@ -1,0 +1,265 @@
+─── Wednesday 2026-12-09 ───
+16:09:37  PIDSMaker  ·  threatrace on THEIA_E3
+16:09:37    dataset    /mnt/datadisk/yby/pidsmaker/datasets/theia_e3
+16:09:37    artifacts  /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E3/threatrace
+16:09:37    device     cuda (NVIDIA GeForce RTX 4090)
+
+16:09:37  ▶ construction  1c3c3105
+16:09:37    time_window_size 15.0
+16:09:41    Number of netflow nodes: 186100
+16:09:41    Number of subject nodes: 278363
+16:09:41    Number of file nodes: 793899
+16:09:41    Building graphs...
+16:10:27    Check nodes in train set...
+16:10:27    Check nodes in val set...
+16:10:27    Check nodes in test set...
+16:10:27    Saving split2nodes to disk...
+16:10:28    Saving indexid2msg to disk...
+16:10:28  ✓ construction  done in 51.1s
+
+16:10:28  ▶ transformation  c49e994e
+16:10:28    used_methods none
+16:10:28    Linked transformation/THEIA_E3/transformation/c49e994e/nx -> construction/THEIA_E3/construction/1c3c3105/nx
+16:10:28  ✓ transformation  done in 0.0s
+
+16:10:28  ▶ featurization  dc6c93bf
+16:10:28    used_method only_type   tokenization none
+16:10:28  ✓ featurization  done in 0.0s
+
+16:10:28  ▶ feat_inference  545af221
+16:10:28    Computing edge embeddings...
+16:10:36  ✓ feat_inference  done in 7.2s
+
+16:10:36  ▶ batching  72b8a26a
+16:10:36    node_features edges_distribution   edge_features none
+16:10:36    global_batching none   intra_graph_batching none   inter_graph_batching none
+16:10:36    Skipping task to save storage.
+16:10:36  ✓ batching  done in 0.0s
+
+16:10:36  ▶ training  f454e5e0
+16:10:36    num_epochs 12   patience 3   lr 0.01   weight_decay 0.0005   node_hid_dim 32   node_out_dim 3
+16:10:36    grad_accumulation 1
+16:10:36    encoder sage   objective predict_node_type   decoder none
+16:10:38    Max node in THEIA_E3: 1258362
+16:10:38    split   graphs   edges/graph  [min, max]   nodes/graph  [min, max]
+16:10:38    train      197       20851  [806, 63301]        3343  [230, 10420]
+16:10:38    val         34        7567  [112, 38135]         1359  [39, 12734]
+16:10:38    test       206      24281  [594, 410364]       6238  [108, 202872]
+16:10:38    Reindexing graphs...
+16:10:41    Graph data loaded.
+16:10:41    Training...
+16:10:42    [submodel 0 | epoch 00] Mean loss: 1.2935
+16:10:42    [submodel 0 | epoch 01] Mean loss: 0.1451
+16:10:43    [submodel 0 | epoch 02] Mean loss: 0.0448
+16:10:43    [submodel 0 | epoch 03] Mean loss: 0.0407
+16:10:44    [submodel 0 | epoch 04] Mean loss: 0.0336
+16:10:45    [submodel 0 | epoch 05] Mean loss: 0.0382
+16:10:45    [submodel 0 | epoch 06] Mean loss: 0.0320
+16:10:46    [submodel 0 | epoch 07] Mean loss: 0.0276
+16:10:46    [submodel 0 | epoch 08] Mean loss: 0.0297
+16:10:47    [submodel 0 | epoch 09] Mean loss: 0.0313
+16:10:47    [submodel 0 | epoch 10] Mean loss: 0.0422
+16:10:48    [submodel 0 | epoch 11] Mean loss: 0.0467
+16:10:48    Submodel 0: explains 654022 nodes, 4641/658663 training nodes left
+16:10:49    [submodel 1 | epoch 00] Mean loss on nodes left: 2.0664
+16:10:49    [submodel 1 | epoch 01] Mean loss on nodes left: 1.2501
+16:10:50    [submodel 1 | epoch 02] Mean loss on nodes left: 0.9564
+16:10:50    Submodel 1: explains 3290 nodes, 1351/658663 training nodes left
+16:10:50    [submodel 2 | epoch 00] Mean loss on nodes left: 1.2112
+16:10:51    [submodel 2 | epoch 01] Mean loss on nodes left: 2.4117
+16:10:51    [submodel 2 | epoch 02] Mean loss on nodes left: 2.5291
+16:10:52    [submodel 2 | epoch 03] Mean loss on nodes left: 0.4854
+16:10:52    Submodel 2: explains 1176 nodes, 175/658663 training nodes left
+16:10:52    [submodel 3 | epoch 00] Mean loss on nodes left: 1.9490
+16:10:52    [submodel 3 | epoch 01] Mean loss on nodes left: 0.8117
+16:10:52    Submodel 3: explains 174 nodes, 1/658663 training nodes left
+16:10:52    [submodel 4 | epoch 00] Mean loss on nodes left: 1.9363
+16:10:52    [submodel 4 | epoch 01] Mean loss on nodes left: 2.9542
+16:10:52    [submodel 4 | epoch 02] Mean loss on nodes left: 0.7313
+16:10:52    Submodel 4: explains 0 nodes, 1/658663 training nodes left
+16:10:52    [submodel 4 | epoch 00] Mean loss on nodes left: 2.6554
+16:10:52    [submodel 4 | epoch 01] Mean loss on nodes left: 2.5831
+16:10:52    [submodel 4 | epoch 02] Mean loss on nodes left: 0.0024
+16:10:52    Submodel 4: explains 1 nodes, 0/658663 training nodes left
+16:10:52    Trained 5 submodels
+16:10:52    Training finished in 11.1s - GPU memory: 0.24 GB | CPU memory: 4.22 GB
+16:10:52    Validation...
+16:10:52    epoch 00  val    loss 0.0489
+16:10:52    Testing...
+16:10:55    epoch 00  test   loss 0.0605
+16:10:55  ✓ training  done in 19.7s
+
+16:10:55  ▶ evaluation  d2f64845
+16:10:55    best_model_selection last_epoch   used_method node_evaluation
+16:10:55    threshold_method threatrace
+16:10:56    Node GT: found 147025 event timestamps with malicious activity
+16:10:57    Matched 146999/147025 event timestamps to test time windows.
+16:10:57    Total distinct malicious nodes across time windows: 118 / 118 ground-truth nodes
+
+16:10:57    epoch 0
+16:10:57    threshold 0.000  (threatrace, val-calibrated)
+16:10:57    Compute labels...
+16:11:26    adp_score 0.086  discrimination -0.9935  ap 0.0101  auc 0.7218  tp 14  fp 258  fn 104  mcc 0.0779  precision 0.0515  recall 0.1186
+
+16:11:26    Best epoch: 0  (selection: last_epoch)
+16:11:26    Malicious nodes
+16:11:26      FN  node 67683    loss -7.954   LOCAL:0->NA:0
+16:11:26      FN  node 642629   loss -13.281  /etc/ld.so.cache
+16:11:26      FN  node 644341   loss -0.174   /dev/glx_alsa_675
+16:11:26      TP  node 73088    loss 14.437   128.55.12.110:33100->141.43.176.203:80
+16:11:26      FN  node 73089    loss -1.873   128.55.12.110:44354->146.153.68.151:80
+16:11:26      FN  node 282484   loss -19.242  /usr/bin/fluxbox
+16:11:26      FN  node 282560   loss -6.036   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282561   loss -5.483   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282565   loss -491.949 /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282566   loss -7.452   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282567   loss -368.541 /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282568   loss -7.452   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282570   loss -413.956 /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 73241    loss -16.716  128.55.12.110:45226->161.116.88.72:80
+16:11:26      FN  node 282584   loss -5.948   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282585   loss -5.607   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282587   loss -3.155   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282588   loss -5.863   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282590   loss -1506.071 /home/admin/clean
+16:11:26      FN  node 282591   loss -8.536   /home/admin/clean
+16:11:26      FN  node 282593   loss -3.155   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 282595   loss -31.716  /home/admin/clean (deleted)
+16:11:26      FN  node 282606   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282607   loss -8.228   /home/admin/clean (deleted)
+16:11:26      FN  node 282609   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282611   loss -8.228   /home/admin/clean (deleted)
+16:11:26      FN  node 282612   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282613   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282614   loss -12.392  /home/admin/clean (deleted)
+16:11:26      FN  node 282615   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282617   loss -8.228   /home/admin/clean (deleted)
+16:11:26      FN  node 282621   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282691   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282692   loss -12.392  /home/admin/clean (deleted)
+16:11:26      FN  node 282695   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282696   loss -8.228   /home/admin/clean (deleted)
+16:11:26      FN  node 282700   loss -11.882  /home/admin/clean (deleted)
+16:11:26      FN  node 282701   loss -7.956   /home/admin/clean (deleted)
+16:11:26      FN  node 652280   loss -8.886   /home/admin/clean
+16:11:26      TP  node 73611    loss 18.055   128.55.12.110:33157->141.43.176.203:80
+16:11:26      FN  node 73612    loss -8.494   128.55.12.110:44411->146.153.68.151:80
+16:11:26      FN  node 74539    loss -1.736   128.55.12.110:45668->161.116.88.72:80
+16:11:26      FN  node 284406   loss -79.966  /usr/bin/fluxbox
+16:11:26      FN  node 284473   loss -420.717 /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284474   loss -5.705   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284514   loss -72.970  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284517   loss -7.919   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284518   loss -7.919   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284526   loss -6.290   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284529   loss -5.341   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284530   loss -3.515   /home/admin/profile
+16:11:26      FN  node 284531   loss -2.816   /home/admin/profile
+16:11:26      FN  node 284560   loss -7.919   /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 284561   loss -5.642   /home/admin/profile (deleted)
+16:11:26      FN  node 284562   loss -5.166   /home/admin/profile (deleted)
+16:11:26      FN  node 284573   loss -5.550   /home/admin/profile (deleted)
+16:11:26      FN  node 284576   loss -70.089  /home/admin/profile (deleted)
+16:11:26      FN  node 658171   loss -8.670   /home/admin/profile
+16:11:26      FN  node 658599   loss -4.828   /var/log/xdev
+16:11:26      FN  node 216082   loss -36.652  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 511272   loss -1.906   /etc/firefox/native-messaging-hosts/pass_mgr
+16:11:26      FN  node 511273   loss -9.006   /etc/firefox/native-messaging-hosts/passwordfile.dat
+16:11:26      FN  node 17081    loss -3.232   128.55.12.110:38445->141.43.176.203:80
+16:11:26      FN  node 17139    loss -2.681   128.55.12.110:38467->141.43.176.203:80
+16:11:26      FN  node 17140    loss -1.785   128.55.12.110:49721->146.153.68.151:80
+16:11:26      FN  node 216116   loss -83.918  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216191   loss -218.880 /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216194   loss -83.871  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216233   loss -83.871  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216234   loss -87.330  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216238   loss -83.871  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216239   loss -87.330  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216244   loss -82.942  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216308   loss -78.333  /home/admin/Downloads/firefox/firefox
+16:11:26      FN  node 216309   loss -83.402  /etc/firefox/native-messaging-hosts/pass_mgr
+16:11:26      FN  node 216310   loss -19.945  /bin/dash
+16:11:26      FN  node 216312   loss -8.219   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216317   loss -516.207 /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216318   loss -365.129 /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216322   loss -8.228   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216323   loss -447.988 /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216327   loss -8.228   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216328   loss -8.228   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216329   loss -8.228   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216330   loss -8.228   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216331   loss -6.264   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 512168   loss -4.047   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216372   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216373   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216374   loss -24.495  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216388   loss -8.631   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216390   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216391   loss -8.631   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216440   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216450   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216451   loss -9.412   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216470   loss -10.303  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216472   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216473   loss -26.739  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216759   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216760   loss -17.430  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216783   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216784   loss -17.430  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216799   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216801   loss -9.412   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216833   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216834   loss -17.430  /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216840   loss -9.412   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216841   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 216843   loss -9.412   /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      TP  node 216844   loss 0.866    /etc/firefox/native-messaging-hosts/gtcache
+16:11:26      FN  node 512304   loss -11.102  /var/log/wdev
+16:11:26      FN  node 512410   loss -23.253  /tmp/memtrace.so
+16:11:26      FN  node 17974    loss -20677.434 128.55.12.110:43730->149.52.198.23:80
+16:11:26      FN  node 216933   loss -5024.634 /var/log/mail
+16:11:26      FN  node 216934   loss -1128.798 /var/log/mail
+16:11:26      FN  node 216973   loss -1128.798 /var/log/mail
+16:11:26      FN  node 513608   loss -8.801   /var/log/mail
+16:11:26    TPs per attack
+16:11:26      attack 1: 2
+16:11:26      attack 0: 12
+16:11:26    adp_score                         0.086    ap                                 0.0101
+16:11:26    auc                              0.7218    mcc                                0.0779
+16:11:26    precision                        0.0515    recall                             0.1186
+16:11:26    tp                                   14    fp                                    258
+16:11:26    tn                              700 526    fn                                    104
+16:11:26    fpr                            3.68e-04    fscore                             0.0718
+16:11:26    accuracy                         0.9995    balanced_acc                       0.5591
+16:11:26    lr(+)                             322.3    dor                                 365.5
+16:11:26    precision@10                          0    recall@10                               0
+16:11:26    ap@10                                 0    precision@50                         0.04
+16:11:26    recall@50                        0.0169    ap@50                              0.0021
+16:11:26    precision@100                      0.02    recall@100                         0.0169
+16:11:26    ap@100                            0.001    fp_in_malicious_tw_ratio            0.004
+16:11:26    percent_detected_attacks              1    fps_if_all_attacks_detected           148
+16:11:26    tps_if_all_attacks_detected           2    precision_if_all_attacks_detected  0.0133
+16:11:26    recall_if_all_attacks_detected   0.0168    threshold                               0
+16:11:26    discrim_score_att_0             -0.9994    discrim_score_att_1               -0.9875
+16:11:26    discrimination                  -0.9935    discrim_tp_att_0                        0
+16:11:26    discrim_tp_att_1                      0    tp_att_0                               12
+16:11:26    tp_att_1                              2    val_score                               0
+16:11:26    val_loss                         0.0489
+16:11:26    scores  evaluation/evaluation/d2f64845/THEIA_E3/precision_recall_dir/scores_model_epoch_0.pkl
+16:11:26    model   training/training/f454e5e0/THEIA_E3/trained_models/model_epoch_0
+16:11:26  ✓ evaluation  done in 30.4s
+16:11:26  ✓ triage  already done  099dad04
+
+16:11:26  task               time
+16:11:26  construction      51.2s
+16:11:26  transformation     0.0s
+16:11:26  featurization      0.0s
+16:11:26  feat_inference     7.2s
+16:11:26  batching           0.0s
+16:11:26  training          19.7s
+16:11:26  evaluation        30.4s
+16:11:26  total            1m 48s
+16:11:26  Pruned per-epoch outputs except ['model_epoch_0']: freed 0.00 GB
+
+16:11:26  ✓ Run finished in 1m 48s
+16:11:26    results    /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E3/threatrace/evaluation/evaluation/d2f648451ba734042c0f08aab9d5699ccde3d11a3a861d9f65fc701f9ed379f5/THEIA_E3

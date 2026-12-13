@@ -1,0 +1,65 @@
+[Probe Stage1 seed=1 dev=cuda:0] Unsmoothed eval NLL verified (max_diff=0.00e+00), train_ls=1.0e-04, ema_decay=0.995, val_bs=2048
+  [S1 Ep 1/8 lr=1.00e-04 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42747.6 avg_lt=0.5216 avg_fwd=1.7250
+  [S1 Ep 1/8 lr=1.00e-04 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41686.7 avg_lt=0.4814 avg_fwd=1.6793
+  [S1 Ep 1/8 lr=1.00e-04 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42183.0 avg_lt=0.4683 avg_fwd=1.6385
+  [S1 Ep 1/8 lr=1.00e-04 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42557.2 avg_lt=0.4760 avg_fwd=1.6253
+  [S1 Ep 1/8 lr=1.00e-04 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42786.4 avg_lt=0.4754 avg_fwd=1.5860
+  [S1 Ep 1/8 lr=1.00e-04 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=43091.4 avg_lt=0.4817 avg_fwd=1.5620
+[S1 Ep 1/8 lr=1.00e-04] train=287.4s (43102 ev/s) | val_ema=34.6s | val_lt=0.423877 val_sem=1.4105 | v1=9.697 v2=9.389 ratio=1.0328 J_val=0.423877
+  [S1 Ep 2/8 lr=9.66e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42957.9 avg_lt=0.3139 avg_fwd=0.9576
+  [S1 Ep 2/8 lr=9.66e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41917.3 avg_lt=0.3597 avg_fwd=1.0767
+  [S1 Ep 2/8 lr=9.66e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42344.6 avg_lt=0.3832 avg_fwd=1.1133
+  [S1 Ep 2/8 lr=9.66e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42681.3 avg_lt=0.4106 avg_fwd=1.1310
+  [S1 Ep 2/8 lr=9.66e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42822.0 avg_lt=0.4224 avg_fwd=1.1277
+  [S1 Ep 2/8 lr=9.66e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=43097.3 avg_lt=0.4366 avg_fwd=1.1450
+[S1 Ep 2/8 lr=9.66e-05] train=287.4s (43092 ev/s) | val_ema=34.2s | val_lt=0.421689 val_sem=1.2560 | v1=8.427 v2=8.399 ratio=1.0033 J_val=0.421689 <-- NEW BEST EMA
+  [S1 Ep 3/8 lr=8.68e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42468.7 avg_lt=0.3111 avg_fwd=0.8536
+  [S1 Ep 3/8 lr=8.68e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41744.1 avg_lt=0.3563 avg_fwd=0.9744
+  [S1 Ep 3/8 lr=8.68e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42199.6 avg_lt=0.3803 avg_fwd=1.0126
+  [S1 Ep 3/8 lr=8.68e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42606.9 avg_lt=0.4080 avg_fwd=1.0294
+  [S1 Ep 3/8 lr=8.68e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42753.1 avg_lt=0.4200 avg_fwd=1.0264
+  [S1 Ep 3/8 lr=8.68e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=42981.0 avg_lt=0.4342 avg_fwd=1.0462
+[S1 Ep 3/8 lr=8.68e-05] train=288.1s (42992 ev/s) | val_ema=34.4s | val_lt=0.421598 val_sem=1.1627 | v1=8.639 v2=8.523 ratio=1.0136 J_val=0.421598 <-- NEW BEST EMA
+  [S1 Ep 4/8 lr=7.22e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42736.0 avg_lt=0.3094 avg_fwd=0.7978
+  [S1 Ep 4/8 lr=7.22e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41875.6 avg_lt=0.3552 avg_fwd=0.9162
+  [S1 Ep 4/8 lr=7.22e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42307.8 avg_lt=0.3792 avg_fwd=0.9536
+  [S1 Ep 4/8 lr=7.22e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42666.7 avg_lt=0.4070 avg_fwd=0.9686
+  [S1 Ep 4/8 lr=7.22e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42950.1 avg_lt=0.4190 avg_fwd=0.9664
+  [S1 Ep 4/8 lr=7.22e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=43151.0 avg_lt=0.4331 avg_fwd=0.9885
+[S1 Ep 4/8 lr=7.22e-05] train=287.0s (43157 ev/s) | val_ema=34.1s | val_lt=0.421209 val_sem=1.1348 | v1=8.974 v2=8.964 ratio=1.0010 J_val=0.421209 <-- NEW BEST EMA
+  [S1 Ep 5/8 lr=5.50e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42568.0 avg_lt=0.3089 avg_fwd=0.7651
+  [S1 Ep 5/8 lr=5.50e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41690.0 avg_lt=0.3547 avg_fwd=0.8848
+  [S1 Ep 5/8 lr=5.50e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42160.4 avg_lt=0.3788 avg_fwd=0.9210
+  [S1 Ep 5/8 lr=5.50e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42512.9 avg_lt=0.4066 avg_fwd=0.9354
+  [S1 Ep 5/8 lr=5.50e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42690.7 avg_lt=0.4186 avg_fwd=0.9332
+  [S1 Ep 5/8 lr=5.50e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=42962.8 avg_lt=0.4326 avg_fwd=0.9576
+[S1 Ep 5/8 lr=5.50e-05] train=288.2s (42973 ev/s) | val_ema=34.1s | val_lt=0.421075 val_sem=1.0905 | v1=8.964 v2=8.956 ratio=1.0009 J_val=0.421075 <-- NEW BEST EMA
+  [S1 Ep 6/8 lr=3.78e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42183.0 avg_lt=0.3086 avg_fwd=0.7476
+  [S1 Ep 6/8 lr=3.78e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41471.0 avg_lt=0.3541 avg_fwd=0.8722
+  [S1 Ep 6/8 lr=3.78e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42051.6 avg_lt=0.3782 avg_fwd=0.9074
+  [S1 Ep 6/8 lr=3.78e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42546.8 avg_lt=0.4061 avg_fwd=0.9204
+  [S1 Ep 6/8 lr=3.78e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42726.9 avg_lt=0.4182 avg_fwd=0.9173
+  [S1 Ep 6/8 lr=3.78e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=42887.1 avg_lt=0.4322 avg_fwd=0.9421
+[S1 Ep 6/8 lr=3.78e-05] train=288.8s (42892 ev/s) | val_ema=34.2s | val_lt=0.421069 val_sem=1.0534 | v1=9.400 v2=9.258 ratio=1.0154 J_val=0.421069 <-- NEW BEST EMA
+  [S1 Ep 7/8 lr=2.32e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42685.1 avg_lt=0.3083 avg_fwd=0.7390
+  [S1 Ep 7/8 lr=2.32e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41854.7 avg_lt=0.3539 avg_fwd=0.8706
+  [S1 Ep 7/8 lr=2.32e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42297.4 avg_lt=0.3782 avg_fwd=0.9041
+  [S1 Ep 7/8 lr=2.32e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42781.4 avg_lt=0.4060 avg_fwd=0.9154
+  [S1 Ep 7/8 lr=2.32e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=43030.7 avg_lt=0.4181 avg_fwd=0.9114
+  [S1 Ep 7/8 lr=2.32e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=43255.3 avg_lt=0.4322 avg_fwd=0.9364
+[S1 Ep 7/8 lr=2.32e-05] train=286.3s (43262 ev/s) | val_ema=34.2s | val_lt=0.421137 val_sem=1.0445 | v1=9.638 v2=9.460 ratio=1.0188 J_val=0.421137
+  [S1 Ep 8/8 lr=1.34e-05 step 2000] seen=2,048,000/12,385,364 (16.5%) ev/s=42335.0 avg_lt=0.3080 avg_fwd=0.7396
+  [S1 Ep 8/8 lr=1.34e-05 step 4000] seen=4,096,000/12,385,364 (33.1%) ev/s=41591.1 avg_lt=0.3533 avg_fwd=0.8772
+  [S1 Ep 8/8 lr=1.34e-05 step 6000] seen=6,144,000/12,385,364 (49.6%) ev/s=42060.6 avg_lt=0.3777 avg_fwd=0.9081
+  [S1 Ep 8/8 lr=1.34e-05 step 8000] seen=8,192,000/12,385,364 (66.1%) ev/s=42583.1 avg_lt=0.4057 avg_fwd=0.9167
+  [S1 Ep 8/8 lr=1.34e-05 step 10000] seen=10,240,000/12,385,364 (82.7%) ev/s=42835.2 avg_lt=0.4178 avg_fwd=0.9114
+  [S1 Ep 8/8 lr=1.34e-05 step 12000] seen=12,288,000/12,385,364 (99.2%) ev/s=43034.5 avg_lt=0.4319 avg_fwd=0.9377
+[S1 Ep 8/8 lr=1.34e-05] train=287.8s (43040 ev/s) | val_ema=34.1s | val_lt=0.421065 val_sem=1.0340 | v1=9.796 v2=9.651 ratio=1.0151 J_val=0.421065 <-- NEW BEST EMA
+[Probe Stage1 DONE seed=1] best_epoch=8 (EMA), J_val=0.421065, clusterer_sha256=07d2ce2834b7, wall=43.2 min
+[Probe Stage2 S1] Froze best_ema (ep=8, ema) in 231.3s | n_sg=44 v1=9.796 v2=9.651 | G2_pred_pos=4 VAL50/50_FP(G1/G2/G3/G4)=0/0/0/0
+[Probe Stage2 S1] Froze ep04_ema (ep=4, ema) in 231.5s | n_sg=47 v1=8.974 v2=8.964 | G2_pred_pos=130 VAL50/50_FP(G1/G2/G3/G4)=0/0/0/0
+[Probe Stage2 S1] Froze ep06_ema (ep=6, ema) in 230.1s | n_sg=46 v1=9.400 v2=9.258 | G2_pred_pos=8 VAL50/50_FP(G1/G2/G3/G4)=0/0/0/0
+[Probe Stage2 S1] ep08_ema aliases best_ema (ep=8, ema)
+[Probe Stage2 S1] Froze best_ep_raw (ep=8, raw) in 229.8s | n_sg=44 v1=10.271 v2=10.113 | G2_pred_pos=4 VAL50/50_FP(G1/G2/G3/G4)=0/0/0/0
+[Probe Stage2 S1] ep08_raw aliases best_ep_raw (ep=8, raw)
+[Probe Stage2 DONE seed=1] All predictions frozen with ground_truth_opened=False in 15.5 min

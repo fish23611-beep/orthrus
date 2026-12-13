@@ -1,0 +1,80 @@
+=== Phase 3 THEIA_E5 start: 2026-12-09T17:05:00+08:00 ===
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  167G   98% /mnt/datadisk
+>>> [2026-12-09T17:05:00+08:00] Launching THEIA_E5 threatrace (GPU 0, min_free=15360 MiB)
+[START] THEIA_E5 threatrace (seed=0, bms=last_epoch) | GPU 0: free=19585 MiB, exclusive=False
+=== UNIFIED EVALUATION: threatrace on THEIA_E5 (Seed 0, Epoch 0) ===
+  UUID Coverage : 747,452/747,452 (100.0000%), missing=0, extra=2510, GT=69/69 (missing_gt=0)
+  Unique Scores : 22,103 (continuous score authenticity verified)
+  Native (threatrace, thr=0.000000): TP=4, FP=6404, FN=65, Prec=0.0006, Rec=0.0580, F1=0.0012, MCC=0.0051, AUROC=0.4731, AUPRC=0.0012, ADP=0.0555 (rev_tie=0.0555)
+  Aux [ val_max, thr=159.935471]: TP=0, FP=0, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=0.0000, FPR=0.000000
+  Aux [val_p999, thr=0.606755]: TP=1, FP=48, Prec=0.0204, Rec=0.0145, F1=0.0169, MCC=0.0171, FPR=0.000064
+  Aux [val_p995, thr=0.134555]: TP=1, FP=3470, Prec=0.0003, Rec=0.0145, F1=0.0006, MCC=0.0014, FPR=0.004643
+  Saved JSON    : /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/metrics/THEIA_E5_threatrace_seed0_b1_unified_eval.json
+[PRUNE] Freed 2.35 GiB heavy caches; /mnt/datadisk free = 166.20 GiB
+<<< [2026-12-09T17:10:26+08:00] Finished THEIA_E5 threatrace
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  167G   98% /mnt/datadisk
+>>> [2026-12-09T17:10:26+08:00] Launching THEIA_E5 magic (GPU 0, min_free=15360 MiB)
+[START] THEIA_E5 magic (seed=0, bms=last_epoch) | GPU 0: free=19585 MiB, exclusive=False
+=== UNIFIED EVALUATION: magic on THEIA_E5 (Seed 0, Epoch 11) ===
+  UUID Coverage : 747,452/747,452 (100.0000%), missing=0, extra=2510, GT=69/69 (missing_gt=0)
+  Unique Scores : 9,405 (continuous score authenticity verified)
+  Native (magic, thr=1.993643): TP=62, FP=180648, FN=7, Prec=0.0003, Rec=0.8986, F1=0.0007, MCC=0.0147, AUROC=0.9361, AUPRC=0.0183, ADP=0.0854 (rev_tie=0.0854)
+  Aux [ val_max, thr=11464.335938]: TP=0, FP=0, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=0.0000, FPR=0.000000
+  Aux [val_p999, thr=1309.653006]: TP=48, FP=2650, Prec=0.0178, Rec=0.6957, F1=0.0347, MCC=0.1109, FPR=0.003546
+  Aux [val_p995, thr=285.006470]: TP=53, FP=10037, Prec=0.0053, Rec=0.7681, F1=0.0104, MCC=0.0628, FPR=0.013430
+  Saved JSON    : /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/metrics/THEIA_E5_magic_seed0_b1_unified_eval.json
+[PRUNE] Freed 2.13 GiB heavy caches; /mnt/datadisk free = 166.12 GiB
+<<< [2026-12-09T17:17:07+08:00] Finished THEIA_E5 magic
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  167G   98% /mnt/datadisk
+>>> [2026-12-09T17:17:07+08:00] Launching THEIA_E5 nodlink (GPU 0, min_free=15360 MiB)
+[START] THEIA_E5 nodlink (seed=0, bms=min_val_loss) | GPU 0: free=19585 MiB, exclusive=False
+=== UNIFIED EVALUATION: nodlink on THEIA_E5 (Seed 0, Epoch 11) ===
+  UUID Coverage : 747,452/747,452 (100.0000%), missing=0, extra=2510, GT=69/69 (missing_gt=0)
+  Unique Scores : 543,167 (continuous score authenticity verified)
+  Native (nodlink, thr=1.556508): TP=16, FP=36123, FN=53, Prec=0.0004, Rec=0.2319, F1=0.0009, MCC=0.0082, AUROC=0.8129, AUPRC=0.0005, ADP=0.0009 (rev_tie=0.0009)
+  Aux [ val_max, thr=6.322431]: TP=0, FP=113, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=-0.0001, FPR=0.000151
+  Aux [val_p999, thr=3.075566]: TP=0, FP=2445, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=-0.0006, FPR=0.003271
+  Aux [val_p995, thr=2.584887]: TP=0, FP=3443, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=-0.0007, FPR=0.004607
+  Saved JSON    : /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/metrics/THEIA_E5_nodlink_seed0_b1_unified_eval.json
+[PRUNE] Freed 15.70 GiB heavy caches; /mnt/datadisk free = 163.97 GiB
+<<< [2026-12-09T17:33:34+08:00] Finished THEIA_E5 nodlink
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  164G   98% /mnt/datadisk
+>>> [2026-12-09T17:33:34+08:00] Launching THEIA_E5 flash (GPU 0, min_free=15360 MiB)
+[START] THEIA_E5 flash (seed=0, bms=last_epoch) | GPU 0: free=19585 MiB, exclusive=False
+=== UNIFIED EVALUATION: flash on THEIA_E5 (Seed 0, Epoch 11) ===
+  UUID Coverage : 747,452/747,452 (100.0000%), missing=0, extra=2510, GT=69/69 (missing_gt=0)
+  Unique Scores : 33,565 (continuous score authenticity verified)
+  Native (flash, thr=0.530000): TP=17, FP=3668, FN=52, Prec=0.0046, Rec=0.2464, F1=0.0091, MCC=0.0331, AUROC=0.3712, AUPRC=0.0013, ADP=0.0051 (rev_tie=0.0051)
+  Aux [ val_max, thr=1.000000]: TP=0, FP=0, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=0.0000, FPR=0.000000
+  Aux [val_p999, thr=0.728456]: TP=0, FP=19, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=-0.0000, FPR=0.000025
+  Aux [val_p995, thr=0.448648]: TP=17, FP=3717, Prec=0.0046, Rec=0.2464, F1=0.0089, MCC=0.0329, FPR=0.004973
+  Saved JSON    : /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/metrics/THEIA_E5_flash_seed0_b1_unified_eval.json
+[PRUNE] Freed 3.61 GiB heavy caches; /mnt/datadisk free = 163.78 GiB
+<<< [2026-12-09T17:51:40+08:00] Finished THEIA_E5 flash
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  127G   93% /
+/dev/sda        7.3T  7.2T  164G   98% /mnt/datadisk
+>>> [2026-12-09T17:51:40+08:00] Launching THEIA_E5 kairos (GPU 0, min_free=15360 MiB)
+[START] THEIA_E5 kairos (seed=0, bms=min_val_loss) | GPU 0: free=19585 MiB, exclusive=False
+=== UNIFIED EVALUATION: kairos on THEIA_E5 (Seed 0, Epoch 11) ===
+  UUID Coverage : 747,452/747,452 (100.0000%), missing=0, extra=2510, GT=69/69 (missing_gt=0)
+  Unique Scores : 379,966 (continuous score authenticity verified)
+  Native (max_val_loss, thr=19.116255): TP=0, FP=0, FN=69, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=0.0000, AUROC=0.9387, AUPRC=0.0016, ADP=0.0192 (rev_tie=0.0190)
+  Aux [ val_max, thr=19.116255]: TP=0, FP=0, Prec=0.0000, Rec=0.0000, F1=0.0000, MCC=0.0000, FPR=0.000000
+  Aux [val_p999, thr=10.287350]: TP=5, FP=2776, Prec=0.0018, Rec=0.0725, F1=0.0035, MCC=0.0108, FPR=0.003714
+  Aux [val_p995, thr=8.556530]: TP=6, FP=3976, Prec=0.0015, Rec=0.0870, F1=0.0030, MCC=0.0108, FPR=0.005320
+  Saved JSON    : /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/metrics/THEIA_E5_kairos_seed0_b1_unified_eval.json
+[PRUNE] Freed 3.02 GiB heavy caches; /mnt/datadisk free = 162.16 GiB
+<<< [2026-12-09T18:13:50+08:00] Finished THEIA_E5 kairos
+文件系统        大小  已用  可用 已用% 挂载点
+/dev/nvme0n1p2  1.8T  1.6T  126G   93% /
+/dev/sda        7.3T  7.2T  163G   98% /mnt/datadisk
+=== Phase 3 THEIA_E5 ALL 5 DONE: 2026-12-09T18:13:50+08:00 ===

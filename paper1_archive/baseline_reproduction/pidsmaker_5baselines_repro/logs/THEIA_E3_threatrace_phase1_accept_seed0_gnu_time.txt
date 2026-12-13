@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/main.py threatrace THEIA_E3 --datasets_dir=/mnt/datadisk/yby/pidsmaker/datasets --artifact_dir=/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E3/threatrace/ --num_workers=8 --training.seed=0 --featurization.seed=0 --training.deterministic=True --evaluation.best_model_selection=last_epoch --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/logs/THEIA_E3_threatrace_phase1_accept_seed0_pidsmaker_metrics.json"
+	User time (seconds): 355.04
+	System time (seconds): 7.07
+	Percent of CPU this job got: 303%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:59.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4701332
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3939356
+	Voluntary context switches: 1237108
+	Involuntary context switches: 7150
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1753787
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

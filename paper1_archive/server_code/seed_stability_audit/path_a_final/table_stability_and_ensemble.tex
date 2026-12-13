@@ -1,0 +1,27 @@
+% Auto-generated strictly from unrounded per_seed_forensics.csv, unified_gate_comparison.csv,
+% and plan_a_alpha100_all_tables.json (ddof=1). Do not hand-edit numbers.
+\begin{table*}[t]
+\centering
+\caption{Multi-seed stability and zero-retrain sensitivity comparison under three globally unified, val-only fitted rules across \textsc{THEIA\_E3} and \textsc{THEIA\_E5} (frozen Plan~A checkpoints, zero retraining). All 3-seed Means, SDs ($\mathrm{ddof}=1$), and CVs are computed from unrounded per-seed metrics. The 3-seed event-mean ensemble (E2) is a single fused deployment rather than three independent trials; its Mean$\pm$SD and CV fields are marked N/A, while its single-deployment F1/MCC is reported in a dedicated column.}
+\label{tab:stability_and_ensemble}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Globally Unified Rule (Val-Only Fit)} & \textbf{TP/FP (S0 $|$ S1 $|$ S2 or Ens.)} & \textbf{F1 (Mean$\pm$SD)} & \textbf{MCC (Mean$\pm$SD)} & \textbf{Single-Deploy F1 / MCC} & \textbf{MCC CV} & \textbf{VAL 50/50 FP} & \textbf{Speedup vs.\ ORTHRUS$^{\dagger}$} \\
+\midrule
+\multirow{3}{*}{\textbf{THEIA\_E3}} & Plan A ($1.00\times \mathrm{val\_max}$, Primary) & \texttt{18/7 | 0/0 | 17/2} & 0.1666 $\pm$ 0.1443 & 0.2301 $\pm$ 0.1998 & N/A & 86.8\% & 0/0/0 & 6.84$\times$ (meas.) \\
+ & Order-Stat ($1.00\times \mathrm{val\_top2}$, Ref.) & \texttt{24/7 | 23/9 | 17/7} & 0.2894 $\pm$ 0.0440 & 0.3635 $\pm$ 0.0398 & N/A & 10.9\% & 0/0/0 & 6.84$\times$ (meas.) \\
+ & 3-Seed Event-Mean Ens.\ E2 ($3\times$ cost, Ref.) & \texttt{18/7} (Single Ens.) & N/A & N/A & 0.2517 / 0.3314 & N/A & 0 & 2.28$\times$ (est.) \\
+\midrule
+\multirow{3}{*}{\textbf{THEIA\_E5}} & Plan A ($1.00\times \mathrm{val\_max}$, Primary) & \texttt{4/0 | 0/26 | 0/0} & 0.0365 $\pm$ 0.0633 & 0.0802 $\pm$ 0.1390 & N/A & 173.3\% & 0/0/0 & 13.95$\times$ / 11.41$\times$ (meas.) \\
+ & Order-Stat ($1.00\times \mathrm{val\_top2}$, Ref.) & \texttt{4/16 | 0/35 | 0/0} & 0.0300 $\pm$ 0.0519 & 0.0359 $\pm$ 0.0622 & N/A & 173.4\% & 0/0/0 & 13.95$\times$ / 11.41$\times$ (meas.) \\
+ & 3-Seed Event-Mean Ens.\ E2 ($3\times$ cost, Ref.) & \texttt{4/16} (Single Ens.) & N/A & N/A & 0.0899 / 0.1076 & N/A & 0 & 4.65$\times$ / 3.80$\times$ (est.) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} (1)~\textbf{Retrospective sensitivity scope}: All thresholds ($\tau_{\mathrm{ev}}$, $\mathrm{val\_max}$, $\mathrm{val\_top2}$, template counts $c_{\mathrm{train}}$, and ensemble z-score parameters) are fitted strictly on unlabeled TRAIN/VAL splits with zero access to TEST labels or distributions (holdout VAL 50/50 FP $= 0$ across all entries). However, \texttt{Order-Stat} and \texttt{E2} are evaluated as retrospective sensitivity references on previously diagnosed datasets rather than independent closed-book validation; \texttt{Plan A ($1.00\times\mathrm{val\_max}$)} remains the globally unified primary specification. (2)~$^{\dagger}$\textbf{Unified RTX~4090 timing scope}: Measured neural test scoring speedups follow Table~2 (isolated single RTX~4090 24\,GB, $\mathrm{eval\_batch\_size}=2048$, excluding the shared one-shot CPU \texttt{CoAnomalyDetector} head): single-model MSTC-PIDS takes 22.54\,s (E3) / 90.42\,s (E5) vs.\ Native ORTHRUS (VMO) 154.23\,s (E3) / 1261.40\,s (E5); switching $\mathrm{val\_max}\to\mathrm{val\_top2}$ incurs zero runtime overhead. For E2, sequential 3-model single-GPU time is \emph{estimated} (est.) as $3\times t_{\mathrm{single}}+t_{\mathrm{fusion,CPU}}$ (67.68\,s on E3 with 0.045\,s measured CPU fusion; 271.39\,s on E5 with 0.138\,s measured CPU fusion). On E5, speedups are reported as \textit{wall-time ratio / throughput ratio} matching Table~2. (3)~For E4 (VAL $q_{99.9}$-normalized 3-seed event-mean ensemble + $1.00\times\mathrm{val\_top2}$), single-deployment results are nearly identical: E3 \texttt{18/7} (F1=0.2517, MCC=0.3314), E5 \texttt{4/17} (F1=0.0889, MCC=0.1050), VAL 50/50 FP $=0$.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,108 @@
+{
+  "audit_date": "2026-12-06",
+  "policy": "Zero fabrication, zero interpolation, zero GPU-VRAM-to-host-RSS extrapolation. Uncaptured historical runs are marked NOT_RECORDED and recommended as em-dash (—) in paper Table 3.",
+  "summary_counts": {
+    "verified_kernel_ru_maxrss_rows": 21,
+    "verified_periodic_polling_lower_bound_rows": 2,
+    "missing_method_dataset_seed_entries": 12
+  },
+  "missing_records": [
+    {
+      "dataset": "THEIA_E3",
+      "method": "ORTHRUS",
+      "seeds_missing": [
+        1,
+        2
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "Seeds 1 and 2 ran under p5_2_runtime_no_numeric_gates_20261108_205931/runs/, where supervisor resource polling (train_resources.jsonl / selected_inference_resources.jsonl) was removed and /usr/bin/time -v was not used.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E3_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed1",
+        "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E3_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed2"
+      ],
+      "note_on_seed0": "Seed 0 has 10-second periodic VmRSS polling (train >=4.73 GiB, selected_inference >=4.03 GiB), which is a lower bound only and lacks kernel ru_maxrss true peak."
+    },
+    {
+      "dataset": "THEIA_E5",
+      "method": "ORTHRUS",
+      "seeds_missing": [
+        0,
+        1,
+        2
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "All 3 seeds ran under p5_2_runtime_no_numeric_gates_20261108_205931/runs/ with no resource polling jsonl, no /usr/bin/time -v, and no ru_maxrss instrumentation in native_runtime.py.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed0",
+        "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed1",
+        "/mnt/datadisk/yby/mstc/artifacts/p5_2_runtime_no_numeric_gates_20261108_205931/runs/E5_ORTHRUS_NATIVE_COMMON_EVAL_V1_seed2"
+      ]
+    },
+    {
+      "dataset": "THEIA_E3",
+      "method": "VELOX",
+      "seeds_missing": [
+        0,
+        1,
+        2
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "run_velox_3seed.sh invoked python benchmark.py directly without /usr/bin/time -v; PIDSMaker's tracemalloc printed 'CPU memory: 0.00 GB' (traces Python heap allocations inside a narrow loop only, not process RSS); WANDB_MODE=disabled.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/baselines/velox_artifacts/run_velox_3seed.sh",
+        "/mnt/datadisk/yby/baselines/velox_artifacts/exports/THEIA_E3_seed{0,1,2}_timing.json",
+        "/mnt/datadisk/yby/baselines/velox_artifacts/logs/THEIA_E3_seed{0,1,2}.log"
+      ]
+    },
+    {
+      "dataset": "THEIA_E3",
+      "method": "ProvFusion",
+      "seeds_missing": [
+        0,
+        1,
+        2
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "run_provfusion_e3_3seed.sh invoked python main_transductive.py directly without /usr/bin/time -v and main_transductive.py contains no host RSS/ru_maxrss instrumentation.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/run_provfusion_e3_3seed.sh",
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E3_seed{0,1,2}_timing.json",
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/logs/THEIA_E3_seed{0,1,2}.log"
+      ]
+    },
+    {
+      "dataset": "THEIA_E5",
+      "method": "ProvFusion",
+      "seeds_missing": [
+        0
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "Seed 0 was executed via run_provfusion_e5_step3a.sh directly without /usr/bin/time -v. Only Seeds 1 and 2 were subsequently wrapped with /usr/bin/time -v inside run_provfusion_e5_serial_12.sh.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/run_provfusion_e5_step3a.sh",
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/run_provfusion_e5_serial_12.sh",
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/exports/THEIA_E5_seed0_timing.json",
+        "/mnt/datadisk/yby/baselines/provfusion_artifacts/logs/THEIA_E5_step3a_native_seed0.log"
+      ]
+    },
+    {
+      "dataset": "THEIA_E3 & THEIA_E5",
+      "method": "MSTC-PIDS (offline CPU Stage-3 CoAnomalyDetector post-processor only)",
+      "seeds_missing": [
+        0,
+        1,
+        2
+      ],
+      "status": "NOT_RECORDED",
+      "reason": "While MSTC-PIDS train and eval (including load+replay+test_infer+np.savez+evaluate_dual_track) HAVE complete kernel ru_maxrss records across standardized benchmark and all 3 seeds, the standalone Plan A offline CPU Stage-3 post-processor (recompute_plan_a_alpha100.py) did not log its separate process RSS.",
+      "searched_paths": [
+        "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100/recompute_plan_a_alpha100.py",
+        "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100/plan_a_alpha100_all_tables.json"
+      ]
+    }
+  ],
+  "external_process_caveats": [
+    "VELOX THEIA_E5 /usr/bin/time -v measures python benchmark.py only and excludes the concurrent ephemeral PostgreSQL 17 daemon hosted on /dev/shm.",
+    "ProvFusion THEIA_E5 Seed 1/2 /usr/bin/time -v measures wait4 ru_maxrss (max single-process RSS across children), which does not sum the simultaneous RSS of the 4 PyTorch DataLoader worker subprocesses in link_prediction_evaluation.py."
+  ]
+}

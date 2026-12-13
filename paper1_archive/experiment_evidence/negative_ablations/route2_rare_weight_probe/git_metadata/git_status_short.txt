@@ -1,0 +1,41 @@
+ M scripts/run_mstc_phase2_semantic.py
+ M src/factory.py
+ M src/model.py
+ M src/mstc/phase2_semantic.py
+ M tests/test_mstc_phase2_semantic.py
+?? analyses/paper_figures/.qa/elsevier.aux
+?? analyses/paper_figures/.qa/elsevier.console
+?? analyses/paper_figures/.qa/elsevier.pdf
+?? analyses/paper_figures/.qa/elsevier.spl
+?? analyses/paper_figures/.qa/elsevier.tex
+?? analyses/paper_figures/.qa/fig1_framework_architecture-96dpi.png
+?? analyses/paper_figures/.qa/fig2_pareto_efficiency-96dpi.png
+?? analyses/paper_figures/.qa/fig2_pareto_efficiency.txt
+?? analyses/paper_figures/.qa/fig3_tail_forensics-96dpi.png
+?? analyses/paper_figures/.qa/fig3_tail_forensics.txt
+?? analyses/paper_figures/.qa/fig4_ablation_and_sensitivity-96dpi.png
+?? analyses/paper_figures/.qa/fig4_ablation_and_sensitivity.txt
+?? analyses/paper_figures/.qa/git-after
+?? analyses/paper_figures/.qa/git-after-full
+?? analyses/paper_figures/.qa/git-before
+?? analyses/paper_figures/.qa/git-before-full
+?? analyses/paper_figures/.qa/git-revision-before
+?? analyses/paper_figures/.qa/ieee.aux
+?? analyses/paper_figures/.qa/ieee.console
+?? analyses/paper_figures/.qa/ieee.pdf
+?? analyses/paper_figures/.qa/ieee.tex
+?? analyses/paper_figures/.qa/mpl/fontlist-v330.json
+?? analyses/paper_figures/.qa/sha-before
+?? analyses/paper_figures/.qa/start
+?? analyses/paper_figures/.qa/table4-before-revision
+?? analyses/paper_figures/.qa/table4-ieee.png
+?? analyses/paper_figures/.qa/table4-ieee.txt
+?? analyses/paper_figures/.qa/verify_and_report.py
+?? analyses/route2_rare_weight_probe/PROBE_REPORT.md
+?? analyses/route2_rare_weight_probe/configs/E3_gamma025.yml
+?? analyses/route2_rare_weight_probe/configs/E3_gamma050.yml
+?? analyses/route2_rare_weight_probe/configs/E5_gamma025.yml
+?? analyses/route2_rare_weight_probe/configs/E5_gamma050.yml
+?? analyses/route2_rare_weight_probe/evaluate_route2_probe.py
+?? analyses/route2_rare_weight_probe/probe_metrics.json
+?? analyses/route2_rare_weight_probe/run_gpu_lane.sh

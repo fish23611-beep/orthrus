@@ -1,0 +1,62 @@
+% Preamble: \usepackage{booktabs,graphicx}
+\begin{table*}[t]
+\centering
+\caption{Main node-level detection comparison for Plan A (Protocol 1, $\alpha$ = 1.00).}
+\label{tab:table2-main-mean-sd}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\textbf{THEIA\_E3}\par\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Method & Group / statistic & TP & FP & TN & FN & Precision & Recall & F1 & MCC & AUROC & AUPRC & ADP \\
+\midrule
+THREATRACE\textsuperscript{\dag} & A / Best of 5 & 118 & 701k & --- & --- & 0.00 & 1.00 & 0.0003\textsuperscript{*} & 0.00 & --- & --- & 0.10 \\
+NODLINK\textsuperscript{\dag} & A / Best of 5 & 94 & 445k & --- & --- & 0.00 & 0.80 & 0.0004\textsuperscript{*} & -0.00 & --- & --- & 0.50 \\
+MAGIC\textsuperscript{\dag} & A / Best of 5 & 74 & 196k & --- & --- & 0.00 & 0.63 & 0.0008\textsuperscript{*} & -0.00 & --- & --- & 0.00 \\
+FLASH\textsuperscript{\dag} & A / Best of 5 & 3 & 8k & --- & --- & 0.00 & 0.03 & 0.0007\textsuperscript{*} & 0.00 & --- & --- & 0.05 \\
+KAIROS\textsuperscript{\dag} & A / Best of 5 & 2 & 337 & --- & --- & 0.01 & 0.02 & 0.0088\textsuperscript{*} & 0.00 & --- & --- & 0.50 \\
+ORTHRUS-ano\textsuperscript{\ddag} & B / Single result & 8 & 0 & --- & --- & 1.00 & --- & --- & 0.26 & --- & --- & --- \\
+\midrule
+ORTHRUS & A / Local & \shortstack[r]{10.33 \\ $\pm$ 0.58} & \shortstack[r]{44.67 \\ $\pm$ 1.15} & \shortstack[r]{699132.33 \\ $\pm$ 1.15} & \shortstack[r]{107.67 \\ $\pm$ 0.58} & \shortstack[r]{0.1878 \\ $\pm$ 0.0045} & \shortstack[r]{0.0876 \\ $\pm$ 0.0049} & \shortstack[r]{0.1194 \\ $\pm$ 0.0054} & \shortstack[r]{0.1281 \\ $\pm$ 0.0051} & \shortstack[r]{0.7702 \\ $\pm$ 0.0090} & \shortstack[r]{0.0459 \\ $\pm$ 0.0191} & \shortstack[r]{0.5637 \\ $\pm$ 0.2551} \\
+\addlinespace[1.25pt]
+VELOX & A / Local & \shortstack[r]{5.33 \\ $\pm$ 9.24} & \shortstack[r]{152.67 \\ $\pm$ 257.51} & \shortstack[r]{699024.33 \\ $\pm$ 257.51} & \shortstack[r]{112.67 \\ $\pm$ 9.24} & \shortstack[r]{0.0114 \\ $\pm$ 0.0198} & \shortstack[r]{0.0452 \\ $\pm$ 0.0783} & \shortstack[r]{0.0183 \\ $\pm$ 0.0316} & \shortstack[r]{0.0226 \\ $\pm$ 0.0392} & \shortstack[r]{0.8566 \\ $\pm$ 0.0187} & \shortstack[r]{0.0203 \\ $\pm$ 0.0320} & \shortstack[r]{0.1210 \\ $\pm$ 0.1976} \\
+\addlinespace[1.25pt]
+ProvFusion (Group B FP32) & B / Local & \shortstack[r]{83.00 \\ $\pm$ 5.29} & \shortstack[r]{35.67 \\ $\pm$ 22.30} & \shortstack[r]{699141.33 \\ $\pm$ 22.30} & \shortstack[r]{35.00 \\ $\pm$ 5.29} & \shortstack[r]{0.7163 \\ $\pm$ 0.1133} & \shortstack[r]{0.7034 \\ $\pm$ 0.0448} & \shortstack[r]{0.7043 \\ $\pm$ 0.0445} & \shortstack[r]{0.7070 \\ $\pm$ 0.0430} & \shortstack[r]{0.9874 \\ $\pm$ 0.0016} & \shortstack[r]{0.6444 \\ $\pm$ 0.0663} & \shortstack[r]{0.9945 \\ $\pm$ 0.0093} \\
+\addlinespace[1.25pt]
+MSTC-PIDS (Ours) & A / Local & \shortstack[r]{11.67 \\ $\pm$ 10.12} & \shortstack[r]{3.00 \\ $\pm$ 3.61} & \shortstack[r]{699174.00 \\ $\pm$ 3.61} & \shortstack[r]{106.33 \\ $\pm$ 10.12} & \shortstack[r]{0.5382 \\ $\pm$ 0.4743} & \shortstack[r]{0.0989 \\ $\pm$ 0.0857} & \shortstack[r]{0.1666 \\ $\pm$ 0.1443} & \shortstack[r]{0.2301 \\ $\pm$ 0.1998} & \shortstack[r]{0.8535 \\ $\pm$ 0.0094} & \shortstack[r]{0.1804 \\ $\pm$ 0.0139} & \shortstack[r]{0.9532 \\ $\pm$ 0.0406} \\
+\addlinespace[1.25pt]
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\textbf{THEIA\_E5}\par\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrrrrr}
+\toprule
+Method & Group / statistic & TP & FP & TN & FN & Precision & Recall & F1 & MCC & AUROC & AUPRC & ADP \\
+\midrule
+THREATRACE\textsuperscript{\dag} & A / Best of 5 & 64 & 722k & --- & --- & 0.00 & 0.93 & 0.0002\textsuperscript{*} & -0.01 & --- & --- & 0.05 \\
+NODLINK\textsuperscript{\dag} & A / Best of 5 & 57 & 273k & --- & --- & 0.00 & 0.83 & 0.0004\textsuperscript{*} & 0.01 & --- & --- & 0.00 \\
+MAGIC\textsuperscript{\dag} & A / Best of 5 & 68 & 445k & --- & --- & 0.00 & 0.99 & 0.0003\textsuperscript{*} & 0.00 & --- & --- & 1.00 \\
+FLASH\textsuperscript{\dag} & A / Best of 5 & 31 & 311k & --- & --- & 0.00 & 0.45 & 0.0002\textsuperscript{*} & -0.00 & --- & --- & 0.02 \\
+KAIROS\textsuperscript{\dag} & A / Best of 5 & 2 & 15 & --- & --- & 0.12 & 0.03 & 0.0465\textsuperscript{*} & 0.05 & --- & --- & 0.50 \\
+ORTHRUS-ano\textsuperscript{\ddag} & B / Single result & 2 & 0 & --- & --- & 1.00 & --- & --- & 0.17 & --- & --- & --- \\
+\midrule
+ORTHRUS & A / Local & \shortstack[r]{0.67 \\ $\pm$ 1.15} & \shortstack[r]{4.33 \\ $\pm$ 2.52} & \shortstack[r]{747378.67 \\ $\pm$ 2.52} & \shortstack[r]{68.33 \\ $\pm$ 1.15} & \shortstack[r]{0.0741 \\ $\pm$ 0.1283} & \shortstack[r]{0.0097 \\ $\pm$ 0.0167} & \shortstack[r]{0.0171 \\ $\pm$ 0.0296} & \shortstack[r]{0.0267 \\ $\pm$ 0.0463} & \shortstack[r]{0.8111 \\ $\pm$ 0.0060} & \shortstack[r]{0.0057 \\ $\pm$ 0.0022} & \shortstack[r]{0.1798 \\ $\pm$ 0.0733} \\
+\addlinespace[1.25pt]
+VELOX & A / Local & \shortstack[r]{2.00 \\ $\pm$ 0.00} & \shortstack[r]{3.33 \\ $\pm$ 3.06} & \shortstack[r]{747379.67 \\ $\pm$ 3.06} & \shortstack[r]{67.00 \\ $\pm$ 0.00} & \shortstack[r]{0.5278 \\ $\pm$ 0.4111} & \shortstack[r]{0.0290 \\ $\pm$ 0.0000} & \shortstack[r]{0.0539 \\ $\pm$ 0.0022} & \shortstack[r]{0.1179 \\ $\pm$ 0.0458} & \shortstack[r]{0.8544 \\ $\pm$ 0.0058} & \shortstack[r]{0.0300 \\ $\pm$ 0.0004} & \shortstack[r]{1.0000 \\ $\pm$ 0.0000} \\
+\addlinespace[1.25pt]
+ProvFusion (Group B FP32) & B / Local & \shortstack[r]{3.67 \\ $\pm$ 6.35} & \shortstack[r]{14.33 \\ $\pm$ 20.65} & \shortstack[r]{747368.67 \\ $\pm$ 20.65} & \shortstack[r]{65.33 \\ $\pm$ 6.35} & \shortstack[r]{0.2292 \\ $\pm$ 0.3969} & \shortstack[r]{0.0531 \\ $\pm$ 0.0920} & \shortstack[r]{0.0863 \\ $\pm$ 0.1494} & \shortstack[r]{0.1103 \\ $\pm$ 0.1911} & \shortstack[r]{0.8324 \\ $\pm$ 0.0206} & \shortstack[r]{0.0503 \\ $\pm$ 0.0771} & \shortstack[r]{0.3577 \\ $\pm$ 0.5568} \\
+\addlinespace[1.25pt]
+MSTC-PIDS (Ours) & A / Local & \shortstack[r]{1.33 \\ $\pm$ 2.31} & \shortstack[r]{8.67 \\ $\pm$ 15.01} & \shortstack[r]{747374.33 \\ $\pm$ 15.01} & \shortstack[r]{67.67 \\ $\pm$ 2.31} & \shortstack[r]{0.3333 \\ $\pm$ 0.5774} & \shortstack[r]{0.0193 \\ $\pm$ 0.0335} & \shortstack[r]{0.0365 \\ $\pm$ 0.0633} & \shortstack[r]{0.0802 \\ $\pm$ 0.1390} & \shortstack[r]{0.8307 \\ $\pm$ 0.0106} & \shortstack[r]{0.0093 \\ $\pm$ 0.0109} & \shortstack[r]{0.3630 \\ $\pm$ 0.5526} \\
+\addlinespace[1.25pt]
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\textwidth}
+\footnotesize
+The shared local TEST UUID universe contains 699,295 nodes and 118 ground-truth positives for THEIA\_E3, and 747,452 nodes and 69 ground-truth positives for THEIA\_E5. Local rows show the arithmetic mean \ensuremath{\pm} sample SD over seeds 0, 1, and 2 (ddof = 1). All seeds enter the aggregate. Undefined seed-level Precision, F1, and MCC follow the frozen zero-substitution convention for aggregation. Table S1 shows the archived undefined entries. Group A contains the local training-only comparisons. ProvFusion is the native FP32, training-only cross-paradigm comparison in Group B. MSTC-PIDS recorded zero held-out VAL 50/50 false positives for each of its six runs. \textsuperscript{\dag} Bilot et al. (KDD 2026), PIDSMaker Table 1, reports best-of-five runs on its published benchmark. FP values marked k retain the published precision. \textsuperscript{*} denotes F1 derived in the frozen comparison from the published counts. --- denotes an unavailable literature entry. \textsuperscript{\ddag} Jiang et al. (USENIX Security 2025), ORTHRUS Table 1, reports a single ORTHRUS-ano result per dataset using full-corpus Word2Vec and test-time K-means.
+\end{minipage}
+\end{table*}

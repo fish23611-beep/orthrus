@@ -1,0 +1,53 @@
+=== [GPU 0 cores=0-7,16-23] START E3_gamma025 (THEIA_E3) at 2026-11-30 11:30:14 ===
+[RareEdgeWeight THEIA_E3] gamma=0.2500 (protocol=train_only, N=4,063,357, active_mean=1.000000) counts=[194779, 35050, 1766698, 1489302, 159092, 16020, 15058, 168721, 151630, 67007] weights=[0.8378, 1.2864, 0.4828, 0.5038, 0.8813, 1.5645, 1.5889, 0.8685, 0.892, 1.094]
+  [Epoch 1/12 lr=1.00e-04 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51145.4 avg_lt=0.9890 avg_lt_w=1.0779 avg_fwd=2.4629
+  [Epoch 1/12 lr=1.00e-04 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51523.4 avg_lt=0.8335 avg_lt_w=0.8745 avg_fwd=2.2488
+  [Epoch 1/12 lr=1.00e-04 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51602.4 avg_lt=0.7680 avg_lt_w=0.7884 avg_fwd=2.0655
+[Epoch 1/12 lr=1.00e-04] train_ev/s=51543.7 (78.8s) | val_s=2.4s | train_p2=1.2141 val_p2=1.7759 (lt=0.5721, fwd=4.8153)
+  [Epoch 2/12 lr=9.85e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51265.0 avg_lt=0.6380 avg_lt_w=0.6131 avg_fwd=1.7204
+  [Epoch 2/12 lr=9.85e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51472.5 avg_lt=0.6338 avg_lt_w=0.6070 avg_fwd=1.6485
+  [Epoch 2/12 lr=9.85e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51669.4 avg_lt=0.6269 avg_lt_w=0.5984 avg_fwd=1.5540
+[Epoch 2/12 lr=9.85e-05] train_ev/s=51365.2 (79.1s) | val_s=2.4s | train_p2=0.9911 val_p2=1.5833 (lt=0.5565, fwd=4.1073)
+  [Epoch 3/12 lr=9.40e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51567.3 avg_lt=0.6242 avg_lt_w=0.5941 avg_fwd=1.4632
+  [Epoch 3/12 lr=9.40e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51736.2 avg_lt=0.6214 avg_lt_w=0.5900 avg_fwd=1.4287
+  [Epoch 3/12 lr=9.40e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51668.3 avg_lt=0.6162 avg_lt_w=0.5837 avg_fwd=1.3718
+[Epoch 3/12 lr=9.40e-05] train_ev/s=51481.6 (78.9s) | val_s=2.3s | train_p2=0.9423 val_p2=1.5111 (lt=0.5467, fwd=3.8575)
+  [Epoch 4/12 lr=8.68e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51729.4 avg_lt=0.6184 avg_lt_w=0.5862 avg_fwd=1.3646
+  [Epoch 4/12 lr=8.68e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51519.5 avg_lt=0.6159 avg_lt_w=0.5826 avg_fwd=1.3381
+  [Epoch 4/12 lr=8.68e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51669.5 avg_lt=0.6101 avg_lt_w=0.5760 avg_fwd=1.2932
+[Epoch 4/12 lr=8.68e-05] train_ev/s=51569.2 (78.8s) | val_s=2.3s | train_p2=0.9190 val_p2=1.4582 (lt=0.5453, fwd=3.6515)
+  [Epoch 5/12 lr=7.75e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=50907.3 avg_lt=0.6153 avg_lt_w=0.5821 avg_fwd=1.3072
+  [Epoch 5/12 lr=7.75e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51186.9 avg_lt=0.6130 avg_lt_w=0.5788 avg_fwd=1.2883
+  [Epoch 5/12 lr=7.75e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51569.0 avg_lt=0.6074 avg_lt_w=0.5725 avg_fwd=1.2492
+[Epoch 5/12 lr=7.75e-05] train_ev/s=51310.3 (79.2s) | val_s=2.3s | train_p2=0.9060 val_p2=1.4271 (lt=0.5430, fwd=3.5364)
+  [Epoch 6/12 lr=6.66e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51661.6 avg_lt=0.6131 avg_lt_w=0.5790 avg_fwd=1.2680
+  [Epoch 6/12 lr=6.66e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51667.3 avg_lt=0.6110 avg_lt_w=0.5760 avg_fwd=1.2510
+  [Epoch 6/12 lr=6.66e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51528.5 avg_lt=0.6048 avg_lt_w=0.5692 avg_fwd=1.2166
+[Epoch 6/12 lr=6.66e-05] train_ev/s=51504.5 (78.9s) | val_s=2.3s | train_p2=0.8961 val_p2=1.4024 (lt=0.5393, fwd=3.4523)
+  [Epoch 7/12 lr=5.50e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51570.8 avg_lt=0.6122 avg_lt_w=0.5781 avg_fwd=1.2451
+  [Epoch 7/12 lr=5.50e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51112.0 avg_lt=0.6101 avg_lt_w=0.5749 avg_fwd=1.2276
+  [Epoch 7/12 lr=5.50e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51555.3 avg_lt=0.6036 avg_lt_w=0.5678 avg_fwd=1.1949
+[Epoch 7/12 lr=5.50e-05] train_ev/s=51485.3 (78.9s) | val_s=2.3s | train_p2=0.8900 val_p2=1.4053 (lt=0.5306, fwd=3.4991)
+  [Epoch 8/12 lr=4.34e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=50720.7 avg_lt=0.6111 avg_lt_w=0.5766 avg_fwd=1.2289
+  [Epoch 8/12 lr=4.34e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51383.6 avg_lt=0.6091 avg_lt_w=0.5737 avg_fwd=1.2136
+  [Epoch 8/12 lr=4.34e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51587.2 avg_lt=0.6027 avg_lt_w=0.5666 avg_fwd=1.1815
+[Epoch 8/12 lr=4.34e-05] train_ev/s=51288.9 (79.2s) | val_s=2.4s | train_p2=0.8858 val_p2=1.4186 (lt=0.5268, fwd=3.5674)
+  [Epoch 9/12 lr=3.25e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51930.1 avg_lt=0.6100 avg_lt_w=0.5753 avg_fwd=1.2176
+  [Epoch 9/12 lr=3.25e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51988.0 avg_lt=0.6082 avg_lt_w=0.5725 avg_fwd=1.2045
+  [Epoch 9/12 lr=3.25e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51859.0 avg_lt=0.6016 avg_lt_w=0.5653 avg_fwd=1.1745
+[Epoch 9/12 lr=3.25e-05] train_ev/s=51637.8 (78.7s) | val_s=2.3s | train_p2=0.8834 val_p2=1.4208 (lt=0.5214, fwd=3.5977)
+  [Epoch 10/12 lr=2.32e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51705.9 avg_lt=0.6100 avg_lt_w=0.5750 avg_fwd=1.2106
+  [Epoch 10/12 lr=2.32e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51533.1 avg_lt=0.6081 avg_lt_w=0.5723 avg_fwd=1.1969
+  [Epoch 10/12 lr=2.32e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51779.7 avg_lt=0.6014 avg_lt_w=0.5650 avg_fwd=1.1686
+[Epoch 10/12 lr=2.32e-05] train_ev/s=51688.2 (78.6s) | val_s=2.3s | train_p2=0.8823 val_p2=1.4167 (lt=0.5174, fwd=3.5972)
+  [Epoch 11/12 lr=1.60e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51137.9 avg_lt=0.6094 avg_lt_w=0.5745 avg_fwd=1.2076
+  [Epoch 11/12 lr=1.60e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51596.5 avg_lt=0.6077 avg_lt_w=0.5718 avg_fwd=1.1928
+  [Epoch 11/12 lr=1.60e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51849.8 avg_lt=0.6008 avg_lt_w=0.5644 avg_fwd=1.1655
+[Epoch 11/12 lr=1.60e-05] train_ev/s=51571.0 (78.8s) | val_s=2.3s | train_p2=0.8807 val_p2=1.3909 (lt=0.5147, fwd=3.5047)
+  [Epoch 12/12 lr=1.15e-05 step 1000] seen=1,024,000/4,063,357 (25.2%) ev/s=51591.1 avg_lt=0.6093 avg_lt_w=0.5747 avg_fwd=1.2042
+  [Epoch 12/12 lr=1.15e-05 step 2000] seen=2,048,000/4,063,357 (50.4%) ev/s=51887.6 avg_lt=0.6076 avg_lt_w=0.5720 avg_fwd=1.1880
+  [Epoch 12/12 lr=1.15e-05 step 3000] seen=3,072,000/4,063,357 (75.6%) ev/s=51662.0 avg_lt=0.6007 avg_lt_w=0.5644 avg_fwd=1.1628
+[Epoch 12/12 lr=1.15e-05] train_ev/s=51613.7 (78.7s) | val_s=2.3s | train_p2=0.8805 val_p2=1.3749 (lt=0.5153, fwd=3.4384)
+=== [GPU 0] TRAIN OK E3_gamma025, starting frozen evaluate at 2026-11-30 11:46:45 ===
+[Evaluate THEIA_E3] (EXPLORATORY_POST_TEST_DIAGNOSTIC_ONLY) test_ev/s=173105.7 | VMax+KM(lt nmax) TP=0 FP=20 MCC=-0.0001 | VMax+KM(zf nmax) TP=0 FP=20 MCC=-0.0001 | ExactKM20(zf nmax) TP=0 FP=14 MCC=-0.0001 | Track2(P0 cal) TP=10 FP=399 MCC=0.0452
+=== [GPU 0] DONE E3_gamma025 at 2026-11-30 11:47:57 ===

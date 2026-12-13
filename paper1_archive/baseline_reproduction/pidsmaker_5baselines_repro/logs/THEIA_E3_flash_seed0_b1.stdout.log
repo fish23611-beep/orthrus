@@ -1,0 +1,284 @@
+─── Wednesday 2026-12-09 ───
+16:41:41  PIDSMaker  ·  flash on THEIA_E3
+16:41:41    dataset    /mnt/datadisk/yby/pidsmaker/datasets/theia_e3
+16:41:41    artifacts  /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E3/flash
+16:41:41    device     cuda (NVIDIA GeForce RTX 4090)
+
+16:41:41  ▶ construction  45acf4ca
+16:41:41    time_window_size 15.0
+16:41:44    Number of netflow nodes: 186100
+16:41:44    Number of subject nodes: 278363
+16:41:44    Number of file nodes: 793899
+16:41:44    Building graphs...
+16:42:27    Check nodes in train set...
+16:42:28    Check nodes in val set...
+16:42:28    Check nodes in test set...
+16:42:28    Saving split2nodes to disk...
+16:42:28    Saving indexid2msg to disk...
+16:42:29  ✓ construction  done in 48.5s
+
+16:42:29  ▶ transformation  e4cf34bc
+16:42:29    used_methods none
+16:42:29    Linked transformation/THEIA_E3/transformation/e4cf34bc/nx -> construction/THEIA_E3/construction/45acf4ca/nx
+16:42:29  ✓ transformation  done in 0.0s
+
+16:42:29  ▶ featurization  309310f2
+16:42:29    used_method flash   emb_dim 30   epochs 10   tokenization nltk
+16:42:29    Loading training data for ['train']...
+16:42:31    Tokenizing corpus...
+16:42:55    Training word2vec model...
+16:49:11  ✓ featurization  done in 6m 42s
+
+16:49:11  ▶ feat_inference  072eb679
+16:49:12    FLASH Scheme C1 causal feat_inference: train (197 graphs)
+16:49:12    FLASH causal corpus [train]...
+16:49:38    Embedding FLASH [train]...
+16:49:55    Computing edge embeddings...
+16:49:59    FLASH Scheme C1 causal feat_inference: val (34 graphs)
+16:49:59    FLASH causal corpus [val]...
+16:50:01    Embedding FLASH [val]...
+16:50:03    FLASH Scheme C1 causal feat_inference: test day 2018-04-10 (44 graphs)
+16:50:03    FLASH causal corpus [test 2018-04-10]...
+16:50:11    Embedding FLASH [test 2018-04-10]...
+16:50:22    FLASH Scheme C1 causal feat_inference: test day 2018-04-12 (94 graphs)
+16:50:22    FLASH causal corpus [test 2018-04-12]...
+16:51:54    Embedding FLASH [test 2018-04-12]...
+16:52:13    FLASH Scheme C1 causal feat_inference: test day 2018-04-13 (68 graphs)
+16:52:13    FLASH causal corpus [test 2018-04-13]...
+16:52:28    Embedding FLASH [test 2018-04-13]...
+16:52:42  ✓ feat_inference  done in 3m 31s
+
+16:52:42  ▶ batching  ad2a6990
+16:52:42    node_features node_emb   edge_features none
+16:52:42    global_batching none   intra_graph_batching none   inter_graph_batching none
+16:52:42    Skipping task to save storage.
+16:52:42  ✓ batching  done in 0.0s
+
+16:52:42  ▶ training  35829b08
+16:52:42    num_epochs 12   patience 3   lr 0.01   weight_decay 0.0005   node_hid_dim 30   node_out_dim 3
+16:52:42    grad_accumulation 1
+16:52:42    encoder sage   objective predict_node_type   decoder none
+16:52:43    Max node in THEIA_E3: 1258362
+16:52:43    split   graphs   edges/graph  [min, max]   nodes/graph  [min, max]
+16:52:43    train      197       20851  [806, 63301]        3343  [230, 10420]
+16:52:43    val         34        7567  [112, 38135]         1359  [39, 12734]
+16:52:43    test       206      24281  [594, 410364]       6238  [108, 202872]
+16:52:43    Reindexing graphs...
+16:52:45    Graph data loaded.
+
+16:52:45    Training...
+16:52:46    FLASH round 0: 2508/658663 training nodes still misclassified
+16:52:46    epoch 00  train  loss 0.1191  1.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:47    FLASH round 1: 595/658663 training nodes still misclassified
+16:52:47    epoch 01  train  loss 0.7253  1.1s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 2: 79/658663 training nodes still misclassified
+16:52:48    epoch 02  train  loss 0.4915  0.7s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 3: 0/658663 training nodes still misclassified
+16:52:48    epoch 03  train  loss 0.2429  0.3s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 4: 0/658663 training nodes still misclassified
+16:52:48    epoch 04  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 5: 0/658663 training nodes still misclassified
+16:52:48    epoch 05  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 6: 0/658663 training nodes still misclassified
+16:52:48    epoch 06  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 7: 0/658663 training nodes still misclassified
+16:52:48    epoch 07  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 8: 0/658663 training nodes still misclassified
+16:52:48    epoch 08  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 9: 0/658663 training nodes still misclassified
+16:52:48    epoch 09  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 10: 0/658663 training nodes still misclassified
+16:52:48    epoch 10  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+
+16:52:48    FLASH round 11: 0/658663 training nodes still misclassified
+16:52:48    epoch 11  train  loss 0.0000  0.0s  CPU 4.94 GB  GPU 0.22 GB
+16:52:48    Validation...
+16:52:49    epoch 11  val    loss 1.3299
+16:52:49    Testing...
+16:52:56    epoch 11  test   loss 1.7785
+16:52:56  ✓ training  done in 14.3s
+
+16:52:56  ▶ evaluation  31d84649
+16:52:56    best_model_selection last_epoch   used_method node_evaluation
+16:52:56    threshold_method flash
+16:52:57    Node GT: found 147025 event timestamps with malicious activity
+16:52:58    Matched 146999/147025 event timestamps to test time windows.
+16:52:58    Total distinct malicious nodes across time windows: 118 / 118 ground-truth nodes
+
+16:52:58    epoch 11
+16:52:58    threshold 0.530  (flash, val-calibrated)
+16:52:58    Compute labels...
+16:53:28    adp_score 0.937  discrimination 0.2132  ap 0.0478  auc 0.3657  tp 16  fp 5748  fn 102  mcc 0.0183  precision 0.0028  recall 0.1356
+
+16:53:28    Best epoch: 11  (selection: last_epoch)
+16:53:28    Malicious nodes
+16:53:28      TP  node 67683    loss 1.888    LOCAL:0->NA:0
+16:53:28      FN  node 642629   loss 0.041    /etc/ld.so.cache
+16:53:28      TP  node 644341   loss 0.554    /dev/glx_alsa_675
+16:53:28      TP  node 73088    loss 0.876    128.55.12.110:33100->141.43.176.203:80
+16:53:28      TP  node 73089    loss 1.296    128.55.12.110:44354->146.153.68.151:80
+16:53:28      FN  node 282484   loss 0.036    /usr/bin/fluxbox
+16:53:28      FN  node 282560   loss 0.167    /home/admin/Downloads/firefox/firefox
+16:53:28      TP  node 282561   loss 0.734    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282565   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282566   loss 0.029    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282567   loss 0.007    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282568   loss 0.029    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282570   loss 0.007    /home/admin/Downloads/firefox/firefox
+16:53:28      TP  node 73241    loss 1.457    128.55.12.110:45226->161.116.88.72:80
+16:53:28      FN  node 282584   loss 0.036    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282585   loss 0.036    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282587   loss 0.036    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282588   loss 0.036    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282590   loss 0.003    /home/admin/clean
+16:53:28      FN  node 282591   loss 0.036    /home/admin/clean
+16:53:28      FN  node 282593   loss 0.036    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 282595   loss 0.001    /home/admin/clean (deleted)
+16:53:28      FN  node 282606   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282607   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282609   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282611   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282612   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282613   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282614   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282615   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282617   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282621   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282691   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282692   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282695   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282696   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 282700   loss 0.037    /home/admin/clean (deleted)
+16:53:28      FN  node 282701   loss 0.036    /home/admin/clean (deleted)
+16:53:28      FN  node 652280   loss 0.256    /home/admin/clean
+16:53:28      TP  node 73611    loss 1.179    128.55.12.110:33157->141.43.176.203:80
+16:53:28      TP  node 73612    loss 1.521    128.55.12.110:44411->146.153.68.151:80
+16:53:28      TP  node 74539    loss 1.499    128.55.12.110:45668->161.116.88.72:80
+16:53:28      FN  node 284406   loss 0.045    /usr/bin/fluxbox
+16:53:28      FN  node 284473   loss 0.045    /home/admin/Downloads/firefox/firefox
+16:53:28      TP  node 284474   loss 0.695    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284514   loss 0.002    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284517   loss 0.046    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284518   loss 0.046    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284526   loss 0.046    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284529   loss 0.066    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284530   loss 0.236    /home/admin/profile
+16:53:28      TP  node 284531   loss 0.732    /home/admin/profile
+16:53:28      FN  node 284560   loss 0.046    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 284561   loss 0.064    /home/admin/profile (deleted)
+16:53:28      FN  node 284562   loss 0.045    /home/admin/profile (deleted)
+16:53:28      FN  node 284573   loss 0.045    /home/admin/profile (deleted)
+16:53:28      FN  node 284576   loss 0.002    /home/admin/profile (deleted)
+16:53:28      FN  node 658171   loss 0.266    /home/admin/profile
+16:53:28      FN  node 658599   loss 0.266    /var/log/xdev
+16:53:28      FN  node 216082   loss 0.004    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 511272   loss 0.068    /etc/firefox/native-messaging-hosts/pass_mgr
+16:53:28      TP  node 511273   loss 1.480    /etc/firefox/native-messaging-hosts/passwordfile.dat
+16:53:28      FN  node 17081    loss 0.089    128.55.12.110:38445->141.43.176.203:80
+16:53:28      FN  node 17139    loss 0.232    128.55.12.110:38467->141.43.176.203:80
+16:53:28      TP  node 17140    loss 0.877    128.55.12.110:49721->146.153.68.151:80
+16:53:28      FN  node 216116   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216191   loss 0.011    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216194   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216233   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216234   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216238   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216239   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216244   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216308   loss 0.001    /home/admin/Downloads/firefox/firefox
+16:53:28      FN  node 216309   loss 0.002    /etc/firefox/native-messaging-hosts/pass_mgr
+16:53:28      TP  node 216310   loss 0.732    /bin/dash
+16:53:28      TP  node 216312   loss 0.732    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216317   loss 0.001    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216318   loss 0.007    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216322   loss 0.104    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216323   loss 0.003    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216327   loss 0.104    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216328   loss 0.104    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216329   loss 0.104    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216330   loss 0.104    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216331   loss 0.011    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      TP  node 512168   loss 1.000    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216372   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216373   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216374   loss 0.023    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216388   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216390   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216391   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216440   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216450   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216451   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216470   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216472   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216473   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216759   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216760   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216783   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216784   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216799   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216801   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216833   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216834   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216840   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216841   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216843   loss 0.022    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 216844   loss 0.025    /etc/firefox/native-messaging-hosts/gtcache
+16:53:28      FN  node 512304   loss 0.254    /var/log/wdev
+16:53:28      FN  node 512410   loss 0.178    /tmp/memtrace.so
+16:53:28      FN  node 17974    loss 0.353    128.55.12.110:43730->149.52.198.23:80
+16:53:28      FN  node 216933   loss 0.004    /var/log/mail
+16:53:28      FN  node 216934   loss 0.012    /var/log/mail
+16:53:28      FN  node 216973   loss 0.012    /var/log/mail
+16:53:28      FN  node 513608   loss 0.156    /var/log/mail
+16:53:28    TPs per attack
+16:53:28      attack 1: 11
+16:53:28      attack 0: 5
+16:53:28    adp_score                        0.937    ap                                0.0478
+16:53:28    auc                             0.3657    mcc                               0.0183
+16:53:28    precision                       0.0028    recall                            0.1356
+16:53:28    tp                                  16    fp                                  5748
+16:53:28    tn                             695 036    fn                                   102
+16:53:28    fpr                             0.0082    fscore                            0.0054
+16:53:28    accuracy                        0.9917    balanced_acc                      0.5637
+16:53:28    lr(+)                            16.53    dor                                18.97
+16:53:28    precision@10                       0.6    recall@10                         0.0508
+16:53:28    ap@10                           0.4717    precision@50                        0.16
+16:53:28    recall@50                       0.0678    ap@50                             0.1092
+16:53:28    precision@100                     0.08    recall@100                        0.0678
+16:53:28    ap@100                          0.0546    fp_in_malicious_tw_ratio           0.029
+16:53:28    percent_detected_attacks             1    fps_if_all_attacks_detected            1
+16:53:28    tps_if_all_attacks_detected          3    precision_if_all_attacks_detected   0.75
+16:53:28    recall_if_all_attacks_detected  0.0252    threshold                           0.53
+16:53:28    discrim_score_att_0             0.1052    discrim_score_att_1               0.3211
+16:53:28    discrimination                  0.2132    discrim_tp_att_0                       1
+16:53:28    discrim_tp_att_1                     5    tp_att_0                               1
+16:53:28    tp_att_1                             6    val_score                              0
+16:53:28    val_loss                          1.33
+16:53:28    scores  evaluation/evaluation/31d84649/THEIA_E3/precision_recall_dir/scores_model_epoch_11.pkl
+16:53:28    model   training/training/35829b08/THEIA_E3/trained_models/model_epoch_11
+16:53:28  ✓ evaluation  done in 31.9s
+16:53:28  ✓ triage  already done  064d2720
+
+16:53:28  task                time
+16:53:28  construction       48.5s
+16:53:28  transformation      0.0s
+16:53:28  featurization     6m 42s
+16:53:28  feat_inference    3m 31s
+16:53:28  batching            0.0s
+16:53:28  training           14.3s
+16:53:28  evaluation         31.9s
+16:53:28  total            11m 47s
+16:53:28  Pruned per-epoch outputs except ['model_epoch_11']: freed 0.00 GB
+
+16:53:28  ✓ Run finished in 11m 48s
+16:53:28    results    /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E3/flash/evaluation/evaluation/31d846499ad77b65eab2333fc95934abe8c955d3cd85f96df7c17f6740be42c2/THEIA_E3

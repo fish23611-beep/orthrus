@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/main.py nodlink THEIA_E5 --datasets_dir=/mnt/datadisk/yby/pidsmaker/datasets --artifact_dir=/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/artifacts/THEIA_E5/nodlink/ --num_workers=8 --training.seed=0 --featurization.seed=0 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/logs/THEIA_E5_nodlink_seed0_b1_pidsmaker_metrics.json"
+	User time (seconds): 2411.41
+	System time (seconds): 388.24
+	Percent of CPU this job got: 285%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:20.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10058176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 71
+	Minor (reclaiming a frame) page faults: 229114142
+	Voluntary context switches: 6226292
+	Involuntary context switches: 43166
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 37529949
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,7 @@
+timestamp: 2026-11-30 14:01:14 +0800
+repo_realpath: /tmp/orthrus-mstc-phase2-20261122
+branch: exp/route2-rare-weight-probe
+head_commit: d9d3479ecb02144b5f7647e817f6913b694f6241
+head_oneline: d9d3479 feat(paper): freeze MSTC-PIDS Route A framework and experimental evidence
+route_a_commit: d9d3479ecb02144b5f7647e817f6913b694f6241
+ahead_commits_vs_route_a:

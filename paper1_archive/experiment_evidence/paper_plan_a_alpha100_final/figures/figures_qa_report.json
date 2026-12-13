@@ -1,0 +1,117 @@
+{
+  "fig1": {
+    "figure": "fig1_framework_architecture",
+    "text_items": 57,
+    "minimum_font_pt": 6.9,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "qa_pass": true,
+    "outputs": {
+      "png": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig1_framework_architecture.png",
+        "bytes": 507253
+      },
+      "svg": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig1_framework_architecture.svg",
+        "bytes": 30810
+      },
+      "pdf": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig1_framework_architecture.pdf",
+        "bytes": 44001
+      }
+    }
+  },
+  "fig2": {
+    "figure": "fig2_pareto_efficiency",
+    "text_items": 44,
+    "minimum_font_pt": 6.3,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "qa_pass": true,
+    "outputs": {
+      "png": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig2_pareto_efficiency.png",
+        "bytes": 364627
+      },
+      "svg": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig2_pareto_efficiency.svg",
+        "bytes": 46572
+      },
+      "pdf": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig2_pareto_efficiency.pdf",
+        "bytes": 35484
+      }
+    }
+  },
+  "fig3": {
+    "figure": "fig3_tail_forensics",
+    "text_items": 74,
+    "minimum_font_pt": 5.9,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "qa_pass": true,
+    "outputs": {
+      "png": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig3_tail_forensics.png",
+        "bytes": 303033
+      },
+      "svg": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig3_tail_forensics.svg",
+        "bytes": 37163
+      },
+      "pdf": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig3_tail_forensics.pdf",
+        "bytes": 36113
+      }
+    }
+  },
+  "fig4": {
+    "figure": "fig4_ablation_and_sensitivity",
+    "text_items": 91,
+    "minimum_font_pt": 5.9,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "qa_pass": true,
+    "outputs": {
+      "png": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig4_ablation_and_sensitivity.png",
+        "bytes": 314549
+      },
+      "svg": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig4_ablation_and_sensitivity.svg",
+        "bytes": 68296
+      },
+      "pdf": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig4_ablation_and_sensitivity.pdf",
+        "bytes": 35412
+      }
+    }
+  },
+  "fig5": {
+    "figure": "fig5_case_study_subgraphs",
+    "text_items": 59,
+    "minimum_font_pt": 7.1,
+    "outside_canvas": [],
+    "collisions": [],
+    "zero_forbidden_text": true,
+    "qa_pass": true,
+    "outputs": {
+      "png": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig5_case_study_subgraphs.png",
+        "bytes": 519843
+      },
+      "svg": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig5_case_study_subgraphs.svg",
+        "bytes": 32054
+      },
+      "pdf": {
+        "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/figures/fig5_case_study_subgraphs.pdf",
+        "bytes": 39663
+      }
+    }
+  }
+}

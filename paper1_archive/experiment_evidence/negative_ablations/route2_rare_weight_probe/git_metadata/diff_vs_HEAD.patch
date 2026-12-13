@@ -1,0 +1,628 @@
+diff --git a/scripts/run_mstc_phase2_semantic.py b/scripts/run_mstc_phase2_semantic.py
+index 745bfb1..9aead61 100644
+--- a/scripts/run_mstc_phase2_semantic.py
++++ b/scripts/run_mstc_phase2_semantic.py
+@@ -42,6 +42,7 @@ from yacs.config import CfgNode
+ torch.set_num_threads(2)
+ torch.set_num_interop_threads(1)
+ 
++from config import rel2id
+ from factory import build_model
+ from mstc.orthrus_head import (
+     EVIDENCE_TIER,
+@@ -55,6 +56,7 @@ from mstc.paired_experiment import config_for
+ from mstc.phase2_semantic import (
+     Phase2FastHistory,
+     SemanticPrototypeClusterer,
++    compute_rare_edge_type_weights,
+     compute_smoothed_triplet_weights,
+ )
+ from mstc.semantic_normalization import DEFAULT_SOURCE_ROOTS, build_or_load_phase2_cache
+@@ -68,6 +70,7 @@ DEFAULT_PHASE2_2_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_pha
+ DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1")
+ DEFAULT_DUAL_PROTOCOL_CACHE_ROOT = DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT / "features_cache_full_w2v"
+ DEFAULT_PAPER_FINAL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1")
++DEFAULT_ROUTE2_PROBE_ARTIFACT_ROOT = Path("/tmp/route2_rare_weight_probe_artifacts")
+ OVERLAY_PATH = ROOT / "config/experiments/mstc_phase2_semantic_v1.yml"
+ SUPPORTED_OVERLAY_VERSIONS = (
+     "mstc_phase2_semantic_v1",
+@@ -75,6 +78,7 @@ SUPPORTED_OVERLAY_VERSIONS = (
+     "mstc_phase2_2_v1",
+     "mstc_phase2_2_paper_w2v",
+     "mstc_paper_final_v1",
++    "mstc_route2_rare_weight_probe_v1",
+ )
+ ARTIFACT_ROOT_BY_VERSION = {
+     "mstc_phase2_semantic_v1": DEFAULT_ARTIFACT_ROOT,
+@@ -82,6 +86,7 @@ ARTIFACT_ROOT_BY_VERSION = {
+     "mstc_phase2_2_v1": DEFAULT_PHASE2_2_ARTIFACT_ROOT,
+     "mstc_phase2_2_paper_w2v": DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT,
+     "mstc_paper_final_v1": DEFAULT_PAPER_FINAL_ARTIFACT_ROOT,
++    "mstc_route2_rare_weight_probe_v1": DEFAULT_ROUTE2_PROBE_ARTIFACT_ROOT,
+ }
+ 
+ 
+@@ -146,7 +151,9 @@ def _assert_output_under_root(output: Path, *, overlay_version: str = "mstc_phas
+     resolved = output.resolve()
+     root = ARTIFACT_ROOT_BY_VERSION.get(overlay_version, DEFAULT_ARTIFACT_ROOT).resolve()
+     mount = Path("/mnt/datadisk")
+-    if not mount.is_mount() or not resolved.is_relative_to(root) or resolved == root:
++    if root.is_relative_to(mount) and not mount.is_mount():
++        raise ValueError(f"Mount {mount} must be mounted for {overlay_version}")
++    if not resolved.is_relative_to(root) or resolved == root:
+         raise ValueError(
+             f"Artifacts for {overlay_version} must live in an isolated subdirectory under {root}; got {resolved}"
+         )
+@@ -201,13 +208,16 @@ def load_phase2_cfg(
+ 
+     cfg.phase2_semantic = overlay.phase2_semantic.clone()
+     cfg.experiment_identity.semantics_version = overlay.version
+-    if str(overlay.version) == "mstc_paper_final_v1":
++    rare_gamma = float(getattr(cfg.phase2_semantic, "rare_edge_weight_gamma", 0.0))
++    if not np.isfinite(rare_gamma) or rare_gamma < 0.0:
++        raise ValueError(f"rare_edge_weight_gamma must be finite and >= 0.0, got {rare_gamma}")
++    if str(overlay.version) in ("mstc_paper_final_v1", "mstc_route2_rare_weight_probe_v1"):
+         ls_val = float(getattr(cfg.phase2_semantic, "type_label_smoothing", 0.0))
+         scope_val = str(getattr(cfg.phase2_semantic, "w2v_corpus_scope", "train_only"))
+         if ls_val != 0.0:
+-            raise ValueError(f"mstc_paper_final_v1 requires type_label_smoothing == 0.0, got {ls_val}")
++            raise ValueError(f"{overlay.version} requires type_label_smoothing == 0.0, got {ls_val}")
+         if scope_val != "train_only":
+-            raise ValueError(f"mstc_paper_final_v1 requires w2v_corpus_scope == 'train_only', got {scope_val!r}")
++            raise ValueError(f"{overlay.version} requires w2v_corpus_scope == 'train_only', got {scope_val!r}")
+     cfg.freeze()
+     return cfg
+ 
+@@ -218,6 +228,8 @@ def build_phase2_model_from_cache(
+     clusterer: SemanticPrototypeClusterer,
+     triplet_weights: np.ndarray,
+     device: torch.device,
++    *,
++    edge_type_weights: np.ndarray | None = None,
+ ) -> torch.nn.Module:
+     # Build matching data_sample with explicit feature_dim (67) and edge_dim (10)
+     data_sample = SimpleNamespace(
+@@ -241,9 +253,28 @@ def build_phase2_model_from_cache(
+         time_gap_statistics=TimeGapStatistics.load(PairedWindowSource(cfg.dataset.name).statistics_path),
+     )
+     model.set_triplet_weights(triplet_weights)
++    if edge_type_weights is not None:
++        model.set_edge_type_weights(edge_type_weights)
+     return model
+ 
+ 
++def _compute_train_rare_edge_type_weights(
++    cache_dir: Path,
++    cfg: CfgNode,
++) -> tuple[np.ndarray, np.ndarray, float]:
++    """Compute strictly TRAIN-only rare edge-type weights from compact_train.npz."""
++    gamma = float(getattr(cfg.phase2_semantic, "rare_edge_weight_gamma", 0.0))
++    num_edge_types = int(cfg.dataset.num_edge_types)
++    with np.load(cache_dir / "compact_train.npz") as tr:
++        tr_rel = tr["edge_type_index"]
++    weights, counts = compute_rare_edge_type_weights(
++        tr_rel,
++        gamma=gamma,
++        num_edge_types=num_edge_types,
++    )
++    return weights, counts, gamma
++
++
+ def _fit_train_clusterer_and_weights(cache_dir: Path, cfg: CfgNode, seed: int) -> tuple[SemanticPrototypeClusterer, np.ndarray, np.ndarray, np.ndarray]:
+     with np.load(cache_dir / "compact_train.npz") as tr:
+         tr_src = tr["src"]
+@@ -502,11 +533,47 @@ def run_training_pipeline(
+     clusterer, clusters, triplet_weights, triplet_counts = _fit_train_clusterer_and_weights(
+         cache_dir, cfg, seed
+     )
++    edge_type_weights, edge_type_counts, rare_gamma = _compute_train_rare_edge_type_weights(
++        cache_dir, cfg
++    )
+     clusterer_path = out_dir / "clusterer.json"
+     _write_json(clusterer_path, clusterer.to_dict())
+     weights_path = out_dir / "triplet_weights.npy"
+     np.save(weights_path, triplet_weights)
+     np.save(out_dir / "triplet_counts.npy", triplet_counts)
++    edge_type_weights_path = out_dir / "edge_type_weights.npy"
++    np.save(edge_type_weights_path, edge_type_weights)
++    np.save(out_dir / "edge_type_counts.npy", edge_type_counts)
++    total_train_edges = int(edge_type_counts.sum())
++    active_mask = edge_type_counts > 0
++    rare_edge_meta = {
++        "dataset": dataset,
++        "protocol": "train_only",
++        "rare_edge_weight_gamma": float(rare_gamma),
++        "total_train_edges": total_train_edges,
++        "active_classes": int(np.sum(active_mask)),
++        "active_mean_weight": float(np.mean(edge_type_weights[active_mask])) if np.any(active_mask) else 1.0,
++        "counts": [int(c) for c in edge_type_counts.tolist()],
++        "weights": [float(w) for w in edge_type_weights.tolist()],
++        "per_class": [
++            {
++                "edge_type_index": int(idx),
++                "edge_type_name": str(rel2id.get(idx + 1, f"EDGE_{idx}")),
++                "train_count": int(edge_type_counts[idx]),
++                "train_fraction": float(edge_type_counts[idx] / max(total_train_edges, 1)),
++                "normalized_weight": float(edge_type_weights[idx]),
++            }
++            for idx in range(len(edge_type_counts))
++        ],
++    }
++    rare_edge_json_path = out_dir / "rare_edge_type_weights.json"
++    _write_json(rare_edge_json_path, rare_edge_meta)
++    print(
++        f"[RareEdgeWeight {dataset}] gamma={rare_gamma:.4f} (protocol=train_only, N={total_train_edges:,}, "
++        f"active_mean={rare_edge_meta['active_mean_weight']:.6f}) "
++        f"counts={rare_edge_meta['counts']} weights={[round(x, 4) for x in rare_edge_meta['weights']]}",
++        flush=True,
++    )
+ 
+     history = Phase2FastHistory(
+         cache_dir,
+@@ -515,7 +582,14 @@ def run_training_pipeline(
+         train_limit=train_limit,
+         val_limit=val_limit,
+     )
+-    model = build_phase2_model_from_cache(cfg, history, clusterer, triplet_weights, device)
++    model = build_phase2_model_from_cache(
++        cfg,
++        history,
++        clusterer,
++        triplet_weights,
++        device,
++        edge_type_weights=edge_type_weights,
++    )
+     optimizer = torch.optim.AdamW(
+         model.parameters(),
+         lr=float(cfg.detection.gnn_training.lr),
+@@ -547,7 +621,7 @@ def run_training_pipeline(
+         model.train()
+         ep_t0 = perf_counter()
+         ep_lr = float(optimizer.param_groups[0]["lr"])
+-        loss_sum = type_sum = sem_sum = fwd_sum = bwd_sum = score_sum = 0.0
++        loss_sum = type_sum = type_w_sum = sem_sum = fwd_sum = bwd_sum = score_sum = 0.0
+         seen = 0
+         for batch_idx, batch in enumerate(history.batches("train", batch_size=eff_batch_size, allow_test=False), 1):
+             optimizer.zero_grad(set_to_none=True)
+@@ -563,16 +637,18 @@ def run_training_pipeline(
+             seen += k
+             loss_sum += float(loss.detach()) * k
+             type_sum += float(out["loss_type"].detach()) * k
++            type_w_sum += float(out.get("loss_type_weighted", out["loss_type"]).detach()) * k
+             sem_sum += float(out["loss_semantic"].detach()) * k
+             fwd_sum += float(out["loss_fwd"].detach()) * k
+             bwd_sum += float(out["loss_bwd"].detach()) * k
+             score_sum += float(out["score_phase2"].detach()) * k
+             if batch_idx % 1000 == 0:
+                 elapsed = max(perf_counter() - ep_t0, 1e-6)
++                extra_w = f" avg_lt_w={type_w_sum/seen:.4f}" if rare_gamma > 0.0 else ""
+                 print(
+                     f"  [Epoch {ep}/{eff_epochs} lr={ep_lr:.2e} step {batch_idx}] seen={seen:,}/{train_n:,} "
+                     f"({100.0*seen/max(train_n,1):.1f}%) ev/s={seen/elapsed:.1f} "
+-                    f"avg_lt={type_sum/seen:.4f} avg_fwd={fwd_sum/seen:.4f}",
++                    f"avg_lt={type_sum/seen:.4f}{extra_w} avg_fwd={fwd_sum/seen:.4f}",
+                     flush=True,
+                 )
+ 
+@@ -622,6 +698,7 @@ def run_training_pipeline(
+             "val_events_per_sec": round(len(val_raw["score_phase2"]) / max(val_sec, 1e-6), 2),
+             "train_weighted_loss": loss_sum / max(seen, 1),
+             "train_loss_type": type_sum / max(seen, 1),
++            "train_loss_type_weighted": type_w_sum / max(seen, 1),
+             "train_loss_semantic": sem_sum / max(seen, 1),
+             "train_loss_fwd": fwd_sum / max(seen, 1),
+             "train_loss_bwd": bwd_sum / max(seen, 1),
+@@ -661,6 +738,11 @@ def run_training_pipeline(
+         "node_dropout": float(getattr(cfg.phase2_semantic, "node_dropout", 0.0)),
+         "history_drop_prob": float(getattr(cfg.phase2_semantic, "history_drop_prob", 0.0)),
+         "type_label_smoothing": float(getattr(cfg.phase2_semantic, "type_label_smoothing", 0.0)),
++        "rare_edge_weight_gamma": float(rare_gamma),
++        "edge_type_weights_path": str(edge_type_weights_path),
++        "rare_edge_type_weights_json_path": str(rare_edge_json_path),
++        "edge_type_train_counts": rare_edge_meta["counts"],
++        "edge_type_train_weights": rare_edge_meta["weights"],
+     }
+ 
+     manifest = _freeze_from_val_arrays(
+@@ -731,9 +813,18 @@ def run_frozen_evaluation(
+     node_types = np.load(cache_dir / "node_types.npy")
+     clusters = clusterer.assign(node_features, node_types)
+     triplet_weights = np.load(manifest["triplet_weights_path"])
++    et_w_path = manifest.get("edge_type_weights_path")
++    edge_type_weights = np.load(et_w_path) if et_w_path and Path(et_w_path).exists() else None
+ 
+     history = Phase2FastHistory(cache_dir, clusters, device, test_limit=test_limit)
+-    model = build_phase2_model_from_cache(cfg, history, clusterer, triplet_weights, device)
++    model = build_phase2_model_from_cache(
++        cfg,
++        history,
++        clusterer,
++        triplet_weights,
++        device,
++        edge_type_weights=edge_type_weights,
++    )
+     ckpt = torch.load(manifest["best_checkpoint"], map_location="cpu", weights_only=False)
+     model.load_state_dict(ckpt["model_state_dict"])
+     model.reset_state()
+@@ -912,7 +1003,12 @@ def main() -> None:
+     overlay_w2v_scope = _overlay_w2v_corpus_scope(resolved_overlay)
+     if overlay_ver == "mstc_phase2_2_paper_w2v":
+         default_cache_root = DEFAULT_DUAL_PROTOCOL_CACHE_ROOT
+-    elif overlay_ver in ("mstc_phase2_1_v1", "mstc_phase2_2_v1", "mstc_paper_final_v1"):
++    elif overlay_ver in (
++        "mstc_phase2_1_v1",
++        "mstc_phase2_2_v1",
++        "mstc_paper_final_v1",
++        "mstc_route2_rare_weight_probe_v1",
++    ):
+         default_cache_root = DEFAULT_PHASE2_1_CACHE_ROOT
+     else:
+         default_cache_root = DEFAULT_CACHE_ROOT
+diff --git a/src/factory.py b/src/factory.py
+index 767658b..ef01826 100644
+--- a/src/factory.py
++++ b/src/factory.py
+@@ -87,6 +87,8 @@ def model_factory(encoder, decoders, cfg, in_dim, graph_reindexer, device, max_n
+                 semantic_weight=sem_weight,
+                 triplet_weight_on_type=bool(getattr(p2, "triplet_weight_on_type", True)),
+                 type_label_smoothing=float(getattr(p2, "type_label_smoothing", 0.0)),
++                rare_edge_weight_gamma=float(getattr(p2, "rare_edge_weight_gamma", 0.0)),
++                num_edge_types=int(cfg.dataset.num_edge_types),
+             ).to(device)
+         rcd = getattr(cfg, "rcd", None)
+         if rcd is not None and rcd.enabled:
+diff --git a/src/model.py b/src/model.py
+index 39fa08a..3ee8a1a 100644
+--- a/src/model.py
++++ b/src/model.py
+@@ -414,6 +414,9 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
+         triplet_weights=None,
+         triplet_weight_on_type: bool = True,
+         type_label_smoothing: float = 0.0,
++        rare_edge_weight_gamma: float = 0.0,
++        edge_type_weights=None,
++        num_edge_types: int = 10,
+     ) -> None:
+         super().__init__()
+         self.encoder = encoder
+@@ -425,12 +428,25 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
+         if not (0.0 <= ls_val < 1.0):
+             raise ValueError(f"type_label_smoothing must be in [0, 1), got {type_label_smoothing}")
+         self.type_label_smoothing = ls_val
++        gamma_val = float(rare_edge_weight_gamma)
++        if not torch.isfinite(torch.tensor(gamma_val)) or gamma_val < 0.0:
++            raise ValueError(f"rare_edge_weight_gamma must be finite and >= 0.0, got {rare_edge_weight_gamma}")
++        self.rare_edge_weight_gamma = gamma_val
+         weights = (
+             torch.ones(90, dtype=torch.float32)
+             if triplet_weights is None
+             else torch.as_tensor(triplet_weights, dtype=torch.float32)
+         )
+         self.register_buffer("triplet_weights", weights)
++        et_weights = (
++            torch.ones(int(num_edge_types), dtype=torch.float32)
++            if edge_type_weights is None
++            else torch.as_tensor(edge_type_weights, dtype=torch.float32)
++        )
++        if et_weights.ndim != 1 or et_weights.numel() <= 0:
++            raise ValueError(f"Expected 1D non-empty edge_type_weights, got {tuple(et_weights.shape)}")
++        # Non-persistent buffer preserves 100% state_dict compatibility with frozen checkpoints.
++        self.register_buffer("edge_type_weights", et_weights, persistent=False)
+ 
+     def reset_state(self) -> None:
+         self.encoder.reset_state()
+@@ -441,6 +457,16 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
+             raise ValueError(f"Expected (90,) triplet weights, got {tuple(w.shape)}")
+         self.triplet_weights.copy_(w)
+ 
++    def set_edge_type_weights(self, weights) -> None:
++        w = torch.as_tensor(weights, dtype=torch.float32, device=self.edge_type_weights.device)
++        if w.shape != self.edge_type_weights.shape:
++            raise ValueError(
++                f"Expected {tuple(self.edge_type_weights.shape)} edge_type_weights, got {tuple(w.shape)}"
++            )
++        if not torch.all(torch.isfinite(w)) or bool(torch.any(w <= 0.0)):
++            raise ValueError("edge_type_weights must be strictly positive and finite")
++        self.edge_type_weights.copy_(w)
++
+     def forward(
+         self,
+         batch,
+@@ -474,11 +500,20 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
+         )
+ 
+         edge_logits = self.edge_decoder.logits(h_src, h_dst)
+-        # Apply label smoothing strictly during training; keep eval/VAL/TEST exact NLL (-log p).
+-        type_ls = self.type_label_smoothing if (self.training and not inference) else 0.0
++        # Apply label smoothing and rare edge-type weighting strictly during training;
++        # keep eval/VAL/TEST exact unweighted NLL (-log p).
++        is_train_step = self.training and not inference
++        type_ls = self.type_label_smoothing if is_train_step else 0.0
+         loss_type_ev = torch.nn.functional.cross_entropy(
+             edge_logits, edge_type_d, reduction="none", label_smoothing=type_ls
+         )
++        use_rare_edge_weight = (self.rare_edge_weight_gamma > 0.0) and is_train_step
++        if use_rare_edge_weight:
++            w_type = self.edge_type_weights[edge_type_d]
++            loss_type_train = (w_type * loss_type_ev).sum() / w_type.sum().clamp_min(1e-6)
++        else:
++            w_type = None
++            loss_type_train = loss_type_ev.mean()
+         if self.semantic_head is not None:
+             sem = self.semantic_head(
+                 h_src,
+@@ -498,21 +533,28 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
+             tids = src_type_d * 30 + dst_type_d * 10 + edge_type_d
+             w = self.triplet_weights[tids]
+             if self.triplet_weight_on_type:
+-                loss = (w * score_phase2_ev).sum() / w.sum().clamp_min(1e-6)
++                if use_rare_edge_weight and w_type is not None:
++                    w_comb = w * w_type
++                    loss_type_w = (w_comb * loss_type_ev).sum() / w_comb.sum().clamp_min(1e-6)
++                    loss_sem_w = (w * loss_sem_ev).sum() / w.sum().clamp_min(1e-6)
++                    loss = loss_type_w + self.semantic_weight * loss_sem_w
++                else:
++                    loss = (w * score_phase2_ev).sum() / w.sum().clamp_min(1e-6)
+             else:
+-                # Keep edge_type CE unweighted to match ORTHRUS Bayes-optimal relation priors.
++                # Keep edge_type CE unweighted unless rare_edge_weight_gamma > 0 in training.
+                 loss_sem_w = (w * loss_sem_ev).sum() / w.sum().clamp_min(1e-6)
+-                loss = loss_type_ev.mean() + self.semantic_weight * loss_sem_w
++                loss = loss_type_train + self.semantic_weight * loss_sem_w
+         else:
+             loss_sem_ev = torch.zeros_like(loss_type_ev)
+             loss_fwd_ev = loss_sem_ev
+             loss_bwd_ev = loss_sem_ev
+             score_phase2_ev = loss_type_ev
+-            loss = loss_type_ev.mean()
++            loss = loss_type_train
+ 
+         result = {
+             "loss": loss,
+             "loss_type": loss_type_ev.mean(),
++            "loss_type_weighted": loss_type_train,
+             "loss_semantic": loss_sem_ev.mean(),
+             "loss_fwd": loss_fwd_ev.mean(),
+             "loss_bwd": loss_bwd_ev.mean(),
+diff --git a/src/mstc/phase2_semantic.py b/src/mstc/phase2_semantic.py
+index 96d26aa..bf2fcf9 100644
+--- a/src/mstc/phase2_semantic.py
++++ b/src/mstc/phase2_semantic.py
+@@ -71,6 +71,51 @@ def compute_smoothed_triplet_weights(
+     return weights, counts
+ 
+ 
++def compute_rare_edge_type_weights(
++    edge_type_index: np.ndarray | Sequence[int],
++    *,
++    gamma: float = 0.0,
++    num_edge_types: int = NUM_EDGE_TYPES,
++) -> tuple[np.ndarray, np.ndarray]:
++    """Compute strictly TRAIN-only damped inverse-frequency edge-type weights.
++
++    For active classes (`n_i > 0`):
++        w_i = (N / n_i) ** gamma
++        w_tilde_i = w_i / mean({w_j | n_j > 0})
++    For unseen classes (`n_i == 0`), weight defaults to `1.0`.
++    When `gamma == 0.0`, all weights are identically `1.0`.
++
++    Returns
++    -------
++    weights : np.ndarray of shape `(num_edge_types,)` and dtype `float32`.
++    counts : np.ndarray of shape `(num_edge_types,)` and dtype `int64`.
++    """
++    n_classes = int(num_edge_types)
++    if n_classes <= 0:
++        raise ValueError(f"num_edge_types must be positive, got {num_edge_types}")
++    gamma_f = float(gamma)
++    if not np.isfinite(gamma_f) or gamma_f < 0.0:
++        raise ValueError(f"rare_edge_weight_gamma must be finite and >= 0.0, got {gamma}")
++
++    rel = np.asarray(edge_type_index, dtype=np.int64)
++    if rel.size == 0:
++        raise ValueError("Cannot compute rare edge-type weights on empty TRAIN split")
++    if int(rel.min()) < 0 or int(rel.max()) >= n_classes:
++        raise ValueError(
++            f"edge_type_index values must be in [0, {n_classes}), got [{int(rel.min())}, {int(rel.max())}]"
++        )
++
++    counts = np.bincount(rel, minlength=n_classes).astype(np.int64)
++    weights = np.ones(n_classes, dtype=np.float64)
++    if gamma_f > 0.0:
++        active = counts > 0
++        if np.any(active):
++            total = float(counts.sum())
++            raw = np.power(total / counts[active].astype(np.float64), gamma_f)
++            weights[active] = raw / float(np.mean(raw))
++    return weights.astype(np.float32), counts
++
++
+ class SemanticPrototypeClusterer:
+     """Per-node-type MiniBatchKMeans prototype clusterer fitted strictly on TRAIN nodes."""
+ 
+diff --git a/tests/test_mstc_phase2_semantic.py b/tests/test_mstc_phase2_semantic.py
+index 84e7a24..3ca467b 100644
+--- a/tests/test_mstc_phase2_semantic.py
++++ b/tests/test_mstc_phase2_semantic.py
+@@ -31,6 +31,7 @@ from mstc.phase2_semantic import (
+     BidirectionalSemanticHead,
+     Phase2FastHistory,
+     SemanticPrototypeClusterer,
++    compute_rare_edge_type_weights,
+     compute_smoothed_triplet_weights,
+     triplet_id,
+ )
+@@ -745,3 +746,173 @@ def test_paper_w2v_full_attributes_scope_isolation_no_test_in_gnn_kmeans_val(tmp
+     assert len(val_batches) >= 1
+     assert not hist.test_opened
+ 
++
++def test_route2_rare_edge_type_weights_train_only_and_active_mean_one(tmp_path: Path):
++    """Route 2 probe: weights use TRAIN counts only, active-class mean == 1.0, unseen classes == 1.0."""
++    # Classes 0, 1, 2 active with skewed frequencies; classes 3..9 unseen (count=0).
++    train_rel = np.array([0] * 100 + [1] * 25 + [2] * 4, dtype=np.int64)
++    n_total = float(train_rel.size)
++
++    w0, c0 = compute_rare_edge_type_weights(train_rel, gamma=0.0, num_edge_types=10)
++    assert c0.tolist() == [100, 25, 4, 0, 0, 0, 0, 0, 0, 0]
++    assert np.all(w0 == 1.0)
++
++    for gamma in (0.25, 0.50):
++        w, c = compute_rare_edge_type_weights(train_rel, gamma=gamma, num_edge_types=10)
++        assert np.array_equal(c, c0)
++        active = c > 0
++        # Exact formula check
++        raw = np.power(n_total / c[active].astype(np.float64), gamma)
++        expected_active = raw / np.mean(raw)
++        assert np.allclose(w[active], expected_active, rtol=1e-6, atol=1e-6)
++        assert float(np.mean(w[active])) == pytest.approx(1.0, abs=1e-6)
++        # Unseen classes default to 1.0
++        assert np.all(w[~active] == 1.0)
++        # Rarer class gets strictly higher weight
++        assert w[2] > w[1] > w[0]
++
++    # Verify runner helper reads strictly compact_train.npz (zero VAL/TEST access)
++    import importlib.util
++
++    runner_path = Path(__file__).resolve().parent.parent / "scripts" / "run_mstc_phase2_semantic.py"
++    spec = importlib.util.spec_from_file_location("run_mstc_phase2_semantic_testmod", runner_path)
++    assert spec is not None and spec.loader is not None
++    runner_mod = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(runner_mod)
++
++    cache_dir = tmp_path / "train_only_cache"
++    cache_dir.mkdir(parents=True, exist_ok=True)
++    np.savez(cache_dir / "compact_train.npz", edge_type_index=train_rel.astype(np.int8))
++    # Intentionally do NOT create compact_val.npz or compact_test.npz
++    cfg_stub = SimpleNamespace(
++        dataset=SimpleNamespace(num_edge_types=10),
++        phase2_semantic=SimpleNamespace(rare_edge_weight_gamma=0.5),
++    )
++    w_disk, c_disk, g_disk = runner_mod._compute_train_rare_edge_type_weights(cache_dir, cfg_stub)
++    w_ref, c_ref = compute_rare_edge_type_weights(train_rel, gamma=0.5, num_edge_types=10)
++    assert g_disk == pytest.approx(0.5)
++    assert np.array_equal(c_disk, c_ref)
++    assert np.allclose(w_disk, w_ref, atol=0.0, rtol=0.0)
++
++
++def test_route2_rare_edge_weight_train_only_eval_exact_and_gamma0_equiv():
++    """Route 2 probe: gamma=0.0 matches frozen code; gamma>0 weights training loss only, never eval/inference."""
++    torch.manual_seed(0)
++
++    class FixedEnc(torch.nn.Module):
++        def forward(self, edge_index, t, msg, x, full_data, inference=False, global_event_index=None, update_history=True):
++            n = edge_index.size(1)
++            base_s = torch.tensor(
++                [
++                    [0.4, -0.2, 0.7, 0.1, -0.5, 0.3, 0.2, -0.1],
++                    [-0.1, 0.5, -0.3, 0.6, 0.2, -0.4, 0.1, 0.8],
++                    [0.2, 0.1, 0.4, -0.3, 0.5, 0.2, -0.6, 0.3],
++                    [-0.5, -0.1, 0.2, 0.4, -0.2, 0.7, 0.3, -0.4],
++                ][:n],
++                dtype=torch.float32,
++            )
++            base_d = torch.tensor(
++                [
++                    [-0.3, 0.6, 0.2, -0.4, 0.5, -0.1, 0.3, 0.2],
++                    [0.7, -0.2, 0.1, 0.3, -0.6, 0.4, -0.2, 0.1],
++                    [-0.2, 0.3, -0.5, 0.2, 0.1, 0.6, 0.4, -0.3],
++                    [0.1, -0.4, 0.8, -0.1, 0.3, -0.2, 0.5, 0.2],
++                ][:n],
++                dtype=torch.float32,
++            )
++            if not inference:
++                base_s.requires_grad_(True)
++                base_d.requires_grad_(True)
++            return base_s, base_d
++
++        def reset_state(self):
++            pass
++
++    dec = EdgeTypeDecoder(8, 10, torch.nn.CrossEntropyLoss(), 0.0, 2, torch.nn.ReLU())
++    type_mask = torch.zeros(3, 6, dtype=torch.bool)
++    type_mask[0, :2] = True
++    type_mask[1, 2:4] = True
++    type_mask[2, 4:6] = True
++    sem_head = BidirectionalSemanticHead(
++        8, 10, type_mask, hidden_dim=16, rel_emb_dim=4, dropout=0.0,
++        bidirectional=False, label_smoothing=0.0,
++    )
++    train_rel = np.array([2] * 900 + [6] * 10 + [1] * 90, dtype=np.int64)
++    et_w, _ = compute_rare_edge_type_weights(train_rel, gamma=0.5, num_edge_types=10)
++
++    mdl_base = MSTCPhase2SemanticOrthrus(
++        FixedEnc(), dec, sem_head, semantic_weight=0.25,
++        triplet_weight_on_type=False, type_label_smoothing=0.0,
++    )
++    mdl_g0 = MSTCPhase2SemanticOrthrus(
++        FixedEnc(), dec, sem_head, semantic_weight=0.25,
++        triplet_weight_on_type=False, type_label_smoothing=0.0,
++        rare_edge_weight_gamma=0.0, edge_type_weights=et_w,
++    )
++    mdl_w = MSTCPhase2SemanticOrthrus(
++        FixedEnc(), dec, sem_head, semantic_weight=0.25,
++        triplet_weight_on_type=False, type_label_smoothing=0.0,
++        rare_edge_weight_gamma=0.5, edge_type_weights=et_w,
++    )
++    # Non-persistent buffer keeps state_dict 100% compatible with frozen checkpoints
++    assert "edge_type_weights" not in mdl_base.state_dict()
++    assert "edge_type_weights" not in mdl_w.state_dict()
++
++    batch = SimpleNamespace(
++        src=torch.tensor([0, 1, 2, 3]),
++        dst=torch.tensor([1, 2, 3, 0]),
++        t=torch.tensor([10, 20, 30, 40]),
++        src_type=torch.tensor([0, 1, 2, 1]),
++        dst_type=torch.tensor([1, 2, 1, 0]),
++        edge_type_index=torch.tensor([2, 2, 1, 6]),
++        global_event_index=torch.tensor([0, 1, 2, 3]),
++        node_features=torch.zeros((4, 10)),
++        node_clusters=torch.tensor([0, 2, 4, 3]),
++    )
++
++    # (a) gamma=0.0 is 100% numerically equivalent to frozen baseline in training
++    mdl_base.train()
++    mdl_g0.train()
++    mdl_w.train()
++    out_base = mdl_base(batch, None, inference=False)
++    out_g0 = mdl_g0(batch, None, inference=False)
++    out_w = mdl_w(batch, None, inference=False)
++    assert torch.equal(out_base["loss"], out_g0["loss"])
++    assert torch.equal(out_base["loss_type"], out_g0["loss_type"])
++    assert torch.equal(out_base["score_phase2"], out_g0["score_phase2"])
++
++    # (b) gamma>0 changes training loss exactly matching weighted CE
++    assert not torch.isclose(out_w["loss"], out_base["loss"], atol=1e-5)
++    with torch.no_grad():
++        hs, hd = mdl_w.encoder(
++            torch.stack((batch.src, batch.dst), dim=0), batch.t, None, None, None, inference=True
++        )
++        logits = dec.logits(hs, hd)
++        expected_lt_w = torch.nn.functional.cross_entropy(
++            logits, batch.edge_type_index, weight=torch.tensor(et_w, dtype=torch.float32), reduction="mean"
++        )
++    assert torch.isclose(out_w["loss_type_weighted"], expected_lt_w, atol=1e-6)
++    expected_total_diff = expected_lt_w - out_base["loss_type"]
++    assert torch.isclose(out_w["loss"] - out_base["loss"], expected_total_diff, atol=1e-6)
++
++    # (c) Eval and inference strictly ignore rare_edge_weight_gamma and return exact unweighted CE
++    mdl_base.eval()
++    mdl_w.eval()
++    with torch.no_grad():
++        ev_base_inf = mdl_base(batch, None, inference=True)
++        ev_w_inf = mdl_w(batch, None, inference=True)
++        ev_w_noinf = mdl_w(batch, None, inference=False)
++        assert torch.equal(ev_w_inf["loss_type"], ev_base_inf["loss_type"])
++        assert torch.equal(ev_w_inf["score_phase2"], ev_base_inf["score_phase2"])
++        assert torch.equal(ev_w_noinf["loss"], mdl_base(batch, None, inference=False)["loss"])
++        assert torch.equal(ev_w_noinf["loss_type"], ev_base_inf["loss_type"].mean())
++
++    # Even if called with inference=True while in .train() mode, loss_type stays strictly unweighted
++    mdl_w.train()
++    mdl_base.train()
++    with torch.no_grad():
++        tr_inf_w = mdl_w(batch, None, inference=True)
++        tr_inf_base = mdl_base(batch, None, inference=True)
++        assert torch.equal(tr_inf_w["loss_type"], tr_inf_base["loss_type"])
++
++

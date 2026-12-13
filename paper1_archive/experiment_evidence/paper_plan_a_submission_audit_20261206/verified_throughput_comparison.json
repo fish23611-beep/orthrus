@@ -1,0 +1,1197 @@
+{
+  "audit_date": "2026-12-06",
+  "audit_status": "PASS",
+  "key_findings_summary": {
+    "velox_e5_discrepancy_resolved": true,
+    "root_causes": [
+      "Cause 1 (Primary, +73.4% gap on E5): Table 2 pairs arithmetic-mean wall time mean(t_i) = 227.4094 s with Formula A arithmetic-mean throughput mean(N_velox / t_i) = 111,732.81 ev/s (generate_final_comparison.py:293-295). Because Seed 1 suffered a 5.11x NTFS/fuseblk CSV-dump I/O stall (490.2671 s vs 95.9529 s and 96.0081 s, while GPU compute remained unchanged at 0.3412 s), Jensen's inequality causes mean(N/t_i) = 111,732.81 ev/s to exceed pooled throughput sum(N)/sum(t) = 64,430.18 ev/s (VELOX edges) or 64,224.01 ev/s (ref edges) by +73.4%.",
+      "Cause 2 (Secondary, +0.50% E3 / +0.32% E5): VELOX uses N_velox = 5,002,043 (E3) / 14,652,027 (E5) instead of N_ref = 4,977,126 / 14,605,144 because PIDSMaker build_orthrus_graphs.py:227-230 (`or last_batch`) flushes trailing incomplete day-end windows (+3 TWs / +24,917 edges on E3; +2 TWs / +46,883 edges on E5), whereas local ORTHRUS/MSTC-PIDS build_orthrus_graphs.py:365,495 discards them.",
+      "Cause 3 (Minor): Per-seed JSON rates are computed from unrounded float durations before rounding t_comp/t_wall to 4 decimals (orthrus_gnn_training.py:200-204).",
+      "Cause 4 (Cross-system scope & Jensen check): Native_ORTHRUS E5 exhibits the exact same Formula A vs Formula B divergence (14,161.28 vs 11,578.55 ev/s, +22.3% Jensen inflation across seeds 1996.91s/656.19s/1131.09s), and all four systems measure non-identical inference pipeline boundaries, precluding strict end-to-end speedup claims."
+    ]
+  },
+  "velox_audit": {
+    "THEIA_E3": {
+      "archived_plan_a_table2": {
+        "infer_compute_sec": 0.4446,
+        "infer_wall_sec": 34.8067,
+        "infer_ev_s_compute": 11252700.03,
+        "infer_ev_s_wall": 143717.95
+      },
+      "reproducing_formula": "Formula A: arithmetic mean of per-seed rates mean(N_velox / t_i), where N_velox includes trailing day-end incomplete windows (+24,917 E3 / +46,883 E5)",
+      "compute_velox_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          5002043,
+          5002043,
+          5002043
+        ],
+        "time_sec_per_seed": [
+          0.4521,
+          0.436,
+          0.4457
+        ],
+        "time_sec_mean": 0.4446,
+        "time_sec_std_ddof1": 0.008106,
+        "time_sec_median": 0.4457,
+        "time_sec_sum": 1.3338,
+        "formula_A_mean_of_saved_seed_rates": 11252700.03,
+        "formula_A_std_ddof1": 205557.42,
+        "formula_A_mean_of_N_over_rounded_t": 11253162.26,
+        "formula_B_mean_N_over_mean_t": 11250659.02,
+        "formula_C_sum_N_over_sum_t": 11250659.02,
+        "median_seed_rate": 11222273.85,
+        "jensen_ratio_A_over_B": 1.000181,
+        "jensen_rel_inflation_pct": 0.0181
+      },
+      "compute_ref_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          4977126,
+          4977126,
+          4977126
+        ],
+        "time_sec_per_seed": [
+          0.4521,
+          0.436,
+          0.4457
+        ],
+        "time_sec_mean": 0.4446,
+        "time_sec_std_ddof1": 0.008106,
+        "time_sec_median": 0.4457,
+        "time_sec_sum": 1.3338,
+        "formula_A_mean_of_saved_seed_rates": 11196646.29,
+        "formula_A_std_ddof1": 204533.49,
+        "formula_A_mean_of_N_over_rounded_t": 11197106.16,
+        "formula_B_mean_N_over_mean_t": 11194615.38,
+        "formula_C_sum_N_over_sum_t": 11194615.38,
+        "median_seed_rate": 11166371.7,
+        "jensen_ratio_A_over_B": 1.000181,
+        "jensen_rel_inflation_pct": 0.0181
+      },
+      "wall_velox_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          5002043,
+          5002043,
+          5002043
+        ],
+        "time_sec_per_seed": [
+          35.1719,
+          34.5061,
+          34.7422
+        ],
+        "time_sec_mean": 34.806733,
+        "time_sec_std_ddof1": 0.337559,
+        "time_sec_median": 34.7422,
+        "time_sec_sum": 104.4202,
+        "formula_A_mean_of_saved_seed_rates": 143717.95,
+        "formula_A_std_ddof1": 1390.17,
+        "formula_A_mean_of_N_over_rounded_t": 143718.05,
+        "formula_B_mean_N_over_mean_t": 143709.06,
+        "formula_C_sum_N_over_sum_t": 143709.06,
+        "median_seed_rate": 143975.95,
+        "jensen_ratio_A_over_B": 1.000062,
+        "jensen_rel_inflation_pct": 0.0062
+      },
+      "wall_ref_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          4977126,
+          4977126,
+          4977126
+        ],
+        "time_sec_per_seed": [
+          35.1719,
+          34.5061,
+          34.7422
+        ],
+        "time_sec_mean": 34.806733,
+        "time_sec_std_ddof1": 0.337559,
+        "time_sec_median": 34.7422,
+        "time_sec_sum": 104.4202,
+        "formula_A_mean_of_saved_seed_rates": 143002.04,
+        "formula_A_std_ddof1": 1383.24,
+        "formula_A_mean_of_N_over_rounded_t": 143002.14,
+        "formula_B_mean_N_over_mean_t": 142993.19,
+        "formula_C_sum_N_over_sum_t": 142993.19,
+        "median_seed_rate": 143258.75,
+        "jensen_ratio_A_over_B": 1.000062,
+        "jensen_rel_inflation_pct": 0.0062
+      },
+      "clean_non_io_stalled_seeds_ref": null,
+      "per_seed": [
+        {
+          "dataset": "THEIA_E3",
+          "seed": 0,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 256,
+          "ref_test_events": 4977126,
+          "velox_test_num_edges": 5002043,
+          "trailing_tw_extra_edges": 24917,
+          "ref_test_tw_count": 203,
+          "velox_test_tw_count": 206,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.4521,
+          "implied_unrounded_compute_sec": 0.45209867,
+          "infer_test_wall_sec": 35.1719,
+          "implied_unrounded_wall_sec": 35.17194094,
+          "non_compute_io_overhead_sec": 34.7198,
+          "non_compute_io_overhead_pct": 98.7146,
+          "archived_infer_ev_s_compute": 11064051.55,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 11064019.02,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 11008905.11,
+          "archived_infer_ev_s_wall": 142216.86,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 142217.03,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 141508.59,
+          "train_wall_sec": 82.4599,
+          "gnn_load_all_datasets_approx_sec": 14.0,
+          "node_eval_csv_read_and_label_sec": 24.0,
+          "peak_train_gpu_alloc_mib": 1040.45,
+          "peak_train_gpu_resv_mib": 1232.0,
+          "peak_infer_gpu_alloc_mib": 5078.61,
+          "peak_infer_gpu_resv_mib": 5120.0,
+          "io_stall_outlier": false
+        },
+        {
+          "dataset": "THEIA_E3",
+          "seed": 1,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 256,
+          "ref_test_events": 4977126,
+          "velox_test_num_edges": 5002043,
+          "trailing_tw_extra_edges": 24917,
+          "ref_test_tw_count": 203,
+          "velox_test_tw_count": 206,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.436,
+          "implied_unrounded_compute_sec": 0.43603044,
+          "infer_test_wall_sec": 34.5061,
+          "implied_unrounded_wall_sec": 34.50611733,
+          "non_compute_io_overhead_sec": 34.0701,
+          "non_compute_io_overhead_pct": 98.7365,
+          "archived_infer_ev_s_compute": 11471774.69,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 11472575.69,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 11415426.61,
+          "archived_infer_ev_s_wall": 144961.05,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 144961.12,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 144239.02,
+          "train_wall_sec": 68.8886,
+          "gnn_load_all_datasets_approx_sec": 3.0,
+          "node_eval_csv_read_and_label_sec": 24.0,
+          "peak_train_gpu_alloc_mib": 1040.45,
+          "peak_train_gpu_resv_mib": 1232.0,
+          "peak_infer_gpu_alloc_mib": 5078.61,
+          "peak_infer_gpu_resv_mib": 5120.0,
+          "io_stall_outlier": false
+        },
+        {
+          "dataset": "THEIA_E3",
+          "seed": 2,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 256,
+          "ref_test_events": 4977126,
+          "velox_test_num_edges": 5002043,
+          "trailing_tw_extra_edges": 24917,
+          "ref_test_tw_count": 203,
+          "velox_test_tw_count": 206,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.4457,
+          "implied_unrounded_compute_sec": 0.44572455,
+          "infer_test_wall_sec": 34.7422,
+          "implied_unrounded_wall_sec": 34.74221215,
+          "non_compute_io_overhead_sec": 34.2965,
+          "non_compute_io_overhead_pct": 98.7171,
+          "archived_infer_ev_s_compute": 11222273.85,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 11222892.08,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 11166986.76,
+          "archived_infer_ev_s_wall": 143975.95,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 143976.0,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 143258.8,
+          "train_wall_sec": 68.8832,
+          "gnn_load_all_datasets_approx_sec": 3.0,
+          "node_eval_csv_read_and_label_sec": 23.0,
+          "peak_train_gpu_alloc_mib": 1040.45,
+          "peak_train_gpu_resv_mib": 1232.0,
+          "peak_infer_gpu_alloc_mib": 5078.61,
+          "peak_infer_gpu_resv_mib": 5120.0,
+          "io_stall_outlier": false
+        }
+      ]
+    },
+    "THEIA_E5": {
+      "archived_plan_a_table2": {
+        "infer_compute_sec": 0.3435,
+        "infer_wall_sec": 227.4094,
+        "infer_ev_s_compute": 42660110.56,
+        "infer_ev_s_wall": 111732.81
+      },
+      "reproducing_formula": "Formula A: arithmetic mean of per-seed rates mean(N_velox / t_i), where N_velox includes trailing day-end incomplete windows (+24,917 E3 / +46,883 E5)",
+      "compute_velox_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          14652027,
+          14652027,
+          14652027
+        ],
+        "time_sec_per_seed": [
+          0.3507,
+          0.3412,
+          0.3387
+        ],
+        "time_sec_mean": 0.343533,
+        "time_sec_std_ddof1": 0.006331,
+        "time_sec_median": 0.3412,
+        "time_sec_sum": 1.0306,
+        "formula_A_mean_of_saved_seed_rates": 42660110.56,
+        "formula_A_std_ddof1": 777986.04,
+        "formula_A_mean_of_N_over_rounded_t": 42660537.26,
+        "formula_B_mean_N_over_mean_t": 42650961.58,
+        "formula_C_sum_N_over_sum_t": 42650961.58,
+        "median_seed_rate": 42938214.64,
+        "jensen_ratio_A_over_B": 1.000215,
+        "jensen_rel_inflation_pct": 0.0215
+      },
+      "compute_ref_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          14605144,
+          14605144,
+          14605144
+        ],
+        "time_sec_per_seed": [
+          0.3507,
+          0.3412,
+          0.3387
+        ],
+        "time_sec_mean": 0.343533,
+        "time_sec_std_ddof1": 0.006331,
+        "time_sec_median": 0.3412,
+        "time_sec_sum": 1.0306,
+        "formula_A_mean_of_saved_seed_rates": 42523608.7,
+        "formula_A_std_ddof1": 775496.79,
+        "formula_A_mean_of_N_over_rounded_t": 42524033.69,
+        "formula_B_mean_N_over_mean_t": 42514488.65,
+        "formula_C_sum_N_over_sum_t": 42514488.65,
+        "median_seed_rate": 42800823.08,
+        "jensen_ratio_A_over_B": 1.000215,
+        "jensen_rel_inflation_pct": 0.0215
+      },
+      "wall_velox_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          14652027,
+          14652027,
+          14652027
+        ],
+        "time_sec_per_seed": [
+          95.9529,
+          490.2671,
+          96.0081
+        ],
+        "time_sec_mean": 227.409367,
+        "time_sec_std_ddof1": 227.641476,
+        "time_sec_median": 96.0081,
+        "time_sec_sum": 682.2281,
+        "formula_A_mean_of_saved_seed_rates": 111732.81,
+        "formula_A_std_ddof1": 70881.6,
+        "formula_A_mean_of_N_over_rounded_t": 111732.8,
+        "formula_B_mean_N_over_mean_t": 64430.18,
+        "formula_C_sum_N_over_sum_t": 64430.18,
+        "median_seed_rate": 152612.4,
+        "jensen_ratio_A_over_B": 1.734169,
+        "jensen_rel_inflation_pct": 73.4169
+      },
+      "wall_ref_edges": {
+        "n_seeds": 3,
+        "edges_per_seed": [
+          14605144,
+          14605144,
+          14605144
+        ],
+        "time_sec_per_seed": [
+          95.9529,
+          490.2671,
+          96.0081
+        ],
+        "time_sec_mean": 227.409367,
+        "time_sec_std_ddof1": 227.641476,
+        "time_sec_median": 96.0081,
+        "time_sec_sum": 682.2281,
+        "formula_A_mean_of_saved_seed_rates": 111375.29,
+        "formula_A_std_ddof1": 70654.8,
+        "formula_A_mean_of_N_over_rounded_t": 111375.28,
+        "formula_B_mean_N_over_mean_t": 64224.02,
+        "formula_C_sum_N_over_sum_t": 64224.02,
+        "median_seed_rate": 152124.08,
+        "jensen_ratio_A_over_B": 1.734169,
+        "jensen_rel_inflation_pct": 73.4169
+      },
+      "clean_non_io_stalled_seeds_ref": {
+        "included_seeds": [
+          0,
+          2
+        ],
+        "excluded_seed": 1,
+        "exclusion_reason": "NTFS/fuseblk disk CSV write I/O stall (1.62 MiB/s vs ~8.1 MiB/s; wall 490.27s vs 95.95s/96.01s, while GPU compute remained 0.3412s)",
+        "wall_velox_edges": {
+          "n_seeds": 2,
+          "edges_per_seed": [
+            14652027,
+            14652027
+          ],
+          "time_sec_per_seed": [
+            95.9529,
+            96.0081
+          ],
+          "time_sec_mean": 95.9805,
+          "time_sec_std_ddof1": 0.039032,
+          "time_sec_median": 95.9805,
+          "time_sec_sum": 191.961,
+          "formula_A_mean_of_saved_seed_rates": 152656.31,
+          "formula_A_std_ddof1": 62.1,
+          "formula_A_mean_of_N_over_rounded_t": 152656.3,
+          "formula_B_mean_N_over_mean_t": 152656.29,
+          "formula_C_sum_N_over_sum_t": 152656.29,
+          "median_seed_rate": 152656.31,
+          "jensen_ratio_A_over_B": 1.0,
+          "jensen_rel_inflation_pct": 0.0
+        },
+        "wall_ref_edges": {
+          "n_seeds": 2,
+          "edges_per_seed": [
+            14605144,
+            14605144
+          ],
+          "time_sec_per_seed": [
+            95.9529,
+            96.0081
+          ],
+          "time_sec_mean": 95.9805,
+          "time_sec_std_ddof1": 0.039032,
+          "time_sec_median": 95.9805,
+          "time_sec_sum": 191.961,
+          "formula_A_mean_of_saved_seed_rates": 152167.85,
+          "formula_A_std_ddof1": 61.9,
+          "formula_A_mean_of_N_over_rounded_t": 152167.84,
+          "formula_B_mean_N_over_mean_t": 152167.83,
+          "formula_C_sum_N_over_sum_t": 152167.83,
+          "median_seed_rate": 152167.85,
+          "jensen_ratio_A_over_B": 1.0,
+          "jensen_rel_inflation_pct": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "dataset": "THEIA_E5",
+          "seed": 0,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 64,
+          "ref_test_events": 14605144,
+          "velox_test_num_edges": 14652027,
+          "trailing_tw_extra_edges": 46883,
+          "ref_test_tw_count": 175,
+          "velox_test_tw_count": 177,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.3507,
+          "implied_unrounded_compute_sec": 0.35068392,
+          "infer_test_wall_sec": 95.9529,
+          "implied_unrounded_wall_sec": 95.9528873,
+          "non_compute_io_overhead_sec": 95.6022,
+          "non_compute_io_overhead_pct": 99.6345,
+          "archived_infer_ev_s_compute": 41781291.08,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 41779375.53,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 41645691.47,
+          "archived_infer_ev_s_wall": 152700.22,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 152700.2,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 152211.6,
+          "train_wall_sec": 180.6682,
+          "gnn_load_all_datasets_approx_sec": 484.0,
+          "node_eval_csv_read_and_label_sec": 130.0,
+          "peak_train_gpu_alloc_mib": 2001.89,
+          "peak_train_gpu_resv_mib": 2280.0,
+          "peak_infer_gpu_alloc_mib": 2838.47,
+          "peak_infer_gpu_resv_mib": 2892.0,
+          "io_stall_outlier": false
+        },
+        {
+          "dataset": "THEIA_E5",
+          "seed": 1,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 64,
+          "ref_test_events": 14605144,
+          "velox_test_num_edges": 14652027,
+          "trailing_tw_extra_edges": 46883,
+          "ref_test_tw_count": 175,
+          "velox_test_tw_count": 177,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.3412,
+          "implied_unrounded_compute_sec": 0.34123512,
+          "infer_test_wall_sec": 490.2671,
+          "implied_unrounded_wall_sec": 490.26718375,
+          "non_compute_io_overhead_sec": 489.9259,
+          "non_compute_io_overhead_pct": 99.9304,
+          "archived_infer_ev_s_compute": 42938214.64,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 42942634.82,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 42805228.6,
+          "archived_infer_ev_s_wall": 29885.8,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 29885.81,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 29790.18,
+          "train_wall_sec": 172.8761,
+          "gnn_load_all_datasets_approx_sec": 396.0,
+          "node_eval_csv_read_and_label_sec": 219.0,
+          "peak_train_gpu_alloc_mib": 2001.89,
+          "peak_train_gpu_resv_mib": 2280.0,
+          "peak_infer_gpu_alloc_mib": 2838.47,
+          "peak_infer_gpu_resv_mib": 2892.0,
+          "io_stall_outlier": true
+        },
+        {
+          "dataset": "THEIA_E5",
+          "seed": 2,
+          "best_epoch": 7,
+          "node_out_dim_tuned": 64,
+          "ref_test_events": 14605144,
+          "velox_test_num_edges": 14652027,
+          "trailing_tw_extra_edges": 46883,
+          "ref_test_tw_count": 175,
+          "velox_test_tw_count": 177,
+          "cuda_synchronized_compute": true,
+          "cuda_synchronized_wall": true,
+          "infer_test_compute_sec": 0.3387,
+          "implied_unrounded_compute_sec": 0.33869041,
+          "infer_test_wall_sec": 96.0081,
+          "implied_unrounded_wall_sec": 96.00810288,
+          "non_compute_io_overhead_sec": 95.6694,
+          "non_compute_io_overhead_pct": 99.6472,
+          "archived_infer_ev_s_compute": 43260825.97,
+          "recalc_ev_s_compute_velox_edges_rounded_t": 43259601.42,
+          "recalc_ev_s_compute_ref_edges_rounded_t": 43121180.99,
+          "archived_infer_ev_s_wall": 152612.4,
+          "recalc_ev_s_wall_velox_edges_rounded_t": 152612.4,
+          "recalc_ev_s_wall_ref_edges_rounded_t": 152124.08,
+          "train_wall_sec": 171.7433,
+          "gnn_load_all_datasets_approx_sec": 559.0,
+          "node_eval_csv_read_and_label_sec": 140.0,
+          "peak_train_gpu_alloc_mib": 2001.89,
+          "peak_train_gpu_resv_mib": 2280.0,
+          "peak_infer_gpu_alloc_mib": 2838.47,
+          "peak_infer_gpu_resv_mib": 2892.0,
+          "io_stall_outlier": false
+        }
+      ]
+    }
+  },
+  "four_system_comparison": {
+    "THEIA_E3": {
+      "ref_test_events": 4977126,
+      "MSTC-PIDS": {
+        "timing_scope_id": "GPU_STREAM_SCORING_IN_RAM",
+        "timing_source": "table2_standardized_benchmark.json (1 isolated run, GPU 0 exclusive, bs=2048)",
+        "event_numerator": 4977126,
+        "cuda_synchronized": true,
+        "includes": [
+          "RAM mini-batching (bs=2048) & H2D transfer",
+          "Multi-scale temporal neighbor lookup & online causal history update",
+          "MSTC encoder + edge-type decoder + diagnostic semantic head forward pass",
+          "Event-level anomaly loss computation & D2H copy to NumPy RAM buffer"
+        ],
+        "excludes": [
+          "Disk loading of compact_test.npz & checkpoint",
+          "Offline TRAIN+VAL history replay warm-up (replay_seconds)",
+          "Saving test_event_scores.npz to disk",
+          "CPU Stage-3 CoAnomalyDetector (AsymAttr + Hub Isolation + Tight Bridging + Peak-Anchored Gating)"
+        ],
+        "infer_sec_standardized": 22.544,
+        "infer_ev_s_standardized": 220773.28,
+        "production_3seed_infer_sec": [
+          234.96,
+          34.34,
+          32.02
+        ],
+        "production_3seed_infer_ev_s_formula_A": 107183.11,
+        "production_3seed_infer_ev_s_formula_B": 49553.23,
+        "vram_eval_alloc_mib": 866.55,
+        "vram_eval_resv_mib": 902.0
+      },
+      "Native_ORTHRUS": {
+        "timing_scope_id": "DISK_LOAD_HASH_GPU_STREAM_FSYNC",
+        "timing_source": "RAW_TEST_SEALED.json (3-seed isolated runs, bs=512)",
+        "event_numerator": 4977126,
+        "cuda_synchronized": true,
+        "includes": [
+          "On-the-fly disk read of 15-min .TemporalData.simple files",
+          "SHA-256 verification of every TEST window file during stream",
+          "Mini-batch H2D (bs=512), GPU GraphTransformer + LastNeighborLoader forward & update",
+          "D2H copy, structured memmap write to disk (test_events_raw.npy) & os.fsync()"
+        ],
+        "excludes": [
+          "TRAIN+VAL replay warm-up (in selected_inference_exit.json wall_seconds)",
+          "CPU node aggregation & max-val thresholding (postprocess.py)"
+        ],
+        "aggregate": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            4977126,
+            4977126,
+            4977126
+          ],
+          "time_sec_per_seed": [
+            154.36951,
+            154.285786,
+            154.034175
+          ],
+          "time_sec_mean": 154.229823,
+          "time_sec_std_ddof1": 0.174531,
+          "time_sec_median": 154.285786,
+          "time_sec_sum": 462.68947,
+          "formula_A_mean_of_saved_seed_rates": 32270.87,
+          "formula_A_std_ddof1": 36.54,
+          "formula_A_mean_of_N_over_rounded_t": 32270.87,
+          "formula_B_mean_N_over_mean_t": 32270.84,
+          "formula_C_sum_N_over_sum_t": 32270.84,
+          "median_seed_rate": 32259.14,
+          "jensen_ratio_A_over_B": 1.000001,
+          "jensen_rel_inflation_pct": 0.0001
+        },
+        "vram_eval_alloc_mib": 2674.39,
+        "vram_eval_resv_mib": 7918.0
+      },
+      "VELOX": {
+        "timing_scope_id_compute": "PURE_GPU_MODEL_FORWARD_ONLY",
+        "timing_scope_id_wall": "H2D_REINDEX_GPU_FORWARD_D2H_CSV_DUMP",
+        "timing_source": "velox_artifacts/exports/*_timing.json (3-seed serial single RTX 4090)",
+        "event_numerator_archived": 5002043,
+        "event_numerator_ref": 4977126,
+        "event_numerator_diff_reason": "PIDSMaker build_orthrus_graphs.py:227-230 (`or last_batch`) flushes trailing incomplete <15-min day-end windows (+3 TWs / +24,917 edges on E3; +2 TWs / +46,883 edges on E5)",
+        "cuda_synchronized": true,
+        "compute_includes": [
+          "Pure GPU forward pass of LinearEncoder + 2-layer EdgeMLPDecoder + CrossEntropy loss on pre-loaded, pre-reindexed 15-min window"
+        ],
+        "compute_excludes": [
+          "Disk loading (load_all_datasets), featurization, H2D transfer, GraphReindexer.reindex_graph, D2H copy, pandas DataFrame, CSV disk write, node_evaluation.py"
+        ],
+        "wall_includes": [
+          "H2D transfer per 15-min TW, GraphReindexer.reindex_graph, GPU forward + edge loss, D2H copy, pandas DataFrame construction, writing 206 (E3) / 177 (E5, ~775 MiB) plain-text CSV files to NTFS disk, g.to('cpu') + empty_cache()"
+        ],
+        "wall_excludes": [
+          "Disk loading of graphs (load_all_datasets: ~6.5-9.3 min on E5)",
+          "Featurization (W2V + edge embeds)",
+          "Downstream node_evaluation.py (reading CSVs back + node aggregation + max_val_loss thresholding: ~24s E3 / 130-219s E5)"
+        ],
+        "compute_velox_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            5002043,
+            5002043,
+            5002043
+          ],
+          "time_sec_per_seed": [
+            0.4521,
+            0.436,
+            0.4457
+          ],
+          "time_sec_mean": 0.4446,
+          "time_sec_std_ddof1": 0.008106,
+          "time_sec_median": 0.4457,
+          "time_sec_sum": 1.3338,
+          "formula_A_mean_of_saved_seed_rates": 11252700.03,
+          "formula_A_std_ddof1": 205557.42,
+          "formula_A_mean_of_N_over_rounded_t": 11253162.26,
+          "formula_B_mean_N_over_mean_t": 11250659.02,
+          "formula_C_sum_N_over_sum_t": 11250659.02,
+          "median_seed_rate": 11222273.85,
+          "jensen_ratio_A_over_B": 1.000181,
+          "jensen_rel_inflation_pct": 0.0181
+        },
+        "compute_ref_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            4977126,
+            4977126,
+            4977126
+          ],
+          "time_sec_per_seed": [
+            0.4521,
+            0.436,
+            0.4457
+          ],
+          "time_sec_mean": 0.4446,
+          "time_sec_std_ddof1": 0.008106,
+          "time_sec_median": 0.4457,
+          "time_sec_sum": 1.3338,
+          "formula_A_mean_of_saved_seed_rates": 11196646.29,
+          "formula_A_std_ddof1": 204533.49,
+          "formula_A_mean_of_N_over_rounded_t": 11197106.16,
+          "formula_B_mean_N_over_mean_t": 11194615.38,
+          "formula_C_sum_N_over_sum_t": 11194615.38,
+          "median_seed_rate": 11166371.7,
+          "jensen_ratio_A_over_B": 1.000181,
+          "jensen_rel_inflation_pct": 0.0181
+        },
+        "wall_velox_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            5002043,
+            5002043,
+            5002043
+          ],
+          "time_sec_per_seed": [
+            35.1719,
+            34.5061,
+            34.7422
+          ],
+          "time_sec_mean": 34.806733,
+          "time_sec_std_ddof1": 0.337559,
+          "time_sec_median": 34.7422,
+          "time_sec_sum": 104.4202,
+          "formula_A_mean_of_saved_seed_rates": 143717.95,
+          "formula_A_std_ddof1": 1390.17,
+          "formula_A_mean_of_N_over_rounded_t": 143718.05,
+          "formula_B_mean_N_over_mean_t": 143709.06,
+          "formula_C_sum_N_over_sum_t": 143709.06,
+          "median_seed_rate": 143975.95,
+          "jensen_ratio_A_over_B": 1.000062,
+          "jensen_rel_inflation_pct": 0.0062
+        },
+        "wall_ref_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            4977126,
+            4977126,
+            4977126
+          ],
+          "time_sec_per_seed": [
+            35.1719,
+            34.5061,
+            34.7422
+          ],
+          "time_sec_mean": 34.806733,
+          "time_sec_std_ddof1": 0.337559,
+          "time_sec_median": 34.7422,
+          "time_sec_sum": 104.4202,
+          "formula_A_mean_of_saved_seed_rates": 143002.04,
+          "formula_A_std_ddof1": 1383.24,
+          "formula_A_mean_of_N_over_rounded_t": 143002.14,
+          "formula_B_mean_N_over_mean_t": 142993.19,
+          "formula_C_sum_N_over_sum_t": 142993.19,
+          "median_seed_rate": 143258.75,
+          "jensen_ratio_A_over_B": 1.000062,
+          "jensen_rel_inflation_pct": 0.0062
+        },
+        "clean_non_io_stalled_seeds_ref": null,
+        "vram_eval_alloc_mib": 5078.61,
+        "vram_eval_resv_mib": 5120.0
+      },
+      "ProvFusion": {
+        "timing_scope_id": "MULTI_VIEW_EMBED_LP_TEST_KNN_AGG_INCLUDES_TRAIN_VAL_OVERLAP",
+        "timing_source": "provfusion_artifacts/exports/*_timing.json + [LP_TIMING] (3-seed native FP32 single RTX 4090)",
+        "event_numerator_archived_raw": 4977126,
+        "event_numerator_actual_dgl_edges": 3471750,
+        "cuda_synchronized": true,
+        "includes": [
+          "embed_sec: model.embed() on TRAIN + VAL + TEST (both pure_structure and attribute models!)",
+          "lp_infer_test_sec: EdgeTypeDecoder MLP inference on TEST daily DGL graphs (TEST-only)",
+          "knn_sec: GPU Top-10 kNN on BOTH TEST and VAL splits (~77-83% of reported infer_sec!)",
+          "agg_sec: GPU scatter_reduce on BOTH TEST and VAL + CPU VAL score calibration"
+        ],
+        "excludes": [
+          "Disk loading of merged daily .pt graphs (torch.load)",
+          "Disk save of middle_results .pt",
+          "eval_voting_sec (7-view percentile voting + evaluation + plotting: 5.3-29.5s E3, 6.9-83.4s E5)"
+        ],
+        "aggregate_raw_events": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            4977126,
+            4977126,
+            4977126
+          ],
+          "time_sec_per_seed": [
+            45.4539,
+            44.62,
+            44.648
+          ],
+          "time_sec_mean": 44.9073,
+          "time_sec_std_ddof1": 0.473576,
+          "time_sec_median": 44.648,
+          "time_sec_sum": 134.7219,
+          "formula_A_mean_of_saved_seed_rates": 110839.28,
+          "formula_A_std_ddof1": 1161.83,
+          "formula_A_mean_of_N_over_rounded_t": 110839.28,
+          "formula_B_mean_N_over_mean_t": 110831.11,
+          "formula_C_sum_N_over_sum_t": 110831.11,
+          "median_seed_rate": 111474.78,
+          "jensen_ratio_A_over_B": 1.000074,
+          "jensen_rel_inflation_pct": 0.0074
+        },
+        "aggregate_dgl_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            3471750,
+            3471750,
+            3471750
+          ],
+          "time_sec_per_seed": [
+            45.4539,
+            44.62,
+            44.648
+          ],
+          "time_sec_mean": 44.9073,
+          "time_sec_std_ddof1": 0.473576,
+          "time_sec_median": 44.648,
+          "time_sec_sum": 134.7219,
+          "formula_A_mean_of_saved_seed_rates": 77314.95,
+          "formula_A_std_ddof1": 810.42,
+          "formula_A_mean_of_N_over_rounded_t": 77314.95,
+          "formula_B_mean_N_over_mean_t": 77309.26,
+          "formula_C_sum_N_over_sum_t": 77309.26,
+          "median_seed_rate": 77758.24,
+          "jensen_ratio_A_over_B": 1.000074,
+          "jensen_rel_inflation_pct": 0.0074
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "embed_sec_train_val_test": 1.0757,
+            "lp_infer_test_sec": 6.9722,
+            "knn_sec_val_and_test": 37.2897,
+            "agg_sec_val_and_test": 0.1163,
+            "eval_voting_sec_excluded": 29.4544,
+            "reported_infer_sec": 45.4539,
+            "num_test_dgl_edges": 3471750,
+            "infer_ev_s_raw": 109498.33,
+            "infer_ev_s_dgl": 76379.58
+          },
+          {
+            "seed": 1,
+            "embed_sec_train_val_test": 1.0335,
+            "lp_infer_test_sec": 6.3751,
+            "knn_sec_val_and_test": 37.1368,
+            "agg_sec_val_and_test": 0.0746,
+            "eval_voting_sec_excluded": 5.5654,
+            "reported_infer_sec": 44.62,
+            "num_test_dgl_edges": 3471750,
+            "infer_ev_s_raw": 111544.73,
+            "infer_ev_s_dgl": 77807.04
+          },
+          {
+            "seed": 2,
+            "embed_sec_train_val_test": 1.0367,
+            "lp_infer_test_sec": 6.3872,
+            "knn_sec_val_and_test": 37.1516,
+            "agg_sec_val_and_test": 0.0725,
+            "eval_voting_sec_excluded": 5.2717,
+            "reported_infer_sec": 44.648,
+            "num_test_dgl_edges": 3471750,
+            "infer_ev_s_raw": 111474.78,
+            "infer_ev_s_dgl": 77758.24
+          }
+        ],
+        "vram_eval_alloc_mib": 4128.19,
+        "vram_eval_resv_mib": 6294.0
+      },
+      "comparability_matrix": {
+        "strict_same_scope_pairs": [],
+        "reason_no_strict_end_to_end_pair": "All four systems measure different inference pipeline boundaries: (1) MSTC-PIDS standardized benchmark measures RAM-resident GPU streaming scoring without disk I/O or Stage-3 CPU CoAnomalyDetector; (2) Native_ORTHRUS measures disk-read + SHA-256 verification + GPU streaming + memmap disk write + fsync without postprocess; (3) VELOX compute measures pure GPU MLP forward only, while VELOX wall is dominated (>98.7% E3 / >99.6% E5) by pandas CSV dump to NTFS disk (with a 5.1x NTFS I/O stall on E5 Seed 1) and excludes load_all_datasets & node_evaluation.py; (4) ProvFusion measures daily-collapsed static graph multi-view embed (incl. TRAIN+VAL) + LP test infer + GPU kNN (incl. VAL) + scatter agg (incl. VAL) while excluding 7-view voting.",
+        "reported_ratios_audit": {
+          "mstc_vs_orthrus_formula_A_rate_ratio": 6.8413,
+          "mstc_vs_orthrus_formula_B_pooled_ratio": 6.8413,
+          "mstc_vs_orthrus_time_ratio": 6.8413,
+          "mstc_vs_provfusion_formula_A_rate_ratio": 1.9918,
+          "mstc_vs_provfusion_formula_B_pooled_ratio": 1.992,
+          "mstc_vs_velox_wall_formula_A_archived_ratio": 1.5362,
+          "mstc_vs_velox_wall_formula_B_pooled_velox_edges_ratio": 1.5363,
+          "mstc_vs_velox_wall_formula_B_pooled_ref_edges_ratio": 1.5439,
+          "mstc_vs_velox_wall_median_seed_ratio": 1.5334,
+          "strict_speedup_claim_allowed": false,
+          "allowed_comparison_statement": "Reported-scope throughput reference only (must annotate exact timing boundaries and aggregation formula; do NOT claim strict end-to-end speedup ratios across mismatched scopes)."
+        }
+      }
+    },
+    "THEIA_E5": {
+      "ref_test_events": 14605144,
+      "MSTC-PIDS": {
+        "timing_scope_id": "GPU_STREAM_SCORING_IN_RAM",
+        "timing_source": "table2_standardized_benchmark.json (1 isolated run, GPU 0 exclusive, bs=2048)",
+        "event_numerator": 14605144,
+        "cuda_synchronized": true,
+        "includes": [
+          "RAM mini-batching (bs=2048) & H2D transfer",
+          "Multi-scale temporal neighbor lookup & online causal history update",
+          "MSTC encoder + edge-type decoder + diagnostic semantic head forward pass",
+          "Event-level anomaly loss computation & D2H copy to NumPy RAM buffer"
+        ],
+        "excludes": [
+          "Disk loading of compact_test.npz & checkpoint",
+          "Offline TRAIN+VAL history replay warm-up (replay_seconds)",
+          "Saving test_event_scores.npz to disk",
+          "CPU Stage-3 CoAnomalyDetector (AsymAttr + Hub Isolation + Tight Bridging + Peak-Anchored Gating)"
+        ],
+        "infer_sec_standardized": 90.417,
+        "infer_ev_s_standardized": 161530.65,
+        "production_3seed_infer_sec": [
+          302.04,
+          159.76,
+          202.07
+        ],
+        "production_3seed_infer_ev_s_formula_A": 70684.25,
+        "production_3seed_infer_ev_s_formula_B": 66000.02,
+        "vram_eval_alloc_mib": 1166.6,
+        "vram_eval_resv_mib": 1182.0
+      },
+      "Native_ORTHRUS": {
+        "timing_scope_id": "DISK_LOAD_HASH_GPU_STREAM_FSYNC",
+        "timing_source": "RAW_TEST_SEALED.json (3-seed isolated runs, bs=512)",
+        "event_numerator": 14605144,
+        "cuda_synchronized": true,
+        "includes": [
+          "On-the-fly disk read of 15-min .TemporalData.simple files",
+          "SHA-256 verification of every TEST window file during stream",
+          "Mini-batch H2D (bs=512), GPU GraphTransformer + LastNeighborLoader forward & update",
+          "D2H copy, structured memmap write to disk (test_events_raw.npy) & os.fsync()"
+        ],
+        "excludes": [
+          "TRAIN+VAL replay warm-up (in selected_inference_exit.json wall_seconds)",
+          "CPU node aggregation & max-val thresholding (postprocess.py)"
+        ],
+        "aggregate": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14605144,
+            14605144,
+            14605144
+          ],
+          "time_sec_per_seed": [
+            1996.913154,
+            656.18953,
+            1131.088167
+          ],
+          "time_sec_mean": 1261.396951,
+          "time_sec_std_ddof1": 679.794266,
+          "time_sec_median": 1131.088167,
+          "time_sec_sum": 3784.190852,
+          "formula_A_mean_of_saved_seed_rates": 14161.28,
+          "formula_A_std_ddof1": 7549.69,
+          "formula_A_mean_of_N_over_rounded_t": 14161.28,
+          "formula_B_mean_N_over_mean_t": 11578.55,
+          "formula_C_sum_N_over_sum_t": 11578.55,
+          "median_seed_rate": 12912.47,
+          "jensen_ratio_A_over_B": 1.223062,
+          "jensen_rel_inflation_pct": 22.3062
+        },
+        "vram_eval_alloc_mib": 4033.33,
+        "vram_eval_resv_mib": 11640.0
+      },
+      "VELOX": {
+        "timing_scope_id_compute": "PURE_GPU_MODEL_FORWARD_ONLY",
+        "timing_scope_id_wall": "H2D_REINDEX_GPU_FORWARD_D2H_CSV_DUMP",
+        "timing_source": "velox_artifacts/exports/*_timing.json (3-seed serial single RTX 4090)",
+        "event_numerator_archived": 14652027,
+        "event_numerator_ref": 14605144,
+        "event_numerator_diff_reason": "PIDSMaker build_orthrus_graphs.py:227-230 (`or last_batch`) flushes trailing incomplete <15-min day-end windows (+3 TWs / +24,917 edges on E3; +2 TWs / +46,883 edges on E5)",
+        "cuda_synchronized": true,
+        "compute_includes": [
+          "Pure GPU forward pass of LinearEncoder + 2-layer EdgeMLPDecoder + CrossEntropy loss on pre-loaded, pre-reindexed 15-min window"
+        ],
+        "compute_excludes": [
+          "Disk loading (load_all_datasets), featurization, H2D transfer, GraphReindexer.reindex_graph, D2H copy, pandas DataFrame, CSV disk write, node_evaluation.py"
+        ],
+        "wall_includes": [
+          "H2D transfer per 15-min TW, GraphReindexer.reindex_graph, GPU forward + edge loss, D2H copy, pandas DataFrame construction, writing 206 (E3) / 177 (E5, ~775 MiB) plain-text CSV files to NTFS disk, g.to('cpu') + empty_cache()"
+        ],
+        "wall_excludes": [
+          "Disk loading of graphs (load_all_datasets: ~6.5-9.3 min on E5)",
+          "Featurization (W2V + edge embeds)",
+          "Downstream node_evaluation.py (reading CSVs back + node aggregation + max_val_loss thresholding: ~24s E3 / 130-219s E5)"
+        ],
+        "compute_velox_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14652027,
+            14652027,
+            14652027
+          ],
+          "time_sec_per_seed": [
+            0.3507,
+            0.3412,
+            0.3387
+          ],
+          "time_sec_mean": 0.343533,
+          "time_sec_std_ddof1": 0.006331,
+          "time_sec_median": 0.3412,
+          "time_sec_sum": 1.0306,
+          "formula_A_mean_of_saved_seed_rates": 42660110.56,
+          "formula_A_std_ddof1": 777986.04,
+          "formula_A_mean_of_N_over_rounded_t": 42660537.26,
+          "formula_B_mean_N_over_mean_t": 42650961.58,
+          "formula_C_sum_N_over_sum_t": 42650961.58,
+          "median_seed_rate": 42938214.64,
+          "jensen_ratio_A_over_B": 1.000215,
+          "jensen_rel_inflation_pct": 0.0215
+        },
+        "compute_ref_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14605144,
+            14605144,
+            14605144
+          ],
+          "time_sec_per_seed": [
+            0.3507,
+            0.3412,
+            0.3387
+          ],
+          "time_sec_mean": 0.343533,
+          "time_sec_std_ddof1": 0.006331,
+          "time_sec_median": 0.3412,
+          "time_sec_sum": 1.0306,
+          "formula_A_mean_of_saved_seed_rates": 42523608.7,
+          "formula_A_std_ddof1": 775496.79,
+          "formula_A_mean_of_N_over_rounded_t": 42524033.69,
+          "formula_B_mean_N_over_mean_t": 42514488.65,
+          "formula_C_sum_N_over_sum_t": 42514488.65,
+          "median_seed_rate": 42800823.08,
+          "jensen_ratio_A_over_B": 1.000215,
+          "jensen_rel_inflation_pct": 0.0215
+        },
+        "wall_velox_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14652027,
+            14652027,
+            14652027
+          ],
+          "time_sec_per_seed": [
+            95.9529,
+            490.2671,
+            96.0081
+          ],
+          "time_sec_mean": 227.409367,
+          "time_sec_std_ddof1": 227.641476,
+          "time_sec_median": 96.0081,
+          "time_sec_sum": 682.2281,
+          "formula_A_mean_of_saved_seed_rates": 111732.81,
+          "formula_A_std_ddof1": 70881.6,
+          "formula_A_mean_of_N_over_rounded_t": 111732.8,
+          "formula_B_mean_N_over_mean_t": 64430.18,
+          "formula_C_sum_N_over_sum_t": 64430.18,
+          "median_seed_rate": 152612.4,
+          "jensen_ratio_A_over_B": 1.734169,
+          "jensen_rel_inflation_pct": 73.4169
+        },
+        "wall_ref_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14605144,
+            14605144,
+            14605144
+          ],
+          "time_sec_per_seed": [
+            95.9529,
+            490.2671,
+            96.0081
+          ],
+          "time_sec_mean": 227.409367,
+          "time_sec_std_ddof1": 227.641476,
+          "time_sec_median": 96.0081,
+          "time_sec_sum": 682.2281,
+          "formula_A_mean_of_saved_seed_rates": 111375.29,
+          "formula_A_std_ddof1": 70654.8,
+          "formula_A_mean_of_N_over_rounded_t": 111375.28,
+          "formula_B_mean_N_over_mean_t": 64224.02,
+          "formula_C_sum_N_over_sum_t": 64224.02,
+          "median_seed_rate": 152124.08,
+          "jensen_ratio_A_over_B": 1.734169,
+          "jensen_rel_inflation_pct": 73.4169
+        },
+        "clean_non_io_stalled_seeds_ref": {
+          "included_seeds": [
+            0,
+            2
+          ],
+          "excluded_seed": 1,
+          "exclusion_reason": "NTFS/fuseblk disk CSV write I/O stall (1.62 MiB/s vs ~8.1 MiB/s; wall 490.27s vs 95.95s/96.01s, while GPU compute remained 0.3412s)",
+          "wall_velox_edges": {
+            "n_seeds": 2,
+            "edges_per_seed": [
+              14652027,
+              14652027
+            ],
+            "time_sec_per_seed": [
+              95.9529,
+              96.0081
+            ],
+            "time_sec_mean": 95.9805,
+            "time_sec_std_ddof1": 0.039032,
+            "time_sec_median": 95.9805,
+            "time_sec_sum": 191.961,
+            "formula_A_mean_of_saved_seed_rates": 152656.31,
+            "formula_A_std_ddof1": 62.1,
+            "formula_A_mean_of_N_over_rounded_t": 152656.3,
+            "formula_B_mean_N_over_mean_t": 152656.29,
+            "formula_C_sum_N_over_sum_t": 152656.29,
+            "median_seed_rate": 152656.31,
+            "jensen_ratio_A_over_B": 1.0,
+            "jensen_rel_inflation_pct": 0.0
+          },
+          "wall_ref_edges": {
+            "n_seeds": 2,
+            "edges_per_seed": [
+              14605144,
+              14605144
+            ],
+            "time_sec_per_seed": [
+              95.9529,
+              96.0081
+            ],
+            "time_sec_mean": 95.9805,
+            "time_sec_std_ddof1": 0.039032,
+            "time_sec_median": 95.9805,
+            "time_sec_sum": 191.961,
+            "formula_A_mean_of_saved_seed_rates": 152167.85,
+            "formula_A_std_ddof1": 61.9,
+            "formula_A_mean_of_N_over_rounded_t": 152167.84,
+            "formula_B_mean_N_over_mean_t": 152167.83,
+            "formula_C_sum_N_over_sum_t": 152167.83,
+            "median_seed_rate": 152167.85,
+            "jensen_ratio_A_over_B": 1.0,
+            "jensen_rel_inflation_pct": 0.0
+          }
+        },
+        "vram_eval_alloc_mib": 2838.47,
+        "vram_eval_resv_mib": 2892.0
+      },
+      "ProvFusion": {
+        "timing_scope_id": "MULTI_VIEW_EMBED_LP_TEST_KNN_AGG_INCLUDES_TRAIN_VAL_OVERLAP",
+        "timing_source": "provfusion_artifacts/exports/*_timing.json + [LP_TIMING] (3-seed native FP32 single RTX 4090)",
+        "event_numerator_archived_raw": 14605144,
+        "event_numerator_actual_dgl_edges": 11388781,
+        "cuda_synchronized": true,
+        "includes": [
+          "embed_sec: model.embed() on TRAIN + VAL + TEST (both pure_structure and attribute models!)",
+          "lp_infer_test_sec: EdgeTypeDecoder MLP inference on TEST daily DGL graphs (TEST-only)",
+          "knn_sec: GPU Top-10 kNN on BOTH TEST and VAL splits (~77-83% of reported infer_sec!)",
+          "agg_sec: GPU scatter_reduce on BOTH TEST and VAL + CPU VAL score calibration"
+        ],
+        "excludes": [
+          "Disk loading of merged daily .pt graphs (torch.load)",
+          "Disk save of middle_results .pt",
+          "eval_voting_sec (7-view percentile voting + evaluation + plotting: 5.3-29.5s E3, 6.9-83.4s E5)"
+        ],
+        "aggregate_raw_events": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            14605144,
+            14605144,
+            14605144
+          ],
+          "time_sec_per_seed": [
+            117.9044,
+            116.5301,
+            113.9535
+          ],
+          "time_sec_mean": 116.129333,
+          "time_sec_std_ddof1": 2.005708,
+          "time_sec_median": 116.5301,
+          "time_sec_sum": 348.388,
+          "formula_A_mean_of_saved_seed_rates": 125791.33,
+          "formula_A_std_ddof1": 2183.68,
+          "formula_A_mean_of_N_over_rounded_t": 125791.33,
+          "formula_B_mean_N_over_mean_t": 125766.19,
+          "formula_C_sum_N_over_sum_t": 125766.19,
+          "median_seed_rate": 125333.66,
+          "jensen_ratio_A_over_B": 1.0002,
+          "jensen_rel_inflation_pct": 0.02
+        },
+        "aggregate_dgl_edges": {
+          "n_seeds": 3,
+          "edges_per_seed": [
+            11388781,
+            11388781,
+            11388781
+          ],
+          "time_sec_per_seed": [
+            117.9044,
+            116.5301,
+            113.9535
+          ],
+          "time_sec_mean": 116.129333,
+          "time_sec_std_ddof1": 2.005708,
+          "time_sec_median": 116.5301,
+          "time_sec_sum": 348.388,
+          "formula_A_mean_of_saved_seed_rates": 98089.41,
+          "formula_A_std_ddof1": 1702.79,
+          "formula_A_mean_of_N_over_rounded_t": 98089.41,
+          "formula_B_mean_N_over_mean_t": 98069.8,
+          "formula_C_sum_N_over_sum_t": 98069.8,
+          "median_seed_rate": 97732.53,
+          "jensen_ratio_A_over_B": 1.0002,
+          "jensen_rel_inflation_pct": 0.02
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "embed_sec_train_val_test": 3.0364,
+            "lp_infer_test_sec": 25.1671,
+            "knn_sec_val_and_test": 89.5837,
+            "agg_sec_val_and_test": 0.1172,
+            "eval_voting_sec_excluded": 83.3724,
+            "reported_infer_sec": 117.9044,
+            "num_test_dgl_edges": 11388781,
+            "infer_ev_s_raw": 123872.76,
+            "infer_ev_s_dgl": 96593.35
+          },
+          {
+            "seed": 1,
+            "embed_sec_train_val_test": 2.8617,
+            "lp_infer_test_sec": 23.7615,
+            "knn_sec_val_and_test": 89.7327,
+            "agg_sec_val_and_test": 0.1742,
+            "eval_voting_sec_excluded": 11.2948,
+            "reported_infer_sec": 116.5301,
+            "num_test_dgl_edges": 11388781,
+            "infer_ev_s_raw": 125333.66,
+            "infer_ev_s_dgl": 97732.53
+          },
+          {
+            "seed": 2,
+            "embed_sec_train_val_test": 3.226,
+            "lp_infer_test_sec": 21.2613,
+            "knn_sec_val_and_test": 89.3442,
+            "agg_sec_val_and_test": 0.122,
+            "eval_voting_sec_excluded": 6.8678,
+            "reported_infer_sec": 113.9535,
+            "num_test_dgl_edges": 11388781,
+            "infer_ev_s_raw": 128167.58,
+            "infer_ev_s_dgl": 99942.35
+          }
+        ],
+        "vram_eval_alloc_mib": 13051.82,
+        "vram_eval_resv_mib": 20376.0
+      },
+      "comparability_matrix": {
+        "strict_same_scope_pairs": [],
+        "reason_no_strict_end_to_end_pair": "All four systems measure different inference pipeline boundaries: (1) MSTC-PIDS standardized benchmark measures RAM-resident GPU streaming scoring without disk I/O or Stage-3 CPU CoAnomalyDetector; (2) Native_ORTHRUS measures disk-read + SHA-256 verification + GPU streaming + memmap disk write + fsync without postprocess; (3) VELOX compute measures pure GPU MLP forward only, while VELOX wall is dominated (>98.7% E3 / >99.6% E5) by pandas CSV dump to NTFS disk (with a 5.1x NTFS I/O stall on E5 Seed 1) and excludes load_all_datasets & node_evaluation.py; (4) ProvFusion measures daily-collapsed static graph multi-view embed (incl. TRAIN+VAL) + LP test infer + GPU kNN (incl. VAL) + scatter agg (incl. VAL) while excluding 7-view voting.",
+        "reported_ratios_audit": {
+          "mstc_vs_orthrus_formula_A_rate_ratio": 11.4065,
+          "mstc_vs_orthrus_formula_B_pooled_ratio": 13.9509,
+          "mstc_vs_orthrus_time_ratio": 13.9509,
+          "mstc_vs_provfusion_formula_A_rate_ratio": 1.2841,
+          "mstc_vs_provfusion_formula_B_pooled_ratio": 1.2844,
+          "mstc_vs_velox_wall_formula_A_archived_ratio": 1.4457,
+          "mstc_vs_velox_wall_formula_B_pooled_velox_edges_ratio": 2.5071,
+          "mstc_vs_velox_wall_formula_B_pooled_ref_edges_ratio": 2.5151,
+          "mstc_vs_velox_wall_median_seed_ratio": 1.0584,
+          "strict_speedup_claim_allowed": false,
+          "allowed_comparison_statement": "Reported-scope throughput reference only (must annotate exact timing boundaries and aggregation formula; do NOT claim strict end-to-end speedup ratios across mismatched scopes)."
+        }
+      }
+    }
+  }
+}

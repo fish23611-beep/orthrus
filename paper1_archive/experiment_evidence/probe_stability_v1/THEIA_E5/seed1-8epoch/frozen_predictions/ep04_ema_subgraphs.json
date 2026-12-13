@@ -1,0 +1,845 @@
+{
+  "label": "ep04_ema",
+  "epoch": 4,
+  "weight_source": "ema",
+  "tau_ev_full_val": 3.173662099732663,
+  "tau_ev_val1": 3.173662099732663,
+  "n_qualifying_subgraphs_test": 47,
+  "n_qualifying_subgraphs_val2": 0,
+  "val_tail_stats_full": {
+    "n_val_nodes": 234896,
+    "val_top1_asym": 8.97376537322998,
+    "val_top2_asym": 8.964396476745605,
+    "val_top3_asym": 8.916440963745117,
+    "val_mean_top1_3_asym": 8.951534271240234,
+    "val_q99_9_asym": 3.156123161315918,
+    "val_q99_99_asym": 7.946227039337191,
+    "tail_ratio_top1_over_top2": 1.0010451229492894
+  },
+  "val_tail_stats_val1": {
+    "n_val_nodes": 147043,
+    "val_top1_asym": 8.97376537322998,
+    "val_top2_asym": 8.964396476745605,
+    "val_top3_asym": 8.916440963745117,
+    "val_mean_top1_3_asym": 8.951534271240234,
+    "val_q99_9_asym": 2.9963622093200684,
+    "val_q99_99_asym": 7.9444727081298225,
+    "tail_ratio_top1_over_top2": 1.0010451229492894
+  },
+  "gate_summary_label_free": {
+    "G1_val_max_1.00": {
+      "tau_high_full_val": 8.97376537322998,
+      "tau_high_val1": 8.97376537322998,
+      "test_n_predicted_positive_nodes": 130,
+      "test_n_alerted_subgraphs": 29,
+      "val_50_50_fp_nodes": 0,
+      "val_50_50_alerted_subgraphs": 0
+    },
+    "G2_val_top2_1.00": {
+      "tau_high_full_val": 8.964396476745605,
+      "tau_high_val1": 8.964396476745605,
+      "test_n_predicted_positive_nodes": 130,
+      "test_n_alerted_subgraphs": 29,
+      "val_50_50_fp_nodes": 0,
+      "val_50_50_alerted_subgraphs": 0
+    },
+    "G3_val_top2_1.05": {
+      "tau_high_full_val": 9.412616300582886,
+      "tau_high_val1": 9.412616300582886,
+      "test_n_predicted_positive_nodes": 130,
+      "test_n_alerted_subgraphs": 29,
+      "val_50_50_fp_nodes": 0,
+      "val_50_50_alerted_subgraphs": 0
+    },
+    "G4_mean_top1_3_1.05": {
+      "tau_high_full_val": 9.399110984802247,
+      "tau_high_val1": 9.399110984802247,
+      "test_n_predicted_positive_nodes": 130,
+      "test_n_alerted_subgraphs": 29,
+      "val_50_50_fp_nodes": 0,
+      "val_50_50_alerted_subgraphs": 0
+    }
+  },
+  "subgraphs_sorted_by_peak": [
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 10.652009433542894,
+      "n_unique_edges": 48,
+      "n_active_nodes": 51,
+      "active_nodes": [
+        83940,
+        83941,
+        83942,
+        83943,
+        83944,
+        83945,
+        83946,
+        83947,
+        83948,
+        83949,
+        83950,
+        83951,
+        83952,
+        83953,
+        83954,
+        83955,
+        83956,
+        83957,
+        83958,
+        83959,
+        83960,
+        83961,
+        83962,
+        83963,
+        83964,
+        83965,
+        83966,
+        83967,
+        83968,
+        83969,
+        83970,
+        83971,
+        83972,
+        83973,
+        83974,
+        83975,
+        83976,
+        83977,
+        83978,
+        83979,
+        83980,
+        83981,
+        83982,
+        83983,
+        83984,
+        83985,
+        83986,
+        83987,
+        532248,
+        532251,
+        532273
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        83988,
+        83989
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        83990,
+        83991,
+        83992
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        83993,
+        83994
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        83996,
+        83997,
+        83998
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84002,
+        84003,
+        84004
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84005,
+        84006,
+        84007
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84008,
+        84009,
+        84010
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84011,
+        84012,
+        84013
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84014,
+        84015,
+        84016
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84017,
+        84018,
+        84019
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84020,
+        84021,
+        84022
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84023,
+        84024,
+        84025
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 8.00585279762805,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84026,
+        84027,
+        84028
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 6.941673206347487,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        83999,
+        84001
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.904657403750069,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84080,
+        84081,
+        84082
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.860643875490286,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84068,
+        84069,
+        84070
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.860643875490286,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84071,
+        84072,
+        84073
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.860643875490286,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84074,
+        84075,
+        84076
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.860643875490286,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84077,
+        84078,
+        84079
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 5.228967041791391,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84047,
+        84048,
+        84049
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 3.9006405436100464,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84029,
+        84030,
+        84031
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 3.9006405436100464,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        84044,
+        84045
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 3.4273912638035533,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84050,
+        84051,
+        84052
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 3.2114191987832403,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        84083,
+        84084
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 2.994456038430977,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84053,
+        84054,
+        84055
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 2.594805727356486,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        83987,
+        84056,
+        84057,
+        84058
+      ]
+    },
+    {
+      "max_active_node_score": 11.019735336303711,
+      "energy": 1.1167782375112245,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        83987,
+        84043,
+        532366
+      ]
+    },
+    {
+      "max_active_node_score": 10.994100570678711,
+      "energy": 5.993902978831864,
+      "n_unique_edges": 2,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        32155,
+        706579,
+        706580,
+        1901451
+      ]
+    },
+    {
+      "max_active_node_score": 8.721004486083984,
+      "energy": 3.2572932336907234,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        642447,
+        642450,
+        642467,
+        1302606
+      ]
+    },
+    {
+      "max_active_node_score": 8.707566261291504,
+      "energy": 6.389872109410806,
+      "n_unique_edges": 12,
+      "n_active_nodes": 6,
+      "active_nodes": [
+        440773,
+        1558705,
+        1721511,
+        1721514,
+        1721515,
+        1721518
+      ]
+    },
+    {
+      "max_active_node_score": 8.596163749694824,
+      "energy": 2.7262721444067957,
+      "n_unique_edges": 3,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        706517,
+        706528,
+        1899895
+      ]
+    },
+    {
+      "max_active_node_score": 8.498944282531738,
+      "energy": 6.684163776743722,
+      "n_unique_edges": 4,
+      "n_active_nodes": 7,
+      "active_nodes": [
+        642460,
+        642477,
+        642488,
+        642492,
+        1302634,
+        1302706,
+        1302708
+      ]
+    },
+    {
+      "max_active_node_score": 8.436613082885742,
+      "energy": 4.595572437647561,
+      "n_unique_edges": 7,
+      "n_active_nodes": 9,
+      "active_nodes": [
+        36764,
+        457609,
+        457688,
+        457701,
+        457732,
+        457738,
+        457776,
+        1723280,
+        1723292
+      ]
+    },
+    {
+      "max_active_node_score": 8.32553768157959,
+      "energy": 2.3974780263057265,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        457587,
+        457594,
+        1687430
+      ]
+    },
+    {
+      "max_active_node_score": 7.751608848571777,
+      "energy": 6.41607264337828,
+      "n_unique_edges": 5,
+      "n_active_nodes": 6,
+      "active_nodes": [
+        642646,
+        1303633,
+        1303667,
+        1718114,
+        1718115,
+        1721822
+      ]
+    },
+    {
+      "max_active_node_score": 7.608896732330322,
+      "energy": 4.472350654925215,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        642580,
+        642653,
+        1303293
+      ]
+    },
+    {
+      "max_active_node_score": 7.583765983581543,
+      "energy": 3.8034337313501636,
+      "n_unique_edges": 79,
+      "n_active_nodes": 80,
+      "active_nodes": [
+        32071,
+        32072,
+        32073,
+        32074,
+        32075,
+        32076,
+        32077,
+        32078,
+        32079,
+        32080,
+        32081,
+        32082,
+        32083,
+        32084,
+        32085,
+        32086,
+        32087,
+        32088,
+        32089,
+        32090,
+        32091,
+        32092,
+        32093,
+        32094,
+        32095,
+        32096,
+        32097,
+        32098,
+        32099,
+        32100,
+        32101,
+        32102,
+        32103,
+        32105,
+        32106,
+        32107,
+        32108,
+        32109,
+        32110,
+        32111,
+        32112,
+        32113,
+        32114,
+        32115,
+        32116,
+        32117,
+        32118,
+        32119,
+        32120,
+        32121,
+        32122,
+        32123,
+        32124,
+        32125,
+        32126,
+        32127,
+        32128,
+        32129,
+        32130,
+        32131,
+        32132,
+        32133,
+        32134,
+        32135,
+        32136,
+        32137,
+        32138,
+        32139,
+        32140,
+        32141,
+        32142,
+        32143,
+        32144,
+        32145,
+        32146,
+        32147,
+        32148,
+        32149,
+        32150,
+        706506
+      ]
+    },
+    {
+      "max_active_node_score": 7.420576095581055,
+      "energy": 6.291413286096813,
+      "n_unique_edges": 7,
+      "n_active_nodes": 7,
+      "active_nodes": [
+        642585,
+        642586,
+        642627,
+        642628,
+        1303300,
+        1303394,
+        1303480
+      ]
+    },
+    {
+      "max_active_node_score": 6.946405410766602,
+      "energy": 5.080276505543723,
+      "n_unique_edges": 4,
+      "n_active_nodes": 5,
+      "active_nodes": [
+        642599,
+        1723291,
+        1723293,
+        1723294,
+        1723295
+      ]
+    },
+    {
+      "max_active_node_score": 6.649473667144775,
+      "energy": 2.843943939042634,
+      "n_unique_edges": 4,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        439119,
+        439239,
+        439827,
+        1718051
+      ]
+    },
+    {
+      "max_active_node_score": 6.536107540130615,
+      "energy": 4.285951410597264,
+      "n_unique_edges": 3,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        692911,
+        1722468,
+        1722520,
+        1722594
+      ]
+    },
+    {
+      "max_active_node_score": 6.2941484451293945,
+      "energy": 4.201964501540508,
+      "n_unique_edges": 4,
+      "n_active_nodes": 5,
+      "active_nodes": [
+        436233,
+        1718838,
+        1718839,
+        1718840,
+        1718841
+      ]
+    },
+    {
+      "max_active_node_score": 5.407022953033447,
+      "energy": 1.7820647559514444,
+      "n_unique_edges": 2,
+      "n_active_nodes": 3,
+      "active_nodes": [
+        440252,
+        445688,
+        1722835
+      ]
+    },
+    {
+      "max_active_node_score": 4.690284729003906,
+      "energy": 1.779433304134437,
+      "n_unique_edges": 2,
+      "n_active_nodes": 4,
+      "active_nodes": [
+        708467,
+        708476,
+        1901546,
+        1901569
+      ]
+    },
+    {
+      "max_active_node_score": 3.5996036529541016,
+      "energy": 0.5973231742803514,
+      "n_unique_edges": 49,
+      "n_active_nodes": 50,
+      "active_nodes": [
+        31045,
+        31046,
+        31047,
+        31048,
+        31049,
+        31050,
+        31051,
+        31052,
+        31053,
+        31054,
+        31055,
+        31056,
+        31057,
+        31058,
+        31059,
+        31060,
+        31061,
+        31062,
+        31063,
+        31064,
+        31065,
+        31066,
+        31067,
+        31068,
+        31069,
+        31070,
+        31071,
+        31072,
+        31073,
+        31074,
+        31075,
+        31076,
+        31077,
+        31078,
+        31079,
+        31080,
+        31081,
+        31082,
+        31083,
+        31084,
+        31085,
+        31086,
+        31087,
+        31088,
+        31089,
+        31090,
+        31091,
+        31092,
+        31093,
+        692896
+      ]
+    },
+    {
+      "max_active_node_score": 3.2253172397613525,
+      "energy": 0.060606293696768634,
+      "n_unique_edges": 43,
+      "n_active_nodes": 44,
+      "active_nodes": [
+        27934,
+        27935,
+        27936,
+        27937,
+        27938,
+        27939,
+        27940,
+        27941,
+        27943,
+        27944,
+        27945,
+        27946,
+        27947,
+        27948,
+        27949,
+        27950,
+        27951,
+        27952,
+        27953,
+        27954,
+        27955,
+        27956,
+        27958,
+        27959,
+        27960,
+        27961,
+        27962,
+        27963,
+        27964,
+        27965,
+        27966,
+        27967,
+        27968,
+        27969,
+        27970,
+        27971,
+        27972,
+        27973,
+        27974,
+        27975,
+        27976,
+        27977,
+        27978,
+        439812
+      ]
+    }
+  ]
+}

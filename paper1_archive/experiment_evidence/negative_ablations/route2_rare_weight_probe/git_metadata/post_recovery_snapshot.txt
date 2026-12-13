@@ -1,0 +1,15 @@
+timestamp: 2026-11-30 14:03:26 +0800
+branch: paper/mstc-route-a-final-20261125
+head_commit: d9d3479ecb02144b5f7647e817f6913b694f6241
+temp_branch:   exp/route2-rare-weight-probe
+stash_list:
+stash@{0}: On exp/route2-rare-weight-probe: route2-rare-weight-probe-fail-archive
+stash_0_hash: 6f025b956ed9ccdd3b4b0854c794817c0ba45275
+git_status_short:
+?? analyses/paper_figures/.qa/
+git_worktree_list:
+/tmp/mstc-nta-p0-git-20261120             3c95fd3 [perf/nta-val-test-seed0]
+/tmp/orthrus-mstc-phase2-20261122         d9d3479 [paper/mstc-route-a-final-20261125]
+/tmp/orthrus-nta-p0-20261120              e160b88 [perf/nta-p0-wallclock-20261120]
+/tmp/orthrus-nta-p0-baseline-20261120     3c95fd3 (detached HEAD)
+/tmp/orthrus-nta-stratified-cal-20261122  e160b88 [feat/nta-stratified-calibration-v1]

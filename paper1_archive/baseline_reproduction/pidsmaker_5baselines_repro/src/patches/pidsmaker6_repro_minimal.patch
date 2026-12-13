@@ -1,0 +1,1155 @@
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/config/config.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/config/config.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/config/config.py	2026-12-08 10:04:26.441305600 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/config/config.py	2026-12-09 15:52:26.367141400 +0800
+@@ -48,9 +48,6 @@
+             "2018-04-03",
+             "2018-04-04",
+             "2018-04-05",
+-            "2018-04-06",
+-            "2018-04-07",
+-            "2018-04-08",
+         ],
+         "val_dates": ["2018-04-09"],
+         "test_dates": ["2018-04-10", "2018-04-12", "2018-04-13"],
+@@ -1930,7 +1927,7 @@
+         ),
+         "best_model_selection": Arg(
+             str,
+-            vals=OR(["best_adp", "best_discrimination", "best_ap@10", "best_val_score", "best_mcc", "last_epoch"]),
++            vals=OR(["best_adp", "best_discrimination", "best_ap@10", "best_val_score", "best_mcc", "last_epoch", "min_val_loss"]),
+             desc="Strategy to select the best model across epochs. `best_adp` selects the best model based on the highest ADP score, `best_discrimination` \
+                                     selects the model that does the best separation between top-score TPs and top-score FPs. These two use test labels. \
+                                     `best_val_score` selects the model with the best score on validation data computed by the objective \
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/evaluation_methods/node_evaluation.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/evaluation_methods/node_evaluation.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/evaluation_methods/node_evaluation.py	2026-12-08 10:04:26.185871500 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/evaluation_methods/node_evaluation.py	2026-12-09 15:55:42.646451900 +0800
+@@ -11,6 +11,7 @@
+ """
+ 
+ import os
++import time
+ from collections import defaultdict
+ 
+ import numpy as np
+@@ -43,6 +44,7 @@
+ from pidsmaker.utils.dataset_utils import get_node_to_path_and_type
+ from pidsmaker.utils.labelling import get_GP_of_each_attack
+ from pidsmaker.utils.loss_files import compact_int_columns, read_losses
++from pidsmaker.utils.repro_telemetry import export_unified_predictions, merge_phase_metrics
+ from pidsmaker.utils.utils import (
+     get_all_graphs_for_dates,
+     listdir_sorted,
+@@ -98,11 +100,9 @@
+ 
+     threshold_method = cfg.evaluation.node_evaluation.threshold_method
+     alpha = cfg.evaluation.node_evaluation.max_val_loss.alpha or 1.0
+-    if threshold_method == "magic":
+-        thr = get_threshold(test_tw_path, threshold_method, alpha)
+-    else:
+-        thr = get_threshold(val_tw_path, threshold_method, alpha)
+-    log(f"threshold {thr:.3f}  ({threshold_method})")
++    # Strict Val-Only calibration (including MAGIC: mean(val_magic_score) instead of test_tw_path)
++    thr = get_threshold(val_tw_path, threshold_method, alpha)
++    log(f"threshold {thr:.3f}  ({threshold_method}, val-calibrated)")
+ 
+     use_dst = cfg.evaluation.node_evaluation.use_dst_node_loss
+ 
+@@ -173,9 +173,7 @@
+     threshold_method = cfg.evaluation.node_evaluation.threshold_method
+     alpha = cfg.evaluation.node_evaluation.max_val_loss.alpha or 1.0
+     thr_by_type = None
+-    if threshold_method == "magic":
+-        thr = get_threshold(test_tw_path, threshold_method, alpha)
+-    elif threshold_method == "ocrapt":
++    if threshold_method == "ocrapt":
+         thr_by_type = get_threshold_per_type(
+             val_tw_path, cfg,
+             min_contamination=cfg.evaluation.node_evaluation.ocrapt_min_contamination,
+@@ -183,9 +181,10 @@
+         )
+         thr = float(np.mean(list(thr_by_type.values()))) if thr_by_type else 0.0
+     else:
++        # Strict Val-Only calibration (including MAGIC: mean(val_magic_score) instead of test_tw_path)
+         thr = get_threshold(val_tw_path, threshold_method, alpha)
+     log(
+-        f"threshold {thr:.3f}  ({threshold_method})"
++        f"threshold {thr:.3f}  ({threshold_method}, val-calibrated)"
+         + (f"  per type: {thr_by_type}" if thr_by_type else "")
+     )
+ 
+@@ -290,12 +289,22 @@
+     tw_to_malicious_nodes,
+     **kwargs,
+ ):
++    t_post0 = time.perf_counter()
+     if cfg._is_node_level and not cfg._is_hybrid_loss:
+         get_preds_fn = get_node_predictions_node_level
+     else:
+         get_preds_fn = get_node_predictions
+ 
+     results, thr, edge_records = get_preds_fn(cfg=cfg, val_tw_path=val_tw_path, test_tw_path=test_tw_path)
++    export_unified_predictions(
++        cfg=cfg,
++        model_epoch_dir=model_epoch_dir,
++        val_tw_path=val_tw_path,
++        results=results,
++        thr=thr,
++    )
++    t_post_core = time.perf_counter() - t_post0
++    merge_phase_metrics({"postproc": {"node_agg_thresh_export_s": round(float(t_post_core), 6)}})
+ 
+     # save results for future checking
+     # os.makedirs(cfg.evaluation._results_dir, exist_ok=True)
+@@ -460,5 +469,6 @@
+     stats["model_path"] = model_path
+     stats[REPORT_KEY] = report
+ 
++    merge_phase_metrics({"postproc": {"evaluation_fn_total_s": round(float(time.perf_counter() - t_post0), 6)}})
+     return stats
+     
+\ 文件末尾没有换行符
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/magic_knn.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/magic_knn.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/magic_knn.py	2026-12-08 10:04:26.064841600 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/magic_knn.py	2026-12-09 15:50:07.460683600 +0800
+@@ -160,18 +160,18 @@
+         self.detector = None
+ 
+     def prepare(self, model, train_data, split_names, device):
+-        if "test" in split_names:
++        if "val" in split_names or "test" in split_names:
+             if train_data is None:
+                 raise ValueError("MAGIC detection requires the train split as k-NN reference set.")
+             self.detector = fit_magic_detector(self.cfg, model, train_data, device)
+ 
+     def columns(self, model, data, results, split, node, loss):
+-        if split != "test":
++        if split not in ("val", "test"):
+             return {"node": node, "loss": loss}
+         if self.detector is None:
+             raise ValueError("MAGIC detection requires a detector fitted on the train split.")
+-        x_test, *_ = model.embed(data, inference=True)
+-        score = self.detector.score(magic_detection_embedding(model, x_test, self.cfg))
++        x_eval, *_ = model.embed(data, inference=True)
++        score = self.detector.score(magic_detection_embedding(model, x_eval, self.cfg))
+         return {
+             "node": node,
+             "magic_score": score.cpu().numpy().astype(float),
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/inference_loop.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/inference_loop.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/inference_loop.py	2026-12-08 10:04:26.019438800 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/inference_loop.py	2026-12-09 16:00:20.227242600 +0800
+@@ -10,6 +10,7 @@
+ from pidsmaker.utils.data_utils import batch_to_device, to_original_node_ids
+ from pidsmaker.utils.labelling import has_event_labels
+ from pidsmaker.utils.loss_files import write_losses
++from pidsmaker.utils.repro_telemetry import merge_phase_metrics
+ from pidsmaker.utils.utils import (
+     PeakCPUMemory,
+     get_device,
+@@ -103,13 +104,22 @@
+     cfg,
+     device,
+     writer=None,
++    pure_timer=None,
+ ):
+     model.eval()
+ 
+     validation = split == "val"
+ 
++    use_cuda = device == torch.device("cuda")
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    t_fwd0 = time.perf_counter()
+     results = model(data, inference=True, validation=validation)
+     each_edge_loss = results["loss"]
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    if pure_timer is not None:
++        pure_timer[0] += time.perf_counter() - t_fwd0
+ 
+     # If the data has been reindexed in the loader or batched, we retrieve original node IDs
+     # to later find the labels
+@@ -140,6 +150,7 @@
+     cfg,
+     device,
+     scorer,
++    pure_timer=None,
+ ):
+     model.eval()
+ 
+@@ -150,6 +161,10 @@
+ 
+     data = batch_to_device(data, device)
+ 
++    use_cuda = device == torch.device("cuda")
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    t_fwd0 = time.perf_counter()
+     results = model(data, inference=True, validation=validation)
+     loss = results["loss"]
+     losses = loss.float().cpu().numpy()
+@@ -157,6 +172,10 @@
+     n_id_np = n_id.cpu().numpy()
+ 
+     node_list = scorer.columns(model, data, results, split, n_id_np, losses.astype(float))
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    if pure_timer is not None:
++        pure_timer[0] += time.perf_counter() - t_fwd0
+ 
+     time_interval = (
+         ns_time_to_datetime_US(start_time, timezone=cfg.dataset.timezone)
+@@ -199,18 +218,34 @@
+         torch.cuda.reset_peak_memory_stats(device=device)
+ 
+     scorer = node_scorer_factory(cfg)
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    t_prep0 = time.perf_counter()
+     scorer.prepare(model, train_data, [name for _, name in splits], device)
++    if use_cuda:
++        torch.cuda.synchronize(device)
++    t_prep_s = time.perf_counter() - t_prep0
++    prep_alloc_mib = torch.cuda.max_memory_allocated(device=device) / (1024**2) if use_cuda else 0.0
++    prep_resv_mib = torch.cuda.max_memory_reserved(device=device) / (1024**2) if use_cuda else 0.0
++    if use_cuda:
++        torch.cuda.reset_peak_memory_stats(device=device)
+ 
+     val_score = 0.0
+     peak_inference_cpu_mem = 0
+     peak_inference_gpu_mem = 0
+     tpb = []
+     split2loss = {}
++    split_telemetry = {}
+ 
+     for dataset, split_name in splits:
+         desc = "Validation" if split_name == "val" else "Testing"
+ 
+         cpu_mem = PeakCPUMemory().start()
++        if use_cuda:
++            torch.cuda.reset_peak_memory_stats(device=device)
++            torch.cuda.synchronize(device)
++        t_split0 = time.perf_counter()
++        pure_timer = [0.0]
+ 
+         all_losses = []
+         is_node_level = cfg._is_node_level and not cfg._is_hybrid_loss
+@@ -233,6 +268,7 @@
+                         cfg=cfg,
+                         device=device,
+                         scorer=scorer,
++                        pure_timer=pure_timer,
+                     )
+                     all_losses.append(np.asarray(losses, dtype=np.float64).ravel())
+                 else:
+@@ -244,36 +280,72 @@
+                         cfg=cfg,
+                         device=device,
+                         writer=writer,
++                        pure_timer=pure_timer,
+                     )
+                 tpb.append(time.time() - s)
+                 del g
+         if writer is not None:
+             all_losses += [np.asarray(l, dtype=np.float64).ravel() for l in writer.close()]
+ 
++        if use_cuda:
++            torch.cuda.synchronize(device)
++        t_split_wall = time.perf_counter() - t_split0
++
+         peak_inference_cpu_mem = max(peak_inference_cpu_mem, cpu_mem.peak_gb())
+ 
++        split_alloc_mib = 0.0
++        split_resv_mib = 0.0
+         if use_cuda:
+-            peak_inference_gpu_memory = torch.cuda.max_memory_allocated(device=device) / (1024**3)
++            split_alloc_mib = torch.cuda.max_memory_allocated(device=device) / (1024**2)
++            split_resv_mib = torch.cuda.max_memory_reserved(device=device) / (1024**2)
++            peak_inference_gpu_memory = split_alloc_mib / 1024.0
+             peak_inference_gpu_mem = max(peak_inference_gpu_mem, peak_inference_gpu_memory)
+             torch.cuda.reset_peak_memory_stats(device=device)
+ 
+-        mean_loss = np.mean(np.concatenate(all_losses)) if all_losses else np.nan
++        mean_loss = float(np.mean(np.concatenate(all_losses))) if all_losses else float("nan")
+         split2loss[split_name] = mean_loss
++        split_telemetry[split_name] = {
++            "epoch": int(epoch),
++            "pure_infer_s": round(pure_timer[0], 6),
++            "wall_s": round(t_split_wall, 6),
++            "scorer_prepare_s": round(t_prep_s, 6) if split_name == "val" else 0.0,
++            "peak_vram_alloc_mib": round(max(split_alloc_mib, prep_alloc_mib if split_name == "val" else 0.0), 3),
++            "peak_vram_reserved_mib": round(max(split_resv_mib, prep_resv_mib if split_name == "val" else 0.0), 3),
++            "mean_loss": None if np.isnan(mean_loss) else round(mean_loss, 8),
++        }
+ 
+         if split_name == "val":
+             val_score = model.get_val_ap()
+             # Read by the evaluation to select the best epoch on validation data
+-            # (`best_model_selection: best_val_score`)
++            # (`best_model_selection: best_val_score` or `min_val_loss`)
+             val_scores_dir = os.path.join(cfg.training._edge_losses_dir, "val_scores")
+             os.makedirs(val_scores_dir, exist_ok=True)
+             with open(os.path.join(val_scores_dir, f"{model_epoch_file}.json"), "w") as f:
+-                json.dump({"val_score": float(val_score)}, f)
++                json.dump(
++                    {
++                        "val_score": float(val_score),
++                        "val_loss": None if np.isnan(mean_loss) else float(mean_loss),
++                    },
++                    f,
++                )
+             if logging:
+                 log(f"epoch {epoch:02d}  val    loss {mean_loss:.4f}")
+         else:
+             if logging:
+                 log(f"epoch {epoch:02d}  test   loss {mean_loss:.4f}")
+ 
++    if "val" in split_telemetry:
++        merge_phase_metrics(
++            {
++                "inference": {
++                    "val_last": split_telemetry["val"],
++                    "val_by_epoch": {str(epoch): split_telemetry["val"]},
++                }
++            }
++        )
++    if "test" in split_telemetry:
++        merge_phase_metrics({"inference": {"test_selected": split_telemetry["test"]}})
++
+     del model
+ 
+     stats = {
+@@ -282,6 +354,7 @@
+         "test_loss": split2loss.get("test", None),
+         "peak_inference_cpu_memory": peak_inference_cpu_mem,
+         "peak_inference_gpu_memory": peak_inference_gpu_mem,
+-        "time_per_batch_inference": np.mean(tpb),
++        "time_per_batch_inference": np.mean(tpb) if tpb else 0.0,
++        "split_telemetry": split_telemetry,
+     }
+     return stats
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/threatrace_training.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/threatrace_training.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/threatrace_training.py	2026-12-08 10:04:25.986889500 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/threatrace_training.py	2026-12-09 15:54:21.875089100 +0800
+@@ -24,6 +24,7 @@
+ from pidsmaker.factory import build_model, optimizer_factory
+ from pidsmaker.objectives.predict_node_type import NODE_LOSS_MASK_KEY
+ from pidsmaker.tasks.batching import get_preprocessed_graphs
++from pidsmaker.utils.repro_telemetry import merge_phase_metrics
+ from pidsmaker.utils.utils import PeakCPUMemory, get_device, log, log_tqdm, set_seed
+ 
+ from . import inference_loop
+@@ -166,14 +167,38 @@
+         os.makedirs(model_dir, exist_ok=True)
+         torch.save(submodels, os.path.join(model_dir, "submodels.pkl"))
+     gpu_mem = torch.cuda.max_memory_allocated(device=device) / (1024**3) if use_cuda else 0.0
++    gpu_resv_mib = torch.cuda.max_memory_reserved(device=device) / (1024**2) if use_cuda else 0.0
++    train_pure_s = timer() - start
+     log(
+-        f"Training finished in {timer() - start:.1f}s - GPU memory: {gpu_mem:.2f} GB | "
++        f"Training finished in {train_pure_s:.1f}s - GPU memory: {gpu_mem:.2f} GB | "
+         f"CPU memory: {cpu_mem.peak_gb():.2f} GB"
+     )
++    merge_phase_metrics(
++        {
++            "training": {
++                "best_model_selection": "threatrace_single_ensemble",
++                "num_submodels": int(len(submodels)),
++                "train_pure_s": round(float(train_pure_s), 6),
++                "peak_train_vram_alloc_mib": round(float(gpu_mem * 1024.0), 3),
++                "peak_train_vram_reserved_mib": round(float(gpu_resv_mib), 3),
++                "peak_train_cpu_gb": round(float(cpu_mem.peak_gb()), 3),
++                "selected_epoch": 0,
++            }
++        }
++    )
+ 
+     # The evaluation selects among the evaluated epochs: only the final ensemble is evaluated
+     ensemble = ThreaTraceEnsemble(model, submodels)
+     test_stats = inference_loop.main(
+         cfg=cfg, model=ensemble, val_data=val_data, test_data=test_data, epoch=0, split="all",
+     )
++    v_tel = test_stats.get("split_telemetry", {}).get("val", {})
++    merge_phase_metrics(
++        {
++            "training": {
++                "val_selection_total_wall_s": round(float(v_tel.get("wall_s", 0.0)), 6),
++                "val_selection_total_pure_s": round(float(v_tel.get("pure_infer_s", 0.0)), 6),
++            }
++        }
++    )
+     return test_stats["val_score"]
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/training_loop.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/training_loop.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/detection/training_methods/training_loop.py	2026-12-08 10:04:25.970907100 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/detection/training_methods/training_loop.py	2026-12-09 15:54:21.866422400 +0800
+@@ -28,6 +28,7 @@
+ from pidsmaker.tasks.batching import get_preprocessed_graphs
+ from pidsmaker.utils import console
+ from pidsmaker.utils.data_utils import batch_to_device, save_model
++from pidsmaker.utils.repro_telemetry import merge_phase_metrics
+ from pidsmaker.utils.utils import PeakCPUMemory, get_device, log, log_tqdm, set_seed
+ 
+ from . import inference_loop
+@@ -115,11 +116,20 @@
+     epoch_times = []
+     peak_train_cpu_mem = 0
+     peak_train_gpu_mem = 0
++    peak_train_gpu_reserved_mib = 0.0
+     test_stats = None
+     patience = cfg.training.patience
+     patience_counter = 0
+     all_test_stats = []
+     global_best_val_score = float("-inf")
++    bms = cfg.evaluation.best_model_selection.strip()
++    strict_val_only_selection = bms in ("min_val_loss", "last_epoch") and not cfg._from_weights
++    selected_best_val_loss = float("inf")
++    selected_best_state = None
++    selected_best_epoch = None
++    val_loss_history = {}
++    val_total_wall_s = 0.0
++    val_total_pure_s = 0.0
+     use_few_shot = cfg.training.decoder.use_few_shot
+     grad_acc = cfg.training.grad_accumulation
+ 
+@@ -216,6 +226,10 @@
+                     1024**3
+                 )
+                 peak_train_gpu_mem = max(peak_train_gpu_mem, peak_inference_gpu_memory)
++                peak_train_gpu_reserved_mib = max(
++                    peak_train_gpu_reserved_mib,
++                    torch.cuda.max_memory_reserved(device=device) / (1024**2),
++                )
+                 torch.cuda.reset_peak_memory_stats(device=device)
+ 
+             gpu_mem = f"  GPU {peak_train_gpu_mem:.2f} GB" if use_cuda else ""
+@@ -302,42 +316,145 @@
+             model.load_state_dict(best_model)
+             model.to_device(device)
+ 
+-        # Per-epoch checkpoints, for the visualizer's epoch selector (`--save_for_viz`) or to
+-        # keep the weights (`--save_weights`, with `--keep_best_epoch_only` only those of the
+-        # best epoch are kept); otherwise skipped: the pipeline evaluates from the in-memory
+-        # model and never reloads them from disk.
+-        if cfg._save_for_viz or getattr(cfg, "_save_weights", False):
+-            gnn_models_dir = cfg.training._trained_models_dir
+-            model_path = os.path.join(gnn_models_dir, f"model_epoch_{epoch}")
+-            save_model(model, model_path)
+-            if getattr(model, "flash_ensemble", None) is not None and model.flash_ensemble.states:
+-                torch.save(model.flash_ensemble.states, os.path.join(model_path, "flash_ensemble.pkl"))
++        # Scheme B1 strict no-leakage selection:
++        # - `last_epoch`: skip intermediate val/test inference; run val+test ONCE at final epoch.
++        # - `min_val_loss`: run ONLY `val` at eval cadence, track min benign val_loss + CPU weights,
++        #   then run `test` ONCE after training strictly on the unique selected epoch.
++        if strict_val_only_selection and bms == "last_epoch":
++            if epoch == num_epochs - 1:
++                if cfg._save_for_viz or getattr(cfg, "_save_weights", False):
++                    gnn_models_dir = cfg.training._trained_models_dir
++                    model_path = os.path.join(gnn_models_dir, f"model_epoch_{epoch}")
++                    save_model(model, model_path)
++                    if getattr(model, "flash_ensemble", None) is not None and model.flash_ensemble.states:
++                        torch.save(
++                            model.flash_ensemble.states,
++                            os.path.join(model_path, "flash_ensemble.pkl"),
++                        )
++                test_stats = seeded_inference(
++                    cfg,
++                    model=model,
++                    val_data=val_data,
++                    test_data=test_data,
++                    train_data=train_data,
++                    epoch=epoch,
++                    split="all",
++                )
++                all_test_stats.append(test_stats)
++                selected_best_epoch = epoch
++                v_tel = test_stats.get("split_telemetry", {}).get("val", {})
++                val_total_wall_s += v_tel.get("wall_s", 0.0) + v_tel.get("scorer_prepare_s", 0.0)
++                val_total_pure_s += v_tel.get("pure_infer_s", 0.0)
++        elif strict_val_only_selection and bms == "min_val_loss":
++            if (epoch + 1) % 2 == 0 or epoch == 0 or epoch == num_epochs - 1:
++                val_only_stats = seeded_inference(
++                    cfg,
++                    model=model,
++                    val_data=val_data,
++                    test_data=test_data,
++                    train_data=train_data,
++                    epoch=epoch,
++                    split="val",
++                )
++                all_test_stats.append(val_only_stats)
++                v_tel = val_only_stats.get("split_telemetry", {}).get("val", {})
++                val_total_wall_s += v_tel.get("wall_s", 0.0) + v_tel.get("scorer_prepare_s", 0.0)
++                val_total_pure_s += v_tel.get("pure_infer_s", 0.0)
++                cur_vl = val_only_stats.get("val_loss")
++                val_loss_history[int(epoch)] = None if (cur_vl is None or np.isnan(cur_vl)) else float(cur_vl)
++                if cur_vl is not None and not np.isnan(cur_vl) and cur_vl < selected_best_val_loss:
++                    selected_best_val_loss = float(cur_vl)
++                    selected_best_epoch = epoch
++                    selected_best_state = copy.deepcopy(
++                        {
++                            k: (v.detach().cpu() if isinstance(v, torch.Tensor) else v)
++                            for k, v in model.state_dict().items()
++                        }
++                    )
++        else:
++            if cfg._save_for_viz or getattr(cfg, "_save_weights", False):
++                gnn_models_dir = cfg.training._trained_models_dir
++                model_path = os.path.join(gnn_models_dir, f"model_epoch_{epoch}")
++                save_model(model, model_path)
++                if getattr(model, "flash_ensemble", None) is not None and model.flash_ensemble.states:
++                    torch.save(model.flash_ensemble.states, os.path.join(model_path, "flash_ensemble.pkl"))
++
++            # Test
++            if (epoch + 1) % 2 == 0 or epoch == 0:
++                test_stats = seeded_inference(
++                    cfg,
++                    model=model,
++                    val_data=val_data,
++                    test_data=test_data,
++                    train_data=train_data,
++                    epoch=epoch,
++                    split="all",
++                )
++                all_test_stats.append(test_stats)
+ 
+-        # Test
+-        if (epoch + 1) % 2 == 0 or epoch == 0:
+-            test_stats = seeded_inference(
+-                cfg,
+-                model=model,
+-                val_data=val_data,
+-                test_data=test_data,
+-                train_data=train_data,
+-                epoch=epoch,
+-                split="all",
+-            )
+-            all_test_stats.append(test_stats)
++                wandb.log(
++                    {
++                        "epoch": epoch,
++                        "train_epoch": epoch,
++                        "train_loss": round(tot_loss, 4),
++                        "val_score": round(test_stats["val_score"], 4),
++                        "val_loss": round(test_stats["val_loss"], 4),
++                        "test_loss": round(test_stats["test_loss"], 4),
++                    }
++                )
++                if es_tracker is not None and es_tracker.after_eval_epoch(cfg, model, train_data, epoch):
++                    break
+ 
+-            wandb.log(
++    # After training: for Scheme B1 `min_val_loss`, run TEST inference ONCE strictly on selected_best_epoch
++    if strict_val_only_selection and bms == "min_val_loss":
++        if selected_best_state is None:
++            selected_best_epoch = num_epochs - 1
++            selected_best_state = copy.deepcopy(
+                 {
+-                    "epoch": epoch,
+-                    "train_epoch": epoch,
+-                    "train_loss": round(tot_loss, 4),
+-                    "val_score": round(test_stats["val_score"], 4),
+-                    "val_loss": round(test_stats["val_loss"], 4),
+-                    "test_loss": round(test_stats["test_loss"], 4),
++                    k: (v.detach().cpu() if isinstance(v, torch.Tensor) else v)
++                    for k, v in model.state_dict().items()
+                 }
+             )
+-            if es_tracker is not None and es_tracker.after_eval_epoch(cfg, model, train_data, epoch):
+-                break
++        log(
++            f"[Scheme B1 min_val_loss] Selected epoch {selected_best_epoch} "
++            f"(benign val_loss={selected_best_val_loss:.6f}); running test inference ONCE on selected epoch only."
++        )
++        model.load_state_dict(selected_best_state)
++        model.to_device(device)
++        if cfg._save_for_viz or getattr(cfg, "_save_weights", False):
++            gnn_models_dir = cfg.training._trained_models_dir
++            model_path = os.path.join(gnn_models_dir, f"model_epoch_{selected_best_epoch}")
++            save_model(model, model_path)
++        test_stats = seeded_inference(
++            cfg,
++            model=model,
++            val_data=val_data,
++            test_data=test_data,
++            train_data=train_data,
++            epoch=selected_best_epoch,
++            split="test",
++        )
++        all_test_stats.append(test_stats)
++
++    # Record standardized training + selection telemetry
++    merge_phase_metrics(
++        {
++            "training": {
++                "best_model_selection": bms,
++                "num_epochs": int(num_epochs),
++                "train_pure_s": round(float(sum(epoch_times)), 6),
++                "train_epoch_times_s": [round(float(t), 6) for t in epoch_times],
++                "peak_train_vram_alloc_mib": round(float(peak_train_gpu_mem * 1024.0), 3),
++                "peak_train_vram_reserved_mib": round(float(peak_train_gpu_reserved_mib), 3),
++                "peak_train_cpu_gb": round(float(peak_train_cpu_mem), 3),
++                "selected_epoch": selected_best_epoch,
++                "selected_val_loss": None if selected_best_val_loss == float("inf") else round(float(selected_best_val_loss), 8),
++                "val_loss_history": val_loss_history,
++                "val_selection_total_wall_s": round(float(val_total_wall_s), 6),
++                "val_selection_total_pure_s": round(float(val_total_pure_s), 6),
++            }
++        }
++    )
+ 
+     # After training
+     if best_epoch_mode:
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/featurization/feat_inference_methods/feat_inference_flash.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/featurization/feat_inference_methods/feat_inference_flash.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/featurization/feat_inference_methods/feat_inference_flash.py	2026-12-08 10:04:25.261743200 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/featurization/feat_inference_methods/feat_inference_flash.py	2026-12-09 15:52:26.380425700 +0800
+@@ -7,12 +7,17 @@
+ import torch
+ from gensim.models import Word2Vec
+ 
+-from pidsmaker.featurization.featurization_methods.featurization_flash import get_node2corpus
++from collections import defaultdict
++from pidsmaker.featurization.featurization_methods.featurization_flash import (
++    extend_node2corpus_for_paths,
++    get_node2corpus,
++)
++from pidsmaker.tokenization import load_tokenizer
+ from pidsmaker.preprocessing.build_graph_methods.build_default_graphs import (
+     _can_fork,
+     get_num_workers,
+ )
+-from pidsmaker.utils.utils import log_tqdm
++from pidsmaker.utils.utils import get_all_graphs_for_dates, get_indexid2msg, log, log_tqdm
+ 
+ 
+ def infer(document, w2vmodel, encoder):
+@@ -59,35 +64,110 @@
+         return x + self.pe_numpy[: x.shape[0]]
+ 
+ 
+-def main(cfg):
+-
+-    trained_w2v_dir = cfg.featurization._model_dir
+-    w2vmodel = Word2Vec.load(os.path.join(trained_w2v_dir, "word2vec_model_final.model"))
+-    w2v_vector_size = cfg.featurization.emb_dim
+-
+-    node2corpus = get_node2corpus(cfg, splits=["train", "val", "test"])
+-    # The encoder is a constant (max_len, d) table: build it once rather than once per node
+-    encoder = PositionalEncoder(w2v_vector_size)
+-    # Each node is embedded from its own corpus only: by --num_workers forked processes sharing
+-    # the model and the corpora, with the same vectors as in one process
+-    keys = list(node2corpus)
++def _embed_keys(keys, node2corpus, w2vmodel, encoder, cfg, desc="Embeding nodes"):
+     _STATE.update(w2vmodel=w2vmodel, encoder=encoder, node2corpus=node2corpus)
+     chunks = [keys[i:i + 5000] for i in range(0, len(keys), 5000)]
+-    workers = min(get_num_workers(cfg), len(chunks)) if _can_fork() else 1
++    workers = min(get_num_workers(cfg), len(chunks)) if (_can_fork() and chunks) else 1
+     indexid2vec = {}
+     if workers > 1:
+         fork = multiprocessing.get_context("fork")
+         with ProcessPoolExecutor(max_workers=workers, mp_context=fork) as pool:
+             results = pool.map(_embed_chunk, chunks)
+-            for chunk in log_tqdm(results, desc="Embeding all nodes in the dataset", total=len(chunks)):
++            for chunk in log_tqdm(results, desc=desc, total=len(chunks)):
+                 indexid2vec.update(chunk)
+     else:
+-        for chunk in log_tqdm(chunks, desc="Embeding all nodes in the dataset"):
++        for chunk in log_tqdm(chunks, desc=desc):
+             indexid2vec.update(_embed_chunk(chunk))
+     _STATE.clear()
+     return indexid2vec
+ 
+ 
++def run_causal_flash_feat_inference(cfg, etype2oh, ntype2oh, feat_inference_fn):
++    """Scheme C1 leak-free causal FLASH feat_inference:
++      - train graphs: embedded strictly from train-split node documents;
++      - val graphs:   embedded causally from train + val documents;
++      - test day d:   embedded causally from train + val + test[<= d] documents.
++    """
++    trained_w2v_dir = cfg.featurization._model_dir
++    w2vmodel = Word2Vec.load(os.path.join(trained_w2v_dir, "word2vec_model_final.model"))
++    encoder = PositionalEncoder(cfg.featurization.emb_dim)
++    tokenizer = load_tokenizer(cfg)
++    indexid2msg = get_indexid2msg(cfg)
++    base_dir = cfg.transformation._graphs_dir
++    node2corpus = defaultdict(list)
++
++    # 1. Train split (strictly train-only)
++    train_dates = sorted(cfg.dataset.train_dates)
++    train_paths = get_all_graphs_for_dates(base_dir, train_dates)
++    log(f"FLASH Scheme C1 causal feat_inference: train ({len(train_paths)} graphs)")
++    train_nodes = extend_node2corpus_for_paths(
++        cfg, train_paths, node2corpus, tokenizer=tokenizer, indexid2msg=indexid2msg,
++        desc="FLASH causal corpus [train]",
++    )
++    train_vec = _embed_keys(train_nodes, node2corpus, w2vmodel, encoder, cfg, desc="Embedding FLASH [train]")
++    feat_inference_fn(
++        indexid2vec=train_vec,
++        etype2oh=etype2oh,
++        ntype2oh=ntype2oh,
++        sorted_paths=train_paths,
++        out_dir=os.path.join(cfg.feat_inference._edge_embeds_dir, "train/"),
++        cfg=cfg,
++    )
++    del train_vec
++
++    # 2. Val split (causal: train + val)
++    val_dates = sorted(cfg.dataset.val_dates)
++    val_paths = get_all_graphs_for_dates(base_dir, val_dates)
++    log(f"FLASH Scheme C1 causal feat_inference: val ({len(val_paths)} graphs)")
++    val_nodes = extend_node2corpus_for_paths(
++        cfg, val_paths, node2corpus, tokenizer=tokenizer, indexid2msg=indexid2msg,
++        desc="FLASH causal corpus [val]",
++    )
++    val_vec = _embed_keys(val_nodes, node2corpus, w2vmodel, encoder, cfg, desc="Embedding FLASH [val]")
++    feat_inference_fn(
++        indexid2vec=val_vec,
++        etype2oh=etype2oh,
++        ntype2oh=ntype2oh,
++        sorted_paths=val_paths,
++        out_dir=os.path.join(cfg.feat_inference._edge_embeds_dir, "val/"),
++        cfg=cfg,
++    )
++    del val_vec
++
++    # 3. Test split (strictly causal by chronological test date: train + val + test[<= day])
++    test_out_dir = os.path.join(cfg.feat_inference._edge_embeds_dir, "test/")
++    for day in sorted(cfg.dataset.test_dates):
++        day_paths = get_all_graphs_for_dates(base_dir, [day])
++        if not day_paths:
++            continue
++        log(f"FLASH Scheme C1 causal feat_inference: test day {day} ({len(day_paths)} graphs)")
++        day_nodes = extend_node2corpus_for_paths(
++            cfg, day_paths, node2corpus, tokenizer=tokenizer, indexid2msg=indexid2msg,
++            desc=f"FLASH causal corpus [test {day}]",
++        )
++        day_vec = _embed_keys(day_nodes, node2corpus, w2vmodel, encoder, cfg, desc=f"Embedding FLASH [test {day}]")
++        feat_inference_fn(
++            indexid2vec=day_vec,
++            etype2oh=etype2oh,
++            ntype2oh=ntype2oh,
++            sorted_paths=day_paths,
++            out_dir=test_out_dir,
++            cfg=cfg,
++        )
++        del day_vec
++
++
++def main(cfg):
++
++    trained_w2v_dir = cfg.featurization._model_dir
++    w2vmodel = Word2Vec.load(os.path.join(trained_w2v_dir, "word2vec_model_final.model"))
++    w2v_vector_size = cfg.featurization.emb_dim
++
++    node2corpus = get_node2corpus(cfg, splits=["train", "val", "test"])
++    encoder = PositionalEncoder(w2v_vector_size)
++    return _embed_keys(list(node2corpus), node2corpus, w2vmodel, encoder, cfg, desc="Embeding all nodes in the dataset")
++
++
+ # Set in the parent process before forking the workers, to share them without copies
+ _STATE = {}
+ 
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/featurization/featurization_methods/featurization_flash.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/featurization/featurization_methods/featurization_flash.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/featurization/featurization_methods/featurization_flash.py	2026-12-08 10:04:25.396976600 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/featurization/featurization_methods/featurization_flash.py	2026-12-09 15:52:26.374176700 +0800
+@@ -172,6 +172,54 @@
+     return node2corpus
+ 
+ 
++def extend_node2corpus_for_paths(cfg, sorted_paths, node2corpus, tokenizer=None, indexid2msg=None, desc="Loading graphs"):
++    """Incrementally append (src, op, dst) token triplets from `sorted_paths` into `node2corpus`.
++
++    Uses the train-fitted tokenizer (no refitting) and returns the list of distinct node IDs
++    appearing in `sorted_paths` (preserving first-appearance order).
++    """
++    if indexid2msg is None:
++        indexid2msg = get_indexid2msg(cfg)
++    if tokenizer is None:
++        tokenizer = load_tokenizer(cfg)
++
++    text_ids = {}
++    data_of_graphs = []
++    for file_path in log_tqdm(sorted_paths, desc=desc):
++        data_of_graphs.append(_graph_texts(file_path, indexid2msg, text_ids))
++    texts = list(text_ids)
++    del text_ids
++
++    tokens_of = [None] * len(texts)
++    for i, (text_type, sentence) in enumerate(texts):
++        tokens_of[i] = tokenizer.tokenize(sentence, text_type)
++
++    touched_nodes = []
++    touched_set = set()
++    triplet_tokens = {}
++    for node_ids, node_edges, triplets in data_of_graphs:
++        if not node_ids:
++            continue
++        uniq, inverse = np.unique(triplets, axis=0, return_inverse=True)
++        inverse = inverse.reshape(-1)
++        uniq_tokens = []
++        for a, b, c in uniq.tolist():
++            key = (a, b, c)
++            tokens = triplet_tokens.get(key)
++            if tokens is None:
++                tokens = triplet_tokens[key] = tokens_of[a] + tokens_of[b] + tokens_of[c]
++            uniq_tokens.append(tokens)
++        for node_id, edges in zip(node_ids, node_edges):
++            if node_id not in touched_set:
++                touched_set.add(node_id)
++                touched_nodes.append(node_id)
++            extend = node2corpus[node_id].extend
++            for t in inverse[edges].tolist():
++                extend(uniq_tokens[t])
++
++    return touched_nodes
++
++
+ class RepeatableIterator:
+     def __init__(self, data):
+         self.data = data
+@@ -192,7 +240,13 @@
+     workers = cfg.featurization.flash.workers
+ 
+     log("Training word2vec model...")
+-    model = Word2Vec(vector_size=emb_dim, min_count=min_count, workers=workers, epochs=epochs)
++    model = Word2Vec(
++        vector_size=emb_dim,
++        min_count=min_count,
++        workers=workers,
++        epochs=epochs,
++        seed=cfg.featurization.seed,
++    )
+     model.build_vocab(RepeatableIterator(all_phrases), progress_per=10000)
+     model.train(RepeatableIterator(all_phrases), total_examples=model.corpus_count, epochs=epochs)
+ 
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/main.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/main.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/main.py	2026-12-08 10:04:25.048413700 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/main.py	2026-12-09 15:55:42.654900300 +0800
+@@ -59,6 +59,7 @@
+ )
+ from pidsmaker.utils import console
+ from pidsmaker.utils.loss_files import prune_non_best_epochs
++from pidsmaker.utils.repro_telemetry import merge_phase_metrics
+ from pidsmaker.utils.utils import (
+     get_device,
+     log,
+@@ -333,8 +334,14 @@
+         }
+ 
+         times = {
+-            f"time_{task}": round(results["time"], 2) for task, results in task_results.items()
++            f"time_{task}": round(results["time"], 4) for task, results in task_results.items()
+         }
++        preproc_tasks = ("construction", "transformation", "featurization", "feat_inference", "batching")
++        times["time_preprocess_total"] = round(
++            sum(task_results[t]["time"] for t in preproc_tasks if t in task_results), 4
++        )
++        times["time_pipeline_total"] = round(sum(r["time"] for r in task_results.values()), 4)
++        merge_phase_metrics({"task_times_s": times})
+         ran = [(task, r["time"]) for task, r in task_results.items() if r["ran"]]
+         if ran:
+             print(flush=True)
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/tasks/evaluation.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/tasks/evaluation.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/tasks/evaluation.py	2026-12-08 10:04:23.776966600 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/tasks/evaluation.py	2026-12-09 15:55:42.634265200 +0800
+@@ -25,7 +25,7 @@
+ 
+ 
+ def _select_epoch_without_labels(cfg, epoch_dirs):
+-    """Epoch selected by a label-free `best_model_selection` (`last_epoch`, `best_val_score`)."""
++    """Epoch selected by a label-free `best_model_selection` (`last_epoch`, `best_val_score`, `min_val_loss`)."""
+     method = cfg.evaluation.best_model_selection
+     by_epoch = sorted(epoch_dirs, key=lambda d: int(d.split("_")[-1]))
+     if method == "last_epoch":
+@@ -40,9 +40,21 @@
+         if not scores:
+             raise ValueError("No validation scores found to select the best epoch.")
+         return max(scores, key=scores.get)
++    if method == "min_val_loss":
++        losses = {}
++        for d in by_epoch:
++            path = os.path.join(cfg.training._edge_losses_dir, "val_scores", f"{d}.json")
++            if os.path.exists(path):
++                with open(path) as f:
++                    vl = json.load(f).get("val_loss")
++                if vl is not None:
++                    losses[d] = float(vl)
++        if not losses:
++            return by_epoch[-1]
++        return min(losses, key=losses.get)
+     raise ValueError(
+         f"evaluate_selected_epoch_only requires a label-free best_model_selection "
+-        f"(last_epoch or best_val_score), got {method}"
++        f"(last_epoch, best_val_score, or min_val_loss), got {method}"
+     )
+ 
+ 
+@@ -101,7 +113,10 @@
+         )
+         if os.path.exists(val_score_file):
+             with open(val_score_file) as f:
+-                stats["val_score"] = json.load(f)["val_score"]
++                vs_data = json.load(f)
++                stats["val_score"] = vs_data["val_score"]
++                if "val_loss" in vs_data and vs_data["val_loss"] is not None:
++                    stats["val_loss"] = vs_data["val_loss"]
+ 
+         log_epoch_summary(stats)
+ 
+@@ -178,6 +193,15 @@
+             best_metrics["stats"] = stats
+         return best_metrics
+ 
++    # Selection on benign validation loss only (lower is better; Scheme B1)
++    if best_model_selection == "min_val_loss":
++        vl = stats.get("val_loss", float("inf"))
++        vl = float("inf") if (vl is None or vl != vl) else float(vl)
++        if best_metrics["stats"] is None or vl < best_metrics.get("val_loss", float("inf")):
++            best_metrics["val_loss"] = vl
++            best_metrics["stats"] = stats
++        return best_metrics
++
+     # Selection on validation data only (e.g. link prediction AUC + AP of the validation edges)
+     if best_model_selection == "best_val_score":
+         if "val_score" not in stats:
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/tasks/feat_inference.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/tasks/feat_inference.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/tasks/feat_inference.py	2026-12-08 10:04:23.742678300 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/tasks/feat_inference.py	2026-12-09 15:52:26.386826000 +0800
+@@ -343,6 +343,16 @@
+     base_dir = cfg.transformation._graphs_dir
+     split_to_files = get_split_to_files(cfg, base_dir)
+ 
++    # FLASH Scheme C1: strictly causal split/day-isolated feature inference (zero future-edge leakage)
++    if cfg.featurization.used_method.strip() == "flash":
++        feat_inference_flash.run_causal_flash_feat_inference(
++            cfg=cfg,
++            etype2oh=etype2onehot,
++            ntype2oh=ntype2onehot,
++            feat_inference_fn=feat_inference,
++        )
++        return
++
+     # Here we get either:
+     #   - a mapping {node_id => embedding vector} for non-graph methods
+     #   - a GraphBasedEncoder for graph-based methods (GraphMAE/GAE/DGI),
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/data_utils.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/data_utils.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/data_utils.py	2026-12-08 10:04:23.289746500 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/data_utils.py	2026-12-09 15:52:26.398212000 +0800
+@@ -1483,6 +1483,8 @@
+ def _shared_node_features_supported(cfg):
+     if not getattr(cfg, "_shared_node_features", True):
+         return False
++    if cfg.featurization.used_method.strip() == "flash":
++        return False  # Scheme C1 causal per-split/day embeddings vary across time
+     if not set(_selected_node_feats(cfg)) <= {"node_emb", "node_type"}:
+         return False  # edges_distribution / only_ones depend on the graph
+     if cfg.batching.multi_dataset_training:
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/repro_telemetry.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/repro_telemetry.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/repro_telemetry.py	1970-01-01 08:00:00.000000000 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/repro_telemetry.py	2026-12-09 15:50:07.420035200 +0800
+@@ -0,0 +1,195 @@
++"""Lightweight telemetry and unified prediction export for reproducible 5-baseline evaluation.
++
++Activated via environment variables:
++  - PIDSMAKER_TIMING_JSON: path to JSON file receiving 6-phase timings & GPU memory metrics.
++  - PIDSMAKER_EXPORT_NPZ:  path to .npz file receiving standardized node-level test & val scores.
++"""
++
++from __future__ import annotations
++
++import json
++import os
++from collections import defaultdict
++from pathlib import Path
++from typing import Any
++
++import numpy as np
++import pandas as pd
++
++
++def _deep_merge(dst: dict, src: dict) -> dict:
++    for k, v in src.items():
++        if isinstance(v, dict) and isinstance(dst.get(k), dict):
++            _deep_merge(dst[k], v)
++        else:
++            dst[k] = v
++    return dst
++
++
++def merge_phase_metrics(updates: dict[str, Any]) -> None:
++    path_str = os.environ.get("PIDSMAKER_TIMING_JSON", "").strip()
++    if not path_str:
++        return
++    p = Path(path_str)
++    p.parent.mkdir(parents=True, exist_ok=True)
++    data: dict[str, Any] = {}
++    if p.exists():
++        try:
++            data = json.loads(p.read_text())
++        except Exception:
++            data = {}
++    _deep_merge(data, updates)
++    p.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
++
++
++def compute_val_node_scores(val_tw_path: str, cfg) -> tuple[np.ndarray, np.ndarray]:
++    """Compute per-node continuous anomaly scores on the benign validation split using the
++    exact same scorer / aggregation semantics as test-set node_evaluation."""
++    from pidsmaker.detection.evaluation_methods.evaluation_utils import listdir_sorted
++    from pidsmaker.detection.evaluation_methods.node_evaluation import _vectorized_node_score
++    from pidsmaker.factory import node_scorer_factory
++    from pidsmaker.utils.loss_files import read_losses
++
++    if not val_tw_path or not os.path.isdir(val_tw_path):
++        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.float64)
++
++    filelist = listdir_sorted(val_tw_path)
++    if not filelist:
++        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.float64)
++
++    threshold_method = cfg.evaluation.node_evaluation.threshold_method
++    is_node_level = cfg._is_node_level and not cfg._is_hybrid_loss
++
++    if not is_node_level:
++        use_dst = cfg.evaluation.node_evaluation.use_dst_node_loss
++        dfs = [read_losses(os.path.join(val_tw_path, f)) for f in filelist]
++        all_df = pd.concat(dfs, ignore_index=True)
++        src_part = all_df[["srcnode", "loss"]].rename(columns={"srcnode": "node"})
++        if use_dst:
++            dst_part = all_df[["dstnode", "loss"]].rename(columns={"dstnode": "node"})
++            node_loss = pd.concat([src_part, dst_part], ignore_index=True)
++        else:
++            node_loss = src_part
++        grouped = node_loss.groupby("node")["loss"]
++        node_scores = _vectorized_node_score(grouped, threshold_method)
++        nids = node_scores.index.to_numpy(dtype=np.int64)
++        scores = node_scores.to_numpy(dtype=np.float64)
++        return nids, scores
++
++    node_to_values = defaultdict(lambda: defaultdict(list))
++    for tw, fname in enumerate(filelist):
++        df = read_losses(os.path.join(val_tw_path, fname))
++        for line in df.to_dict(orient="records"):
++            node = int(line["node"])
++            node_to_values[node]["loss"].append(float(line["loss"]))
++            node_to_values[node]["tw"].append(tw)
++            for col, val in line.items():
++                if col not in ("node", "loss"):
++                    node_to_values[node][col].append(val)
++
++    scorer = node_scorer_factory(cfg)
++    val_nids = np.empty(len(node_to_values), dtype=np.int64)
++    val_scores = np.empty(len(node_to_values), dtype=np.float64)
++    for i, (nid, vals) in enumerate(node_to_values.items()):
++        pred_score, _, _ = scorer.node_prediction(vals, 0.0)
++        val_nids[i] = nid
++        val_scores[i] = float(pred_score)
++    return val_nids, val_scores
++
++
++def export_unified_predictions(
++    *,
++    cfg,
++    model_epoch_dir: str,
++    val_tw_path: str,
++    results: dict,
++    thr: float,
++) -> str | None:
++    """Export standardized node-level test predictions + benign val node scores to .npz."""
++    export_path = os.environ.get("PIDSMAKER_EXPORT_NPZ", "").strip()
++    if not export_path:
++        return None
++
++    from pidsmaker.utils.dataset_utils import get_uuid_to_index_id
++
++    _, nid2uuid = get_uuid_to_index_id(cfg)
++
++    n = len(results)
++    node_ids = np.empty(n, dtype=np.int64)
++    node_uuids = np.empty(n, dtype=object)
++    scores = np.empty(n, dtype=np.float64)
++    preds = np.empty(n, dtype=np.int8)
++    missing_uuid_map = 0
++
++    for i, (nid, res) in enumerate(results.items()):
++        nid_int = int(nid)
++        node_ids[i] = nid_int
++        u = nid2uuid.get(nid_int)
++        if u is None:
++            missing_uuid_map += 1
++            u = f"__MISSING_NID_{nid_int}__"
++        node_uuids[i] = str(u)
++        scores[i] = float(res["score"])
++        preds[i] = int(res["y_hat"])
++
++    val_nids, val_scores = compute_val_node_scores(val_tw_path, cfg)
++    val_uuids = np.array([str(nid2uuid.get(int(x), f"__MISSING_NID_{int(x)}__")) for x in val_nids], dtype=object)
++
++    if len(val_scores) > 0:
++        v_max = float(np.max(val_scores))
++        v_p999 = float(np.percentile(val_scores, 99.9))
++        v_p995 = float(np.percentile(val_scores, 99.5))
++        v_p99 = float(np.percentile(val_scores, 99.0))
++        v_p90 = float(np.percentile(val_scores, 90.0))
++        v_mean = float(np.mean(val_scores))
++    else:
++        v_max = v_p999 = v_p995 = v_p99 = v_p90 = v_mean = float("nan")
++
++    out_p = Path(export_path)
++    out_p.parent.mkdir(parents=True, exist_ok=True)
++    np.savez_compressed(
++        out_p,
++        node_uuid=node_uuids.astype(str),
++        node_id=node_ids,
++        anomaly_score=scores,
++        pred_binary=preds,
++        val_node_id=val_nids,
++        val_node_uuid=val_uuids.astype(str),
++        val_anomaly_score=val_scores,
++        dataset=np.array([str(cfg.dataset.name)]),
++        method=np.array([str(cfg._model)]),
++        seed=np.array([int(cfg.training.seed)], dtype=np.int64),
++        selected_epoch=np.array([int(model_epoch_dir.split("_")[-1])], dtype=np.int64),
++        model_epoch_dir=np.array([str(model_epoch_dir)]),
++        threshold_native=np.array([float(thr)], dtype=np.float64),
++        threshold_method=np.array([str(cfg.evaluation.node_evaluation.threshold_method)]),
++        val_max=np.array([v_max], dtype=np.float64),
++        val_p999=np.array([v_p999], dtype=np.float64),
++        val_p995=np.array([v_p995], dtype=np.float64),
++        val_p99=np.array([v_p99], dtype=np.float64),
++        val_p90=np.array([v_p90], dtype=np.float64),
++        val_mean=np.array([v_mean], dtype=np.float64),
++        missing_uuid_map=np.array([int(missing_uuid_map)], dtype=np.int64),
++    )
++
++    merge_phase_metrics(
++        {
++            "export": {
++                "path": str(out_p),
++                "num_exported_test_nodes": int(n),
++                "num_exported_val_nodes": int(len(val_nids)),
++                "missing_uuid_map": int(missing_uuid_map),
++                "selected_epoch": int(model_epoch_dir.split("_")[-1]),
++                "threshold_native": float(thr),
++                "val_thresholds": {
++                    "val_max": v_max,
++                    "val_p999": v_p999,
++                    "val_p995": v_p995,
++                    "val_p99": v_p99,
++                    "val_p90": v_p90,
++                    "val_mean": v_mean,
++                },
++            }
++        }
++    )
++    return str(out_p)
+diff -ruN /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/utils.py /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/utils.py
+--- /mnt/datadisk/yby/pidsmaker/archives/PIDSMaker/PIDSMaker-main/pidsmaker/utils/utils.py	2026-12-08 10:04:23.207589200 +0800
++++ /mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/pidsmaker/utils/utils.py	2026-12-09 15:50:07.442233200 +0800
+@@ -720,7 +720,7 @@
+ 
+ 
+ def set_seed(cfg, seed=None):
+-    seed = seed or cfg.training.seed
++    seed = cfg.training.seed if seed is None else seed
+     random.seed(seed)
+     np.random.seed(seed)
+ 

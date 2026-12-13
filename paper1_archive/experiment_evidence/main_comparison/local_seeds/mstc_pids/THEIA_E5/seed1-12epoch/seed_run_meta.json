@@ -1,0 +1,17 @@
+{
+  "dataset": "THEIA_E5",
+  "seed": 1,
+  "overlay_path": "/tmp/orthrus-mstc-phase2-20261122/config/experiments/mstc_phase2_1_v1.yml",
+  "cache_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache/THEIA_E5",
+  "out_dir": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E5/seed1-12epoch",
+  "test_read_during_train": false,
+  "best_epoch": 11,
+  "train_wall_seconds": 11636.033,
+  "infer_seconds": 159.756,
+  "infer_events_per_sec": 91421.85,
+  "peak_vram_train_allocated_mib": 1623.85,
+  "peak_vram_infer_allocated_mib": 2299.5,
+  "val_nan": 0,
+  "test_nan": 0,
+  "total_driver_wall_seconds": 11945.27
+}

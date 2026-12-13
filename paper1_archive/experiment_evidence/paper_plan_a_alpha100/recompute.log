@@ -1,0 +1,40 @@
+=== Plan A (alpha = 1.00 x val_max) Pure-CPU Read-Only Master Recomputation ===
+[THEIA_E3] Loaded in 9.92s | TEST nodes=699,295, GT=118, Attacks=2
+[THEIA_E5] Loaded in 30.18s | TEST nodes=747,452, GT=69, Attacks=1
+
+--- [Task 1A] Recomputing MSTC-PIDS 3-Seed (alpha sweep + val_top2) with strict node_uuid ADP ---
+[VERIFY PASS] Table 1 MSTC-PIDS (alpha=1.00) 3-seed targets 100% matched on E3 & E5!
+
+--- [Task 1B] Reconciling Table 2 Single RTX 4090 Efficiency & VRAM ---
+
+--- [Task 2A] Recomputing Table 3 (Module Ablation) at alpha=1.00 vs 1.05 ---
+  [Table 3 THEIA_E3] Full(1.00)=18/7 MCC=0.33136307415618277 V50=0 | wo_NC(1.00)=18/10 MCC=0.3131005380806532 V50=0 | wo_SH(1.00)=24/19 MCC=0.33686406776914446 V50=0 | wo_Asym(1.00)=5/2 MCC=0.17394669847712813 V50=0
+  [Table 3 THEIA_E5] Full(1.00)=4/0 MCC=0.24076123688059073 V50=0 | wo_NC(1.00)=0/3 MCC=-1.9249647564357356e-05 V50=0 | wo_SH(1.00)=0/0 MCC=None V50=0 | wo_Asym(1.00)=4/0 MCC=0.24076123688059073 V50=0
+
+--- [Task 2B] Recomputing Table 4 (4 Backbones x Vanilla/Ours + Counterfactual Gating) ---
+  [Table 4 THEIA_E3 GraphSAGE] a=1.00: 0/0 MCC=None V50=0 | a=1.05: 0/0 | gt_pk/vmax=0.8467124059723878
+  [Table 4 THEIA_E3 GATv2] a=1.00: 0/3 MCC=-2.6907836764121458e-05 V50=0 | a=1.05: 0/3 | gt_pk/vmax=0.8263547419914786
+  [Table 4 THEIA_E3 GraphTransformer] a=1.00: 0/8 MCC=-4.394047052555019e-05 V50=0 | a=1.05: 0/8 | gt_pk/vmax=0.9308933019031521
+  [Table 4 THEIA_E3 MSTC] a=1.00: 18/7 MCC=0.33136307415618277 V50=0 | a=1.05: 18/2 | gt_pk/vmax=1.085188505029875
+  [Table 4 THEIA_E5 GraphSAGE] a=1.00: 0/44 MCC=-7.372255955987136e-05 V50=0 | a=1.05: 0/44 | gt_pk/vmax=None
+  [Table 4 THEIA_E5 GATv2] a=1.00: 0/0 MCC=None V50=0 | a=1.05: 0/0 | gt_pk/vmax=None
+  [Table 4 THEIA_E5 GraphTransformer] a=1.00: 0/7 MCC=-2.940440103441936e-05 V50=0 | a=1.05: 0/7 | gt_pk/vmax=None
+  [Table 4 THEIA_E5 MSTC] a=1.00: 4/0 MCC=0.24076123688059073 V50=0 | a=1.05: 4/0 | gt_pk/vmax=1.074803729289083
+
+--- [Task 2C] Recomputing Table 5 (Sensitivity Sweeps + Dual Protocol + P2.2) at alpha=1.00 ---
+  [Table 5 DualProto THEIA_E3] P2_dual(1.00)=19/3 MCC=0.37287208440623765 V50=0 gt_pk/vmax=1.046055783261565 | P2.2(1.00)=18/10 V50=0
+  [Table 5 DualProto THEIA_E5] P2_dual(1.00)=0/0 MCC=None V50=0 gt_pk/vmax=0.596755950884624 | P2.2(1.00)=0/124 V50=0
+
+--- [Task 3] Verifying Route 2 Negative Ablation Consistency at alpha=1.00 vs 1.05 ---
+  [Route 2 E3_gamma025] a=1.05: 0/0 | a=1.00: 24/9 Prec=0.7272727272727273 MCC=0.3845558160186404 V50=0 | gt_sg=3 pk/vmax=1.0361768620825502
+  [Route 2 E3_gamma050] a=1.05: 24/14 | a=1.00: 24/25 Prec=0.4897959183673469 MCC=0.31555452543976675 V50=0 | gt_sg=3 pk/vmax=1.1361049237201957
+  [Route 2 E5_gamma025] a=1.05: 0/0 | a=1.00: 0/3 Prec=0.0 MCC=-1.9249647564357356e-05 V50=0 | gt_sg=1 pk/vmax=0.9914149387298434
+  [Route 2 E5_gamma050] a=1.05: 0/18 | a=1.00: 0/21 Prec=0.0 MCC=-5.093039353521399e-05 V50=0 | gt_sg=0 pk/vmax=None
+[VERIFY PASS] Route 2 overall verdict at alpha=1.00 = FAIL
+
+[DONE] Saved master JSON: /mnt/datadisk/yby/mstc/paper_plan_a_alpha100/plan_a_alpha100_all_tables.json
+[DONE] Saved Fig. 3 CSV:  /mnt/datadisk/yby/mstc/paper_plan_a_alpha100/fig3_backbone_alpha100.csv (96 rows)
+[DONE] Saved Fig. 4 CSV:  /mnt/datadisk/yby/mstc/paper_plan_a_alpha100/fig4_sensitivity_alpha100.csv (80 rows)
+[AUDIT] Max |ADP(uuid) - ADP(node_id)| = 0.000000009310 | Max |ADP(uuid) - ADP(rev_uuid)| = 0.060897443204
+[AUDIT] Single-scale leak alerts at alpha=1.00: []
+[TIME] Total pure-CPU runtime: 503.77s

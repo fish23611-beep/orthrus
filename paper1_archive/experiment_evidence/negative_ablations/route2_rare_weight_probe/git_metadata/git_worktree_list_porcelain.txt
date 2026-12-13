@@ -1,0 +1,20 @@
+worktree /tmp/mstc-nta-p0-git-20261120
+HEAD 3c95fd32cc6516a0eee2e0776db312d616b273f5
+branch refs/heads/perf/nta-val-test-seed0
+
+worktree /tmp/orthrus-mstc-phase2-20261122
+HEAD d9d3479ecb02144b5f7647e817f6913b694f6241
+branch refs/heads/exp/route2-rare-weight-probe
+
+worktree /tmp/orthrus-nta-p0-20261120
+HEAD e160b88dc7a0afff72023cccaeb16c86c3f4e620
+branch refs/heads/perf/nta-p0-wallclock-20261120
+
+worktree /tmp/orthrus-nta-p0-baseline-20261120
+HEAD 3c95fd32cc6516a0eee2e0776db312d616b273f5
+detached
+
+worktree /tmp/orthrus-nta-stratified-cal-20261122
+HEAD e160b88dc7a0afff72023cccaeb16c86c3f4e620
+branch refs/heads/feat/nta-stratified-calibration-v1
+

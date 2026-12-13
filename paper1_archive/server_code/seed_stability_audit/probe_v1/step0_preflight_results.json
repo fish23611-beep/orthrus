@@ -1,0 +1,2277 @@
+{
+  "dataset": "THEIA_E5",
+  "quantization_mse_train": {
+    "seed0_n_init3": {
+      "subject": 5.1207072829129174e-05,
+      "file": 0.0011302698403596878,
+      "netflow": 3.6829333112109452e-06
+    },
+    "seed1_n_init3": {
+      "subject": 8.243436604971066e-05,
+      "file": 0.0009831462521106005,
+      "netflow": 4.671417627832852e-06
+    },
+    "seed2_n_init3": {
+      "subject": 7.103438110789284e-05,
+      "file": 0.000849645584821701,
+      "netflow": 4.85270220451639e-06
+    },
+    "det_rs0_n_init10": {
+      "subject": 6.761763506801799e-05,
+      "file": 0.000970908731687814,
+      "netflow": 1.7336487871943973e-05
+    }
+  },
+  "global_clustering_agreement_train": {
+    "subject": {
+      "n_train_nodes": 356214,
+      "agreement": {
+        "s0_vs_s1": {
+          "ARI_train": 0.999212,
+          "NMI_train": 0.9912
+        },
+        "s0_vs_s2": {
+          "ARI_train": 0.999515,
+          "NMI_train": 0.993674
+        },
+        "s1_vs_s2": {
+          "ARI_train": 0.999367,
+          "NMI_train": 0.996109
+        }
+      }
+    },
+    "file": {
+      "n_train_nodes": 378123,
+      "agreement": {
+        "s0_vs_s1": {
+          "ARI_train": 0.32813,
+          "NMI_train": 0.687397
+        },
+        "s0_vs_s2": {
+          "ARI_train": 0.31307,
+          "NMI_train": 0.681305
+        },
+        "s1_vs_s2": {
+          "ARI_train": 0.331067,
+          "NMI_train": 0.695142
+        }
+      }
+    },
+    "netflow": {
+      "n_train_nodes": 11436,
+      "agreement": {
+        "s0_vs_s1": {
+          "ARI_train": 0.999659,
+          "NMI_train": 0.989405
+        },
+        "s0_vs_s2": {
+          "ARI_train": 0.999804,
+          "NMI_train": 0.992878
+        },
+        "s1_vs_s2": {
+          "ARI_train": 0.999814,
+          "NMI_train": 0.992633
+        }
+      }
+    }
+  },
+  "attack_node_clustering_forensics": {
+    "706579": {
+      "node_id": 706579,
+      "node_type": "subject",
+      "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+      "in_train": false,
+      "train_endpoint_events": 0,
+      "test_endpoint_events": 23,
+      "w2v_norm": 1.0,
+      "per_seed": {
+        "seed0": {
+          "train_cluster_size_nodes": 1499,
+          "all_cluster_size_nodes": 3710,
+          "train_cluster_endpoint_events": 39735,
+          "test_cluster_endpoint_events": 68450,
+          "node_dist_to_centroid_l2": 0.006284,
+          "node_dist_to_2nd_centroid_l2": 0.099464,
+          "margin_2nd_minus_1st": 0.093181,
+          "node_cos_to_centroid": 0.99998,
+          "centroid_norm": 0.999462,
+          "top_train_members": [
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 1027936,
+              "tr_events": 481,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1029356,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1028645,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1019328,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ]
+        },
+        "seed1": {
+          "train_cluster_size_nodes": 2322,
+          "all_cluster_size_nodes": 7774,
+          "train_cluster_endpoint_events": 58095,
+          "test_cluster_endpoint_events": 92082,
+          "node_dist_to_centroid_l2": 0.042201,
+          "node_dist_to_2nd_centroid_l2": 0.145289,
+          "margin_2nd_minus_1st": 0.103088,
+          "node_cos_to_centroid": 0.999112,
+          "centroid_norm": 0.996929,
+          "top_train_members": [
+            {
+              "nid": 94054,
+              "tr_events": 6648,
+              "msg": "subject:/usr/lib/policykit-1/polkitd /usr/lib/policykit-1/polkitd --no-debug"
+            },
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 94016,
+              "tr_events": 976,
+              "msg": "subject:/usr/sbin/ntpd /usr/sbin/ntpd -p /var/run/ntpd.pid -g -c /var/lib/ntp/ntp.conf.dhcp -u 118:126"
+            },
+            {
+              "nid": 1079869,
+              "tr_events": 633,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch T"
+            },
+            {
+              "nid": 1090844,
+              "tr_events": 586,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch W"
+            }
+          ]
+        },
+        "seed2": {
+          "train_cluster_size_nodes": 2347,
+          "all_cluster_size_nodes": 7864,
+          "train_cluster_endpoint_events": 59320,
+          "test_cluster_endpoint_events": 92098,
+          "node_dist_to_centroid_l2": 0.0391,
+          "node_dist_to_2nd_centroid_l2": 0.148974,
+          "margin_2nd_minus_1st": 0.109874,
+          "node_cos_to_centroid": 0.999238,
+          "centroid_norm": 0.997121,
+          "top_train_members": [
+            {
+              "nid": 94054,
+              "tr_events": 6648,
+              "msg": "subject:/usr/lib/policykit-1/polkitd /usr/lib/policykit-1/polkitd --no-debug"
+            },
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 94016,
+              "tr_events": 976,
+              "msg": "subject:/usr/sbin/ntpd /usr/sbin/ntpd -p /var/run/ntpd.pid -g -c /var/lib/ntp/ntp.conf.dhcp -u 118:126"
+            },
+            {
+              "nid": 1079869,
+              "tr_events": 633,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch T"
+            },
+            {
+              "nid": 1090844,
+              "tr_events": 586,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch W"
+            }
+          ]
+        }
+      },
+      "pairwise_id_invariant": {
+        "s0_vs_s1": {
+          "train_member_jaccard": 0.628036,
+          "train_member_overlap_coef": 0.983322,
+          "train_member_intersection": 1474,
+          "train_sizes": [
+            1499,
+            2322
+          ],
+          "all_member_jaccard": 0.460326,
+          "all_member_overlap_coef": 0.975741,
+          "centroid_cosine_sim": 0.999092,
+          "centroid_l2_dist": 0.042618
+        },
+        "s0_vs_s2": {
+          "train_member_jaccard": 0.638688,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 1499,
+          "train_sizes": [
+            1499,
+            2347
+          ],
+          "all_member_jaccard": 0.47177,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.99923,
+          "centroid_l2_dist": 0.039252
+        },
+        "s1_vs_s2": {
+          "train_member_jaccard": 0.989348,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 2322,
+          "train_sizes": [
+            2322,
+            2347
+          ],
+          "all_member_jaccard": 0.988555,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.999975,
+          "centroid_l2_dist": 0.007038
+        }
+      }
+    },
+    "1901451": {
+      "node_id": 1901451,
+      "node_type": "file",
+      "msg": "file:/run/shm/lc",
+      "in_train": false,
+      "train_endpoint_events": 0,
+      "test_endpoint_events": 5,
+      "w2v_norm": 1.0,
+      "per_seed": {
+        "seed0": {
+          "train_cluster_size_nodes": 2563,
+          "all_cluster_size_nodes": 10505,
+          "train_cluster_endpoint_events": 147950,
+          "test_cluster_endpoint_events": 143286,
+          "node_dist_to_centroid_l2": 0.091023,
+          "node_dist_to_2nd_centroid_l2": 0.221507,
+          "margin_2nd_minus_1st": 0.130484,
+          "node_cos_to_centroid": 0.995863,
+          "centroid_norm": 0.9906,
+          "top_train_members": [
+            {
+              "nid": 1302394,
+              "tr_events": 30692,
+              "msg": "file:/bin/sed"
+            },
+            {
+              "nid": 1301254,
+              "tr_events": 13439,
+              "msg": "file:/run/utmp"
+            },
+            {
+              "nid": 1302338,
+              "tr_events": 13132,
+              "msg": "file:/usr/bin/apt-config"
+            },
+            {
+              "nid": 1301398,
+              "tr_events": 8276,
+              "msg": "file:/bin/uname"
+            },
+            {
+              "nid": 1301283,
+              "tr_events": 8145,
+              "msg": "file:/sbin/modprobe"
+            }
+          ]
+        },
+        "seed1": {
+          "train_cluster_size_nodes": 3247,
+          "all_cluster_size_nodes": 11291,
+          "train_cluster_endpoint_events": 1834786,
+          "test_cluster_endpoint_events": 1699948,
+          "node_dist_to_centroid_l2": 0.095291,
+          "node_dist_to_2nd_centroid_l2": 0.39292,
+          "margin_2nd_minus_1st": 0.297629,
+          "node_cos_to_centroid": 0.995475,
+          "centroid_norm": 0.988395,
+          "top_train_members": [
+            {
+              "nid": 1302394,
+              "tr_events": 30692,
+              "msg": "file:/bin/sed"
+            },
+            {
+              "nid": 1302345,
+              "tr_events": 26373,
+              "msg": "file:/etc/apt/apt.conf.d/01autoremove"
+            },
+            {
+              "nid": 1302350,
+              "tr_events": 26372,
+              "msg": "file:/etc/apt/apt.conf.d/20archive"
+            },
+            {
+              "nid": 1302351,
+              "tr_events": 26372,
+              "msg": "file:/etc/apt/apt.conf.d/20changelog"
+            },
+            {
+              "nid": 1302354,
+              "tr_events": 26372,
+              "msg": "file:/etc/apt/apt.conf.d/70debconf"
+            }
+          ]
+        },
+        "seed2": {
+          "train_cluster_size_nodes": 2233,
+          "all_cluster_size_nodes": 9732,
+          "train_cluster_endpoint_events": 136701,
+          "test_cluster_endpoint_events": 132457,
+          "node_dist_to_centroid_l2": 0.064554,
+          "node_dist_to_2nd_centroid_l2": 0.199946,
+          "margin_2nd_minus_1st": 0.135392,
+          "node_cos_to_centroid": 0.997914,
+          "centroid_norm": 0.997705,
+          "top_train_members": [
+            {
+              "nid": 1302394,
+              "tr_events": 30692,
+              "msg": "file:/bin/sed"
+            },
+            {
+              "nid": 1301254,
+              "tr_events": 13439,
+              "msg": "file:/run/utmp"
+            },
+            {
+              "nid": 1302338,
+              "tr_events": 13132,
+              "msg": "file:/usr/bin/apt-config"
+            },
+            {
+              "nid": 1301398,
+              "tr_events": 8276,
+              "msg": "file:/bin/uname"
+            },
+            {
+              "nid": 1301283,
+              "tr_events": 8145,
+              "msg": "file:/sbin/modprobe"
+            }
+          ]
+        }
+      },
+      "pairwise_id_invariant": {
+        "s0_vs_s1": {
+          "train_member_jaccard": 0.779479,
+          "train_member_overlap_coef": 0.992977,
+          "train_member_intersection": 2545,
+          "train_sizes": [
+            2563,
+            3247
+          ],
+          "all_member_jaccard": 0.919169,
+          "all_member_overlap_coef": 0.993717,
+          "centroid_cosine_sim": 0.998942,
+          "centroid_l2_dist": 0.045576
+        },
+        "s0_vs_s2": {
+          "train_member_jaccard": 0.869057,
+          "train_member_overlap_coef": 0.998657,
+          "train_member_intersection": 2230,
+          "train_sizes": [
+            2563,
+            2233
+          ],
+          "all_member_jaccard": 0.925866,
+          "all_member_overlap_coef": 0.999692,
+          "centroid_cosine_sim": 0.999019,
+          "centroid_l2_dist": 0.044595
+        },
+        "s1_vs_s2": {
+          "train_member_jaccard": 0.686673,
+          "train_member_overlap_coef": 0.999104,
+          "train_member_intersection": 2231,
+          "train_sizes": [
+            3247,
+            2233
+          ],
+          "all_member_jaccard": 0.861596,
+          "all_member_overlap_coef": 0.999794,
+          "centroid_cosine_sim": 0.998484,
+          "centroid_l2_dist": 0.05547
+        }
+      }
+    },
+    "32155": {
+      "node_id": 32155,
+      "node_type": "netflow",
+      "msg": "netflow:128.55.12.110:40837->208.203.20.42:80",
+      "in_train": false,
+      "train_endpoint_events": 0,
+      "test_endpoint_events": 14,
+      "w2v_norm": 1.0,
+      "per_seed": {
+        "seed0": {
+          "train_cluster_size_nodes": 182,
+          "all_cluster_size_nodes": 2079,
+          "train_cluster_endpoint_events": 944,
+          "test_cluster_endpoint_events": 4182,
+          "node_dist_to_centroid_l2": 0.008858,
+          "node_dist_to_2nd_centroid_l2": 0.014739,
+          "margin_2nd_minus_1st": 0.005881,
+          "node_cos_to_centroid": 0.999961,
+          "centroid_norm": 0.999994,
+          "top_train_members": [
+            {
+              "nid": 36006,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58524->207.46.73.60:80"
+            },
+            {
+              "nid": 35747,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58403->207.46.73.60:80"
+            },
+            {
+              "nid": 1168,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58702->207.46.73.60:80"
+            },
+            {
+              "nid": 35061,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58245->207.46.73.60:80"
+            },
+            {
+              "nid": 36289,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58656->207.46.73.60:80"
+            }
+          ]
+        },
+        "seed1": {
+          "train_cluster_size_nodes": 54,
+          "all_cluster_size_nodes": 1417,
+          "train_cluster_endpoint_events": 310,
+          "test_cluster_endpoint_events": 2780,
+          "node_dist_to_centroid_l2": 0.008107,
+          "node_dist_to_2nd_centroid_l2": 0.008807,
+          "margin_2nd_minus_1st": 0.000701,
+          "node_cos_to_centroid": 0.999967,
+          "centroid_norm": 0.999997,
+          "top_train_members": [
+            {
+              "nid": 35061,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58245->207.46.73.60:80"
+            },
+            {
+              "nid": 35747,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58403->207.46.73.60:80"
+            },
+            {
+              "nid": 36289,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58656->207.46.73.60:80"
+            },
+            {
+              "nid": 36006,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58524->207.46.73.60:80"
+            },
+            {
+              "nid": 1168,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58702->207.46.73.60:80"
+            }
+          ]
+        },
+        "seed2": {
+          "train_cluster_size_nodes": 146,
+          "all_cluster_size_nodes": 1823,
+          "train_cluster_endpoint_events": 754,
+          "test_cluster_endpoint_events": 3644,
+          "node_dist_to_centroid_l2": 0.00852,
+          "node_dist_to_2nd_centroid_l2": 0.011545,
+          "margin_2nd_minus_1st": 0.003025,
+          "node_cos_to_centroid": 0.999964,
+          "centroid_norm": 0.999997,
+          "top_train_members": [
+            {
+              "nid": 36289,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58656->207.46.73.60:80"
+            },
+            {
+              "nid": 36006,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58524->207.46.73.60:80"
+            },
+            {
+              "nid": 35747,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58403->207.46.73.60:80"
+            },
+            {
+              "nid": 1168,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58702->207.46.73.60:80"
+            },
+            {
+              "nid": 35061,
+              "tr_events": 16,
+              "msg": "netflow:128.55.12.110:58245->207.46.73.60:80"
+            }
+          ]
+        }
+      },
+      "pairwise_id_invariant": {
+        "s0_vs_s1": {
+          "train_member_jaccard": 0.296703,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 54,
+          "train_sizes": [
+            182,
+            54
+          ],
+          "all_member_jaccard": 0.681578,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.999995,
+          "centroid_l2_dist": 0.003168
+        },
+        "s0_vs_s2": {
+          "train_member_jaccard": 0.802198,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 146,
+          "train_sizes": [
+            182,
+            146
+          ],
+          "all_member_jaccard": 0.876864,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 1.0,
+          "centroid_l2_dist": 0.000676
+        },
+        "s1_vs_s2": {
+          "train_member_jaccard": 0.369863,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 54,
+          "train_sizes": [
+            54,
+            146
+          ],
+          "all_member_jaccard": 0.77729,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.999994,
+          "centroid_l2_dist": 0.003328
+        }
+      }
+    },
+    "706580": {
+      "node_id": 706580,
+      "node_type": "subject",
+      "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+      "in_train": false,
+      "train_endpoint_events": 0,
+      "test_endpoint_events": 3,
+      "w2v_norm": 1.0,
+      "per_seed": {
+        "seed0": {
+          "train_cluster_size_nodes": 1499,
+          "all_cluster_size_nodes": 3710,
+          "train_cluster_endpoint_events": 39735,
+          "test_cluster_endpoint_events": 68450,
+          "node_dist_to_centroid_l2": 0.006284,
+          "node_dist_to_2nd_centroid_l2": 0.099464,
+          "margin_2nd_minus_1st": 0.093181,
+          "node_cos_to_centroid": 0.99998,
+          "centroid_norm": 0.999462,
+          "top_train_members": [
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 1027936,
+              "tr_events": 481,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1029356,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1028645,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            },
+            {
+              "nid": 1019328,
+              "tr_events": 480,
+              "msg": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox"
+            }
+          ]
+        },
+        "seed1": {
+          "train_cluster_size_nodes": 2322,
+          "all_cluster_size_nodes": 7774,
+          "train_cluster_endpoint_events": 58095,
+          "test_cluster_endpoint_events": 92082,
+          "node_dist_to_centroid_l2": 0.042201,
+          "node_dist_to_2nd_centroid_l2": 0.145289,
+          "margin_2nd_minus_1st": 0.103088,
+          "node_cos_to_centroid": 0.999112,
+          "centroid_norm": 0.996929,
+          "top_train_members": [
+            {
+              "nid": 94054,
+              "tr_events": 6648,
+              "msg": "subject:/usr/lib/policykit-1/polkitd /usr/lib/policykit-1/polkitd --no-debug"
+            },
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 94016,
+              "tr_events": 976,
+              "msg": "subject:/usr/sbin/ntpd /usr/sbin/ntpd -p /var/run/ntpd.pid -g -c /var/lib/ntp/ntp.conf.dhcp -u 118:126"
+            },
+            {
+              "nid": 1079869,
+              "tr_events": 633,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch T"
+            },
+            {
+              "nid": 1090844,
+              "tr_events": 586,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch W"
+            }
+          ]
+        },
+        "seed2": {
+          "train_cluster_size_nodes": 2347,
+          "all_cluster_size_nodes": 7864,
+          "train_cluster_endpoint_events": 59320,
+          "test_cluster_endpoint_events": 92098,
+          "node_dist_to_centroid_l2": 0.0391,
+          "node_dist_to_2nd_centroid_l2": 0.148974,
+          "margin_2nd_minus_1st": 0.109874,
+          "node_cos_to_centroid": 0.999238,
+          "centroid_norm": 0.997121,
+          "top_train_members": [
+            {
+              "nid": 94054,
+              "tr_events": 6648,
+              "msg": "subject:/usr/lib/policykit-1/polkitd /usr/lib/policykit-1/polkitd --no-debug"
+            },
+            {
+              "nid": 1091142,
+              "tr_events": 1377,
+              "msg": "subject:/usr/lib/firefox/crashreporter /usr/lib/firefox/crashreporter /tmp//7bf7062b-d4b8-d5ab-313fa1c4-6d26c850.dmp"
+            },
+            {
+              "nid": 94016,
+              "tr_events": 976,
+              "msg": "subject:/usr/sbin/ntpd /usr/sbin/ntpd -p /var/run/ntpd.pid -g -c /var/lib/ntp/ntp.conf.dhcp -u 118:126"
+            },
+            {
+              "nid": 1079869,
+              "tr_events": 633,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch T"
+            },
+            {
+              "nid": 1090844,
+              "tr_events": 586,
+              "msg": "subject:/usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 /usr/lib/x86_64-linux-gnu/xfce4/exo-1/exo-helper-1 --launch W"
+            }
+          ]
+        }
+      },
+      "pairwise_id_invariant": {
+        "s0_vs_s1": {
+          "train_member_jaccard": 0.628036,
+          "train_member_overlap_coef": 0.983322,
+          "train_member_intersection": 1474,
+          "train_sizes": [
+            1499,
+            2322
+          ],
+          "all_member_jaccard": 0.460326,
+          "all_member_overlap_coef": 0.975741,
+          "centroid_cosine_sim": 0.999092,
+          "centroid_l2_dist": 0.042618
+        },
+        "s0_vs_s2": {
+          "train_member_jaccard": 0.638688,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 1499,
+          "train_sizes": [
+            1499,
+            2347
+          ],
+          "all_member_jaccard": 0.47177,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.99923,
+          "centroid_l2_dist": 0.039252
+        },
+        "s1_vs_s2": {
+          "train_member_jaccard": 0.989348,
+          "train_member_overlap_coef": 1.0,
+          "train_member_intersection": 2322,
+          "train_sizes": [
+            2322,
+            2347
+          ],
+          "all_member_jaccard": 0.988555,
+          "all_member_overlap_coef": 1.0,
+          "centroid_cosine_sim": 0.999975,
+          "centroid_l2_dist": 0.007038
+        }
+      }
+    }
+  },
+  "attack_edge_loss_forensics": {
+    "core_706579_1901451": {
+      "seed0": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.6291,
+          "mean": 4.6714,
+          "max": 14.7863
+        },
+        "loss_semantic": {
+          "min": 1.3562,
+          "median": 2.8662,
+          "mean": 3.4748,
+          "max": 6.2692
+        },
+        "loss_fwd": {
+          "min": 1.3562,
+          "median": 2.8662,
+          "mean": 3.4748,
+          "max": 6.2692
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 6.0,
+          "max": 19
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.6291,
+            "loss_semantic": 4.5231,
+            "loss_fwd": 4.5231,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 1.3562,
+            "loss_fwd": 1.3562,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 14.7863,
+            "loss_semantic": 6.2692,
+            "loss_fwd": 6.2692,
+            "fwd_rank": 19
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5665,
+            "loss_semantic": 2.3591,
+            "loss_fwd": 2.3591,
+            "fwd_rank": 3
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 7.3752,
+            "loss_semantic": 2.8662,
+            "loss_fwd": 2.8662,
+            "fwd_rank": 6
+          }
+        ]
+      },
+      "seed1": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0001,
+          "median": 0.9136,
+          "mean": 2.6586,
+          "max": 7.1125
+        },
+        "loss_semantic": {
+          "min": 0.9413,
+          "median": 4.2999,
+          "mean": 4.1124,
+          "max": 7.6072
+        },
+        "loss_fwd": {
+          "min": 0.9413,
+          "median": 4.2999,
+          "mean": 4.1124,
+          "max": 7.6072
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 8.0,
+          "max": 57
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5966,
+            "loss_semantic": 4.3792,
+            "loss_fwd": 4.3792,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0001,
+            "loss_semantic": 0.9413,
+            "loss_fwd": 0.9413,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 7.1125,
+            "loss_semantic": 7.6072,
+            "loss_fwd": 7.6072,
+            "fwd_rank": 57
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.9136,
+            "loss_semantic": 3.3343,
+            "loss_fwd": 3.3343,
+            "fwd_rank": 7
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 4.6701,
+            "loss_semantic": 4.2999,
+            "loss_fwd": 4.2999,
+            "fwd_rank": 8
+          }
+        ]
+      },
+      "seed2": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.559,
+          "mean": 3.4708,
+          "max": 10.4017
+        },
+        "loss_semantic": {
+          "min": 1.2582,
+          "median": 3.5391,
+          "mean": 3.5763,
+          "max": 5.5168
+        },
+        "loss_fwd": {
+          "min": 1.2582,
+          "median": 3.5391,
+          "mean": 3.5763,
+          "max": 5.5168
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 7.0,
+          "max": 17
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.559,
+            "loss_semantic": 4.3401,
+            "loss_fwd": 4.3401,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 1.2582,
+            "loss_fwd": 1.2582,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 10.4017,
+            "loss_semantic": 5.5168,
+            "loss_fwd": 5.5168,
+            "fwd_rank": 17
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5444,
+            "loss_semantic": 3.2272,
+            "loss_fwd": 3.2272,
+            "fwd_rank": 5
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 5.8487,
+            "loss_semantic": 3.5391,
+            "loss_fwd": 3.5391,
+            "fwd_rank": 7
+          }
+        ]
+      }
+    },
+    "pair_32155_706580": {
+      "seed0": {
+        "count": 1,
+        "loss_type": {
+          "min": 8.9536,
+          "median": 8.9536,
+          "mean": 8.9536,
+          "max": 8.9536
+        },
+        "loss_semantic": {
+          "min": 2.1278,
+          "median": 2.1278,
+          "mean": 2.1278,
+          "max": 2.1278
+        },
+        "loss_fwd": {
+          "min": 2.1278,
+          "median": 2.1278,
+          "mean": 2.1278,
+          "max": 2.1278
+        },
+        "fwd_rank": {
+          "min": 3,
+          "median": 3.0,
+          "max": 3
+        },
+        "events": [
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 8.9536,
+            "loss_semantic": 2.1278,
+            "loss_fwd": 2.1278,
+            "fwd_rank": 3
+          }
+        ]
+      },
+      "seed1": {
+        "count": 1,
+        "loss_type": {
+          "min": 5.4474,
+          "median": 5.4474,
+          "mean": 5.4474,
+          "max": 5.4474
+        },
+        "loss_semantic": {
+          "min": 3.0278,
+          "median": 3.0278,
+          "mean": 3.0278,
+          "max": 3.0278
+        },
+        "loss_fwd": {
+          "min": 3.0278,
+          "median": 3.0278,
+          "mean": 3.0278,
+          "max": 3.0278
+        },
+        "fwd_rank": {
+          "min": 5,
+          "median": 5.0,
+          "max": 5
+        },
+        "events": [
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 5.4474,
+            "loss_semantic": 3.0278,
+            "loss_fwd": 3.0278,
+            "fwd_rank": 5
+          }
+        ]
+      },
+      "seed2": {
+        "count": 1,
+        "loss_type": {
+          "min": 4.302,
+          "median": 4.302,
+          "mean": 4.302,
+          "max": 4.302
+        },
+        "loss_semantic": {
+          "min": 2.5324,
+          "median": 2.5324,
+          "mean": 2.5324,
+          "max": 2.5324
+        },
+        "loss_fwd": {
+          "min": 2.5324,
+          "median": 2.5324,
+          "mean": 2.5324,
+          "max": 2.5324
+        },
+        "fwd_rank": {
+          "min": 4,
+          "median": 4.0,
+          "max": 4
+        },
+        "events": [
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 4.302,
+            "loss_semantic": 2.5324,
+            "loss_fwd": 2.5324,
+            "fwd_rank": 4
+          }
+        ]
+      }
+    },
+    "incident_706579": {
+      "seed0": {
+        "count": 23,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.0007,
+          "mean": 1.2959,
+          "max": 14.7863
+        },
+        "loss_semantic": {
+          "min": 1.3562,
+          "median": 3.6555,
+          "mean": 4.2866,
+          "max": 7.8512
+        },
+        "loss_fwd": {
+          "min": 1.3562,
+          "median": 3.6555,
+          "mean": 4.2866,
+          "max": 7.8512
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 6.0,
+          "max": 62
+        }
+      },
+      "seed1": {
+        "count": 23,
+        "loss_type": {
+          "min": -0.0,
+          "median": 0.0002,
+          "mean": 0.8545,
+          "max": 7.1125
+        },
+        "loss_semantic": {
+          "min": 0.9413,
+          "median": 3.9557,
+          "mean": 4.2277,
+          "max": 8.33
+        },
+        "loss_fwd": {
+          "min": 0.9413,
+          "median": 3.9557,
+          "mean": 4.2277,
+          "max": 8.33
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 8.0,
+          "max": 63
+        }
+      },
+      "seed2": {
+        "count": 23,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.0022,
+          "mean": 1.0265,
+          "max": 10.4017
+        },
+        "loss_semantic": {
+          "min": 1.2582,
+          "median": 3.9161,
+          "mean": 4.2004,
+          "max": 8.6659
+        },
+        "loss_fwd": {
+          "min": 1.2582,
+          "median": 3.9161,
+          "mean": 4.2004,
+          "max": 8.6659
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 9.0,
+          "max": 61
+        }
+      }
+    },
+    "incident_1901451": {
+      "seed0": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.6291,
+          "mean": 4.6714,
+          "max": 14.7863
+        },
+        "loss_semantic": {
+          "min": 1.3562,
+          "median": 2.8662,
+          "mean": 3.4748,
+          "max": 6.2692
+        },
+        "loss_fwd": {
+          "min": 1.3562,
+          "median": 2.8662,
+          "mean": 3.4748,
+          "max": 6.2692
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 6.0,
+          "max": 19
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.6291,
+            "loss_semantic": 4.5231,
+            "loss_fwd": 4.5231,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 1.3562,
+            "loss_fwd": 1.3562,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 14.7863,
+            "loss_semantic": 6.2692,
+            "loss_fwd": 6.2692,
+            "fwd_rank": 19
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5665,
+            "loss_semantic": 2.3591,
+            "loss_fwd": 2.3591,
+            "fwd_rank": 3
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 7.3752,
+            "loss_semantic": 2.8662,
+            "loss_fwd": 2.8662,
+            "fwd_rank": 6
+          }
+        ]
+      },
+      "seed1": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0001,
+          "median": 0.9136,
+          "mean": 2.6586,
+          "max": 7.1125
+        },
+        "loss_semantic": {
+          "min": 0.9413,
+          "median": 4.2999,
+          "mean": 4.1124,
+          "max": 7.6072
+        },
+        "loss_fwd": {
+          "min": 0.9413,
+          "median": 4.2999,
+          "mean": 4.1124,
+          "max": 7.6072
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 8.0,
+          "max": 57
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5966,
+            "loss_semantic": 4.3792,
+            "loss_fwd": 4.3792,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0001,
+            "loss_semantic": 0.9413,
+            "loss_fwd": 0.9413,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 7.1125,
+            "loss_semantic": 7.6072,
+            "loss_fwd": 7.6072,
+            "fwd_rank": 57
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.9136,
+            "loss_semantic": 3.3343,
+            "loss_fwd": 3.3343,
+            "fwd_rank": 7
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 4.6701,
+            "loss_semantic": 4.2999,
+            "loss_fwd": 4.2999,
+            "fwd_rank": 8
+          }
+        ]
+      },
+      "seed2": {
+        "count": 5,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.559,
+          "mean": 3.4708,
+          "max": 10.4017
+        },
+        "loss_semantic": {
+          "min": 1.2582,
+          "median": 3.5391,
+          "mean": 3.5763,
+          "max": 5.5168
+        },
+        "loss_fwd": {
+          "min": 1.2582,
+          "median": 3.5391,
+          "mean": 3.5763,
+          "max": 5.5168
+        },
+        "fwd_rank": {
+          "min": 1,
+          "median": 7.0,
+          "max": 17
+        },
+        "events": [
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.559,
+            "loss_semantic": 4.3401,
+            "loss_fwd": 4.3401,
+            "fwd_rank": 11
+          },
+          {
+            "src": 706579,
+            "dst": 1901451,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 1.2582,
+            "loss_fwd": 1.2582,
+            "fwd_rank": 1
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 10.4017,
+            "loss_semantic": 5.5168,
+            "loss_fwd": 5.5168,
+            "fwd_rank": 17
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 2,
+            "loss_type": 0.5444,
+            "loss_semantic": 3.2272,
+            "loss_fwd": 3.2272,
+            "fwd_rank": 5
+          },
+          {
+            "src": 1901451,
+            "dst": 706579,
+            "rel": 1,
+            "loss_type": 5.8487,
+            "loss_semantic": 3.5391,
+            "loss_fwd": 3.5391,
+            "fwd_rank": 7
+          }
+        ]
+      }
+    },
+    "incident_32155": {
+      "seed0": {
+        "count": 14,
+        "loss_type": {
+          "min": 0.7043,
+          "median": 1.0751,
+          "mean": 1.7488,
+          "max": 8.9536
+        },
+        "loss_semantic": {
+          "min": 2.1278,
+          "median": 7.8512,
+          "mean": 7.2448,
+          "max": 7.8512
+        },
+        "loss_fwd": {
+          "min": 2.1278,
+          "median": 7.8512,
+          "mean": 7.2448,
+          "max": 7.8512
+        },
+        "fwd_rank": {
+          "min": 3,
+          "median": 62.0,
+          "max": 62
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 0,
+            "loss_type": 0.7871,
+            "loss_semantic": 6.2334,
+            "loss_fwd": 6.2334,
+            "fwd_rank": 5
+          },
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.7043,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 32155,
+            "dst": 706579,
+            "rel": 4,
+            "loss_type": 3.5648,
+            "loss_semantic": 6.703,
+            "loss_fwd": 6.703,
+            "fwd_rank": 19
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 8.9536,
+            "loss_semantic": 2.1278,
+            "loss_fwd": 2.1278,
+            "fwd_rank": 3
+          },
+          {
+            "src": 707106,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0986,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 707413,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0823,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 707441,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0823,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 707446,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.074,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 708489,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0761,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 708492,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0761,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 709013,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0146,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 709278,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9897,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 709279,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9897,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          },
+          {
+            "src": 709280,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9897,
+            "loss_semantic": 7.8512,
+            "loss_fwd": 7.8512,
+            "fwd_rank": 62
+          }
+        ]
+      },
+      "seed1": {
+        "count": 14,
+        "loss_type": {
+          "min": 0.6207,
+          "median": 0.7688,
+          "mean": 1.2757,
+          "max": 5.4474
+        },
+        "loss_semantic": {
+          "min": 3.0278,
+          "median": 8.33,
+          "mean": 7.567,
+          "max": 8.33
+        },
+        "loss_fwd": {
+          "min": 3.0278,
+          "median": 8.33,
+          "mean": 7.567,
+          "max": 8.33
+        },
+        "fwd_rank": {
+          "min": 5,
+          "median": 61.0,
+          "max": 61
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 0,
+            "loss_type": 0.7005,
+            "loss_semantic": 5.9973,
+            "loss_fwd": 5.9973,
+            "fwd_rank": 5
+          },
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.8696,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 32155,
+            "dst": 706579,
+            "rel": 4,
+            "loss_type": 3.3997,
+            "loss_semantic": 5.2828,
+            "loss_fwd": 5.2828,
+            "fwd_rank": 6
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 5.4474,
+            "loss_semantic": 3.0278,
+            "loss_fwd": 3.0278,
+            "fwd_rank": 5
+          },
+          {
+            "src": 707106,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 1.0085,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707413,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.817,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707441,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.817,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707446,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.7849,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 708489,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.7526,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 708492,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.7526,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709013,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6474,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709278,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6207,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709279,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6207,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709280,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6207,
+            "loss_semantic": 8.33,
+            "loss_fwd": 8.33,
+            "fwd_rank": 61
+          }
+        ]
+      },
+      "seed2": {
+        "count": 14,
+        "loss_type": {
+          "min": 0.6617,
+          "median": 0.8666,
+          "mean": 1.2339,
+          "max": 4.302
+        },
+        "loss_semantic": {
+          "min": 2.5324,
+          "median": 8.6659,
+          "mean": 7.7835,
+          "max": 8.6659
+        },
+        "loss_fwd": {
+          "min": 2.5324,
+          "median": 8.6659,
+          "mean": 7.7835,
+          "max": 8.6659
+        },
+        "fwd_rank": {
+          "min": 4,
+          "median": 61.0,
+          "max": 61
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 0,
+            "loss_type": 0.8342,
+            "loss_semantic": 7.0295,
+            "loss_fwd": 7.0295,
+            "fwd_rank": 6
+          },
+          {
+            "src": 706579,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6995,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 32155,
+            "dst": 706579,
+            "rel": 4,
+            "loss_type": 3.3216,
+            "loss_semantic": 4.0812,
+            "loss_fwd": 4.0812,
+            "fwd_rank": 5
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 4.302,
+            "loss_semantic": 2.5324,
+            "loss_fwd": 2.5324,
+            "fwd_rank": 4
+          },
+          {
+            "src": 707106,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9743,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707413,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9139,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707441,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9139,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 707446,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.9169,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 708489,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.8666,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 708492,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.8666,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709013,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6801,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709278,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6617,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709279,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6617,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          },
+          {
+            "src": 709280,
+            "dst": 32155,
+            "rel": 7,
+            "loss_type": 0.6617,
+            "loss_semantic": 8.6659,
+            "loss_fwd": 8.6659,
+            "fwd_rank": 61
+          }
+        ]
+      }
+    },
+    "incident_706580": {
+      "seed0": {
+        "count": 3,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.0028,
+          "mean": 2.9855,
+          "max": 8.9536
+        },
+        "loss_semantic": {
+          "min": 2.1278,
+          "median": 2.4491,
+          "mean": 3.4836,
+          "max": 5.8738
+        },
+        "loss_fwd": {
+          "min": 2.1278,
+          "median": 2.4491,
+          "mean": 3.4836,
+          "max": 5.8738
+        },
+        "fwd_rank": {
+          "min": 3,
+          "median": 4.0,
+          "max": 20
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 706580,
+            "rel": 9,
+            "loss_type": 0.0028,
+            "loss_semantic": 5.8738,
+            "loss_fwd": 5.8738,
+            "fwd_rank": 20
+          },
+          {
+            "src": 706580,
+            "dst": 1302382,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 2.4491,
+            "loss_fwd": 2.4491,
+            "fwd_rank": 4
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 8.9536,
+            "loss_semantic": 2.1278,
+            "loss_fwd": 2.1278,
+            "fwd_rank": 3
+          }
+        ]
+      },
+      "seed1": {
+        "count": 3,
+        "loss_type": {
+          "min": -0.0,
+          "median": 0.0024,
+          "mean": 1.8166,
+          "max": 5.4474
+        },
+        "loss_semantic": {
+          "min": 2.2195,
+          "median": 3.0278,
+          "mean": 3.9428,
+          "max": 6.5809
+        },
+        "loss_fwd": {
+          "min": 2.2195,
+          "median": 3.0278,
+          "mean": 3.9428,
+          "max": 6.5809
+        },
+        "fwd_rank": {
+          "min": 3,
+          "median": 5.0,
+          "max": 63
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 706580,
+            "rel": 9,
+            "loss_type": 0.0024,
+            "loss_semantic": 6.5809,
+            "loss_fwd": 6.5809,
+            "fwd_rank": 63
+          },
+          {
+            "src": 706580,
+            "dst": 1302382,
+            "rel": 8,
+            "loss_type": -0.0,
+            "loss_semantic": 2.2195,
+            "loss_fwd": 2.2195,
+            "fwd_rank": 3
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 5.4474,
+            "loss_semantic": 3.0278,
+            "loss_fwd": 3.0278,
+            "fwd_rank": 5
+          }
+        ]
+      },
+      "seed2": {
+        "count": 3,
+        "loss_type": {
+          "min": 0.0,
+          "median": 0.006,
+          "mean": 1.436,
+          "max": 4.302
+        },
+        "loss_semantic": {
+          "min": 2.5324,
+          "median": 2.9833,
+          "mean": 4.232,
+          "max": 7.1803
+        },
+        "loss_fwd": {
+          "min": 2.5324,
+          "median": 2.9833,
+          "mean": 4.232,
+          "max": 7.1803
+        },
+        "fwd_rank": {
+          "min": 4,
+          "median": 6.0,
+          "max": 57
+        },
+        "events": [
+          {
+            "src": 706579,
+            "dst": 706580,
+            "rel": 9,
+            "loss_type": 0.006,
+            "loss_semantic": 7.1803,
+            "loss_fwd": 7.1803,
+            "fwd_rank": 57
+          },
+          {
+            "src": 706580,
+            "dst": 1302382,
+            "rel": 8,
+            "loss_type": 0.0,
+            "loss_semantic": 2.9833,
+            "loss_fwd": 2.9833,
+            "fwd_rank": 6
+          },
+          {
+            "src": 32155,
+            "dst": 706580,
+            "rel": 4,
+            "loss_type": 4.302,
+            "loss_semantic": 2.5324,
+            "loss_fwd": 2.5324,
+            "fwd_rank": 4
+          }
+        ]
+      }
+    }
+  },
+  "val_global_means": {
+    "seed0": {
+      "val_loss_type_mean": 0.420836,
+      "val_loss_semantic_mean": 0.877675,
+      "val_loss_fwd_mean": 0.877675,
+      "val_score_phase2_mean": 0.640255
+    },
+    "seed1": {
+      "val_loss_type_mean": 0.420336,
+      "val_loss_semantic_mean": 0.837388,
+      "val_loss_fwd_mean": 0.837388,
+      "val_score_phase2_mean": 0.629683
+    },
+    "seed2": {
+      "val_loss_type_mean": 0.420862,
+      "val_loss_semantic_mean": 0.863632,
+      "val_loss_fwd_mean": 0.863632,
+      "val_score_phase2_mean": 0.63677
+    }
+  },
+  "epoch_trajectories_val_only": {
+    "seed0": {
+      "best_epoch": 12,
+      "epochs": [
+        {
+          "ep": 1,
+          "val_lt": 0.423498,
+          "val_sem": 1.30339,
+          "val_p2": 0.749346
+        },
+        {
+          "ep": 2,
+          "val_lt": 0.422087,
+          "val_sem": 1.129112,
+          "val_p2": 0.704366
+        },
+        {
+          "ep": 3,
+          "val_lt": 0.421854,
+          "val_sem": 1.067686,
+          "val_p2": 0.688776
+        },
+        {
+          "ep": 4,
+          "val_lt": 0.421709,
+          "val_sem": 1.018264,
+          "val_p2": 0.676275
+        },
+        {
+          "ep": 5,
+          "val_lt": 0.421471,
+          "val_sem": 0.96062,
+          "val_p2": 0.661626
+        },
+        {
+          "ep": 6,
+          "val_lt": 0.421393,
+          "val_sem": 0.971937,
+          "val_p2": 0.664378
+        },
+        {
+          "ep": 7,
+          "val_lt": 0.421118,
+          "val_sem": 0.93432,
+          "val_p2": 0.654698
+        },
+        {
+          "ep": 8,
+          "val_lt": 0.421556,
+          "val_sem": 0.903387,
+          "val_p2": 0.647402
+        },
+        {
+          "ep": 9,
+          "val_lt": 0.420923,
+          "val_sem": 0.880504,
+          "val_p2": 0.641049
+        },
+        {
+          "ep": 10,
+          "val_lt": 0.420965,
+          "val_sem": 0.879924,
+          "val_p2": 0.640946
+        },
+        {
+          "ep": 11,
+          "val_lt": 0.420827,
+          "val_sem": 0.87972,
+          "val_p2": 0.640757
+        },
+        {
+          "ep": 12,
+          "val_lt": 0.420836,
+          "val_sem": 0.877675,
+          "val_p2": 0.640255
+        }
+      ]
+    },
+    "seed1": {
+      "best_epoch": 11,
+      "epochs": [
+        {
+          "ep": 1,
+          "val_lt": 0.423964,
+          "val_sem": 1.360319,
+          "val_p2": 0.764045
+        },
+        {
+          "ep": 2,
+          "val_lt": 0.423246,
+          "val_sem": 1.094213,
+          "val_p2": 0.696799
+        },
+        {
+          "ep": 3,
+          "val_lt": 0.421743,
+          "val_sem": 1.075168,
+          "val_p2": 0.690535
+        },
+        {
+          "ep": 4,
+          "val_lt": 0.421326,
+          "val_sem": 1.031755,
+          "val_p2": 0.679264
+        },
+        {
+          "ep": 5,
+          "val_lt": 0.420975,
+          "val_sem": 0.99522,
+          "val_p2": 0.66978
+        },
+        {
+          "ep": 6,
+          "val_lt": 0.420941,
+          "val_sem": 0.962326,
+          "val_p2": 0.661522
+        },
+        {
+          "ep": 7,
+          "val_lt": 0.420772,
+          "val_sem": 0.941974,
+          "val_p2": 0.656266
+        },
+        {
+          "ep": 8,
+          "val_lt": 0.420747,
+          "val_sem": 0.923558,
+          "val_p2": 0.651637
+        },
+        {
+          "ep": 9,
+          "val_lt": 0.420551,
+          "val_sem": 0.902961,
+          "val_p2": 0.646291
+        },
+        {
+          "ep": 10,
+          "val_lt": 0.420517,
+          "val_sem": 0.85866,
+          "val_p2": 0.635182
+        },
+        {
+          "ep": 11,
+          "val_lt": 0.420336,
+          "val_sem": 0.837388,
+          "val_p2": 0.629683
+        },
+        {
+          "ep": 12,
+          "val_lt": 0.420364,
+          "val_sem": 0.83905,
+          "val_p2": 0.630127
+        }
+      ]
+    },
+    "seed2": {
+      "best_epoch": 10,
+      "epochs": [
+        {
+          "ep": 1,
+          "val_lt": 0.423743,
+          "val_sem": 1.316255,
+          "val_p2": 0.752808
+        },
+        {
+          "ep": 2,
+          "val_lt": 0.422369,
+          "val_sem": 1.086224,
+          "val_p2": 0.693925
+        },
+        {
+          "ep": 3,
+          "val_lt": 0.42172,
+          "val_sem": 1.034805,
+          "val_p2": 0.680421
+        },
+        {
+          "ep": 4,
+          "val_lt": 0.421191,
+          "val_sem": 0.972528,
+          "val_p2": 0.664323
+        },
+        {
+          "ep": 5,
+          "val_lt": 0.421361,
+          "val_sem": 0.957748,
+          "val_p2": 0.660799
+        },
+        {
+          "ep": 6,
+          "val_lt": 0.421108,
+          "val_sem": 0.933659,
+          "val_p2": 0.654523
+        },
+        {
+          "ep": 7,
+          "val_lt": 0.421195,
+          "val_sem": 0.922734,
+          "val_p2": 0.651878
+        },
+        {
+          "ep": 8,
+          "val_lt": 0.421163,
+          "val_sem": 0.887903,
+          "val_p2": 0.643139
+        },
+        {
+          "ep": 9,
+          "val_lt": 0.420899,
+          "val_sem": 0.869324,
+          "val_p2": 0.63823
+        },
+        {
+          "ep": 10,
+          "val_lt": 0.420862,
+          "val_sem": 0.863632,
+          "val_p2": 0.63677
+        },
+        {
+          "ep": 11,
+          "val_lt": 0.421092,
+          "val_sem": 0.86935,
+          "val_p2": 0.63843
+        },
+        {
+          "ep": 12,
+          "val_lt": 0.420659,
+          "val_sem": 0.872046,
+          "val_p2": 0.638671
+        }
+      ]
+    }
+  },
+  "code_path_audit": {
+    "train_batch_size_frozen": 1024,
+    "val_infer_batch_size_frozen": 1024,
+    "val_infer_callsite": "/home/yby/mstc/code/orthrus-next/scripts/run_mstc_phase2_semantic.py:L593",
+    "test_infer_batch_size_frozen": 2048,
+    "test_infer_callsite_1": "/home/yby/mstc/code/orthrus-next/scripts/run_mstc_phase2_semantic.py:L700",
+    "test_infer_callsite_2": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/run_mstc_seed.py:L68",
+    "commit_history_batch_invariant": true,
+    "commit_history_reason": "HistoryStore keeps top-candidate_capacity per node ordered by (timestamp_ns desc, event_id desc); post-split history state after full TRAIN replay is associative and independent of replay chunk size, whereas intra-split inference batch boundaries determine whether earlier events within the same batch are visible to later events.",
+    "type_label_smoothing_eval_disabled_in_model_py": true,
+    "type_label_smoothing_callsite": "/home/yby/mstc/code/orthrus-next/src/model.py:L478 (type_ls = self.type_label_smoothing if (self.training and not inference) else 0.0)"
+  }
+}

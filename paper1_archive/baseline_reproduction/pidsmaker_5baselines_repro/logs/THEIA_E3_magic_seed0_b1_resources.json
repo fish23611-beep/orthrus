@@ -1,0 +1,155 @@
+{
+  "run_id": "THEIA_E3_magic_seed0_b1",
+  "dataset": "THEIA_E3",
+  "method": "magic",
+  "seed": 0,
+  "gpu_idx": 0,
+  "gpu0_free_mib": 19585,
+  "gpu_exclusive": false,
+  "gpu_exclusive_idle_at_start": false,
+  "gpu_before": {
+    "gpu_idx": 0,
+    "uuid": "GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34",
+    "name": "NVIDIA GeForce RTX 4090",
+    "memory_used_mib": 4497,
+    "memory_free_mib": 19585,
+    "memory_total_mib": 24564,
+    "external_compute_apps": [
+      {
+        "pid": 34627,
+        "name": "/mnt/datadisk/zzz/project8/lg/.venv/bin/python",
+        "used_mib": 4448
+      }
+    ],
+    "is_exclusive_idle": false
+  },
+  "cpu_mask": "0-7,16-23",
+  "best_model_selection": "last_epoch",
+  "exit_code": 0,
+  "e2e_wall_s": 114.8152,
+  "gnu_time": {
+    "ru_maxrss_kib": 4221556,
+    "ru_maxrss_gib": 4.026,
+    "user_time_s": 411.98,
+    "sys_time_s": 5.59,
+    "elapsed_str": "1:54.77"
+  },
+  "host_ram": {
+    "ru_maxrss_gib": 4.026,
+    "tree_pss_peak_gib": 4.4286,
+    "tree_rss_peak_gib": 4.4394,
+    "max_proc_rss_gib": 4.4379,
+    "cgroup_peak_gib": 4.1303,
+    "cgroup_anon_peak_gib": 3.9655,
+    "samples": 448
+  },
+  "gpu_vram": {
+    "nvml_proc_peak_mib": 4186,
+    "train_alloc_peak_mib": 339.907,
+    "train_reserved_peak_mib": 572.0,
+    "val_alloc_peak_mib": 2249.021,
+    "val_reserved_peak_mib": 3668.0,
+    "test_alloc_peak_mib": 1003.148,
+    "test_reserved_peak_mib": 3668.0
+  },
+  "phase_telemetry": {
+    "export": {
+      "missing_uuid_map": 0,
+      "num_exported_test_nodes": 700902,
+      "num_exported_val_nodes": 34388,
+      "path": "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/exports/THEIA_E3/THEIA_E3_magic_seed0_b1_node_preds.npz",
+      "selected_epoch": 11,
+      "threshold_native": 32.23851824361939,
+      "val_thresholds": {
+        "val_max": 1515.0916748046875,
+        "val_mean": 41.31333510111551,
+        "val_p90": 158.49740600585938,
+        "val_p99": 316.68545196532193,
+        "val_p995": 381.8882141113281,
+        "val_p999": 504.49072265625
+      }
+    },
+    "inference": {
+      "test_selected": {
+        "epoch": 11,
+        "mean_loss": 0.0,
+        "peak_vram_alloc_mib": 1003.148,
+        "peak_vram_reserved_mib": 3668.0,
+        "pure_infer_s": 3.294867,
+        "scorer_prepare_s": 0.0,
+        "wall_s": 4.454024
+      },
+      "val_by_epoch": {
+        "11": {
+          "epoch": 11,
+          "mean_loss": 0.0,
+          "peak_vram_alloc_mib": 2249.021,
+          "peak_vram_reserved_mib": 3668.0,
+          "pure_infer_s": 0.241698,
+          "scorer_prepare_s": 0.864032,
+          "wall_s": 0.335185
+        }
+      },
+      "val_last": {
+        "epoch": 11,
+        "mean_loss": 0.0,
+        "peak_vram_alloc_mib": 2249.021,
+        "peak_vram_reserved_mib": 3668.0,
+        "pure_infer_s": 0.241698,
+        "scorer_prepare_s": 0.864032,
+        "wall_s": 0.335185
+      }
+    },
+    "postproc": {
+      "evaluation_fn_total_s": 14.347388,
+      "node_agg_thresh_export_s": 9.136491
+    },
+    "task_times_s": {
+      "time_batching": 0.0091,
+      "time_construction": 43.4409,
+      "time_evaluation": 15.4005,
+      "time_feat_inference": 7.2447,
+      "time_featurization": 0.0084,
+      "time_pipeline_total": 105.0302,
+      "time_preprocess_total": 50.7124,
+      "time_training": 38.9084,
+      "time_transformation": 0.0093,
+      "time_triage": 0.0089
+    },
+    "training": {
+      "best_model_selection": "last_epoch",
+      "num_epochs": 12,
+      "peak_train_cpu_gb": 3.707,
+      "peak_train_vram_alloc_mib": 339.907,
+      "peak_train_vram_reserved_mib": 572.0,
+      "selected_epoch": 11,
+      "selected_val_loss": null,
+      "train_epoch_times_s": [
+        3.000224,
+        2.590736,
+        2.572249,
+        2.763533,
+        2.607878,
+        2.678226,
+        2.651711,
+        2.694326,
+        2.687864,
+        2.617273,
+        2.597244,
+        2.559453
+      ],
+      "train_pure_s": 32.020719,
+      "val_loss_history": {},
+      "val_selection_total_pure_s": 0.241698,
+      "val_selection_total_wall_s": 1.199217
+    }
+  },
+  "disk": {
+    "artifact_bytes_before_prune": 727140554,
+    "artifact_gib_before_prune": 0.6772,
+    "root_used_delta_bytes": -1466368,
+    "datadisk_avail_gib_after": 168.576,
+    "pruned_heavy_cache_gib": 0.631,
+    "datadisk_avail_gib_after_prune": 169.209
+  }
+}

@@ -1,0 +1,6 @@
+  [READ-ONLY VERIFIED] /tmp/orthrus-nta-p0-20261120: 726 files intact, manifests identical
+  [READ-ONLY VERIFIED] /mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_p0_seed0: 277 files intact, manifests identical
+  [READ-ONLY VERIFIED] /mnt/datadisk/yby/mstc/artifacts/mstc_phase2_v1: 80 files intact, manifests identical
+  [READ-ONLY VERIFIED] /mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1: 82 files intact, manifests identical
+  [READ-ONLY VERIFIED] /mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1: 58 files intact, manifests identical
+  [READ-ONLY VERIFIED] /mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1: 78 files intact, manifests identical

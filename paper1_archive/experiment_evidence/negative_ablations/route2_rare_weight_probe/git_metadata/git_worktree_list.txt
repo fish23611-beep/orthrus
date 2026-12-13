@@ -1,0 +1,5 @@
+/tmp/mstc-nta-p0-git-20261120             3c95fd3 [perf/nta-val-test-seed0]
+/tmp/orthrus-mstc-phase2-20261122         d9d3479 [exp/route2-rare-weight-probe]
+/tmp/orthrus-nta-p0-20261120              e160b88 [perf/nta-p0-wallclock-20261120]
+/tmp/orthrus-nta-p0-baseline-20261120     3c95fd3 (detached HEAD)
+/tmp/orthrus-nta-stratified-cal-20261122  e160b88 [feat/nta-stratified-calibration-v1]

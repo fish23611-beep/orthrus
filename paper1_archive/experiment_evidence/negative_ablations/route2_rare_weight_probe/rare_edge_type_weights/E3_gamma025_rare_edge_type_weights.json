@@ -1,0 +1,104 @@
+{
+  "dataset": "THEIA_E3",
+  "protocol": "train_only",
+  "rare_edge_weight_gamma": 0.25,
+  "total_train_edges": 4063357,
+  "active_classes": 10,
+  "active_mean_weight": 1.0,
+  "counts": [
+    194779,
+    35050,
+    1766698,
+    1489302,
+    159092,
+    16020,
+    15058,
+    168721,
+    151630,
+    67007
+  ],
+  "weights": [
+    0.8378331661224365,
+    1.2863852977752686,
+    0.48278358578681946,
+    0.5038455128669739,
+    0.8813146352767944,
+    1.5645067691802979,
+    1.5889171361923218,
+    0.8684619069099426,
+    0.8919628858566284,
+    1.0939891338348389
+  ],
+  "per_class": [
+    {
+      "edge_type_index": 0,
+      "edge_type_name": "EVENT_CONNECT",
+      "train_count": 194779,
+      "train_fraction": 0.04793548782447617,
+      "normalized_weight": 0.8378331661224365
+    },
+    {
+      "edge_type_index": 1,
+      "edge_type_name": "EVENT_EXECUTE",
+      "train_count": 35050,
+      "train_fraction": 0.008625872646681057,
+      "normalized_weight": 1.2863852977752686
+    },
+    {
+      "edge_type_index": 2,
+      "edge_type_name": "EVENT_OPEN",
+      "train_count": 1766698,
+      "train_fraction": 0.4347877875362662,
+      "normalized_weight": 0.48278358578681946
+    },
+    {
+      "edge_type_index": 3,
+      "edge_type_name": "EVENT_READ",
+      "train_count": 1489302,
+      "train_fraction": 0.36652009656055323,
+      "normalized_weight": 0.5038455128669739
+    },
+    {
+      "edge_type_index": 4,
+      "edge_type_name": "EVENT_RECVFROM",
+      "train_count": 159092,
+      "train_fraction": 0.03915284824838182,
+      "normalized_weight": 0.8813146352767944
+    },
+    {
+      "edge_type_index": 5,
+      "edge_type_name": "EVENT_RECVMSG",
+      "train_count": 16020,
+      "train_fraction": 0.003942552918682754,
+      "normalized_weight": 1.5645067691802979
+    },
+    {
+      "edge_type_index": 6,
+      "edge_type_name": "EVENT_SENDMSG",
+      "train_count": 15058,
+      "train_fraction": 0.0037058028620177846,
+      "normalized_weight": 1.5889171361923218
+    },
+    {
+      "edge_type_index": 7,
+      "edge_type_name": "EVENT_SENDTO",
+      "train_count": 168721,
+      "train_fraction": 0.04152256373240156,
+      "normalized_weight": 0.8684619069099426
+    },
+    {
+      "edge_type_index": 8,
+      "edge_type_name": "EVENT_WRITE",
+      "train_count": 151630,
+      "train_fraction": 0.03731643564668327,
+      "normalized_weight": 0.8919628858566284
+    },
+    {
+      "edge_type_index": 9,
+      "edge_type_name": "EVENT_CLONE",
+      "train_count": 67007,
+      "train_fraction": 0.016490552023856138,
+      "normalized_weight": 1.0939891338348389
+    }
+  ]
+}

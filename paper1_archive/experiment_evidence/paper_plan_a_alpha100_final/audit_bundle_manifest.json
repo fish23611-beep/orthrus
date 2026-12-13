@@ -1,0 +1,474 @@
+{
+  "bundle_path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100_final/audit_bundle.txt",
+  "generated_at_utc": "2026-12-01T06:45:56Z",
+  "git": {
+    "branch": "paper/mstc-plan-a-alpha100-final",
+    "head_short": "d9d3479",
+    "head_full": "d9d3479ecb02144b5f7647e817f6913b694f6241"
+  },
+  "file_count": 17,
+  "total_included_lines": 8754,
+  "bundle_bytes": 446891,
+  "bundle_kb": 436.42,
+  "bundle_sha256": "56bc90b40c7e61e56ddb70b398deffab0a3e36878c371923d79c80722886d50d",
+  "target_range_kb": [
+    150.0,
+    450.0
+  ],
+  "size_within_target": true,
+  "files": [
+    {
+      "rel_path": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+      "category": "config_and_spec",
+      "mode": "full",
+      "full_lines": 215,
+      "included_lines": 215,
+      "line_range": "L0001-L0215",
+      "raw_bytes": 7170,
+      "bundled_bytes": 8967,
+      "full_file_sha256": "17a6a734a91b1939571b60cc1b629bc9e4a423475620572c15ef8221177fb653",
+      "note": "Plan A finalized framework specification (peak_anchor_alpha=1.00; alpha=1.05 & val_top2 as sensitivity refs)"
+    },
+    {
+      "rel_path": "config/experiments/mstc_plan_a_alpha100_final.yml",
+      "category": "config_and_spec",
+      "mode": "full",
+      "full_lines": 85,
+      "included_lines": 85,
+      "line_range": "L0001-L0085",
+      "raw_bytes": 1895,
+      "bundled_bytes": 2754,
+      "full_file_sha256": "5c84966496ad6238c88b67dddae2ed19c5808f7d505625319e7e4ac349f62fae",
+      "note": "Plan A finalized experiment YAML with explicit co_anomaly_head block (peak_anchor_alpha=1.00)"
+    },
+    {
+      "rel_path": "config/experiments/mstc_phase2_1_v1.yml",
+      "category": "config_and_spec",
+      "mode": "full",
+      "full_lines": 51,
+      "included_lines": 51,
+      "line_range": "L0001-L0051",
+      "raw_bytes": 1061,
+      "bundled_bytes": 1665,
+      "full_file_sha256": "40ab3a5c6917144853653a234351a59be977cc1bb15cb87c1b246f92d00e97cd",
+      "note": "Original Phase 2.1 training YAML (MSTC [8,8,8], history_drop_prob=0.15, semantic head)"
+    },
+    {
+      "rel_path": "src/mstc/multiscale_encoder.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 1130,
+      "included_lines": 1130,
+      "line_range": "L0001-L1130",
+      "raw_bytes": 55114,
+      "bundled_bytes": 63302,
+      "full_file_sha256": "6054c38f2f47ceaec7069ece500dfff6ffa909fadcfc8923b65ee36c60c88128",
+      "note": "MultiScaleOrthrusEncoder ([8,8,8] multi-scale attention, static entity text normalization, Cold-Drop history_drop_prob=0.15)"
+    },
+    {
+      "rel_path": "src/mstc/multiscale_sampler.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 777,
+      "included_lines": 777,
+      "line_range": "L0001-L0777",
+      "raw_bytes": 28527,
+      "bundled_bytes": 34182,
+      "full_file_sha256": "6116b5e70ecb26a1b981f0d59c084573f55db0701a20b326808e62142cfb0cf6",
+      "note": "Causal multi-scale temporal neighbor sampler & recency ordering"
+    },
+    {
+      "rel_path": "src/mstc/history_store.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 553,
+      "included_lines": 553,
+      "line_range": "L0001-L0553",
+      "raw_bytes": 22066,
+      "bundled_bytes": 26164,
+      "full_file_sha256": "fc88bb52eb5291d711e67ca45fe231b4dd5bcb90caabe95dacb78b1208d13e90",
+      "note": "Causal per-node rolling history ring buffer invoking _rcd_native.history_insert"
+    },
+    {
+      "rel_path": "src/mstc/backbones.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 366,
+      "included_lines": 366,
+      "line_range": "L0001-L0366",
+      "raw_bytes": 13984,
+      "bundled_bytes": 16826,
+      "full_file_sha256": "b5d12fd780cca442b87047f63bdd0af1349d7b40b2289b6ee2dae361aecf79a7",
+      "note": "Controlled single-scale backbone variants (GraphSAGE, GATv2, GraphTransformer) with identical Cold-Drop/static entity text normalization"
+    },
+    {
+      "rel_path": "src/mstc/phase2_semantic.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 538,
+      "included_lines": 538,
+      "line_range": "L0001-L0538",
+      "raw_bytes": 23520,
+      "bundled_bytes": 27534,
+      "full_file_sha256": "76d4d340ab9ffe84f797ee2f539ab31a9eca54aa51a0ddf9758bce29e69fae06",
+      "note": "SemanticPrototypeClusterer, BidirectionalSemanticHead, forward conditional semantic regularization"
+    },
+    {
+      "rel_path": "src/mstc/semantic_normalization.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 645,
+      "included_lines": 645,
+      "line_range": "L0001-L0645",
+      "raw_bytes": 25150,
+      "bundled_bytes": 29905,
+      "full_file_sha256": "2060d7cfa2bdce20dad3c7b44c417203dec5622a04c1ea6470d36023306b913b",
+      "note": "Entity text normalization for unsupervised TRAIN template frequency c_train(tpl(v))"
+    },
+    {
+      "rel_path": "src/mstc/training_loss.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 193,
+      "included_lines": 193,
+      "line_range": "L0001-L0193",
+      "raw_bytes": 9606,
+      "bundled_bytes": 11158,
+      "full_file_sha256": "93549955afcb865433e4eb41e4c0421fb8b6bc1fdd207af92dbe2f3ebfd81792",
+      "note": "Training objective & triplet/relation label smoothing"
+    },
+    {
+      "rel_path": "src/model.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 538,
+      "included_lines": 538,
+      "line_range": "L0001-L0538",
+      "raw_bytes": 26031,
+      "bundled_bytes": 30010,
+      "full_file_sha256": "8dff62ccbd079dc37cfd9eea1e960e505e244924790302d68463462b922c155f",
+      "note": "Core model wrapper combining temporal encoder, edge decoder, and semantic head"
+    },
+    {
+      "rel_path": "src/factory.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 514,
+      "included_lines": 514,
+      "line_range": "L0001-L0514",
+      "raw_bytes": 23031,
+      "bundled_bytes": 26880,
+      "full_file_sha256": "d4dd389739d619f59d93b473bb2368ba107a67ab6aeb2aaee12802b5b090165d",
+      "note": "Component factory wiring MSTC [8,8,8], static entity text normalization, Cold-Drop history_drop_prob, and decoders"
+    },
+    {
+      "rel_path": "src/decoders.py",
+      "category": "encoder_and_semantic",
+      "mode": "full",
+      "full_lines": 92,
+      "included_lines": 92,
+      "line_range": "L0001-L0092",
+      "raw_bytes": 3562,
+      "bundled_bytes": 4384,
+      "full_file_sha256": "4516350c02d2a8896cdc1d0c2601473ac4a82cd481e177a32ef8de976d0358e1",
+      "note": "EdgeDecoder scoring edge-type predictions"
+    },
+    {
+      "rel_path": "src/mstc/co_anomaly_head.py",
+      "category": "co_anomaly_head",
+      "mode": "full",
+      "full_lines": 1766,
+      "included_lines": 1766,
+      "line_range": "L0001-L1766",
+      "raw_bytes": 78223,
+      "bundled_bytes": 90912,
+      "full_file_sha256": "609ef378da27ded6141589bba5ffb720801378deb8ff4b4b30245572fc075654",
+      "note": "AsymAttr & gamma(v), unsupervised full-split unique_deg>200 & c_train>1000 hub isolation, 900s tight bridging (bridge_max_deg=5, bridges never alerted), peak_anchor_asym gating"
+    },
+    {
+      "rel_path": "scripts/run_mstc_phase2_semantic.py",
+      "category": "entrypoint_and_metrics",
+      "mode": "full",
+      "full_lines": 1045,
+      "included_lines": 1045,
+      "line_range": "L0001-L1045",
+      "raw_bytes": 43600,
+      "bundled_bytes": 51126,
+      "full_file_sha256": "75323f4d57e00ca54e01438ba7d366dd00771ef2a5e6c2b27c14050ff98bca76",
+      "note": "Main training & frozen inference pipeline entrypoint"
+    },
+    {
+      "rel_path": "src/mstc/metrics.py",
+      "category": "entrypoint_and_metrics",
+      "mode": "full",
+      "full_lines": 109,
+      "included_lines": 109,
+      "line_range": "L0001-L0109",
+      "raw_bytes": 4449,
+      "bundled_bytes": 5436,
+      "full_file_sha256": "350938753cd3cfd8446a11b3164640b9a49d98450da4bba708cf678f52476c76",
+      "note": "Core classification & detection metrics (Prec/Rec/F1/MCC/AUROC/AUPRC, no Accuracy)"
+    },
+    {
+      "rel_path": "src/mstc/native/rcd_native.cpp",
+      "category": "native_sampler_excerpt",
+      "mode": "excerpt",
+      "full_lines": 841,
+      "included_lines": 137,
+      "line_range": "L0705-L0841",
+      "raw_bytes": 39655,
+      "bundled_bytes": 9344,
+      "full_file_sha256": "c8b391cd0dd3c7838953bf622ec92b2891ff177c6c40a46147b992251ed1166d",
+      "note": "Excerpt L0705-L0841 of 841 lines: CPU causal HistoryBuffer, history_insert_impl, and pybind/C-API method table"
+    }
+  ],
+  "hyperparameter_index": [
+    {
+      "hyperparameter": "history_drop_prob",
+      "plan_a_value": "0.15 (Cold-Drop causal history masking)",
+      "locations": [
+        {
+          "file": "src/mstc/multiscale_encoder.py",
+          "line": 46,
+          "file_line": "src/mstc/multiscale_encoder.py:L0046",
+          "description": "MultiScaleOrthrusEncoder.__init__ parameter definition",
+          "code_line": "history_drop_prob: float = 0.0,"
+        },
+        {
+          "file": "src/mstc/multiscale_encoder.py",
+          "line": 215,
+          "file_line": "src/mstc/multiscale_encoder.py:L0215",
+          "description": "Stochastic history-drop mask sampling during training forward",
+          "code_line": "if self.history_drop_prob > 0.0:"
+        },
+        {
+          "file": "src/mstc/backbones.py",
+          "line": 256,
+          "file_line": "src/mstc/backbones.py:L0256",
+          "description": "Controlled single-scale backbone history-drop mask sampling",
+          "code_line": "if self.history_drop_prob > 0.0:"
+        },
+        {
+          "file": "src/factory.py",
+          "line": 348,
+          "file_line": "src/factory.py:L0348",
+          "description": "Factory wiring history_drop_prob to MultiScaleOrthrusEncoder",
+          "code_line": "history_drop_prob=float(getattr(p2_cfg, \"history_drop_prob\", 0.0)) if p2_on else 0.0,"
+        },
+        {
+          "file": "config/experiments/mstc_phase2_1_v1.yml",
+          "line": 42,
+          "file_line": "config/experiments/mstc_phase2_1_v1.yml:L0042",
+          "description": "Original Phase 2.1 YAML setting (0.15)",
+          "code_line": "history_drop_prob: 0.15"
+        },
+        {
+          "file": "config/experiments/mstc_plan_a_alpha100_final.yml",
+          "line": 44,
+          "file_line": "config/experiments/mstc_plan_a_alpha100_final.yml:L0044",
+          "description": "Plan A finalized YAML setting (0.15)",
+          "code_line": "history_drop_prob: 0.15"
+        },
+        {
+          "file": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+          "line": 83,
+          "file_line": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json:L0083",
+          "description": "Plan A frozen spec record (0.15)",
+          "code_line": "\"history_drop_prob\": 0.15,"
+        }
+      ]
+    },
+    {
+      "hyperparameter": "bridge_time_window (window_seconds)",
+      "plan_a_value": "900 s (tight 1-hop temporal bridge window)",
+      "locations": [
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 471,
+          "file_line": "src/mstc/co_anomaly_head.py:L0471",
+          "description": "CoAnomalyHead.__init__ parameter window_seconds=900.0",
+          "code_line": "window_seconds: float = 900.0,"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 546,
+          "file_line": "src/mstc/co_anomaly_head.py:L0546",
+          "description": "Conversion to integer ticks: window_ticks = round(window_seconds * time_scale)",
+          "code_line": "self.window_ticks = int(round(self.window_seconds * self.time_scale))"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 814,
+          "file_line": "src/mstc/co_anomaly_head.py:L0814",
+          "description": "1-hop common-neighbor bridge temporal window check (+/- win_ticks)",
+          "code_line": "lo = bisect_left(ts_list, ev_ts - win_ticks)"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1117,
+          "file_line": "src/mstc/co_anomaly_head.py:L1117",
+          "description": "Direct anomalous-edge temporal proximity check (<= win_ticks)",
+          "code_line": "if prev is not None and (ts - prev[1]) <= win_ticks:"
+        },
+        {
+          "file": "config/experiments/mstc_plan_a_alpha100_final.yml",
+          "line": 69,
+          "file_line": "config/experiments/mstc_plan_a_alpha100_final.yml:L0069",
+          "description": "Plan A finalized YAML setting (900.0)",
+          "code_line": "window_seconds: 900.0"
+        },
+        {
+          "file": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+          "line": 40,
+          "file_line": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json:L0040",
+          "description": "Plan A frozen spec record (900)",
+          "code_line": "\"bridge_time_window\": 900,"
+        }
+      ]
+    },
+    {
+      "hyperparameter": "hub_degree_threshold",
+      "plan_a_value": "200 (full-split unique neighbor degree hub isolation; class default=500, paper frozen=200)",
+      "locations": [
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 127,
+          "file_line": "src/mstc/co_anomaly_head.py:L0127",
+          "description": "compute_unique_neighbor_degrees() unsupervised degree calculation",
+          "code_line": "def compute_unique_neighbor_degrees("
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 474,
+          "file_line": "src/mstc/co_anomaly_head.py:L0474",
+          "description": "CoAnomalyHead.__init__ parameter hub_degree_threshold",
+          "code_line": "hub_degree_threshold: int = 500,"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1007,
+          "file_line": "src/mstc/co_anomaly_head.py:L1007",
+          "description": "Degree-hub flag: is_deg_hub = full_deg > self.hub_degree_threshold",
+          "code_line": "is_deg_hub = full_deg > self.hub_degree_threshold"
+        },
+        {
+          "file": "config/experiments/mstc_plan_a_alpha100_final.yml",
+          "line": 78,
+          "file_line": "config/experiments/mstc_plan_a_alpha100_final.yml:L0078",
+          "description": "Plan A finalized YAML setting (200)",
+          "code_line": "hub_degree_threshold: 200"
+        },
+        {
+          "file": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+          "line": 36,
+          "file_line": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json:L0036",
+          "description": "Plan A frozen spec record (200)",
+          "code_line": "\"hub_degree_threshold\": 200,"
+        }
+      ]
+    },
+    {
+      "hyperparameter": "c_train threshold (hub_train_count_threshold) & gamma(v)",
+      "plan_a_value": "c_train > 1000 passive public-hub isolation; gamma(v) = 1 / (1 + beta * log(1 + c_train))",
+      "locations": [
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 79,
+          "file_line": "src/mstc/co_anomaly_head.py:L0079",
+          "description": "apply_asymmetric_attribution() positive-only decay formula",
+          "code_line": "def apply_asymmetric_attribution("
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 473,
+          "file_line": "src/mstc/co_anomaly_head.py:L0473",
+          "description": "CoAnomalyHead.__init__ parameter hub_train_count_threshold=1000",
+          "code_line": "hub_train_count_threshold: int = 1000,"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 660,
+          "file_line": "src/mstc/co_anomaly_head.py:L0660",
+          "description": "Familiarity decay gamma(v) = 1 / (1 + beta * log1p(c_train))",
+          "code_line": "gamma[passive_seen] = 1.0 / ("
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1006,
+          "file_line": "src/mstc/co_anomaly_head.py:L1006",
+          "description": "Passive public-hub flag: ((nts==1)|(nts==2)) & (node_train_counts > hub_train_count_threshold)",
+          "code_line": "is_train_pub_hub = ((nts == 1) | (nts == 2)) & (node_train_counts > self.hub_train_count_threshold)"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1012,
+          "file_line": "src/mstc/co_anomaly_head.py:L1012",
+          "description": "Tight bridge eligibility: full_deg <= bridge_max_deg & (subject or c_train == 0)",
+          "code_line": "node_can_bridge = node_can_bridge & (full_deg <= self.bridge_max_deg)"
+        },
+        {
+          "file": "config/experiments/mstc_plan_a_alpha100_final.yml",
+          "line": 77,
+          "file_line": "config/experiments/mstc_plan_a_alpha100_final.yml:L0077",
+          "description": "Plan A finalized YAML setting (1000)",
+          "code_line": "hub_train_count_threshold: 1000"
+        },
+        {
+          "file": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+          "line": 37,
+          "file_line": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json:L0037",
+          "description": "Plan A frozen spec record (1000)",
+          "code_line": "\"hub_train_count_threshold\": 1000,"
+        }
+      ]
+    },
+    {
+      "hyperparameter": "peak_anchor_alpha",
+      "plan_a_value": "1.00 (Plan A zero-extra-margin full-split VAL peak anchor; code default=1.05 preserved for backward compat)",
+      "locations": [
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 481,
+          "file_line": "src/mstc/co_anomaly_head.py:L0481",
+          "description": "CoAnomalyHead.__init__ parameter peak_anchor_alpha (code default=1.05)",
+          "code_line": "peak_anchor_alpha: float = 1.05,"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1350,
+          "file_line": "src/mstc/co_anomaly_head.py:L1350",
+          "description": "VAL threshold calibration: val_peak_anchor_threshold_asym_ = peak_anchor_alpha * val_max_node_asym_",
+          "code_line": "self.val_peak_anchor_threshold_asym_ = float(self.peak_anchor_alpha * self.val_max_node_asym_)"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1607,
+          "file_line": "src/mstc/co_anomaly_head.py:L1607",
+          "description": "TEST peak-anchor gate binding: tau_high_pa = self.val_peak_anchor_threshold_asym_",
+          "code_line": "tau_high_pa = self.val_peak_anchor_threshold_asym_"
+        },
+        {
+          "file": "src/mstc/co_anomaly_head.py",
+          "line": 1635,
+          "file_line": "src/mstc/co_anomaly_head.py:L1635",
+          "description": "Subgraph alert rule: alert_pa = 1 if sg_peak > tau_high_pa else 0",
+          "code_line": "alert_pa = 1 if sg_peak > tau_high_pa else 0"
+        },
+        {
+          "file": "config/experiments/mstc_plan_a_alpha100_final.yml",
+          "line": 82,
+          "file_line": "config/experiments/mstc_plan_a_alpha100_final.yml:L0082",
+          "description": "Plan A finalized YAML setting (1.00)",
+          "code_line": "peak_anchor_alpha: 1.00"
+        },
+        {
+          "file": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+          "line": 45,
+          "file_line": "analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json:L0045",
+          "description": "Plan A frozen spec primary setting (1.0)",
+          "code_line": "\"peak_anchor_alpha\": 1.0,"
+        }
+      ]
+    }
+  ]
+}

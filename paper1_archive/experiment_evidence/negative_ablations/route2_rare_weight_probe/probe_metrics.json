@@ -1,0 +1,2081 @@
+{
+  "probe_name": "route2_rare_weight_probe",
+  "overall_verdict": "FAIL",
+  "eval_wall_seconds": 49.91,
+  "frozen_spec_path": "/tmp/orthrus-mstc-phase2-20261122/analyses/freeze_v2_2_sensitivity/FROZEN_FRAMEWORK_SPEC.json",
+  "frozen_detector_kwargs": {
+    "use_asym_attr": true,
+    "use_co_subgraph": true,
+    "decay_positive_only": true,
+    "edge_familiarity_damping": true,
+    "use_template_dedup": true,
+    "energy_mode": "topm_log",
+    "energy_top_m": 2,
+    "energy_eta": 0.25,
+    "energy_c_max": 10,
+    "enable_causal_bridge": true,
+    "bridge_max_deg": 5,
+    "bridge_subject_or_unseen_only": true,
+    "window_seconds": 900.0,
+    "max_component_span_sec": 900.0,
+    "time_unit": "ns",
+    "beta": 1.0,
+    "threshold_mode": "hourly_rate",
+    "val_events_per_hour": 1.0,
+    "q_ev": 0.9995,
+    "hub_train_count_threshold": 1000,
+    "hub_degree_threshold": 200,
+    "min_unique_edges": 2,
+    "min_active_nodes": 3,
+    "topk": 5,
+    "kmeans_top_K": 20,
+    "kmeans_energy_transform": "raw",
+    "subgraph_gating_mode": "peak_anchor_asym",
+    "peak_anchor_alpha": 1.05,
+    "random_state": 0
+  },
+  "readonly_audit": {
+    "status": "ALL_6_PROTECTED_ZONES_INTACT",
+    "zones": {
+      "/tmp/orthrus-nta-p0-20261120": {
+        "intact": true,
+        "file_count": 726
+      },
+      "/mnt/datadisk/yby/mstc/artifacts/nta_runtime_v3_2_p0_seed0": {
+        "intact": true,
+        "file_count": 277
+      },
+      "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_v1": {
+        "intact": true,
+        "file_count": 80
+      },
+      "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1": {
+        "intact": true,
+        "file_count": 82
+      },
+      "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1": {
+        "intact": true,
+        "file_count": 58
+      },
+      "/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1": {
+        "intact": true,
+        "file_count": 78
+      }
+    }
+  },
+  "baselines": {
+    "THEIA_E3": {
+      "run_id": "THEIA_E3_baseline_gamma000",
+      "dataset": "THEIA_E3",
+      "gamma": 0.0,
+      "run_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E3/seed0-12epoch-20261122",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 1813.027,
+        "peak_cuda_allocated_mib": 903.59,
+        "best_ep_train_loss_type": 0.593807411072912,
+        "best_ep_train_loss_type_weighted": null,
+        "best_ep_val_loss_type": 0.5161135792732239,
+        "best_ep_val_score_phase2": 1.3959938287734985,
+        "last_ep_val_loss_type": 0.5161135792732239,
+        "last_ep_val_score_phase2": 1.3959938287734985
+      },
+      "rare_edge_type_weights": null,
+      "detection": {
+        "tp": 18,
+        "fp": 2,
+        "tn": 699175,
+        "fn": 100,
+        "precision": 0.9,
+        "recall": 0.15254237288135594,
+        "f1": 0.2608695652173913,
+        "mcc": 0.37049122416852537,
+        "auroc": 0.8594435532836997,
+        "auprc": 0.18735743916804376,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 2
+      },
+      "tail_forensics": {
+        "val_max": 13.65997,
+        "val_top2": 9.397121,
+        "val_top3": 8.510905,
+        "val_max_over_top2": 1.453633,
+        "val_p999": 2.799628,
+        "tau_low": 1.261859,
+        "tau_high": 14.342969,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 9,
+        "n_gt_candidate_subgraphs": 3,
+        "n_gt_captured_in_subgraphs": 24,
+        "best_gt_subgraph_peak": 14.823643,
+        "best_gt_subgraph_peak_over_val_max": 1.085189,
+        "max_gt_asym": 14.823643,
+        "max_gt_asym_over_val_max": 1.085189,
+        "max_gt_rank": 5,
+        "max_gt_node_id": 282570,
+        "max_gt_template": "subject:/home/admin/Downloads/firefox/firefox /usr/bin/firefox",
+        "gt_nodes_above_val_max": 2,
+        "gt_nodes_above_tau_high": 2,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 332843,
+            "node_type": "subject",
+            "asym_max": 13.65997,
+            "deg": 13,
+            "c_train": 153645,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/console-kit-daemon --no-daemon"
+          },
+          {
+            "rank": 2,
+            "node_id": 331296,
+            "node_type": "subject",
+            "asym_max": 9.397121,
+            "deg": 9,
+            "c_train": 3440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          },
+          {
+            "rank": 3,
+            "node_id": 335109,
+            "node_type": "subject",
+            "asym_max": 8.510905,
+            "deg": 359,
+            "c_train": 3440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          }
+        ],
+        "gt_subgraphs_top5": [
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 7,
+            "n_gt_active": 6,
+            "n_fp_active": 1,
+            "n_template_edges": 4,
+            "duration_seconds": 247.18,
+            "energy": 8.602172,
+            "sg_peak": 14.823643,
+            "sg_peak_ratio": 1.085189,
+            "gt_only_peak": 14.823643,
+            "gt_only_peak_ratio": 1.085189,
+            "alerted": true
+          },
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 14,
+            "n_gt_active": 12,
+            "n_fp_active": 2,
+            "n_template_edges": 6,
+            "duration_seconds": 738.13,
+            "energy": 10.767888,
+            "sg_peak": 14.800427,
+            "sg_peak_ratio": 1.083489,
+            "gt_only_peak": 14.800427,
+            "gt_only_peak_ratio": 1.083489,
+            "alerted": true
+          },
+          {
+            "subgraph_id": 2,
+            "n_active_nodes": 6,
+            "n_gt_active": 6,
+            "n_fp_active": 0,
+            "n_template_edges": 4,
+            "duration_seconds": 143.15,
+            "energy": 6.73333,
+            "sg_peak": 9.918612,
+            "sg_peak_ratio": 0.726108,
+            "gt_only_peak": 9.918612,
+            "gt_only_peak_ratio": 0.726108,
+            "alerted": false
+          }
+        ],
+        "alerted_subgraphs": [
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 14,
+            "n_gt_active": 12,
+            "n_fp_active": 2,
+            "sg_peak": 14.800427,
+            "sg_peak_ratio": 1.083489
+          },
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 7,
+            "n_gt_active": 6,
+            "n_fp_active": 1,
+            "sg_peak": 14.823643,
+            "sg_peak_ratio": 1.085189
+          }
+        ]
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 1060,
+          "val_mean_lt": 0.782585,
+          "val_p99_lt": 1.901141,
+          "val_max_lt": 2.352596,
+          "test_benign_count": 178939,
+          "test_benign_mean_lt": 0.363909,
+          "test_gt_count": 35040,
+          "test_gt_mean_lt": 0.19681,
+          "test_gt_max_lt": 3.902385
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 9660,
+          "val_mean_lt": 0.29396,
+          "val_p99_lt": 2.764407,
+          "val_max_lt": 6.646334,
+          "test_benign_count": 48086,
+          "test_benign_mean_lt": 0.26978,
+          "test_gt_count": 21,
+          "test_gt_mean_lt": 2.617584,
+          "test_gt_max_lt": 10.251977
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 138686,
+          "val_mean_lt": 0.488657,
+          "val_p99_lt": 0.874002,
+          "val_max_lt": 3.509516,
+          "test_benign_count": 2340702,
+          "test_benign_mean_lt": 0.505397,
+          "test_gt_count": 53630,
+          "test_gt_mean_lt": 0.100047,
+          "test_gt_max_lt": 1.109779
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 89964,
+          "val_mean_lt": 0.669316,
+          "val_p99_lt": 0.753958,
+          "val_max_lt": 13.65997,
+          "test_benign_count": 1475933,
+          "test_benign_mean_lt": 0.686133,
+          "test_gt_count": 5601,
+          "test_gt_mean_lt": 1.162464,
+          "test_gt_max_lt": 14.823643
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 494,
+          "val_mean_lt": 0.029637,
+          "val_p99_lt": 0.797598,
+          "val_max_lt": 1.803338,
+          "test_benign_count": 181227,
+          "test_benign_mean_lt": 0.006722,
+          "test_gt_count": 10087,
+          "test_gt_mean_lt": 0.320874,
+          "test_gt_max_lt": 5.711975
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 490,
+          "val_mean_lt": 0.143135,
+          "val_p99_lt": 1.394088,
+          "val_max_lt": 4.726696,
+          "test_benign_count": 3704,
+          "test_benign_mean_lt": 0.045189,
+          "test_gt_count": 8841,
+          "test_gt_mean_lt": 1.241346,
+          "test_gt_max_lt": 8.179574
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 104,
+          "val_mean_lt": 1.577378,
+          "val_p99_lt": 3.615254,
+          "val_max_lt": 3.639453,
+          "test_benign_count": 2500,
+          "test_benign_mean_lt": 0.516572,
+          "test_gt_count": 7537,
+          "test_gt_mean_lt": 1.472828,
+          "test_gt_max_lt": 6.812682
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 1585,
+          "val_mean_lt": 0.493906,
+          "val_p99_lt": 1.312745,
+          "val_max_lt": 1.829659,
+          "test_benign_count": 183562,
+          "test_benign_mean_lt": 0.376101,
+          "test_gt_count": 6005,
+          "test_gt_mean_lt": 1.286912,
+          "test_gt_max_lt": 3.483097
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 1989,
+          "val_mean_lt": 0.004237,
+          "val_p99_lt": 0.043115,
+          "val_max_lt": 1.922924,
+          "test_benign_count": 333119,
+          "test_benign_mean_lt": 0.000258,
+          "test_gt_count": 314,
+          "test_gt_mean_lt": 0.000153,
+          "test_gt_max_lt": 0.005814
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 13167,
+          "val_mean_lt": 0.003832,
+          "val_p99_lt": 0.018949,
+          "val_max_lt": 1.392143,
+          "test_benign_count": 102022,
+          "test_benign_mean_lt": 0.002508,
+          "test_gt_count": 256,
+          "test_gt_mean_lt": 0.00507,
+          "test_gt_max_lt": 1.281791
+        }
+      ]
+    },
+    "THEIA_E5": {
+      "run_id": "THEIA_E5_baseline_gamma000",
+      "dataset": "THEIA_E5",
+      "gamma": 0.0,
+      "run_dir": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E5/seed0-12epoch-20261122",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 6112.857,
+        "peak_cuda_allocated_mib": 1626.06,
+        "best_ep_train_loss_type": 0.4297862151289787,
+        "best_ep_train_loss_type_weighted": null,
+        "best_ep_val_loss_type": 0.4208362102508545,
+        "best_ep_val_score_phase2": 0.6402548551559448,
+        "last_ep_val_loss_type": 0.4208362102508545,
+        "last_ep_val_score_phase2": 0.6402548551559448
+      },
+      "rare_edge_type_weights": null,
+      "detection": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 65,
+        "precision": 1.0,
+        "recall": 0.057971014492753624,
+        "f1": 0.1095890410958904,
+        "mcc": 0.24076123688059073,
+        "auroc": 0.841708343976752,
+        "auprc": 0.0216600442952372,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 1
+      },
+      "tail_forensics": {
+        "val_max": 13.757214,
+        "val_top2": 11.647093,
+        "val_top3": 11.418212,
+        "val_max_over_top2": 1.181171,
+        "val_p999": 2.008162,
+        "tau_low": 2.992949,
+        "tau_high": 14.445074,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 48,
+        "n_gt_candidate_subgraphs": 1,
+        "n_gt_captured_in_subgraphs": 4,
+        "best_gt_subgraph_peak": 14.786304,
+        "best_gt_subgraph_peak_over_val_max": 1.074804,
+        "max_gt_asym": 14.786304,
+        "max_gt_asym_over_val_max": 1.074804,
+        "max_gt_rank": 3,
+        "max_gt_node_id": 706579,
+        "max_gt_template": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "gt_nodes_above_val_max": 2,
+        "gt_nodes_above_tau_high": 2,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 111532,
+            "node_type": "subject",
+            "asym_max": 13.757214,
+            "deg": 95,
+            "c_train": 1511440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          },
+          {
+            "rank": 2,
+            "node_id": 154349,
+            "node_type": "subject",
+            "asym_max": 11.647093,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          },
+          {
+            "rank": 3,
+            "node_id": 154350,
+            "node_type": "subject",
+            "asym_max": 11.418212,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          }
+        ],
+        "gt_subgraphs_top5": [
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 4,
+            "n_gt_active": 4,
+            "n_fp_active": 0,
+            "n_template_edges": 2,
+            "duration_seconds": 410.89,
+            "energy": 10.415266,
+            "sg_peak": 14.786304,
+            "sg_peak_ratio": 1.074804,
+            "gt_only_peak": 14.786304,
+            "gt_only_peak_ratio": 1.074804,
+            "alerted": true
+          }
+        ],
+        "alerted_subgraphs": [
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 4,
+            "n_gt_active": 4,
+            "n_fp_active": 0,
+            "sg_peak": 14.786304,
+            "sg_peak_ratio": 1.074804
+          }
+        ]
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 17226,
+          "val_mean_lt": 0.635828,
+          "val_p99_lt": 1.135344,
+          "val_max_lt": 2.703351,
+          "test_benign_count": 23640,
+          "test_benign_mean_lt": 0.651344,
+          "test_gt_count": 10,
+          "test_gt_mean_lt": 0.958934,
+          "test_gt_max_lt": 1.785714
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 82624,
+          "val_mean_lt": 0.107691,
+          "val_p99_lt": 1.2136,
+          "val_max_lt": 4.018723,
+          "test_benign_count": 270655,
+          "test_benign_mean_lt": 0.104799,
+          "test_gt_count": 35,
+          "test_gt_mean_lt": 0.633214,
+          "test_gt_max_lt": 14.786304
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 2549888,
+          "val_mean_lt": 0.324255,
+          "val_p99_lt": 0.732136,
+          "val_max_lt": 3.924044,
+          "test_benign_count": 10545616,
+          "test_benign_mean_lt": 0.224358,
+          "test_gt_count": 4419,
+          "test_gt_mean_lt": 0.515107,
+          "test_gt_max_lt": 0.735794
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 1171218,
+          "val_mean_lt": 0.688657,
+          "val_p99_lt": 1.063639,
+          "val_max_lt": 11.647093,
+          "test_benign_count": 3346120,
+          "test_benign_mean_lt": 0.687593,
+          "test_gt_count": 3239,
+          "test_gt_mean_lt": 0.68073,
+          "test_gt_max_lt": 1.230356
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 883,
+          "val_mean_lt": 0.805971,
+          "val_p99_lt": 3.726958,
+          "val_max_lt": 13.757214,
+          "test_benign_count": 3479,
+          "test_benign_mean_lt": 1.299603,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 1.138074,
+          "test_gt_max_lt": 8.953592
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 2537,
+          "val_mean_lt": 0.00139,
+          "val_p99_lt": 0.012629,
+          "val_max_lt": 0.13224,
+          "test_benign_count": 3497,
+          "test_benign_mean_lt": 0.003582,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 0.000419,
+          "test_gt_max_lt": 0.004129
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 476,
+          "val_mean_lt": 0.675297,
+          "val_p99_lt": 2.68915,
+          "val_max_lt": 3.751841,
+          "test_benign_count": 650,
+          "test_benign_mean_lt": 0.372649,
+          "test_gt_count": 0,
+          "test_gt_mean_lt": null,
+          "test_gt_max_lt": null
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 17644,
+          "val_mean_lt": 0.754493,
+          "val_p99_lt": 1.087567,
+          "val_max_lt": 3.011602,
+          "test_benign_count": 26377,
+          "test_benign_mean_lt": 0.729148,
+          "test_gt_count": 31,
+          "test_gt_mean_lt": 0.660757,
+          "test_gt_max_lt": 1.305403
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 24890,
+          "val_mean_lt": 0.047671,
+          "val_p99_lt": 0.867221,
+          "val_max_lt": 5.290161,
+          "test_benign_count": 44168,
+          "test_benign_mean_lt": 0.069857,
+          "test_gt_count": 1129,
+          "test_gt_mean_lt": 0.01186,
+          "test_gt_max_lt": 0.827728
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 98372,
+          "val_mean_lt": 0.001685,
+          "val_p99_lt": 0.002273,
+          "val_max_lt": 0.758776,
+          "test_benign_count": 330334,
+          "test_benign_mean_lt": 0.002771,
+          "test_gt_count": 1723,
+          "test_gt_mean_lt": 0.000111,
+          "test_gt_max_lt": 0.02715
+        }
+      ]
+    }
+  },
+  "probes": {
+    "E3_gamma025": {
+      "run_id": "E3_gamma025",
+      "dataset": "THEIA_E3",
+      "gamma": 0.25,
+      "run_dir": "/tmp/route2_rare_weight_probe_artifacts/E3_gamma025",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 988.985,
+        "peak_cuda_allocated_mib": 901.44,
+        "best_ep_train_loss_type": 0.5958178149758416,
+        "best_ep_train_loss_type_weighted": 0.5594725107258159,
+        "best_ep_val_loss_type": 0.5153204202651978,
+        "best_ep_val_score_phase2": 1.3749104738235474,
+        "last_ep_val_loss_type": 0.5153204202651978,
+        "last_ep_val_score_phase2": 1.3749104738235474
+      },
+      "rare_edge_type_weights": {
+        "dataset": "THEIA_E3",
+        "protocol": "train_only",
+        "rare_edge_weight_gamma": 0.25,
+        "total_train_edges": 4063357,
+        "active_classes": 10,
+        "active_mean_weight": 1.0,
+        "counts": [
+          194779,
+          35050,
+          1766698,
+          1489302,
+          159092,
+          16020,
+          15058,
+          168721,
+          151630,
+          67007
+        ],
+        "weights": [
+          0.8378331661224365,
+          1.2863852977752686,
+          0.48278358578681946,
+          0.5038455128669739,
+          0.8813146352767944,
+          1.5645067691802979,
+          1.5889171361923218,
+          0.8684619069099426,
+          0.8919628858566284,
+          1.0939891338348389
+        ],
+        "per_class": [
+          {
+            "edge_type_index": 0,
+            "edge_type_name": "EVENT_CONNECT",
+            "train_count": 194779,
+            "train_fraction": 0.04793548782447617,
+            "normalized_weight": 0.8378331661224365
+          },
+          {
+            "edge_type_index": 1,
+            "edge_type_name": "EVENT_EXECUTE",
+            "train_count": 35050,
+            "train_fraction": 0.008625872646681057,
+            "normalized_weight": 1.2863852977752686
+          },
+          {
+            "edge_type_index": 2,
+            "edge_type_name": "EVENT_OPEN",
+            "train_count": 1766698,
+            "train_fraction": 0.4347877875362662,
+            "normalized_weight": 0.48278358578681946
+          },
+          {
+            "edge_type_index": 3,
+            "edge_type_name": "EVENT_READ",
+            "train_count": 1489302,
+            "train_fraction": 0.36652009656055323,
+            "normalized_weight": 0.5038455128669739
+          },
+          {
+            "edge_type_index": 4,
+            "edge_type_name": "EVENT_RECVFROM",
+            "train_count": 159092,
+            "train_fraction": 0.03915284824838182,
+            "normalized_weight": 0.8813146352767944
+          },
+          {
+            "edge_type_index": 5,
+            "edge_type_name": "EVENT_RECVMSG",
+            "train_count": 16020,
+            "train_fraction": 0.003942552918682754,
+            "normalized_weight": 1.5645067691802979
+          },
+          {
+            "edge_type_index": 6,
+            "edge_type_name": "EVENT_SENDMSG",
+            "train_count": 15058,
+            "train_fraction": 0.0037058028620177846,
+            "normalized_weight": 1.5889171361923218
+          },
+          {
+            "edge_type_index": 7,
+            "edge_type_name": "EVENT_SENDTO",
+            "train_count": 168721,
+            "train_fraction": 0.04152256373240156,
+            "normalized_weight": 0.8684619069099426
+          },
+          {
+            "edge_type_index": 8,
+            "edge_type_name": "EVENT_WRITE",
+            "train_count": 151630,
+            "train_fraction": 0.03731643564668327,
+            "normalized_weight": 0.8919628858566284
+          },
+          {
+            "edge_type_index": 9,
+            "edge_type_name": "EVENT_CLONE",
+            "train_count": 67007,
+            "train_fraction": 0.016490552023856138,
+            "normalized_weight": 1.0939891338348389
+          }
+        ]
+      },
+      "detection": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 699177,
+        "fn": 118,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auroc": 0.7849631769245018,
+        "auprc": 0.25627146299128384,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 0
+      },
+      "tail_forensics": {
+        "val_max": 11.350974,
+        "val_top2": 8.467591,
+        "val_top3": 6.531757,
+        "val_max_over_top2": 1.34052,
+        "val_p999": 2.158245,
+        "tau_low": 0.911604,
+        "tau_high": 11.918523,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 9,
+        "n_gt_candidate_subgraphs": 3,
+        "n_gt_captured_in_subgraphs": 35,
+        "best_gt_subgraph_peak": 11.761617,
+        "best_gt_subgraph_peak_over_val_max": 1.036177,
+        "max_gt_asym": 11.761617,
+        "max_gt_asym_over_val_max": 1.036177,
+        "max_gt_rank": 24,
+        "max_gt_node_id": 216323,
+        "max_gt_template": "subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+        "gt_nodes_above_val_max": 2,
+        "gt_nodes_above_tau_high": 0,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 332843,
+            "node_type": "subject",
+            "asym_max": 11.350974,
+            "deg": 13,
+            "c_train": 153645,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/console-kit-daemon --no-daemon"
+          },
+          {
+            "rank": 2,
+            "node_id": 335109,
+            "node_type": "subject",
+            "asym_max": 8.467591,
+            "deg": 359,
+            "c_train": 3440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          },
+          {
+            "rank": 3,
+            "node_id": 331296,
+            "node_type": "subject",
+            "asym_max": 6.531757,
+            "deg": 9,
+            "c_train": 3440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          }
+        ],
+        "gt_subgraphs_top5": [
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 16,
+            "n_gt_active": 13,
+            "n_fp_active": 3,
+            "n_template_edges": 7,
+            "duration_seconds": 802.12,
+            "energy": 7.874486,
+            "sg_peak": 11.761617,
+            "sg_peak_ratio": 1.036177,
+            "gt_only_peak": 11.761617,
+            "gt_only_peak_ratio": 1.036177,
+            "alerted": false
+          },
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 12,
+            "n_gt_active": 11,
+            "n_fp_active": 1,
+            "n_template_edges": 4,
+            "duration_seconds": 262.2,
+            "energy": 7.363465,
+            "sg_peak": 11.445227,
+            "sg_peak_ratio": 1.008303,
+            "gt_only_peak": 11.445227,
+            "gt_only_peak_ratio": 1.008303,
+            "alerted": false
+          },
+          {
+            "subgraph_id": 3,
+            "n_active_nodes": 11,
+            "n_gt_active": 11,
+            "n_fp_active": 0,
+            "n_template_edges": 4,
+            "duration_seconds": 149.76,
+            "energy": 6.698319,
+            "sg_peak": 8.479516,
+            "sg_peak_ratio": 0.74703,
+            "gt_only_peak": 8.479516,
+            "gt_only_peak_ratio": 0.74703,
+            "alerted": false
+          }
+        ],
+        "alerted_subgraphs": []
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 1060,
+          "val_mean_lt": 0.773895,
+          "val_p99_lt": 1.668076,
+          "val_max_lt": 2.730293,
+          "test_benign_count": 178939,
+          "test_benign_mean_lt": 0.382405,
+          "test_gt_count": 35040,
+          "test_gt_mean_lt": 0.246163,
+          "test_gt_max_lt": 4.754427
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 9660,
+          "val_mean_lt": 0.173775,
+          "val_p99_lt": 1.662519,
+          "val_max_lt": 5.421598,
+          "test_benign_count": 48086,
+          "test_benign_mean_lt": 0.159401,
+          "test_gt_count": 21,
+          "test_gt_mean_lt": 2.214647,
+          "test_gt_max_lt": 9.427014
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 138686,
+          "val_mean_lt": 0.493213,
+          "val_p99_lt": 0.814481,
+          "val_max_lt": 5.766768,
+          "test_benign_count": 2340702,
+          "test_benign_mean_lt": 0.491945,
+          "test_gt_count": 53630,
+          "test_gt_mean_lt": 0.099392,
+          "test_gt_max_lt": 0.851075
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 89964,
+          "val_mean_lt": 0.672898,
+          "val_p99_lt": 0.833829,
+          "val_max_lt": 11.350974,
+          "test_benign_count": 1475933,
+          "test_benign_mean_lt": 0.691552,
+          "test_gt_count": 5601,
+          "test_gt_mean_lt": 1.067789,
+          "test_gt_max_lt": 11.761617
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 494,
+          "val_mean_lt": 0.03424,
+          "val_p99_lt": 1.173432,
+          "val_max_lt": 1.415481,
+          "test_benign_count": 181227,
+          "test_benign_mean_lt": 0.001997,
+          "test_gt_count": 10087,
+          "test_gt_mean_lt": 0.541074,
+          "test_gt_max_lt": 5.553468
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 490,
+          "val_mean_lt": 0.063239,
+          "val_p99_lt": 0.608243,
+          "val_max_lt": 1.947099,
+          "test_benign_count": 3704,
+          "test_benign_mean_lt": 0.02504,
+          "test_gt_count": 8841,
+          "test_gt_mean_lt": 0.775527,
+          "test_gt_max_lt": 7.263828
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 104,
+          "val_mean_lt": 1.051666,
+          "val_p99_lt": 3.17056,
+          "val_max_lt": 3.206231,
+          "test_benign_count": 2500,
+          "test_benign_mean_lt": 0.403684,
+          "test_gt_count": 7537,
+          "test_gt_mean_lt": 0.96842,
+          "test_gt_max_lt": 7.578261
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 1585,
+          "val_mean_lt": 0.567375,
+          "val_p99_lt": 1.634229,
+          "val_max_lt": 1.889802,
+          "test_benign_count": 183562,
+          "test_benign_mean_lt": 0.34605,
+          "test_gt_count": 6005,
+          "test_gt_mean_lt": 1.463444,
+          "test_gt_max_lt": 4.282341
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 1989,
+          "val_mean_lt": 0.001921,
+          "val_p99_lt": 0.032611,
+          "val_max_lt": 0.052674,
+          "test_benign_count": 333119,
+          "test_benign_mean_lt": 0.000936,
+          "test_gt_count": 314,
+          "test_gt_mean_lt": 0.000189,
+          "test_gt_max_lt": 0.008316
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 13167,
+          "val_mean_lt": 0.003209,
+          "val_p99_lt": 0.029588,
+          "val_max_lt": 0.733749,
+          "test_benign_count": 102022,
+          "test_benign_mean_lt": 0.002366,
+          "test_gt_count": 256,
+          "test_gt_mean_lt": 0.00543,
+          "test_gt_max_lt": 1.36662
+        }
+      ]
+    },
+    "E3_gamma050": {
+      "run_id": "E3_gamma050",
+      "dataset": "THEIA_E3",
+      "gamma": 0.5,
+      "run_dir": "/tmp/route2_rare_weight_probe_artifacts/E3_gamma050",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 988.88,
+        "peak_cuda_allocated_mib": 901.44,
+        "best_ep_train_loss_type": 0.6021898786500971,
+        "best_ep_train_loss_type_weighted": 0.5049758192813522,
+        "best_ep_val_loss_type": 0.5217552185058594,
+        "best_ep_val_score_phase2": 1.3766306638717651,
+        "last_ep_val_loss_type": 0.5217552185058594,
+        "last_ep_val_score_phase2": 1.3766306638717651
+      },
+      "rare_edge_type_weights": {
+        "dataset": "THEIA_E3",
+        "protocol": "train_only",
+        "rare_edge_weight_gamma": 0.5,
+        "total_train_edges": 4063357,
+        "active_classes": 10,
+        "active_mean_weight": 1.0,
+        "counts": [
+          194779,
+          35050,
+          1766698,
+          1489302,
+          159092,
+          16020,
+          15058,
+          168721,
+          151630,
+          67007
+        ],
+        "weights": [
+          0.6190499067306519,
+          1.4593273401260376,
+          0.20554909110069275,
+          0.22387486696243286,
+          0.6849715709686279,
+          2.15856671333313,
+          2.2264506816864014,
+          0.6651386022567749,
+          0.7016235589981079,
+          1.0554475784301758
+        ],
+        "per_class": [
+          {
+            "edge_type_index": 0,
+            "edge_type_name": "EVENT_CONNECT",
+            "train_count": 194779,
+            "train_fraction": 0.04793548782447617,
+            "normalized_weight": 0.6190499067306519
+          },
+          {
+            "edge_type_index": 1,
+            "edge_type_name": "EVENT_EXECUTE",
+            "train_count": 35050,
+            "train_fraction": 0.008625872646681057,
+            "normalized_weight": 1.4593273401260376
+          },
+          {
+            "edge_type_index": 2,
+            "edge_type_name": "EVENT_OPEN",
+            "train_count": 1766698,
+            "train_fraction": 0.4347877875362662,
+            "normalized_weight": 0.20554909110069275
+          },
+          {
+            "edge_type_index": 3,
+            "edge_type_name": "EVENT_READ",
+            "train_count": 1489302,
+            "train_fraction": 0.36652009656055323,
+            "normalized_weight": 0.22387486696243286
+          },
+          {
+            "edge_type_index": 4,
+            "edge_type_name": "EVENT_RECVFROM",
+            "train_count": 159092,
+            "train_fraction": 0.03915284824838182,
+            "normalized_weight": 0.6849715709686279
+          },
+          {
+            "edge_type_index": 5,
+            "edge_type_name": "EVENT_RECVMSG",
+            "train_count": 16020,
+            "train_fraction": 0.003942552918682754,
+            "normalized_weight": 2.15856671333313
+          },
+          {
+            "edge_type_index": 6,
+            "edge_type_name": "EVENT_SENDMSG",
+            "train_count": 15058,
+            "train_fraction": 0.0037058028620177846,
+            "normalized_weight": 2.2264506816864014
+          },
+          {
+            "edge_type_index": 7,
+            "edge_type_name": "EVENT_SENDTO",
+            "train_count": 168721,
+            "train_fraction": 0.04152256373240156,
+            "normalized_weight": 0.6651386022567749
+          },
+          {
+            "edge_type_index": 8,
+            "edge_type_name": "EVENT_WRITE",
+            "train_count": 151630,
+            "train_fraction": 0.03731643564668327,
+            "normalized_weight": 0.7016235589981079
+          },
+          {
+            "edge_type_index": 9,
+            "edge_type_name": "EVENT_CLONE",
+            "train_count": 67007,
+            "train_fraction": 0.016490552023856138,
+            "normalized_weight": 1.0554475784301758
+          }
+        ]
+      },
+      "detection": {
+        "tp": 24,
+        "fp": 14,
+        "tn": 699163,
+        "fn": 94,
+        "precision": 0.631578947368421,
+        "recall": 0.2033898305084746,
+        "f1": 0.3076923076923077,
+        "mcc": 0.35835282883295494,
+        "auroc": 0.8502248394074361,
+        "auprc": 0.21492230282285876,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 4
+      },
+      "tail_forensics": {
+        "val_max": 8.224649,
+        "val_top2": 7.60138,
+        "val_top3": 5.960276,
+        "val_max_over_top2": 1.081994,
+        "val_p999": 2.442382,
+        "tau_low": 1.0652,
+        "tau_high": 8.635882,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 14,
+        "n_gt_candidate_subgraphs": 3,
+        "n_gt_captured_in_subgraphs": 36,
+        "best_gt_subgraph_peak": 9.344065,
+        "best_gt_subgraph_peak_over_val_max": 1.136105,
+        "max_gt_asym": 9.344065,
+        "max_gt_asym_over_val_max": 1.136105,
+        "max_gt_rank": 30,
+        "max_gt_node_id": 216323,
+        "max_gt_template": "subject:/etc/firefox/native-messaging-hosts/gtcache ./gtcache",
+        "gt_nodes_above_val_max": 4,
+        "gt_nodes_above_tau_high": 4,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 332843,
+            "node_type": "subject",
+            "asym_max": 8.224649,
+            "deg": 13,
+            "c_train": 153645,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/console-kit-daemon --no-daemon"
+          },
+          {
+            "rank": 2,
+            "node_id": 335109,
+            "node_type": "subject",
+            "asym_max": 7.60138,
+            "deg": 359,
+            "c_train": 3440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          },
+          {
+            "rank": 3,
+            "node_id": 331297,
+            "node_type": "subject",
+            "asym_max": 5.960276,
+            "deg": 4606,
+            "c_train": 0,
+            "gamma": 1.0,
+            "template": "subject:/bin/dash sh"
+          }
+        ],
+        "gt_subgraphs_top5": [
+          {
+            "subgraph_id": 4,
+            "n_active_nodes": 16,
+            "n_gt_active": 13,
+            "n_fp_active": 3,
+            "n_template_edges": 7,
+            "duration_seconds": 802.12,
+            "energy": 5.329845,
+            "sg_peak": 9.344065,
+            "sg_peak_ratio": 1.136105,
+            "gt_only_peak": 9.344065,
+            "gt_only_peak_ratio": 1.136105,
+            "alerted": true
+          },
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 12,
+            "n_gt_active": 11,
+            "n_fp_active": 1,
+            "n_template_edges": 4,
+            "duration_seconds": 262.2,
+            "energy": 6.220657,
+            "sg_peak": 9.342451,
+            "sg_peak_ratio": 1.135909,
+            "gt_only_peak": 9.342451,
+            "gt_only_peak_ratio": 1.135909,
+            "alerted": true
+          },
+          {
+            "subgraph_id": 3,
+            "n_active_nodes": 13,
+            "n_gt_active": 12,
+            "n_fp_active": 1,
+            "n_template_edges": 4,
+            "duration_seconds": 762.34,
+            "energy": 5.983057,
+            "sg_peak": 7.936175,
+            "sg_peak_ratio": 0.964926,
+            "gt_only_peak": 7.936175,
+            "gt_only_peak_ratio": 0.964926,
+            "alerted": false
+          }
+        ],
+        "alerted_subgraphs": [
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 5,
+            "n_gt_active": 0,
+            "n_fp_active": 5,
+            "sg_peak": 9.685308,
+            "sg_peak_ratio": 1.177595
+          },
+          {
+            "subgraph_id": 1,
+            "n_active_nodes": 12,
+            "n_gt_active": 11,
+            "n_fp_active": 1,
+            "sg_peak": 9.342451,
+            "sg_peak_ratio": 1.135909
+          },
+          {
+            "subgraph_id": 2,
+            "n_active_nodes": 6,
+            "n_gt_active": 0,
+            "n_fp_active": 6,
+            "sg_peak": 11.14783,
+            "sg_peak_ratio": 1.355417
+          },
+          {
+            "subgraph_id": 4,
+            "n_active_nodes": 16,
+            "n_gt_active": 13,
+            "n_fp_active": 3,
+            "sg_peak": 9.344065,
+            "sg_peak_ratio": 1.136105
+          }
+        ]
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 1060,
+          "val_mean_lt": 0.934675,
+          "val_p99_lt": 2.518193,
+          "val_max_lt": 2.724025,
+          "test_benign_count": 178939,
+          "test_benign_mean_lt": 0.384033,
+          "test_gt_count": 35040,
+          "test_gt_mean_lt": 0.300059,
+          "test_gt_max_lt": 5.630224
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 9660,
+          "val_mean_lt": 0.058378,
+          "val_p99_lt": 0.547937,
+          "val_max_lt": 4.057024,
+          "test_benign_count": 48086,
+          "test_benign_mean_lt": 0.058095,
+          "test_gt_count": 21,
+          "test_gt_mean_lt": 1.887328,
+          "test_gt_max_lt": 8.870693
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 138686,
+          "val_mean_lt": 0.521293,
+          "val_p99_lt": 1.001909,
+          "val_max_lt": 5.960276,
+          "test_benign_count": 2340702,
+          "test_benign_mean_lt": 0.500088,
+          "test_gt_count": 53630,
+          "test_gt_mean_lt": 0.111855,
+          "test_gt_max_lt": 0.903304
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 89964,
+          "val_mean_lt": 0.658697,
+          "val_p99_lt": 1.423644,
+          "val_max_lt": 8.224649,
+          "test_benign_count": 1475933,
+          "test_benign_mean_lt": 0.663169,
+          "test_gt_count": 5601,
+          "test_gt_mean_lt": 0.963186,
+          "test_gt_max_lt": 9.344065
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 494,
+          "val_mean_lt": 0.059495,
+          "val_p99_lt": 1.960177,
+          "val_max_lt": 2.555501,
+          "test_benign_count": 181227,
+          "test_benign_mean_lt": 0.002285,
+          "test_gt_count": 10087,
+          "test_gt_mean_lt": 0.81181,
+          "test_gt_max_lt": 5.289702
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 490,
+          "val_mean_lt": 0.031934,
+          "val_p99_lt": 0.411269,
+          "val_max_lt": 0.657893,
+          "test_benign_count": 3704,
+          "test_benign_mean_lt": 0.012666,
+          "test_gt_count": 8841,
+          "test_gt_mean_lt": 0.49835,
+          "test_gt_max_lt": 7.293635
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 104,
+          "val_mean_lt": 0.699475,
+          "val_p99_lt": 2.540781,
+          "val_max_lt": 2.57798,
+          "test_benign_count": 2500,
+          "test_benign_mean_lt": 0.242336,
+          "test_gt_count": 7537,
+          "test_gt_mean_lt": 0.654307,
+          "test_gt_max_lt": 7.443961
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 1585,
+          "val_mean_lt": 0.585377,
+          "val_p99_lt": 1.899544,
+          "val_max_lt": 2.319725,
+          "test_benign_count": 183562,
+          "test_benign_mean_lt": 0.347491,
+          "test_gt_count": 6005,
+          "test_gt_mean_lt": 1.692065,
+          "test_gt_max_lt": 3.748632
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 1989,
+          "val_mean_lt": 0.000153,
+          "val_p99_lt": 0.002283,
+          "val_max_lt": 0.005789,
+          "test_benign_count": 333119,
+          "test_benign_mean_lt": 1.1e-05,
+          "test_gt_count": 314,
+          "test_gt_mean_lt": 3.6e-05,
+          "test_gt_max_lt": 0.000551
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 13167,
+          "val_mean_lt": 0.002985,
+          "val_p99_lt": 0.005663,
+          "val_max_lt": 1.0652,
+          "test_benign_count": 102022,
+          "test_benign_mean_lt": 0.001195,
+          "test_gt_count": 256,
+          "test_gt_mean_lt": 0.00054,
+          "test_gt_max_lt": 0.119825
+        }
+      ]
+    },
+    "E5_gamma025": {
+      "run_id": "E5_gamma025",
+      "dataset": "THEIA_E5",
+      "gamma": 0.25,
+      "run_dir": "/tmp/route2_rare_weight_probe_artifacts/E5_gamma025",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 4044.9,
+        "peak_cuda_allocated_mib": 1623.85,
+        "best_ep_train_loss_type": 0.4330156802996696,
+        "best_ep_train_loss_type_weighted": 0.40233348554458187,
+        "best_ep_val_loss_type": 0.42440247535705566,
+        "best_ep_val_score_phase2": 0.647494375705719,
+        "last_ep_val_loss_type": 0.42440247535705566,
+        "last_ep_val_score_phase2": 0.647494375705719
+      },
+      "rare_edge_type_weights": {
+        "dataset": "THEIA_E5",
+        "protocol": "train_only",
+        "rare_edge_weight_gamma": 0.25,
+        "total_train_edges": 12385364,
+        "active_classes": 10,
+        "active_mean_weight": 1.0,
+        "counts": [
+          11272,
+          284762,
+          7948224,
+          3729708,
+          2480,
+          3052,
+          1084,
+          12407,
+          44501,
+          347874
+        ],
+        "weights": [
+          1.1591897010803223,
+          0.5170520544052124,
+          0.2249506562948227,
+          0.27179163694381714,
+          1.6925513744354248,
+          1.6069732904434204,
+          2.0816009044647217,
+          1.1317176818847656,
+          0.8223606944084167,
+          0.49181216955184937
+        ],
+        "per_class": [
+          {
+            "edge_type_index": 0,
+            "edge_type_name": "EVENT_CONNECT",
+            "train_count": 11272,
+            "train_fraction": 0.0009101064772904535,
+            "normalized_weight": 1.1591897010803223
+          },
+          {
+            "edge_type_index": 1,
+            "edge_type_name": "EVENT_EXECUTE",
+            "train_count": 284762,
+            "train_fraction": 0.02299181517797943,
+            "normalized_weight": 0.5170520544052124
+          },
+          {
+            "edge_type_index": 2,
+            "edge_type_name": "EVENT_OPEN",
+            "train_count": 7948224,
+            "train_fraction": 0.6417432705247904,
+            "normalized_weight": 0.2249506562948227
+          },
+          {
+            "edge_type_index": 3,
+            "edge_type_name": "EVENT_READ",
+            "train_count": 3729708,
+            "train_fraction": 0.30113834361267056,
+            "normalized_weight": 0.27179163694381714
+          },
+          {
+            "edge_type_index": 4,
+            "edge_type_name": "EVENT_RECVFROM",
+            "train_count": 2480,
+            "train_fraction": 0.0002002363434776725,
+            "normalized_weight": 1.6925513744354248
+          },
+          {
+            "edge_type_index": 5,
+            "edge_type_name": "EVENT_RECVMSG",
+            "train_count": 3052,
+            "train_fraction": 0.00024641988721526474,
+            "normalized_weight": 1.6069732904434204
+          },
+          {
+            "edge_type_index": 6,
+            "edge_type_name": "EVENT_SENDMSG",
+            "train_count": 1084,
+            "train_fraction": 8.752265981040201e-05,
+            "normalized_weight": 2.0816009044647217
+          },
+          {
+            "edge_type_index": 7,
+            "edge_type_name": "EVENT_SENDTO",
+            "train_count": 12407,
+            "train_fraction": 0.0010017469006159206,
+            "normalized_weight": 1.1317176818847656
+          },
+          {
+            "edge_type_index": 8,
+            "edge_type_name": "EVENT_WRITE",
+            "train_count": 44501,
+            "train_fraction": 0.003593031258508026,
+            "normalized_weight": 0.8223606944084167
+          },
+          {
+            "edge_type_index": 9,
+            "edge_type_name": "EVENT_CLONE",
+            "train_count": 347874,
+            "train_fraction": 0.028087507157641876,
+            "normalized_weight": 0.49181216955184937
+          }
+        ]
+      },
+      "detection": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 747383,
+        "fn": 69,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": null,
+        "auroc": 0.8108886298077346,
+        "auprc": 0.0584061492888768,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 0
+      },
+      "tail_forensics": {
+        "val_max": 13.581847,
+        "val_top2": 13.363083,
+        "val_top3": 13.277916,
+        "val_max_over_top2": 1.016371,
+        "val_p999": 1.965724,
+        "tau_low": 3.056767,
+        "tau_high": 14.26094,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 20,
+        "n_gt_candidate_subgraphs": 1,
+        "n_gt_captured_in_subgraphs": 4,
+        "best_gt_subgraph_peak": 13.465246,
+        "best_gt_subgraph_peak_over_val_max": 0.991415,
+        "max_gt_asym": 13.465246,
+        "max_gt_asym_over_val_max": 0.991415,
+        "max_gt_rank": 7,
+        "max_gt_node_id": 706579,
+        "max_gt_template": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "gt_nodes_above_val_max": 0,
+        "gt_nodes_above_tau_high": 0,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 154349,
+            "node_type": "subject",
+            "asym_max": 13.581847,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          },
+          {
+            "rank": 2,
+            "node_id": 154350,
+            "node_type": "subject",
+            "asym_max": 13.363083,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          },
+          {
+            "rank": 3,
+            "node_id": 111532,
+            "node_type": "subject",
+            "asym_max": 13.277916,
+            "deg": 95,
+            "c_train": 1511440,
+            "gamma": 1.0,
+            "template": "subject:/bin/bash -bash"
+          }
+        ],
+        "gt_subgraphs_top5": [
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 4,
+            "n_gt_active": 4,
+            "n_fp_active": 0,
+            "n_template_edges": 2,
+            "duration_seconds": 362.55,
+            "energy": 9.727974,
+            "sg_peak": 13.465246,
+            "sg_peak_ratio": 0.991415,
+            "gt_only_peak": 13.465246,
+            "gt_only_peak_ratio": 0.991415,
+            "alerted": false
+          }
+        ],
+        "alerted_subgraphs": []
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 17226,
+          "val_mean_lt": 0.625006,
+          "val_p99_lt": 1.259098,
+          "val_max_lt": 2.975528,
+          "test_benign_count": 23640,
+          "test_benign_mean_lt": 0.61826,
+          "test_gt_count": 10,
+          "test_gt_mean_lt": 0.879887,
+          "test_gt_max_lt": 1.2847
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 82624,
+          "val_mean_lt": 0.065659,
+          "val_p99_lt": 0.700014,
+          "val_max_lt": 3.089929,
+          "test_benign_count": 270655,
+          "test_benign_mean_lt": 0.065255,
+          "test_gt_count": 35,
+          "test_gt_mean_lt": 0.555947,
+          "test_gt_max_lt": 13.465246
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 2549888,
+          "val_mean_lt": 0.36789,
+          "val_p99_lt": 0.831799,
+          "val_max_lt": 1.817827,
+          "test_benign_count": 10545616,
+          "test_benign_mean_lt": 0.255137,
+          "test_gt_count": 4419,
+          "test_gt_mean_lt": 0.588932,
+          "test_gt_max_lt": 0.944972
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 1171218,
+          "val_mean_lt": 0.608453,
+          "val_p99_lt": 1.080645,
+          "val_max_lt": 13.581847,
+          "test_benign_count": 3346120,
+          "test_benign_mean_lt": 0.605603,
+          "test_gt_count": 3239,
+          "test_gt_mean_lt": 0.592987,
+          "test_gt_max_lt": 1.63378
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 883,
+          "val_mean_lt": 0.282733,
+          "val_p99_lt": 1.771873,
+          "val_max_lt": 13.277916,
+          "test_benign_count": 3479,
+          "test_benign_mean_lt": 0.641177,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 1.083989,
+          "test_gt_max_lt": 9.23072
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 2537,
+          "val_mean_lt": 4.8e-05,
+          "val_p99_lt": 0.001135,
+          "val_max_lt": 0.014459,
+          "test_benign_count": 3497,
+          "test_benign_mean_lt": 0.001925,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 2e-06,
+          "test_gt_max_lt": 9e-06
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 476,
+          "val_mean_lt": 0.084381,
+          "val_p99_lt": 0.779652,
+          "val_max_lt": 1.119534,
+          "test_benign_count": 650,
+          "test_benign_mean_lt": 0.048712,
+          "test_gt_count": 0,
+          "test_gt_mean_lt": null,
+          "test_gt_max_lt": null
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 17644,
+          "val_mean_lt": 0.802482,
+          "val_p99_lt": 1.696539,
+          "val_max_lt": 6.21045,
+          "test_benign_count": 26377,
+          "test_benign_mean_lt": 0.798373,
+          "test_gt_count": 31,
+          "test_gt_mean_lt": 0.456908,
+          "test_gt_max_lt": 1.246665
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 24890,
+          "val_mean_lt": 0.054071,
+          "val_p99_lt": 1.420077,
+          "val_max_lt": 7.643308,
+          "test_benign_count": 44168,
+          "test_benign_mean_lt": 0.075865,
+          "test_gt_count": 1129,
+          "test_gt_mean_lt": 0.010765,
+          "test_gt_max_lt": 0.817002
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 98372,
+          "val_mean_lt": 0.003867,
+          "val_p99_lt": 0.003663,
+          "val_max_lt": 6.916811,
+          "test_benign_count": 330334,
+          "test_benign_mean_lt": 0.001676,
+          "test_gt_count": 1723,
+          "test_gt_mean_lt": 7.2e-05,
+          "test_gt_max_lt": 0.011609
+        }
+      ]
+    },
+    "E5_gamma050": {
+      "run_id": "E5_gamma050",
+      "dataset": "THEIA_E5",
+      "gamma": 0.5,
+      "run_dir": "/tmp/route2_rare_weight_probe_artifacts/E5_gamma050",
+      "status": "OK",
+      "training": {
+        "best_epoch": 12,
+        "num_epochs": 12,
+        "total_wall_seconds": 4144.207,
+        "peak_cuda_allocated_mib": 1623.85,
+        "best_ep_train_loss_type": 0.44276839665129186,
+        "best_ep_train_loss_type_weighted": 0.35300844725331,
+        "best_ep_val_loss_type": 0.4341965317726135,
+        "best_ep_val_score_phase2": 0.6564333438873291,
+        "last_ep_val_loss_type": 0.4341965317726135,
+        "last_ep_val_score_phase2": 0.6564333438873291
+      },
+      "rare_edge_type_weights": {
+        "dataset": "THEIA_E5",
+        "protocol": "train_only",
+        "rare_edge_weight_gamma": 0.5,
+        "total_train_edges": 12385364,
+        "active_classes": 10,
+        "active_mean_weight": 1.0,
+        "counts": [
+          11272,
+          284762,
+          7948224,
+          3729708,
+          2480,
+          3052,
+          1084,
+          12407,
+          44501,
+          347874
+        ],
+        "weights": [
+          0.979771614074707,
+          0.19493253529071808,
+          0.03689693659543991,
+          0.05386267602443695,
+          2.088812828063965,
+          1.882925271987915,
+          3.1594443321228027,
+          0.9338818788528442,
+          0.4931061863899231,
+          0.17636579275131226
+        ],
+        "per_class": [
+          {
+            "edge_type_index": 0,
+            "edge_type_name": "EVENT_CONNECT",
+            "train_count": 11272,
+            "train_fraction": 0.0009101064772904535,
+            "normalized_weight": 0.979771614074707
+          },
+          {
+            "edge_type_index": 1,
+            "edge_type_name": "EVENT_EXECUTE",
+            "train_count": 284762,
+            "train_fraction": 0.02299181517797943,
+            "normalized_weight": 0.19493253529071808
+          },
+          {
+            "edge_type_index": 2,
+            "edge_type_name": "EVENT_OPEN",
+            "train_count": 7948224,
+            "train_fraction": 0.6417432705247904,
+            "normalized_weight": 0.03689693659543991
+          },
+          {
+            "edge_type_index": 3,
+            "edge_type_name": "EVENT_READ",
+            "train_count": 3729708,
+            "train_fraction": 0.30113834361267056,
+            "normalized_weight": 0.05386267602443695
+          },
+          {
+            "edge_type_index": 4,
+            "edge_type_name": "EVENT_RECVFROM",
+            "train_count": 2480,
+            "train_fraction": 0.0002002363434776725,
+            "normalized_weight": 2.088812828063965
+          },
+          {
+            "edge_type_index": 5,
+            "edge_type_name": "EVENT_RECVMSG",
+            "train_count": 3052,
+            "train_fraction": 0.00024641988721526474,
+            "normalized_weight": 1.882925271987915
+          },
+          {
+            "edge_type_index": 6,
+            "edge_type_name": "EVENT_SENDMSG",
+            "train_count": 1084,
+            "train_fraction": 8.752265981040201e-05,
+            "normalized_weight": 3.1594443321228027
+          },
+          {
+            "edge_type_index": 7,
+            "edge_type_name": "EVENT_SENDTO",
+            "train_count": 12407,
+            "train_fraction": 0.0010017469006159206,
+            "normalized_weight": 0.9338818788528442
+          },
+          {
+            "edge_type_index": 8,
+            "edge_type_name": "EVENT_WRITE",
+            "train_count": 44501,
+            "train_fraction": 0.003593031258508026,
+            "normalized_weight": 0.4931061863899231
+          },
+          {
+            "edge_type_index": 9,
+            "edge_type_name": "EVENT_CLONE",
+            "train_count": 347874,
+            "train_fraction": 0.028087507157641876,
+            "normalized_weight": 0.17636579275131226
+          }
+        ]
+      },
+      "detection": {
+        "tp": 0,
+        "fp": 18,
+        "tn": 747365,
+        "fn": 69,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "mcc": -4.7152287395612413e-05,
+        "auroc": 0.8191517621477546,
+        "auprc": 0.0008377081373771507,
+        "val_50_50_fp": 0,
+        "val_50_50_fp_subgraphs": 0,
+        "alert_clusters": 2
+      },
+      "tail_forensics": {
+        "val_max": 10.927127,
+        "val_top2": 10.804415,
+        "val_top3": 9.813936,
+        "val_max_over_top2": 1.011358,
+        "val_p999": 2.532512,
+        "tau_low": 3.335504,
+        "tau_high": 11.473483,
+        "val_k_budget": 30,
+        "n_qualifying_subgraphs": 14,
+        "n_gt_candidate_subgraphs": 0,
+        "n_gt_captured_in_subgraphs": 0,
+        "best_gt_subgraph_peak": null,
+        "best_gt_subgraph_peak_over_val_max": null,
+        "max_gt_asym": 12.670269,
+        "max_gt_asym_over_val_max": 1.159524,
+        "max_gt_rank": 22,
+        "max_gt_node_id": 706579,
+        "max_gt_template": "subject:/usr/local/lib/firefox-54.0.1/firefox firefox",
+        "gt_nodes_above_val_max": 2,
+        "gt_nodes_above_tau_high": 2,
+        "val_top3_nodes": [
+          {
+            "rank": 1,
+            "node_id": 154349,
+            "node_type": "subject",
+            "asym_max": 10.927127,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          },
+          {
+            "rank": 2,
+            "node_id": 154350,
+            "node_type": "subject",
+            "asym_max": 10.804415,
+            "deg": 7,
+            "c_train": 386,
+            "gamma": 1.0,
+            "template": "subject:/usr/sbin/logrotate /etc/logrotate.conf"
+          },
+          {
+            "rank": 3,
+            "node_id": 211874,
+            "node_type": "subject",
+            "asym_max": 9.813936,
+            "deg": 959,
+            "c_train": 2415923,
+            "gamma": 1.0,
+            "template": "subject:/bin/dash /bin/sh /etc/update-motd.d/50-landscape-sysinfo"
+          }
+        ],
+        "gt_subgraphs_top5": [],
+        "alerted_subgraphs": [
+          {
+            "subgraph_id": 0,
+            "n_active_nodes": 14,
+            "n_gt_active": 0,
+            "n_fp_active": 14,
+            "sg_peak": 12.903244,
+            "sg_peak_ratio": 1.180845
+          },
+          {
+            "subgraph_id": 8,
+            "n_active_nodes": 4,
+            "n_gt_active": 0,
+            "n_fp_active": 4,
+            "sg_peak": 11.509239,
+            "sg_peak_ratio": 1.053272
+          }
+        ]
+      },
+      "per_edge_type_loss_type": [
+        {
+          "edge_type_index": 0,
+          "edge_type_name": "EVENT_CONNECT",
+          "val_count": 17226,
+          "val_mean_lt": 0.677681,
+          "val_p99_lt": 0.848658,
+          "val_max_lt": 2.19092,
+          "test_benign_count": 23640,
+          "test_benign_mean_lt": 0.696016,
+          "test_gt_count": 10,
+          "test_gt_mean_lt": 0.791957,
+          "test_gt_max_lt": 0.994447
+        },
+        {
+          "edge_type_index": 1,
+          "edge_type_name": "EVENT_EXECUTE",
+          "val_count": 82624,
+          "val_mean_lt": 0.036834,
+          "val_p99_lt": 0.4188,
+          "val_max_lt": 2.607136,
+          "test_benign_count": 270655,
+          "test_benign_mean_lt": 0.036885,
+          "test_gt_count": 35,
+          "test_gt_mean_lt": 0.458307,
+          "test_gt_max_lt": 12.670269
+        },
+        {
+          "edge_type_index": 2,
+          "edge_type_name": "EVENT_OPEN",
+          "val_count": 2549888,
+          "val_mean_lt": 0.419784,
+          "val_p99_lt": 0.953175,
+          "val_max_lt": 3.271794,
+          "test_benign_count": 10545616,
+          "test_benign_mean_lt": 0.290507,
+          "test_gt_count": 4419,
+          "test_gt_mean_lt": 0.667277,
+          "test_gt_max_lt": 1.024633
+        },
+        {
+          "edge_type_index": 3,
+          "edge_type_name": "EVENT_READ",
+          "val_count": 1171218,
+          "val_mean_lt": 0.531191,
+          "val_p99_lt": 1.368792,
+          "val_max_lt": 10.927127,
+          "test_benign_count": 3346120,
+          "test_benign_mean_lt": 0.529703,
+          "test_gt_count": 3239,
+          "test_gt_mean_lt": 0.516208,
+          "test_gt_max_lt": 1.592077
+        },
+        {
+          "edge_type_index": 4,
+          "edge_type_name": "EVENT_RECVFROM",
+          "val_count": 883,
+          "val_mean_lt": 0.044724,
+          "val_p99_lt": 0.378459,
+          "val_max_lt": 6.458183,
+          "test_benign_count": 3479,
+          "test_benign_mean_lt": 0.221238,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 0.208039,
+          "test_gt_max_lt": 1.87969
+        },
+        {
+          "edge_type_index": 5,
+          "edge_type_name": "EVENT_RECVMSG",
+          "val_count": 2537,
+          "val_mean_lt": 1e-06,
+          "val_p99_lt": 1.1e-05,
+          "val_max_lt": 0.0002,
+          "test_benign_count": 3497,
+          "test_benign_mean_lt": 2.2e-05,
+          "test_gt_count": 11,
+          "test_gt_mean_lt": 1e-06,
+          "test_gt_max_lt": 6e-06
+        },
+        {
+          "edge_type_index": 6,
+          "edge_type_name": "EVENT_SENDMSG",
+          "val_count": 476,
+          "val_mean_lt": 0.021766,
+          "val_p99_lt": 0.060878,
+          "val_max_lt": 7.594614,
+          "test_benign_count": 650,
+          "test_benign_mean_lt": 0.030635,
+          "test_gt_count": 0,
+          "test_gt_mean_lt": null,
+          "test_gt_max_lt": null
+        },
+        {
+          "edge_type_index": 7,
+          "edge_type_name": "EVENT_SENDTO",
+          "val_count": 17644,
+          "val_mean_lt": 0.715559,
+          "val_p99_lt": 1.461382,
+          "val_max_lt": 4.473601,
+          "test_benign_count": 26377,
+          "test_benign_mean_lt": 0.686476,
+          "test_gt_count": 31,
+          "test_gt_mean_lt": 0.418324,
+          "test_gt_max_lt": 1.461382
+        },
+        {
+          "edge_type_index": 8,
+          "edge_type_name": "EVENT_WRITE",
+          "val_count": 24890,
+          "val_mean_lt": 0.058702,
+          "val_p99_lt": 1.884074,
+          "val_max_lt": 8.340277,
+          "test_benign_count": 44168,
+          "test_benign_mean_lt": 0.078839,
+          "test_gt_count": 1129,
+          "test_gt_mean_lt": 0.011225,
+          "test_gt_max_lt": 0.879541
+        },
+        {
+          "edge_type_index": 9,
+          "edge_type_name": "EVENT_CLONE",
+          "val_count": 98372,
+          "val_mean_lt": 0.005332,
+          "val_p99_lt": 0.001947,
+          "val_max_lt": 3.080417,
+          "test_benign_count": 330334,
+          "test_benign_mean_lt": 0.001364,
+          "test_gt_count": 1723,
+          "test_gt_mean_lt": 3.1e-05,
+          "test_gt_max_lt": 0.002283
+        }
+      ]
+    }
+  },
+  "gate_verdicts": {
+    "0.25": {
+      "gamma": "0.25",
+      "verdict": "FAIL",
+      "gate1_val50_zero": true,
+      "gate1_detail": "E3 VAL50=0, E5 VAL50=0",
+      "gate2_e5_zero_regression": false,
+      "gate2_detail": "E5 TP=0 (>=4), FP=0 (==0), MCC=0.000000 (base=0.240761, rounded=0.0000>=0.2408)",
+      "gate3_substantial_leap": false,
+      "gate3_e3_pass": false,
+      "gate3_e5_pass": false,
+      "gate3_detail": "E3 MCC=0.0000 (>=0.50?) & Prec=0.0000 (>=0.85?) -> False; E5 MCC=0.0000 (>=0.35?) & Prec=0.0000 (>=0.90?) -> False"
+    },
+    "0.50": {
+      "gamma": "0.50",
+      "verdict": "FAIL",
+      "gate1_val50_zero": true,
+      "gate1_detail": "E3 VAL50=0, E5 VAL50=0",
+      "gate2_e5_zero_regression": false,
+      "gate2_detail": "E5 TP=0 (>=4), FP=18 (==0), MCC=-0.000047 (base=0.240761, rounded=-0.0000>=0.2408)",
+      "gate3_substantial_leap": false,
+      "gate3_e3_pass": false,
+      "gate3_e5_pass": false,
+      "gate3_detail": "E3 MCC=0.3584 (>=0.50?) & Prec=0.6316 (>=0.85?) -> False; E5 MCC=-0.0000 (>=0.35?) & Prec=0.0000 (>=0.90?) -> False"
+    }
+  }
+}

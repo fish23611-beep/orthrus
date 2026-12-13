@@ -1,0 +1,36 @@
+d5924f68731fb5c27597d083a677e2164a1b7ea3 refs/codex/turn-diffs/checkpoints/160d1487719b528691e3ee192c8a27b4/311d292420025999da20806393ef46db/1796650986236/98d74afb-120c-44ea-bb50-6748c1a50c9b 
+89375f2b3fd46d46bafe365bf11f22ec7b62d502 refs/codex/turn-diffs/checkpoints/5e9db8d90ee78f1ad4e57540c990c5a2/2fd7d693c83a0862125207c8cf0b5321/1797059613437/077b0154-2925-498e-91a2-757e1d1d12cc 
+89375f2b3fd46d46bafe365bf11f22ec7b62d502 refs/codex/turn-diffs/checkpoints/6a427502ecae0c8d2686e1f421dd7a6a/b8f7fd4d5196238dd638410c82b0b4f4/1797061841290/72870e17-2914-49df-a57b-15dbe24ccaf4 
+d5924f68731fb5c27597d083a677e2164a1b7ea3 refs/codex/turn-diffs/checkpoints/a98af295ebb37a7ec03e109edd1703fd/f4dc6c0e0f1817517c609fd6027a8f0c/1796709044778/66f242ec-bc83-45cc-b0dc-bec1469d65dd 
+89375f2b3fd46d46bafe365bf11f22ec7b62d502 refs/codex/turn-diffs/checkpoints/af9a4a649090a28ff2dd8a78df1104c6/2c792f793a5215138ec48bb0f51b130e/1796889473420/58f44d28-210f-4695-9175-cfa717b1c708 
+89375f2b3fd46d46bafe365bf11f22ec7b62d502 refs/codex/turn-diffs/checkpoints/e1148870dbb235e523b303f122d441a9/e229f0c06d76248717a2d2cee5b88219/1797061425054/b45c3bd2-fc0a-4c76-b945-f8aa01744508 
+0f73edfc7b62b027495dfccc9d4d2950a3128867 refs/heads/audit/p5-22-formal-recovery-cost audit: inventory formal checkpoints and model recovery cost without restarting
+e1620245ece27cf0f2edf0cc9873d13068123498 refs/heads/e5-test-seed0-20261117 eval: bound E5 startup verification to three snapshots within one minute
+99a544390625084a70af53891b960910bdafe391 refs/heads/feat/model-b-role-history-20261117 docs: record verified dual GPU P5-20 training restart
+fcfa754dea316ceb117c57288455495f64b25642 refs/heads/feat/mstc-rcd-nta-20261118 feat(mstc): align RCD training to causal node tails
+ac6c1c98e9f6a22e05afcbf690031a4221f54316 refs/heads/feat/p5-17-mstc-rcd-v1 feat(mstc): prepare P5-19 paired RCD experiments
+8a0fa62ec0b68732ca8fab0c73e6ddc31fcf3204 refs/heads/fix/e3-shared-gpu-20261115 fix: allow explicit shared GPU for THEIA E3 model B
+221c913b8399416a432ed8af21114d35833ab6ec refs/heads/fix/nta-runtime-v3.2-no-auto-gates Remove automatic resource gates from NTA E3 and E5
+1aea60061500157a1ddfce0540366c18e7755d61 refs/heads/fix/u4090-linux-test-contracts chore: snapshot MSTC-PIDS before RCD implementation
+1efdf00167a0a317306b033d7e900066263988fc refs/heads/fix/windows-native-compat test: add reproducible Windows E5 GPU smoke tooling
+4247e2bdb224b2aeed39fa572b962f827c473a8f refs/heads/perf/e3-e5-extreme-20261115 docs(reports): E3/E5 optimization final report with measured evidence
+41bca0cfc49dead5d7411c4828a05f1b6b0b1936 refs/heads/perf/e3-e5-native-final-v1 fix(mstc): separate chmod-protected migration copies from mounted training output
+ee7231a109c2daa4b50b76c2f2228aa8bac67fd9 refs/heads/perf/e3-e5-stage2-20261115 docs(perf): deliver Chinese stage2 report and verified E3/E5 performance evidence
+268c55448687c8f3b9f90b4c55ae76f09ad7c8ae refs/heads/perf/e3b-native-sampler-v1 docs(mstc): report exact E3-B native sampler performance and resume evidence
+31a952d0a3931e077825e50fad3f6bd9538cd25c refs/heads/perf/e5-stage3-20261116 reports: close E3 Seed0 and E5 stage3 with full VAL and strict equivalence evidence
+e998634f32d910e29965e3b75ab9be945600d41e refs/heads/perf/e5-test-2h-20261117 fix: copy sealed TEST inputs without unsupported file timestamps
+f753ca4f44d9caee6e08e99efc1b19d0dc03bfd1 refs/heads/perf/e5-test-v2-20261117 docs: deliver E5 V2 runtime audit, exact equivalence and honest 2h feasibility
+e85e46969c50dfdf74010dab6e000b02909e64fc refs/heads/perf/e5b-runtime-diagnostic-v1 perf: add E5 runtime diagnosis and CPU sampler validation
+2195f9eac85688e72c85bd29c2e9b080adfa64b9 refs/heads/perf/mstc-rcd-ab-fast-v1 docs(mstc): close A/B performance validation and Seed0 recovery
+1b493f8833f69db2de1da2a2c544c48020c48bbc refs/heads/perf/mstc-rcd-nta-e3-e5-20261118 perf(mstc): accelerate exact NTA sampling and score freezing
+e2bdc1fcd6573438a8f8638752d1f0dbd61d9d1a refs/heads/perf/mstc-rcd-nta-runtime-v3 Validate NTA Runtime-V3 on E3/E5 and archive data-disk acceptance
+fae3c871fedf0103940aed172d0c99f5a505ba85 refs/heads/perf/mstc-rcd-nta-runtime-v3.1 Record V3.1 paired latency and production admission evidence
+fd3e1fb4a41a6db1e9b532a1c5b19614bb448ce3 refs/heads/perf/mstc-rcd-nta-runtime-v3.2 Send the phase deadline signal as soon as the timeout is recorded
+3eee149c64c5c08b1732d8d9e2a10f91dcac94bd refs/heads/perf/mstc-rcd-nta-v2 docs(mstc): report NTA runtime and frozen Model B acceptance
+9c6fa586543a0e9fe974ea254df719f7621bae4b refs/heads/perf/nta-frozen-reuse Record E3/E5 frozen acceptance and bounded GPU benchmarks
+0ace5137a2b7106e956af69e0f8101bb180b6025 refs/heads/perf/nta-val-inference-audit docs(mstc): validate Runtime-V2 inference and freeze on E3 and E5
+3c95fd32cc6516a0eee2e0776db312d616b273f5 refs/heads/perf/nta-val-test-seed0 Record VAL and TEST benchmarks and six-epoch Seed 0 launch receipts
+99a544390625084a70af53891b960910bdafe391 refs/heads/perf/p5-20-rcd-fast-training docs: record verified dual GPU P5-20 training restart
+dcbafb12b060920052fab65748789fa65c6142c1 refs/heads/perf/p5-21-rcd-long-history-v1 docs: publish strict CUDA equivalence and measured long-history GPU gains
+770a748df4406e007b8fd3c85172dbfd849a8bc9 refs/heads/release/e3-stage2-20261116 fix(release): explicitly resolve normal-only training config without label dependency
+1efdf00167a0a317306b033d7e900066263988fc refs/remotes/origin/fix/windows-native-compat test: add reproducible Windows E5 GPU smoke tooling

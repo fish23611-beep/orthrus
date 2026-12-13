@@ -1,0 +1,87 @@
+figure,panel,dataset,series,x_name,x_value,y_name,y_value,aux_name,aux_value,note,source_ref
+fig2,a,THEIA_E3,"MSTC-PIDS (Ours, α=1.05)",reported_peak_alloc_gib,0.84624,seed0_mcc,0.370491,reported_peak_resv_gib,0.880859,pareto_frontier=True; alloc_mib=866.55; resv_mib=902.0,table2_standardized_benchmark.json:/models/mstc_ours/THEIA_E3 + single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_1.05
+fig2,a,THEIA_E3,ORTHRUS,reported_peak_alloc_gib,2.611709,seed0_mcc,0.125176,reported_peak_resv_gib,7.732422,pareto_frontier=False; alloc_mib=2674.39; resv_mib=7918.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E3/ORTHRUS_VMO"
+fig2,a,THEIA_E3,VELOX,reported_peak_alloc_gib,4.95958,seed0_mcc,-3.8e-05,reported_peak_resv_gib,5.0,pareto_frontier=False; alloc_mib=5078.61; resv_mib=5120.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E3/VELOX"
+fig2,a,THEIA_E3,ProvFusion (Group B FP32),reported_peak_alloc_gib,4.031436,seed0_mcc,0.723418,reported_peak_resv_gib,6.146484,pareto_frontier=True; alloc_mib=4128.19; resv_mib=6294.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E3/ProvFusion_FP32"
+fig2,b,THEIA_E5,"MSTC-PIDS (Ours, α=1.05)",reported_peak_alloc_gib,1.139258,seed0_mcc,0.240761,reported_peak_resv_gib,1.154297,pareto_frontier=True; alloc_mib=1166.6; resv_mib=1182.0,table2_standardized_benchmark.json:/models/mstc_ours/THEIA_E5 + single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_1.05
+fig2,b,THEIA_E5,ORTHRUS,reported_peak_alloc_gib,3.938799,seed0_mcc,0.080228,reported_peak_resv_gib,11.367188,pareto_frontier=False; alloc_mib=4033.33; resv_mib=11640.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E5/ORTHRUS_VMO"
+fig2,b,THEIA_E5,VELOX,reported_peak_alloc_gib,2.771943,seed0_mcc,0.098272,reported_peak_resv_gib,2.824219,pareto_frontier=False; alloc_mib=2838.47; resv_mib=2892.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E5/VELOX"
+fig2,b,THEIA_E5,ProvFusion (Group B FP32),reported_peak_alloc_gib,12.745918,seed0_mcc,0.331035,reported_peak_resv_gib,19.898438,pareto_frontier=True; alloc_mib=13051.82; resv_mib=20376.0,"single_seed0_audit_results.json:/baselines_seed0/{detection_table2,efficiency_table3}/THEIA_E5/ProvFusion_FP32"
+fig3,a,THEIA_E3,GraphSAGE,backbone,GraphSAGE,peak_over_val_max,0.846712,auroc|val_p999,0.922067|5.228454,tp_105=0; fp_105=0,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E3/GraphSAGE
+fig3,a,THEIA_E3,GATv2,backbone,GATv2,peak_over_val_max,0.826355,auroc|val_p999,0.928377|8.757375,tp_105=0; fp_105=3,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E3/GATv2
+fig3,a,THEIA_E3,GraphTransformer,backbone,GraphTransformer,peak_over_val_max,0.930893,auroc|val_p999,0.881409|2.466071,tp_105=0; fp_105=8,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E3/GraphTransformer
+fig3,a,THEIA_E3,MSTC,backbone,MSTC,peak_over_val_max,1.085189,auroc|val_p999,0.859444|2.799628,tp_105=18; fp_105=2,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E3/MSTC
+fig3,a,THEIA_E5,GraphSAGE,backbone,GraphSAGE,peak_over_val_max,,auroc|val_p999,0.825627|7.772557,tp_105=0; fp_105=44,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E5/GraphSAGE
+fig3,a,THEIA_E5,GATv2,backbone,GATv2,peak_over_val_max,,auroc|val_p999,0.838027|39.870804,tp_105=0; fp_105=0,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E5/GATv2
+fig3,a,THEIA_E5,GraphTransformer,backbone,GraphTransformer,peak_over_val_max,,auroc|val_p999,0.828266|2.481627,tp_105=0; fp_105=7,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E5/GraphTransformer
+fig3,a,THEIA_E5,MSTC,backbone,MSTC,peak_over_val_max,1.074804,auroc|val_p999,0.841708|2.008162,tp_105=4; fp_105=0,single_seed0_audit_results.json:/table5_backbones_seed0/THEIA_E5/MSTC
+fig3,b,THEIA_E5,MSTC,gating_rule,alpha_0.90,mcc|precision,0.116752|0.235294,single_scale_tps|val_50_50_fp,"0,0,0|0",,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_0.90
+fig3,b,THEIA_E5,MSTC,gating_rule,alpha_0.95,mcc|precision,0.116752|0.235294,single_scale_tps|val_50_50_fp,"0,0,0|0",,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_0.95
+fig3,b,THEIA_E5,MSTC,gating_rule,alpha_1.00,mcc|precision,0.240761|1.000000,single_scale_tps|val_50_50_fp,"0,0,0|0",,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.00
+fig3,b,THEIA_E5,MSTC,gating_rule,alpha_1.05,mcc|precision,0.240761|1.000000,single_scale_tps|val_50_50_fp,"0,0,0|0",highlighted=Primary,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.05
+fig3,b,THEIA_E5,MSTC,gating_rule,val_top2_1.00,mcc|precision,0.107633|0.200000,single_scale_tps|val_50_50_fp,"0,0,0|0",,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/val_top2_1.00
+fig3,b,THEIA_E5,MSTC,gating_rule,val_top3_1.00,mcc|precision,0.107633|0.200000,single_scale_tps|val_50_50_fp,"0,0,0|0",,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/val_top3_1.00
+fig4,a,THEIA_E3,Full Framework (Ours),ablation_variant,Full Framework (Ours),mcc|precision,0.370491|0.900000,tp|fp,18|2,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E3/leave_one_out/Full Framework (Ours)/alpha_1.05
+fig4,a,THEIA_E3,w/o Norm & Cold-Drop,ablation_variant,w/o Norm & Cold-Drop,mcc|precision,0.313101|0.642857,tp|fp,18|10,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E3/leave_one_out/w/o Norm & Cold-Drop/alpha_1.05
+fig4,a,THEIA_E3,w/o SemHead,ablation_variant,w/o SemHead,mcc|precision,0.153151|0.461538,tp|fp,6|7,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E3/leave_one_out/w/o SemHead/alpha_1.05
+fig4,a,THEIA_E3,w/o AsymAttr,ablation_variant,w/o AsymAttr,mcc|precision,0.173947|0.714286,tp|fp,5|2,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E3/leave_one_out/w/o AsymAttr/alpha_1.05
+fig4,a,THEIA_E3,w/o CoSubgraph (VMaxOnly),ablation_variant,w/o CoSubgraph (VMaxOnly),mcc|precision,0.047483|0.133333,tp|fp,2|13,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E3/leave_one_out/w/o CoSubgraph (VMaxOnly)/alpha_1.05
+fig4,b,THEIA_E5,Full Framework (Ours),ablation_variant,Full Framework (Ours),mcc|precision,0.240761|1.000000,tp|fp,4|0,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E5/leave_one_out/Full Framework (Ours)/alpha_1.05
+fig4,b,THEIA_E5,w/o Norm & Cold-Drop,ablation_variant,w/o Norm & Cold-Drop,mcc|precision,-0.000019|0.000000,tp|fp,0|3,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E5/leave_one_out/w/o Norm & Cold-Drop/alpha_1.05
+fig4,b,THEIA_E5,w/o SemHead,ablation_variant,w/o SemHead,mcc|precision,N/A|N/A,tp|fp,0|0,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E5/leave_one_out/w/o SemHead/alpha_1.05
+fig4,b,THEIA_E5,w/o AsymAttr,ablation_variant,w/o AsymAttr,mcc|precision,0.240761|1.000000,tp|fp,4|0,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E5/leave_one_out/w/o AsymAttr/alpha_1.05
+fig4,b,THEIA_E5,w/o CoSubgraph (VMaxOnly),ablation_variant,w/o CoSubgraph (VMaxOnly),mcc|precision,0.120370|0.500000,tp|fp,2|2,,single_seed0_audit_results.json:/table4_ablation_seed0/THEIA_E5/leave_one_out/w/o CoSubgraph (VMaxOnly)/alpha_1.05
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,80,seed0_mcc,0.358998,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,100,seed0_mcc,0.358998,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,120,seed0_mcc,0.358998,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,150,seed0_mcc,0.358998,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,180,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,200,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,220,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,250,seed0_mcc,0.318849,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,300,seed0_mcc,0.318849,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E3,hub_sweep_alpha105,hub_degree_threshold,500,seed0_mcc,0.261931,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E3
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,80,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,100,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,120,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,150,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,180,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,200,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,220,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,250,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,300,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c1,THEIA_E5,hub_sweep_alpha105,hub_degree_threshold,500,seed0_mcc,0.124298,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/hub_sweep/THEIA_E5
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,2,seed0_mcc,0.334876,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,3,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,5,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,8,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,10,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,20,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E3,bridge_sweep_alpha105,bridge_max_deg,50,seed0_mcc,0.370491,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E3
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,2,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,3,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,5,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,8,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,10,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,20,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,c2,THEIA_E5,bridge_sweep_alpha105,bridge_max_deg,50,seed0_mcc,0.240761,val_50_50_fp,0,,single_seed0_audit_results.json:/table6_sensitivity_seed0/bridge_sweep/THEIA_E5
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,0.90,mcc|precision,0.331363|0.720000,tp|fp,18|7,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_0.90
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,0.95,mcc|precision,0.331363|0.720000,tp|fp,18|7,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_0.95
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.00,mcc|precision,0.331363|0.720000,tp|fp,18|7,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.00
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.02,mcc|precision,0.331363|0.720000,tp|fp,18|7,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.02
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.05,mcc|precision,0.370491|0.900000,tp|fp,18|2,primary_1.05,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.05
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.08,mcc|precision,0.370491|0.900000,tp|fp,18|2,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.08
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.10,mcc|precision,undefined|undefined,tp|fp,0|0,no_alerts_undefined_x,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.10
+fig4,d,THEIA_E3,alpha_sweep_seed0,alpha,1.15,mcc|precision,undefined|undefined,tp|fp,0|0,no_alerts_undefined_x,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/alpha_1.15
+fig4,d,THEIA_E3,val_top2_1.00_seed0,anchor,1.00x_val_top2,mcc|precision,0.396772|0.774194,tp|fp,24|7,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E3/alpha_sweep/val_top2_1.00
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,0.90,mcc|precision,0.116752|0.235294,tp|fp,4|13,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_0.90
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,0.95,mcc|precision,0.116752|0.235294,tp|fp,4|13,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_0.95
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.00,mcc|precision,0.240761|1.000000,tp|fp,4|0,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.00
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.02,mcc|precision,0.240761|1.000000,tp|fp,4|0,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.02
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.05,mcc|precision,0.240761|1.000000,tp|fp,4|0,primary_1.05,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.05
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.08,mcc|precision,undefined|undefined,tp|fp,0|0,no_alerts_undefined_x,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.08
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.10,mcc|precision,undefined|undefined,tp|fp,0|0,no_alerts_undefined_x,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.10
+fig4,d,THEIA_E5,alpha_sweep_seed0,alpha,1.15,mcc|precision,undefined|undefined,tp|fp,0|0,no_alerts_undefined_x,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/alpha_1.15
+fig4,d,THEIA_E5,val_top2_1.00_seed0,anchor,1.00x_val_top2,mcc|precision,0.107633|0.200000,tp|fp,4|16,,single_seed0_audit_results.json:/mstc_main_seed0/THEIA_E5/alpha_sweep/val_top2_1.00
+fig5,a,THEIA_E3,gtcache_case_study,peak_node_id,216323,peak_asym|ratio_to_val_max,14.800427|1.083489,dataset_tp_fp|cluster_gt_benign,18/2|12/2,gt_comp=10.2491 (0.9309x),single_seed0_audit_results.json:/fig5_case_study_seed0/THEIA_E3
+fig5,b,THEIA_E5,e5_multiscale_case_study,payload_src_nid,706579,payload_score|ratio_to_val_max,14.786304|1.074804,dataset_tp_fp|c2_score|tau_ev,4/0|8.953592|2.992949,GraphSAGE  2.35 < 5.67; GraphTransformer  0.10 < 2.95,single_seed0_audit_results.json:/fig5_case_study_seed0/THEIA_E5

@@ -1,0 +1,9 @@
+{
+  "field": "score_phase2",
+  "threshold": 6.366821589280469,
+  "quantile": 0.999,
+  "val_nodes": 234896,
+  "val_events": 3965758,
+  "at_ceiling_events": 8,
+  "val_cal_node_top5_max": 12.266653344966471
+}

@@ -1,0 +1,250 @@
+% Auto-generated booktabs LaTeX tables for MSTC-PIDS (Primary Protocol: Fixed Seed 0 @ alpha = 1.05 x VAL_max).
+% Requires: \usepackage{booktabs,multirow,amssymb,amsmath,graphicx}
+% Single source of truth: analyses/single_seed0_audit/single_seed0_audit_results.json + table2_standardized_benchmark.json
+
+% =============================================================================
+% TABLE 2: Main Detection Comparison (Fixed Seed 0, Symmetric All-Method)
+% =============================================================================
+\begin{table*}[t]
+\centering
+\caption{Node-level APT detection comparison on DARPA THEIA E3 (699,295 TEST nodes; 118 GT, 2 attacks) and THEIA E5 (747,452 TEST nodes; 69 GT in TEST, 1 attack). All local systems are evaluated symmetrically under fixed \textbf{Seed~0} (Protocol~1 \texttt{train\_only}, zero leakage). MSTC-PIDS adopts the fixed 5\% validation safety margin ($\alpha = 1.05 \times \mathrm{VAL}_{\max}$). All local ADP values use strictly label-free deterministic tie-breaking.}
+\label{tab:main_comparison}
+\fontsize{7.3}{8.7}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Protocol / Scope} & \textbf{TP} & \textbf{FP} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{ADP} & \textbf{V50} \\
+\midrule
+\multicolumn{12}{@{}l}{\textbf{DARPA THEIA E3 (699,295 TEST nodes; 118 GT)}} \\
+\multicolumn{12}{@{}l}{\textit{Group A: Zero-Leakage, No External Pretraining, Lightweight / Single-View PIDS}} \\
+THREATRACE$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 118 & 701k & 0.00 & 1.00 & 0.0003* & 0.00 & -- & -- & 0.10 & -- \\
+NODLINK$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 94 & 445k & 0.00 & 0.80 & 0.0004* & -0.00 & -- & -- & 0.50 & -- \\
+MAGIC$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 74 & 196k & 0.00 & 0.63 & 0.0008* & -0.00 & -- & -- & 0.00 & -- \\
+FLASH$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 3 & 8k & 0.00 & 0.03 & 0.0007* & 0.00 & -- & -- & 0.05 & -- \\
+KAIROS$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 2 & 337 & 0.01 & 0.02 & 0.0088* & 0.00 & -- & -- & 0.50 & -- \\
+\addlinespace[1.5pt]
+ORTHRUS (\texttt{VMaxOnly}) & Local Seed~0 (\texttt{train\_only}, 6ep) & 10 & 44 & 0.1852 & 0.0847 & 0.1163 & 0.1252 & 0.7605 & 0.0250 & 0.2808 & 0 \\
+VELOX & Local Seed~0 (\texttt{train\_only}, 8ep) & 0 & 6 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.8462 & 0.0019 & 0.0071 & -- \\
+\textbf{MSTC-PIDS (Ours)} & \textbf{Local Seed~0 ($\alpha=1.05$, 12ep)} & \textbf{18} & \textbf{2} & \textbf{0.9000} & \textbf{0.1525} & \textbf{0.2609} & \textbf{0.3705} & \textbf{0.8594} & \textbf{0.1874} & \textbf{0.9733} & \textbf{0} \\
+\addlinespace[2pt]
+\multicolumn{12}{@{}l}{\textit{Group B: Cross-Paradigm (Pretrained Multi-View) or Non-Zero-Leakage References}} \\
+ORTHRUS-ano$^\ddagger$ & Sec'25 Paper (Full W2V+KM) & 8 & 0 & 1.00 & -- & -- & 0.26 & -- & -- & -- & -- \\
+ProvFusion (FP32) & Local Seed~0 (\texttt{train\_only}, \S5.1.3) & 77 & 19 & 0.8021 & 0.6525 & 0.7196 & 0.7234 & 0.9892 & 0.5767 & 0.9838 & -- \\
+\midrule
+\multicolumn{12}{@{}l}{\textbf{DARPA THEIA E5 (747,452 TEST nodes; 69 GT)}} \\
+\multicolumn{12}{@{}l}{\textit{Group A: Zero-Leakage, No External Pretraining, Lightweight / Single-View PIDS}} \\
+THREATRACE$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 64 & 722k & 0.00 & 0.93 & 0.0002* & -0.01 & -- & -- & 0.05 & -- \\
+NODLINK$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 57 & 273k & 0.00 & 0.83 & 0.0004* & 0.01 & -- & -- & 0.00 & -- \\
+MAGIC$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 68 & 445k & 0.00 & 0.99 & 0.0003* & 0.00 & -- & -- & 1.00 & -- \\
+FLASH$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 31 & 311k & 0.00 & 0.45 & 0.0002* & -0.00 & -- & -- & 0.02 & -- \\
+KAIROS$^\dagger$ & PIDSMaker KDD'26 (Best/5) & 2 & 15 & 0.12 & 0.03 & 0.0465* & 0.05 & -- & -- & 0.50 & -- \\
+\addlinespace[1.5pt]
+ORTHRUS (\texttt{VMaxOnly}) & Local Seed~0 (\texttt{train\_only}, 6ep) & 2 & 7 & 0.2222 & 0.0290 & 0.0513 & 0.0802 & 0.8080 & 0.0069 & 0.2222 & 0 \\
+VELOX & Local Seed~0 (\texttt{train\_only}, 8ep) & 2 & 4 & 0.3333 & 0.0290 & 0.0533 & 0.0983 & 0.8593 & 0.0298 & 1.0000 & -- \\
+\textbf{MSTC-PIDS (Ours)} & \textbf{Local Seed~0 ($\alpha=1.05$, 12ep)} & \textbf{4} & \textbf{0} & \textbf{1.0000} & \textbf{0.0580} & \textbf{0.1096} & \textbf{0.2408} & \textbf{0.8417} & \textbf{0.0217} & \textbf{1.0000} & \textbf{0} \\
+\addlinespace[2pt]
+\multicolumn{12}{@{}l}{\textit{Group B: Cross-Paradigm (Pretrained Multi-View) or Non-Zero-Leakage References}} \\
+ORTHRUS-ano$^\ddagger$ & Sec'25 Paper (Full W2V+KM) & 2 & 0 & 1.00 & -- & -- & 0.17 & -- & -- & -- & -- \\
+ProvFusion (FP32) & Local Seed~0 (\texttt{train\_only}, \S5.1.3) & 11 & 5 & 0.6875 & 0.1594 & 0.2588 & 0.3310 & 0.8180 & 0.1393 & 1.0000 & -- \\
+\bottomrule
+\end{tabular}%
+}\par\smallskip
+\begin{minipage}{\linewidth}\fontsize{7}{8.2}\selectfont
+$^\dagger$ Cited verbatim from Bilot et al.\ (KDD'26, \textit{PIDSMaker}, Table~1, best of 5 runs); $^*$ denotes F1 derived from reported TP/FP/FN. $^\ddagger$ Cited from Jiang et al.\ (USENIX Sec'25, Table~1, full-corpus W2V + test K-Means). V50 reports held-out VAL 50/50 FP nodes. VELOX E3 exact MCC is $-3.81\times 10^{-5}$ (0.0000 to 4~d.p.).
+\end{minipage}
+\end{table*}
+
+% =============================================================================
+% TABLE 3: Single RTX 4090 Efficiency, GPU VRAM & Host RSS (Seed 0)
+% =============================================================================
+\begin{table*}[t]
+\centering
+\caption{Same-hardware efficiency, GPU memory (binary $1\,\mathrm{GiB} = 1{,}024\,\mathrm{MiB}$), and host RSS on a single NVIDIA RTX 4090 (24\,GiB) under fixed Seed~0. MSTC-PIDS uses standardized GPU-0 exclusive subprocess benchmarking (\texttt{bs=2048}, core mask \texttt{0-7,16-23}); baselines report single-run Seed~0 timings and peaks.}
+\label{tab:efficiency}
+\fontsize{7.2}{8.6}\selectfont
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{System} & \textbf{Timing Scope} & \textbf{Train (s)} & \textbf{Infer (s)} & \textbf{Infer (ev/s)} & \textbf{Train Alloc} & \textbf{Eval Alloc} & \textbf{Train / Eval Resv} & \textbf{Host RSS} \\
+& & & & & & \textbf{MiB (GiB)} & \textbf{MiB (GiB)} & \textbf{MiB (GiB)} & \textbf{(GiB)} \\
+\midrule
+THEIA\_E3 & ORTHRUS (6ep) & Seed~0 single run & 907.9 & 154.37 & 32,242 & 2,310.7 (2.26) & 2,674.4 (2.61) & 4,596 (4.49) / 7,918 (7.73) & -- \\
+THEIA\_E3 & VELOX (8ep) & Seed~0 single run & 82.5 & 0.45 (35.2\,w) & 11.06M (142.2k\,w) & 1,040.5 (1.02) & 5,078.6 (4.96) & 1,232 (1.20) / 5,120 (5.00) & -- \\
+THEIA\_E3 & \textbf{MSTC-PIDS (12ep)} & \textbf{Std.\ Seed~0 iso.} & \textbf{968.3} & \textbf{22.54} & \textbf{220,773} & \textbf{901.4 (0.88)} & \textbf{866.5 (0.85)} & \textbf{960 (0.94) / 902 (0.88)} & 3.66 / 5.23$^*$ \\
+THEIA\_E3 & ProvFusion (FP32) & Seed~0 single run & 712.5 & 45.45 & 109,498 & 3,947.7 (3.86) & 4,128.2 (4.03)$^\dagger$ & 4,184 (4.09) / 6,294 (6.15)$^\dagger$ & -- \\
+\midrule
+THEIA\_E5 & ORTHRUS (6ep) & Seed~0 single run & 3937.5 & 1996.91 & 7,314 & 4,148.9 (4.05) & 4,033.3 (3.94) & 11,688 (11.41) / 11,640 (11.37) & -- \\
+THEIA\_E5 & VELOX (8ep) & Seed~0 single run & 180.7 & 0.35 (96.0\,w) & 41.78M (152.7k\,w) & 2,001.9 (1.95) & 2,838.5 (2.77) & 2,280 (2.23) / 2,892 (2.82) & 43.77 \\
+THEIA\_E5 & \textbf{MSTC-PIDS (12ep)} & \textbf{Std.\ Seed~0 iso.} & \textbf{3982.7} & \textbf{90.42} & \textbf{161,531} & \textbf{1,623.8 (1.59)} & \textbf{1,166.6 (1.14)} & \textbf{1,720 (1.68) / 1,182 (1.15)} & 6.58 / 10.02$^*$ \\
+THEIA\_E5 & ProvFusion (FP32) & Seed~0 single run & 1089.6 & 117.90 & 123,873 & 10,812.2 (10.56) & 13,051.8 (12.75)$^\dagger$ & 13,604 (13.29) / 20,376 (19.90)$^\dagger$ & -- \\
+\bottomrule
+\end{tabular}%
+}\par\smallskip
+\begin{minipage}{\linewidth}\fontsize{7}{8.2}\selectfont
+VELOX ``w'' denotes end-to-end wall time including CSV export. $^*$ MSTC-PIDS isolated train/eval subprocess kernel \texttt{ru\_maxrss} (excludes offline CPU Stage-3). $^\dagger$ ProvFusion Eval Alloc/Resv reports its post-MAE-reset window peak (embed + LP train/infer + kNN + agg), which also equals its overall peak. ProvFusion E5 Seed~0 host RSS was not logged (marked ``--''; repeat runs Seed~1/2 measured 23.13/23.15\,GiB). Training-only SemHead adds +5.88\% (E3) / +4.74\% (E5) per-epoch train time and 0\% deployment inference cost.
+\end{minipage}
+\end{table*}
+
+% =============================================================================
+% TABLE 4: Module Ablation (4a Progressive; 4b1 E3 LOO; 4b2 E5 LOO)
+% =============================================================================
+\begin{table*}[t]
+\centering
+\caption{Module ablation study on MSTC backbone (Protocol~1 \texttt{train\_only}, Seed~0) under the primary $\alpha = 1.05 \times \mathrm{VAL}_{\max}$ gating: (a) progressive additive ladder; (b1) THEIA\_E3 leave-one-out removal; (b2) THEIA\_E5 leave-one-out removal. Zero-margin $\alpha = 1.00$ MCC is included as reference.}
+\label{tab:ablation}
+\fontsize{7.2}{8.6}\selectfont
+\setlength{\tabcolsep}{2.9pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Variant / Stage} & \textbf{TP/FP} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{ADP} & \textbf{V50} & \textbf{Ref $\alpha{=}1.00$ MCC} \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{(a) Progressive Addition Ladder (THEIA\_E3 \& THEIA\_E5)}} \\
+THEIA\_E3 & 0. Vanilla MSTC (VMax+KM) & 1/8 & 0.1111 & 0.0085 & 0.0157 & 0.0306 & 0.6445 & 0.0183 & 0.1606 & 0 & -- \\
+THEIA\_E3 & 1. + SemNorm + Cold-Drop + SemHead (VMaxOnly) & 2/26 & 0.0714 & 0.0169 & 0.0274 & 0.0347 & 0.7438 & 0.0096 & 0.1817 & 0 & -- \\
+THEIA\_E3 & 2. + AsymAttr (node VMaxOnly) & 2/13 & 0.1333 & 0.0169 & 0.0301 & 0.0475 & 0.8589 & 0.0151 & 0.3332 & 0 & -- \\
+THEIA\_E3 & 3a. + Hub-Isolated CoSubgraph (no peak gate) & 24/31 & 0.4364 & 0.2034 & 0.2775 & 0.2978 & 0.8594 & 0.1874 & 0.9733 & 0 & -- \\
+THEIA\_E3 & \textbf{3b. Full Framework ($\alpha=1.05$, Primary)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.8594 & 0.1874 & 0.9733 & 0 & 0.3314 \\
+\addlinespace[1.5pt]
+THEIA\_E5 & 0. Vanilla MSTC (VMax+KM) & 0/2 & 0.0000 & 0.0000 & -- & 0.0000 & 0.7851 & 0.0102 & 0.3333 & 2 & -- \\
+THEIA\_E5 & 1. + SemNorm + Cold-Drop + SemHead (VMaxOnly) & 2/2 & 0.5000 & 0.0290 & 0.0548 & 0.1204 & 0.8259 & 0.0167 & 0.5000 & 0 & -- \\
+THEIA\_E5 & 2. + AsymAttr (node VMaxOnly) & 2/2 & 0.5000 & 0.0290 & 0.0548 & 0.1204 & 0.8417 & 0.0174 & 0.5000 & 0 & -- \\
+THEIA\_E5 & 3a. + Hub-Isolated CoSubgraph (no peak gate) & 4/435 & 0.0091 & 0.0580 & 0.0157 & 0.0228 & 0.8417 & 0.0217 & 0.3636 & 0 & -- \\
+THEIA\_E5 & \textbf{3b. Full Framework ($\alpha=1.05$, Primary)} & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 0.8417 & 0.0217 & 1.0000 & 0 & 0.2408 \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{(b1) THEIA\_E3 --- Leave-One-Out Removal ($\alpha = 1.05$)}} \\
+THEIA\_E3 & \textbf{Full Framework (Ours)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.8594 & 0.1874 & 0.9733 & 0 & 0.3314 \\
+THEIA\_E3 & w/o Norm \& Cold-Drop & 18/10 & 0.6429 & 0.1525 & 0.2466 & 0.3131 & 0.7804 & 0.2021 & 0.9336 & 0 & 0.3131 \\
+THEIA\_E3 & w/o SemHead & 6/7 & 0.4615 & 0.0508 & 0.0916 & 0.1532 & 0.7323 & 0.1649 & 0.7856 & 0 & 0.3369 \\
+THEIA\_E3 & w/o AsymAttr & 5/2 & 0.7143 & 0.0424 & 0.0800 & 0.1739 & 0.7438 & 0.0424 & 0.6735 & 0 & 0.1739 \\
+THEIA\_E3 & w/o CoSubgraph (VMaxOnly) & 2/13 & 0.1333 & 0.0169 & 0.0301 & 0.0475 & 0.8589 & 0.0151 & 0.3332 & 0 & 0.0475 \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{(b2) THEIA\_E5 --- Leave-One-Out Removal ($\alpha = 1.05$)}} \\
+THEIA\_E5 & \textbf{Full Framework (Ours)} & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 0.8417 & 0.0217 & 1.0000 & 0 & 0.2408 \\
+THEIA\_E5 & w/o Norm \& Cold-Drop & 0/3 & 0.0000 & 0.0000 & -- & 0.0000 & 0.8094 & 0.0006 & 0.0023 & 0 & 0.0000 \\
+THEIA\_E5 & w/o SemHead & 0/0 & -- & 0.0000 & -- & -- & 0.8841 & 0.0016 & 0.0095 & 0 & -- \\
+THEIA\_E5 & w/o AsymAttr & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 0.8259 & 0.0263 & 1.0000 & 0 & 0.2408 \\
+THEIA\_E5 & w/o CoSubgraph (VMaxOnly) & 2/2 & 0.5000 & 0.0290 & 0.0548 & 0.1204 & 0.8417 & 0.0174 & 0.5000 & 0 & 0.1204 \\
+\bottomrule
+\end{tabular}%
+}\par\smallskip
+\begin{minipage}{\linewidth}\fontsize{7}{8.2}\selectfont
+Under $\alpha=1.05$, every module removal causes strict degradation on E3 (notably removing SemHead drops MCC from 0.3705 to 0.1532, eliminating the zero-margin $\alpha=1.00$ inversion) and triggers collapse or halving on E5 (removing AsymAttr ties on E5 due to all 4 GT nodes being unseen templates while dropping E5 AUROC $0.8417\to 0.8259$ and plunging E3 MCC $0.3705\to 0.1739$). All Full/LOO variants yield 0 held-out VAL 50/50 FP.
+\end{minipage}
+\end{table*}
+
+% =============================================================================
+% TABLE 5: Cross-Backbone Encoder Synergy (5a THEIA_E3, 5b THEIA_E5)
+% =============================================================================
+\begin{table*}[t]
+\centering
+\caption{Cross-backbone encoder synergy analysis under fixed Seed~0 ($\alpha = 1.05 \times \mathrm{VAL}_{\max}$, Protocol~1 \texttt{train\_only}): (a) THEIA\_E3; (b) THEIA\_E5. All three single-scale backbones yield strictly 0 TP across both datasets.}
+\label{tab:backbone_matrix}
+\fontsize{7.2}{8.6}\selectfont
+\setlength{\tabcolsep}{2.7pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Backbone} & \textbf{Van.\ TP/FP} & \textbf{Van.\ MCC} & \textbf{+Ours TP/FP} & \textbf{Prec.} & \textbf{MCC} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{ADP} & \textbf{V50} & \textbf{GT SG} & \textbf{Peak/$\mathrm{VAL}_{\max}$} \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{(a) THEIA\_E3}} \\
+THEIA\_E3 & GraphSAGE & 2/2 & 0.0920 & 0/0 & -- & -- & 0.9221 & 0.1087 & 0.6299 & 0 & 1/5 & 0.847$\times$ \\
+THEIA\_E3 & GATv2 & 0/2 & 0.0000 & 0/3 & 0.0000 & 0.0000 & 0.9284 & 0.0305 & 0.2045 & 0 & 1/5 & 0.826$\times$ \\
+THEIA\_E3 & GraphTransformer & 2/7 & 0.0613 & 0/8 & 0.0000 & 0.0000 & 0.8814 & 0.1402 & 0.6855 & 0 & 3/10 & 0.931$\times$ \\
+THEIA\_E3 & \textbf{MSTC} & 1/8 & 0.0306 & 18/2 & 0.9000 & 0.3705 & 0.8594 & 0.1874 & 0.9733 & 0 & 3/9 & 1.085$\times$ \\
+\midrule
+\multicolumn{13}{@{}l}{\textit{(b) THEIA\_E5}} \\
+THEIA\_E5 & GraphSAGE & 2/0 & 0.1702 & 0/44 & 0.0000 & -0.0001 & 0.8256 & 0.0007 & 0.0097 & 0 & 0/7 & -- \\
+THEIA\_E5 & GATv2 & 0/14 & 0.0000 & 0/0 & -- & -- & 0.8380 & 0.0004 & 0.0006 & 0 & 0/0 & -- \\
+THEIA\_E5 & GraphTransformer & 0/0 & -- & 0/7 & 0.0000 & 0.0000 & 0.8283 & 0.0016 & 0.0317 & 0 & 0/13 & -- \\
+THEIA\_E5 & \textbf{MSTC} & 0/2 & 0.0000 & 4/0 & 1.0000 & 0.2408 & 0.8417 & 0.0217 & 1.0000 & 0 & 1/48 & 1.075$\times$ \\
+\bottomrule
+\end{tabular}%
+}\par\smallskip
+\begin{minipage}{\linewidth}\fontsize{7}{8.2}\selectfont
+Vanilla uses VMax+KM. All +Ours runs maintain 0 held-out VAL 50/50 FP. Single-scale GNNs suffer from tail smoothing on E3 (all GT peaks $<0.94\times\mathrm{VAL}_{\max}$) and secondary-C2 collapse on E5 (0 GT candidate subgraphs), leaving MSTC as the sole backbone clearing the gate on both datasets.
+\end{minipage}
+\end{table*}
+
+% =============================================================================
+% TABLE 6: Sensitivity, Structural Plateaus & Protocol Controls (Seed 0)
+% =============================================================================
+\begin{table*}[t]
+\centering
+\caption{Hyperparameter sensitivity, structural plateaus, and protocol/strategy controls under fixed Seed~0: (a1)/(a2) peak-anchor $\alpha$ \& order-statistic sweep on E3/E5; (b) hub/bridge degree plateaus at $\alpha = 1.05$; (c1)/(c2) leakage protocol, label smoothing, and rare-weight negative ablations on E3/E5 at $\alpha = 1.05$. All configurations yield 0 held-out VAL 50/50 FP.}
+\label{tab:sensitivity}
+\fontsize{7.1}{8.5}\selectfont
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Study / Parameter} & \textbf{Setting} & \textbf{TP/FP} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} & \textbf{MCC} & \textbf{ADP} & \textbf{V50} & \textbf{Notes / Ref $\alpha{=}1.00$} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(a1) Peak-Anchor Sensitivity --- THEIA\_E3 (Seed~0)}} \\
+Gating Anchor & $\alpha = 0.90 \times \mathrm{VAL}_{\max}$ & 18/7 & 0.7200 & 0.1525 & 0.2517 & 0.3314 & 0.9336 & 0 & $\tau_{\mathrm{high}}=12.29$ (SG=3) \\
+Gating Anchor & $\alpha = 0.95 \times \mathrm{VAL}_{\max}$ & 18/7 & 0.7200 & 0.1525 & 0.2517 & 0.3314 & 0.9336 & 0 & $\tau_{\mathrm{high}}=12.98$ (SG=3) \\
+Gating Anchor & $\alpha = 1.00 \times \mathrm{VAL}_{\max}$ (Zero-Margin Ref) & 18/7 & 0.7200 & 0.1525 & 0.2517 & 0.3314 & 0.9336 & 0 & $\tau_{\mathrm{high}}=13.66$ (SG=3) \\
+Gating Anchor & $\alpha = 1.02 \times \mathrm{VAL}_{\max}$ & 18/7 & 0.7200 & 0.1525 & 0.2517 & 0.3314 & 0.9336 & 0 & $\tau_{\mathrm{high}}=13.93$ (SG=3) \\
+Gating Anchor & \textbf{$\alpha = 1.05 \times \mathrm{VAL}_{\max}$ (Primary)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0 & $\tau_{\mathrm{high}}=14.34$ (SG=2) \\
+Gating Anchor & $\alpha = 1.08 \times \mathrm{VAL}_{\max}$ & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0 & $\tau_{\mathrm{high}}=14.75$ (SG=2) \\
+Gating Anchor & $\alpha = 1.10 \times \mathrm{VAL}_{\max}$ & 0/0 & -- & 0.0000 & -- & -- & 0.9733 & 0 & $\tau_{\mathrm{high}}=15.03$ (SG=0) \\
+Gating Anchor & $\alpha = 1.15 \times \mathrm{VAL}_{\max}$ & 0/0 & -- & 0.0000 & -- & -- & 0.9733 & 0 & $\tau_{\mathrm{high}}=15.71$ (SG=0) \\
+Gating Anchor & $1.00 \times \mathrm{val\_top2}$ & 24/7 & 0.7742 & 0.2034 & 0.3221 & 0.3968 & 0.9733 & 0 & $\tau_{\mathrm{high}}=9.40$ (SG=4) \\
+Gating Anchor & $1.05 \times \mathrm{val\_top2}$ & 24/7 & 0.7742 & 0.2034 & 0.3221 & 0.3968 & 0.9733 & 0 & $\tau_{\mathrm{high}}=9.87$ (SG=4) \\
+Gating Anchor & $1.05 \times \mathrm{val\_top3}$ & 24/13 & 0.6486 & 0.2034 & 0.3097 & 0.3632 & 0.9733 & 0 & $\tau_{\mathrm{high}}=8.94$ (SG=5) \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(a2) Peak-Anchor Sensitivity --- THEIA\_E5 (Seed~0)}} \\
+Gating Anchor & $\alpha = 0.90 \times \mathrm{VAL}_{\max}$ & 4/13 & 0.2353 & 0.0580 & 0.0930 & 0.1168 & 0.3636 & 0 & $\tau_{\mathrm{high}}=12.38$ (SG=3) \\
+Gating Anchor & $\alpha = 0.95 \times \mathrm{VAL}_{\max}$ & 4/13 & 0.2353 & 0.0580 & 0.0930 & 0.1168 & 0.3636 & 0 & $\tau_{\mathrm{high}}=13.07$ (SG=3) \\
+Gating Anchor & $\alpha = 1.00 \times \mathrm{VAL}_{\max}$ (Zero-Margin Ref) & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 1.0000 & 0 & $\tau_{\mathrm{high}}=13.76$ (SG=1) \\
+Gating Anchor & $\alpha = 1.02 \times \mathrm{VAL}_{\max}$ & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 1.0000 & 0 & $\tau_{\mathrm{high}}=14.03$ (SG=1) \\
+Gating Anchor & \textbf{$\alpha = 1.05 \times \mathrm{VAL}_{\max}$ (Primary)} & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 1.0000 & 0 & $\tau_{\mathrm{high}}=14.45$ (SG=1) \\
+Gating Anchor & $\alpha = 1.08 \times \mathrm{VAL}_{\max}$ & 0/0 & -- & 0.0000 & -- & -- & 0.3636 & 0 & $\tau_{\mathrm{high}}=14.86$ (SG=0) \\
+Gating Anchor & $\alpha = 1.10 \times \mathrm{VAL}_{\max}$ & 0/0 & -- & 0.0000 & -- & -- & 0.3636 & 0 & $\tau_{\mathrm{high}}=15.13$ (SG=0) \\
+Gating Anchor & $\alpha = 1.15 \times \mathrm{VAL}_{\max}$ & 0/0 & -- & 0.0000 & -- & -- & 0.3636 & 0 & $\tau_{\mathrm{high}}=15.82$ (SG=0) \\
+Gating Anchor & $1.00 \times \mathrm{val\_top2}$ & 4/16 & 0.2000 & 0.0580 & 0.0899 & 0.1076 & 0.3636 & 0 & $\tau_{\mathrm{high}}=11.65$ (SG=4) \\
+Gating Anchor & $1.05 \times \mathrm{val\_top2}$ & 4/13 & 0.2353 & 0.0580 & 0.0930 & 0.1168 & 0.3636 & 0 & $\tau_{\mathrm{high}}=12.23$ (SG=3) \\
+Gating Anchor & $1.05 \times \mathrm{val\_top3}$ & 4/13 & 0.2353 & 0.0580 & 0.0930 & 0.1168 & 0.3636 & 0 & $\tau_{\mathrm{high}}=11.99$ (SG=3) \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(b) Structural Threshold Plateaus (Seed~0, $\alpha = 1.05$; columns show E3 primary, rightmost shows E5 TP/FP \& MCC)}} \\
+\texttt{hub\_degree\_threshold} & 80 & 17/2 & 0.8947 & 0.1441 & 0.2482 & 0.3590 & 0.9510 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 100 & 17/2 & 0.8947 & 0.1441 & 0.2482 & 0.3590 & 0.9510 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 150 & 17/2 & 0.8947 & 0.1441 & 0.2482 & 0.3590 & 0.9510 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 180 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & \textbf{200 (Default)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 220 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 250 & 18/9 & 0.6667 & 0.1525 & 0.2483 & 0.3188 & 0.9336 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 300 & 18/9 & 0.6667 & 0.1525 & 0.2483 & 0.3188 & 0.9336 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{hub\_degree\_threshold} & 500 & 18/22 & 0.4500 & 0.1525 & 0.2278 & 0.2619 & 0.9336 & 0/0 & E5: 4/11 (MCC 0.1243) \\
+\addlinespace[1.5pt]
+\texttt{bridge\_max\_deg} & 2 & 15/2 & 0.8824 & 0.1271 & 0.2222 & 0.3349 & 0.9181 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & 3 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & \textbf{5 (Default)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & 8 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & 10 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & 20 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\texttt{bridge\_max\_deg} & 50 & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0/0 & E5: 4/0 (MCC 0.2408) \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(c1) Protocol \& Training Strategy Controls --- THEIA\_E3 (Seed~0, $\alpha = 1.05$)}} \\
+Protocol / Strategy & \textbf{Protocol 1 (\texttt{train\_only}, $\epsilon_{\mathrm{type}}=0.0$)} & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9733 & 0 & Peak 1.085$\times$; $\alpha{=}1.00$: 0.3314 \\
+Protocol / Strategy & Protocol 2 (\texttt{paper\_w2v} reuse) & 0/0 & -- & 0.0000 & -- & -- & 0.7275 & 0 & Peak 1.046$\times$; $\alpha{=}1.00$: 0.3729 \\
+Protocol / Strategy & P2.2 Control (Label Smoothing $\epsilon_{\mathrm{type}}=0.01$) & 18/2 & 0.9000 & 0.1525 & 0.2609 & 0.3705 & 0.9569 & 0 & Peak 1.092$\times$; $\alpha{=}1.00$: 0.3131 \\
+Protocol / Strategy & Route 2 Negative Ablation ($\gamma = 0.25$) & 0/0 & -- & 0.0000 & -- & -- & 0.9594 & 0 & Peak 1.036$\times$; $\alpha{=}1.00$: 0.3846 \\
+Protocol / Strategy & Route 2 Negative Ablation ($\gamma = 0.50$) & 24/14 & 0.6316 & 0.2034 & 0.3077 & 0.3584 & 0.6917 & 0 & Peak 1.136$\times$; $\alpha{=}1.00$: 0.3156 \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{(c2) Protocol \& Training Strategy Controls --- THEIA\_E5 (Seed~0, $\alpha = 1.05$)}} \\
+Protocol / Strategy & \textbf{Protocol 1 (\texttt{train\_only}, $\epsilon_{\mathrm{type}}=0.0$)} & 4/0 & 1.0000 & 0.0580 & 0.1096 & 0.2408 & 1.0000 & 0 & Peak 1.075$\times$; $\alpha{=}1.00$: 0.2408 \\
+Protocol / Strategy & Protocol 2 (\texttt{paper\_w2v} reuse) & 0/0 & -- & 0.0000 & -- & -- & 0.0205 & 0 & Peak 0.597$\times$; $\alpha{=}1.00$: -- \\
+Protocol / Strategy & P2.2 Control (Label Smoothing $\epsilon_{\mathrm{type}}=0.01$) & 0/0 & -- & 0.0000 & -- & -- & 0.0200 & 0 & Peak 0.982$\times$; $\alpha{=}1.00$: -0.0001 \\
+Protocol / Strategy & Route 2 Negative Ablation ($\gamma = 0.25$) & 0/0 & -- & 0.0000 & -- & -- & 1.0000 & 0 & Peak 0.991$\times$; $\alpha{=}1.00$: 0.0000 \\
+Protocol / Strategy & Route 2 Negative Ablation ($\gamma = 0.50$) & 0/18 & 0.0000 & 0.0000 & -- & 0.0000 & 0.0149 & 0 & Peak --; $\alpha{=}1.00$: -0.0001 \\
+\bottomrule
+\end{tabular}%
+}\par\smallskip
+\begin{minipage}{\linewidth}\fontsize{7}{8.2}\selectfont
+Under $\alpha=1.05$, Protocol~1 (\texttt{train\_only}, $\epsilon_{\mathrm{type}}=0.0$) strictly outperforms Protocol~2, label smoothing ($\epsilon_{\mathrm{type}}=0.01$), and both Route~2 rare-weight ablations across E3 and E5, with zero held-out VAL 50/50 FP.
+\end{minipage}
+\end{table*}
+

@@ -1,0 +1,9 @@
+dataset,method,group,reported_alloc_mib,reported_resv_mib,reported_alloc_gib,reported_resv_gib,best_seed,best_mcc,mean_mcc,std_mcc,vram_measurement_scope,on_pareto_mean_3seed
+THEIA_E3,MSTC-PIDS,"Group A (Ours, Plan A alpha=1.00)",866.55,902.0,0.846240234375,0.880859375,2,0.35899776873162376,0.23012028096260218,0.19976843311394246,post_reset_evaluation_stage_peak,True
+THEIA_E3,ORTHRUS,Group A (Local 3-Seed),2674.39,7918.0,2.611708984375,7.732421875,2,0.1340258873946877,0.12812568376093791,0.005109726234328571,post_reset_evaluation_stage_peak,False
+THEIA_E3,VELOX,Group A (Local 3-Seed),5078.61,5120.0,4.959580078125,5.0,2,0.06792470719802203,0.022621561182566995,0.03923367614488749,post_reset_evaluation_stage_peak,False
+THEIA_E3,ProvFusion,"Group B (Native FP32, train_only)",4128.19,6294.0,4.031435546875,6.146484375,2,0.7393392531432995,0.7070096474775066,0.042952293160464436,post_mae_reset_window_peak_embed_lp_train_infer_knn_agg_equals_overall,True
+THEIA_E5,MSTC-PIDS,"Group A (Ours, Plan A alpha=1.00)",1166.6,1182.0,1.1392578125,1.154296875,0,0.24076123688059073,0.08023485552688575,0.13901992711754335,post_reset_evaluation_stage_peak,True
+THEIA_E5,ORTHRUS,Group A (Local 3-Seed),4033.33,11640.0,3.938798828125,11.3671875,0,0.08022808177516885,0.026730045640329093,0.046330658459702176,post_reset_evaluation_stage_peak,False
+THEIA_E5,VELOX,Group A (Local 3-Seed),2838.47,2892.0,2.771943359375,2.82421875,1,0.1702436754786977,0.11787154165762867,0.045831399442025245,post_reset_evaluation_stage_peak,True
+THEIA_E5,ProvFusion,"Group B (Native FP32, train_only)",13051.82,20376.0,12.74591796875,19.8984375,0,0.33103546580140103,0.1103223180665109,0.19114319595722595,post_mae_reset_window_peak_embed_lp_train_infer_knn_agg_equals_overall,False

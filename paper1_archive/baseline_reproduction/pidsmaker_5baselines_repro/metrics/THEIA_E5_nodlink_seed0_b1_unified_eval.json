@@ -1,0 +1,324 @@
+{
+  "dataset": "THEIA_E5",
+  "method": "nodlink",
+  "seed": 0,
+  "selected_epoch": 11,
+  "threshold_native": 1.5565079689025878,
+  "threshold_method": "nodlink",
+  "num_val_nodes_exported": 235129,
+  "export_path": "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/exports/THEIA_E5/THEIA_E5_nodlink_seed0_b1_node_preds.npz",
+  "ref_nodes": 747452,
+  "exported_nodes": 749962,
+  "covered_nodes": 747452,
+  "coverage_rate": 1.0,
+  "missing_nodes": 0,
+  "extra_nodes": 2510,
+  "ref_gt_nodes": 69,
+  "covered_gt_nodes": 69,
+  "missing_gt_nodes": 0,
+  "unique_continuous_scores": 543167,
+  "native_metrics": {
+    "tp": 16,
+    "fp": 36123,
+    "fn": 53,
+    "tn": 711260,
+    "prec": 0.00044273499543429534,
+    "rec": 0.2318840579710145,
+    "f1": 0.0008837825894829872,
+    "mcc": 0.008221204242078945,
+    "fpr": 0.048332648722274926,
+    "auroc": 0.8129310511827095,
+    "auprc": 0.00047758948172080983,
+    "adp": 0.0008665220256484005,
+    "adp_tiebreak_reverse": 0.0008665220256484005
+  },
+  "aux_val_threshold_metrics": {
+    "val_max": {
+      "threshold": 6.322430610656738,
+      "tp": 0,
+      "fp": 113,
+      "fn": 69,
+      "tn": 747270,
+      "prec": 0.0,
+      "rec": 0.0,
+      "f1": 0.0,
+      "mcc": -0.000118149893977098,
+      "fpr": 0.00015119423374628538
+    },
+    "val_p999": {
+      "threshold": 3.0755660209655864,
+      "tp": 0,
+      "fp": 2445,
+      "fn": 69,
+      "tn": 744938,
+      "prec": 0.0,
+      "rec": 0.0,
+      "f1": 0.0,
+      "mcc": -0.0005504427968183042,
+      "fpr": 0.0032714150576076792
+    },
+    "val_p995": {
+      "threshold": 2.5848874759674056,
+      "tp": 0,
+      "fp": 3443,
+      "fn": 69,
+      "tn": 743940,
+      "prec": 0.0,
+      "rec": 0.0,
+      "f1": 0.0,
+      "mcc": -0.000653630568279422,
+      "fpr": 0.004606741122021775
+    },
+    "val_p99": {
+      "threshold": 2.544115219116211,
+      "tp": 0,
+      "fp": 3517,
+      "fn": 69,
+      "tn": 743866,
+      "prec": 0.0,
+      "rec": 0.0,
+      "f1": 0.0,
+      "mcc": -0.000660650284282731,
+      "fpr": 0.0047057532750945635
+    },
+    "val_p90": {
+      "threshold": 1.9275921583175664,
+      "tp": 13,
+      "fp": 25421,
+      "fn": 56,
+      "tn": 721962,
+      "prec": 0.0005111268380907447,
+      "rec": 0.18840579710144928,
+      "f1": 0.0010194879033839155,
+      "mcc": 0.008181649231631808,
+      "fpr": 0.03401335058464
+    },
+    "val_mean": {
+      "threshold": 0.7544950063467007,
+      "tp": 56,
+      "fp": 167727,
+      "fn": 13,
+      "tn": 579656,
+      "prec": 0.00033376444574241727,
+      "rec": 0.8115942028985508,
+      "f1": 0.0006672544860948931,
+      "mcc": 0.013520719096579658,
+      "fpr": 0.2244190729518868
+    }
+  },
+  "resources": {
+    "run_id": "THEIA_E5_nodlink_seed0_b1",
+    "dataset": "THEIA_E5",
+    "method": "nodlink",
+    "seed": 0,
+    "gpu_idx": 0,
+    "gpu0_free_mib": 19585,
+    "gpu_exclusive": false,
+    "gpu_exclusive_idle_at_start": false,
+    "gpu_before": {
+      "gpu_idx": 0,
+      "uuid": "GPU-cb940093-2890-d28a-d3a8-b9518e2c6f34",
+      "name": "NVIDIA GeForce RTX 4090",
+      "memory_used_mib": 4497,
+      "memory_free_mib": 19585,
+      "memory_total_mib": 24564,
+      "external_compute_apps": [
+        {
+          "pid": 34627,
+          "name": "/mnt/datadisk/zzz/project8/lg/.venv/bin/python",
+          "used_mib": 4448
+        }
+      ],
+      "is_exclusive_idle": false
+    },
+    "cpu_mask": "0-7,16-23",
+    "best_model_selection": "min_val_loss",
+    "exit_code": 0,
+    "e2e_wall_s": 980.5911,
+    "gnu_time": {
+      "ru_maxrss_kib": 10058176,
+      "ru_maxrss_gib": 9.5922,
+      "user_time_s": 2411.41,
+      "sys_time_s": 388.24,
+      "elapsed_str": "16:20.56"
+    },
+    "host_ram": {
+      "ru_maxrss_gib": 9.5922,
+      "tree_pss_peak_gib": 12.219,
+      "tree_rss_peak_gib": 12.2299,
+      "max_proc_rss_gib": 12.2284,
+      "cgroup_peak_gib": 26.2012,
+      "cgroup_anon_peak_gib": 12.7476,
+      "samples": 3699
+    },
+    "gpu_vram": {
+      "nvml_proc_peak_mib": 10626,
+      "train_alloc_peak_mib": 3885.322,
+      "train_reserved_peak_mib": 7402.0,
+      "val_alloc_peak_mib": 2760.098,
+      "val_reserved_peak_mib": 7402.0,
+      "test_alloc_peak_mib": 4715.675,
+      "test_reserved_peak_mib": 10110.0
+    },
+    "phase_telemetry": {
+      "export": {
+        "missing_uuid_map": 0,
+        "num_exported_test_nodes": 749962,
+        "num_exported_val_nodes": 235129,
+        "path": "/mnt/datadisk/yby/mstc/pidsmaker_5baselines_repro/exports/THEIA_E5/THEIA_E5_nodlink_seed0_b1_node_preds.npz",
+        "selected_epoch": 11,
+        "threshold_native": 1.5565079689025878,
+        "val_thresholds": {
+          "val_max": 6.322430610656738,
+          "val_mean": 0.7544950063467007,
+          "val_p90": 1.9275921583175664,
+          "val_p99": 2.544115219116211,
+          "val_p995": 2.5848874759674056,
+          "val_p999": 3.0755660209655864
+        }
+      },
+      "inference": {
+        "test_selected": {
+          "epoch": 11,
+          "mean_loss": 0.31736142,
+          "peak_vram_alloc_mib": 4715.675,
+          "peak_vram_reserved_mib": 10110.0,
+          "pure_infer_s": 3.198664,
+          "scorer_prepare_s": 0.0,
+          "wall_s": 14.77165
+        },
+        "val_by_epoch": {
+          "0": {
+            "epoch": 0,
+            "mean_loss": 1.04199827,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.762335,
+            "scorer_prepare_s": 6e-06,
+            "wall_s": 3.585381
+          },
+          "1": {
+            "epoch": 1,
+            "mean_loss": 0.84919817,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.764327,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.56887
+          },
+          "11": {
+            "epoch": 11,
+            "mean_loss": 0.68652924,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.76364,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.551313
+          },
+          "3": {
+            "epoch": 3,
+            "mean_loss": 0.74788702,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.763657,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.553177
+          },
+          "5": {
+            "epoch": 5,
+            "mean_loss": 0.72122736,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.764214,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.545712
+          },
+          "7": {
+            "epoch": 7,
+            "mean_loss": 0.70227026,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.75667,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.532647
+          },
+          "9": {
+            "epoch": 9,
+            "mean_loss": 0.69565723,
+            "peak_vram_alloc_mib": 2760.098,
+            "peak_vram_reserved_mib": 7402.0,
+            "pure_infer_s": 0.76084,
+            "scorer_prepare_s": 4e-06,
+            "wall_s": 3.545984
+          }
+        },
+        "val_last": {
+          "epoch": 11,
+          "mean_loss": 0.68652924,
+          "peak_vram_alloc_mib": 2760.098,
+          "peak_vram_reserved_mib": 7402.0,
+          "pure_infer_s": 0.76364,
+          "scorer_prepare_s": 4e-06,
+          "wall_s": 3.551313
+        }
+      },
+      "postproc": {
+        "evaluation_fn_total_s": 63.699863,
+        "node_agg_thresh_export_s": 52.548682
+      },
+      "task_times_s": {
+        "time_batching": 0.0102,
+        "time_construction": 111.4496,
+        "time_evaluation": 65.4504,
+        "time_feat_inference": 147.4107,
+        "time_featurization": 146.1664,
+        "time_pipeline_total": 970.6063,
+        "time_preprocess_total": 642.5634,
+        "time_training": 262.5817,
+        "time_transformation": 237.5264,
+        "time_triage": 0.0108
+      },
+      "training": {
+        "best_model_selection": "min_val_loss",
+        "num_epochs": 12,
+        "peak_train_cpu_gb": 9.175,
+        "peak_train_vram_alloc_mib": 3885.322,
+        "peak_train_vram_reserved_mib": 7402.0,
+        "selected_epoch": 11,
+        "selected_val_loss": 0.68652924,
+        "train_epoch_times_s": [
+          9.41043,
+          8.566082,
+          8.69455,
+          8.693328,
+          8.641391,
+          8.515599,
+          8.529321,
+          8.59784,
+          8.799345,
+          8.69745,
+          8.564899,
+          8.683442
+        ],
+        "train_pure_s": 104.393676,
+        "val_loss_history": {
+          "0": 1.041998266204061,
+          "1": 0.8491981726279784,
+          "11": 0.6865292386970938,
+          "3": 0.7478870227276446,
+          "5": 0.721227358562689,
+          "7": 0.7022702606679693,
+          "9": 0.6956572266988817
+        },
+        "val_selection_total_pure_s": 5.335683,
+        "val_selection_total_wall_s": 24.883114
+      }
+    },
+    "disk": {
+      "artifact_bytes_before_prune": 19153333766,
+      "artifact_gib_before_prune": 17.8379,
+      "root_used_delta_bytes": -180224,
+      "datadisk_avail_gib_after": 148.262
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "n_frozen_sha256_verified": 18,
+  "all_frozen_sha256_identical": true,
+  "all_6_plan_a_ckpts_match_original_manifest": true,
+  "csv_json_tex_md_cross_consistent": true,
+  "latex_syntax_balanced": true,
+  "probe_v1_archive_preserved": true,
+  "orthrus_next_tracked_diff": "",
+  "orthrus_next_git_status": [
+    "?? analyses/paper2_cross_dataset_audit/",
+    "?? analyses/paper2_feasibility_probe/",
+    "?? analyses/paper2_stage1_streaming/",
+    "?? analyses/paper2_stage2_closed_book/",
+    "?? analyses/paper2_stage3_v2_ablation/",
+    "?? src/paper2/"
+  ],
+  "orthrus_tracked_diff": "",
+  "frozen_sha256_table": {
+    "E3_S0_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E3/seed0-12epoch-20261122/best_checkpoint.pt",
+      "sha256": "97236a1ae818f7727675dd3fb396b91bb382a0e7083111ff8fb2fa95baedd56a",
+      "matches_baseline": true
+    },
+    "E3_S1_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E3/seed1-12epoch/best_checkpoint.pt",
+      "sha256": "cf536fa53997a6f6a806273cd6e0273f0e064e0a703d0cd13d2d208f3d0960ac",
+      "matches_baseline": true
+    },
+    "E3_S2_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E3/seed2-12epoch/best_checkpoint.pt",
+      "sha256": "919554adf78419fc82862fad399f5046384a317cd7af95a52abf419b14dfdb71",
+      "matches_baseline": true
+    },
+    "E5_S0_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/THEIA_E5/seed0-12epoch-20261122/best_checkpoint.pt",
+      "sha256": "bf7bdc320f20c09561102b3c0581278fc6ffdc0f709364df61d24dcb8f55ba51",
+      "matches_baseline": true
+    },
+    "E5_S1_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E5/seed1-12epoch/best_checkpoint.pt",
+      "sha256": "698ffc119c4dc9d8afbb1a41597f219b483ac1eff7f2c569f71cb4ec5249bb16",
+      "matches_baseline": true
+    },
+    "E5_S2_ckpt": {
+      "path": "/mnt/datadisk/yby/mstc/main_comparison/local_seeds/mstc_pids/THEIA_E5/seed2-12epoch/best_checkpoint.pt",
+      "sha256": "3abc0d9eae62905b944592ad667222f022af4a6ed8a8800ae0f01d6b59a49ecf",
+      "matches_baseline": true
+    },
+    "code_model_py": {
+      "path": "/home/yby/mstc/code/orthrus-next/src/model.py",
+      "sha256": "8dff62ccbd079dc37cfd9eea1e960e505e244924790302d68463462b922c155f",
+      "matches_baseline": true
+    },
+    "code_factory_py": {
+      "path": "/home/yby/mstc/code/orthrus-next/src/factory.py",
+      "sha256": "d4dd389739d619f59d93b473bb2368ba107a67ab6aeb2aaee12802b5b090165d",
+      "matches_baseline": true
+    },
+    "code_phase2_semantic_py": {
+      "path": "/home/yby/mstc/code/orthrus-next/src/mstc/phase2_semantic.py",
+      "sha256": "76d4d340ab9ffe84f797ee2f539ab31a9eca54aa51a0ddf9758bce29e69fae06",
+      "matches_baseline": true
+    },
+    "code_co_anomaly_head_py": {
+      "path": "/home/yby/mstc/code/orthrus-next/src/mstc/co_anomaly_head.py",
+      "sha256": "609ef378da27ded6141589bba5ffb720801378deb8ff4b4b30245572fc075654",
+      "matches_baseline": true
+    },
+    "code_run_phase2_py": {
+      "path": "/home/yby/mstc/code/orthrus-next/scripts/run_mstc_phase2_semantic.py",
+      "sha256": "75323f4d57e00ca54e01438ba7d366dd00771ef2a5e6c2b27c14050ff98bca76",
+      "matches_baseline": true
+    },
+    "cfg_plan_a_yml": {
+      "path": "/home/yby/mstc/code/orthrus-next/config/experiments/mstc_plan_a_alpha100_final.yml",
+      "sha256": "5c84966496ad6238c88b67dddae2ed19c5808f7d505625319e7e4ac349f62fae",
+      "matches_baseline": true
+    },
+    "plan_a_spec_json": {
+      "path": "/home/yby/mstc/code/orthrus-next/analyses/paper_plan_a_final/FROZEN_FRAMEWORK_SPEC_PLAN_A.json",
+      "sha256": "17a6a734a91b1939571b60cc1b629bc9e4a423475620572c15ef8221177fb653",
+      "matches_baseline": true
+    },
+    "plan_a_all_tables_json": {
+      "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100/plan_a_alpha100_all_tables.json",
+      "sha256": "8168339ec9b4237391dedd1c40b1e5879fea08438c9b4f4b34e46bec8daf3dfe",
+      "matches_baseline": true
+    },
+    "plan_a_master_report_md": {
+      "path": "/mnt/datadisk/yby/mstc/paper_plan_a_alpha100/PLAN_A_ALPHA100_MASTER_REPORT.md",
+      "sha256": "4a545a78b888e6d83f3fe102845da6b631f1c7d81016421996e59cabcde59400",
+      "matches_baseline": true
+    },
+    "paper_final_csv": {
+      "path": "/home/yby/mstc/code/orthrus-next/analyses/paper_final_experiments/all_experiments_metrics.csv",
+      "sha256": "930a8c768e0dbfb0e511726abe77f9ea6308602b3b7e9cc7398689cabb76543e",
+      "matches_baseline": true
+    },
+    "paper_final_json": {
+      "path": "/home/yby/mstc/code/orthrus-next/analyses/paper_final_experiments/all_experiments_metrics.json",
+      "sha256": "a17ed93476b7b434c0de1f2f8b5ee71b7d35b2aafad278fa380f6d318e2a237a",
+      "matches_baseline": true
+    },
+    "paper_final_tex": {
+      "path": "/home/yby/mstc/code/orthrus-next/analyses/paper_final_experiments/paper_tables.tex",
+      "sha256": "d37c7f35d3a25c9f477a5c263847fbedb7eceb2ce8609101da56556379e4de25",
+      "matches_baseline": true
+    }
+  }
+}
