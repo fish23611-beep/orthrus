@@ -80,12 +80,14 @@ class SemanticPrototypeClusterer:
         *,
         batch_size: int = 4096,
         random_state: int = 0,
+        n_init: int = 3,
         use_w2v_slice_only: bool = True,
     ) -> None:
         cfg = dict(DEFAULT_CLUSTERS_PER_TYPE if clusters_per_type is None else clusters_per_type)
         self.clusters_per_type = {int(k): int(v) for k, v in cfg.items()}
         self.batch_size = int(batch_size)
         self.random_state = int(random_state)
+        self.n_init = int(n_init)
         self.use_w2v_slice_only = bool(use_w2v_slice_only)
 
         self.centers: dict[int, np.ndarray] = {}
@@ -140,7 +142,7 @@ class SemanticPrototypeClusterer:
                         n_clusters=k,
                         batch_size=max(k, min(self.batch_size, int(sub.shape[0]))),
                         random_state=self.random_state + nt,
-                        n_init=3,
+                        n_init=self.n_init,
                     )
                     km.fit(sub)
                     centers = np.asarray(km.cluster_centers_, dtype=np.float32)

@@ -81,6 +81,7 @@ class TimeGapStatistics:
 
         self.time_bucket_boundaries: List[float] = []  # log1p(seconds)
         self.scale_boundaries_seconds: List[float] = []  # seconds
+        self.scale_boundaries_ns: Optional[List[int]] = None  # exact int64 ns (Qpos)
         self._last_seen_ns: Optional[Dict[int, int]] = None
 
     # ------------------------------------------------------------------
@@ -407,6 +408,8 @@ class TimeGapStatistics:
             "time_bucket_quantiles": self.time_bucket_quantiles,
             "time_bucket_boundaries_log1p": self.time_bucket_boundaries,
         }
+        if self.scale_boundaries_ns is not None:
+            payload["scale_boundaries_ns"] = [int(x) for x in self.scale_boundaries_ns]
         with open(path, "w") as fh:
             json.dump(payload, fh, indent=2)
 
@@ -463,4 +466,6 @@ class TimeGapStatistics:
         )
         obj.time_bucket_boundaries = list(time_bucket_boundaries)
         obj.scale_boundaries_seconds = list(scale_boundaries)
+        if payload.get("scale_boundaries_ns") is not None:
+            obj.scale_boundaries_ns = [int(x) for x in payload["scale_boundaries_ns"]]
         return obj

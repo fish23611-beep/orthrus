@@ -40,7 +40,11 @@ import torch
 from yacs.config import CfgNode
 
 torch.set_num_threads(2)
-torch.set_num_interop_threads(1)
+try:
+    if torch.get_num_interop_threads() != 1:
+        torch.set_num_interop_threads(1)
+except RuntimeError:
+    pass
 
 from factory import build_model
 from mstc.orthrus_head import (
@@ -60,15 +64,16 @@ from mstc.phase2_semantic import (
 from mstc.semantic_normalization import DEFAULT_SOURCE_ROOTS, build_or_load_phase2_cache
 from mstc.time_gap import TimeGapStatistics
 
-DEFAULT_CACHE_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_v1/features_cache")
-DEFAULT_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_v1")
-DEFAULT_PHASE2_1_CACHE_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1/features_cache")
-DEFAULT_PHASE2_1_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_1_v1")
-DEFAULT_PHASE2_2_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_phase2_2_v1")
-DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_dual_protocol_v1")
+DEFAULT_CACHE_ROOT = Path("experiments/stage9g/artifacts/mstc_phase2_v1/features_cache").resolve()
+DEFAULT_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_phase2_v1").resolve()
+DEFAULT_PHASE2_1_CACHE_ROOT = Path("experiments/stage9g/artifacts/mstc_phase2_1_v1/features_cache").resolve()
+DEFAULT_PHASE2_1_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_phase2_1_v1").resolve()
+DEFAULT_PHASE2_2_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_phase2_2_v1").resolve()
+DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_paper_dual_protocol_v1").resolve()
 DEFAULT_DUAL_PROTOCOL_CACHE_ROOT = DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT / "features_cache_full_w2v"
-DEFAULT_PAPER_FINAL_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_paper_final_v1")
-DEFAULT_PLAN_A_ARTIFACT_ROOT = Path("/mnt/datadisk/yby/mstc/artifacts/mstc_plan_a_alpha100_final")
+DEFAULT_PAPER_FINAL_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_paper_final_v1").resolve()
+DEFAULT_PLAN_A_ARTIFACT_ROOT = Path("experiments/stage9g/artifacts/mstc_plan_a_alpha100_final").resolve()
+DEFAULT_PHASE2B_DIRA_ARTIFACT_ROOT = Path("experiments/stage9g/phase2b_dira_resln_linear_statickl_v1").resolve()
 OVERLAY_PATH = ROOT / "config/experiments/mstc_phase2_semantic_v1.yml"
 SUPPORTED_OVERLAY_VERSIONS = (
     "mstc_phase2_semantic_v1",
@@ -77,6 +82,8 @@ SUPPORTED_OVERLAY_VERSIONS = (
     "mstc_phase2_2_paper_w2v",
     "mstc_paper_final_v1",
     "mstc_plan_a_alpha100_final",
+    "mstc_phase2b_dira_resln_linear_statickl_v1",
+    "mstc_phase2b_tc6_p3_g11_v1",
 )
 ARTIFACT_ROOT_BY_VERSION = {
     "mstc_phase2_semantic_v1": DEFAULT_ARTIFACT_ROOT,
@@ -85,6 +92,7 @@ ARTIFACT_ROOT_BY_VERSION = {
     "mstc_phase2_2_paper_w2v": DEFAULT_DUAL_PROTOCOL_ARTIFACT_ROOT,
     "mstc_paper_final_v1": DEFAULT_PAPER_FINAL_ARTIFACT_ROOT,
     "mstc_plan_a_alpha100_final": DEFAULT_PLAN_A_ARTIFACT_ROOT,
+    "mstc_phase2b_dira_resln_linear_statickl_v1": DEFAULT_PHASE2B_DIRA_ARTIFACT_ROOT,
 }
 
 
@@ -148,7 +156,7 @@ def _overlay_w2v_corpus_scope(overlay_path: Path) -> str:
 def _assert_output_under_root(output: Path, *, overlay_version: str = "mstc_phase2_semantic_v1") -> Path:
     resolved = output.resolve()
     root = ARTIFACT_ROOT_BY_VERSION.get(overlay_version, DEFAULT_ARTIFACT_ROOT).resolve()
-    mount = Path("/mnt/datadisk")
+    mount = Path(".").resolve()
     if not mount.is_mount() or not resolved.is_relative_to(root) or resolved == root:
         raise ValueError(
             f"Artifacts for {overlay_version} must live in an isolated subdirectory under {root}; got {resolved}"
@@ -183,6 +191,10 @@ def load_phase2_cfg(
         getattr(overlay.detection.gnn_training, "lr_scheduler", "none")
     )
     cfg.detection.gnn_training.weight_decay = float(overlay.detection.gnn_training.weight_decay)
+    if getattr(overlay.detection.gnn_training, "classifier_weight_decay", None) is not None:
+        cfg.detection.gnn_training.classifier_weight_decay = float(
+            overlay.detection.gnn_training.classifier_weight_decay
+        )
     cfg.detection.gnn_training.node_hid_dim = int(overlay.detection.gnn_training.node_hid_dim)
     cfg.detection.gnn_training.node_out_dim = int(overlay.detection.gnn_training.node_out_dim)
     ov_enc = overlay.detection.gnn_training.encoder
@@ -206,7 +218,12 @@ def load_phase2_cfg(
     if getattr(overlay, "co_anomaly_head", None) is not None:
         cfg.co_anomaly_head = overlay.co_anomaly_head.clone()
     cfg.experiment_identity.semantics_version = overlay.version
-    if str(overlay.version) in ("mstc_paper_final_v1", "mstc_plan_a_alpha100_final"):
+    if str(overlay.version) in (
+        "mstc_paper_final_v1",
+        "mstc_plan_a_alpha100_final",
+        "mstc_phase2b_dira_resln_linear_statickl_v1",
+        "mstc_phase2b_tc6_p3_g11_v1",
+    ):
         ls_val = float(getattr(cfg.phase2_semantic, "type_label_smoothing", 0.0))
         scope_val = str(getattr(cfg.phase2_semantic, "w2v_corpus_scope", "train_only"))
         if ls_val != 0.0:
@@ -223,6 +240,8 @@ def build_phase2_model_from_cache(
     clusterer: SemanticPrototypeClusterer,
     triplet_weights: np.ndarray,
     device: torch.device,
+    *,
+    time_gap_statistics: TimeGapStatistics | None = None,
 ) -> torch.nn.Module:
     # Build matching data_sample with explicit feature_dim (67) and edge_dim (10)
     data_sample = SimpleNamespace(
@@ -238,12 +257,19 @@ def build_phase2_model_from_cache(
     cfg_build.phase2_semantic.total_clusters = int(clusterer.total_clusters)
     cfg_build.freeze()
 
+    if time_gap_statistics is None:
+        cache_ts_path = history.cache_dir / "time_statistics.json"
+        if cache_ts_path.exists():
+            time_gap_statistics = TimeGapStatistics.load(str(cache_ts_path))
+        else:
+            time_gap_statistics = TimeGapStatistics.load(PairedWindowSource(cfg.dataset.name).statistics_path)
+
     model = build_model(
         data_sample,
         device,
         cfg_build,
         max_node_num=history.num_nodes,
-        time_gap_statistics=TimeGapStatistics.load(PairedWindowSource(cfg.dataset.name).statistics_path),
+        time_gap_statistics=time_gap_statistics,
     )
     model.set_triplet_weights(triplet_weights)
     return model
@@ -917,7 +943,13 @@ def main() -> None:
     overlay_w2v_scope = _overlay_w2v_corpus_scope(resolved_overlay)
     if overlay_ver == "mstc_phase2_2_paper_w2v":
         default_cache_root = DEFAULT_DUAL_PROTOCOL_CACHE_ROOT
-    elif overlay_ver in ("mstc_phase2_1_v1", "mstc_phase2_2_v1", "mstc_paper_final_v1", "mstc_plan_a_alpha100_final"):
+    elif overlay_ver in (
+        "mstc_phase2_1_v1",
+        "mstc_phase2_2_v1",
+        "mstc_paper_final_v1",
+        "mstc_plan_a_alpha100_final",
+        "mstc_phase2b_dira_resln_linear_statickl_v1",
+    ):
         default_cache_root = DEFAULT_PHASE2_1_CACHE_ROOT
     else:
         default_cache_root = DEFAULT_CACHE_ROOT

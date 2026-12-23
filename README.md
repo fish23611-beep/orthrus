@@ -1,3 +1,53 @@
+# MSTC-PIDS · Stage 9G
+
+MSTC-PIDS 在主机溯源事件流中定位异常节点。当前发布基于 ORTHRUS，沿用原有训练与归因接口。下方保留上游说明、架构图和引用，旧图仅描述原方法。
+
+## 方法与架构
+
+1. **时序表示**。R10-M 在过滤前将 FORK 映射为 CLONE。P3 规范化实体语义，以训练集正时间间隔估计 Qpos 多尺度统计，DirA 使用残差归一化和 Static-KL 辅助训练。
+2. **因果检测**。冻结前端产生事件分数，在 900 秒半开窗口结束后处理当时可见的事件。G11_reset 更新局部图，联合窗口与节点证据形成 B = W ∪ G ∪ wq_2win，M = B ∪ (C ∩ peer)。
+3. **增检**。G4_pair 在 3–6 节点且 R4 ≤ cut < R3 的分量中要求至少两个高 J 节点。G3_L 从单窗候选中按 L 阈值补充节点。以首次触发时间合并两路输出，先保存预测，再用 GT 评分。
+
+## TC6 封版结果
+
+|工作点|规则|宏 MCC 均值 ± 样本标准差|累计 TP / FP|场景|
+|---|---|---:|---:|---:|
+|Main|M + G4_pair + G3_L|0.161268 ± 0.013701|260 / 838|54 / 60|
+|LowFP|B + G4_pair + G3_L|0.156015 ± 0.019153|217 / 544|54 / 60|
+
+每种子对六集等权平均，再统计 S0–S4。TP、FP 跨 30 格累加。下表各列为五种子均值。
+
+|数据集|Main MCC|LowFP MCC|
+|---|---:|---:|
+|THEIA_E3|0.283737|0.240019|
+|CADETS_E3|0.246058|0.246058|
+|CLEARSCOPE_E3|0.047091|0.047091|
+|THEIA_E5|0.053470|0.056150|
+|CADETS_E5|0.124633|0.123865|
+|CLEARSCOPE_E5|0.212622|0.222908|
+
+[统一 S0 基准](experiments/stage9g/final/main_s0.tex)中 Main 为 0.1583、53/196，LowFP 为 0.1524、43/133。两者共享 R_activity05 排序。五种子最终组合由冻结流式输出逐节点取并集重算，两支路分别新增 10/34、4/4，交集为空。独立部署后端仅在 [S0 六集](experiments/stage9g/final/deployed_s0_bench.csv) 实测并核对节点及纳秒时间。其余种子未独立计时。原始 [9G 报告](experiments/stage9g/results/STAGE9G_REPORT_ZH.md) 中 M、B 为底座，Oracle 使用测试标签做预算上界，事后规则比较不能作为独立泛化验证。
+
+## 安装与复现
+
+在 Linux 仓库根目录执行。下列版本对应实验环境的主要依赖，需按本机 CUDA 选择兼容的 PyTorch 和 PyG 扩展。
+
+```bash
+git submodule update --init Ground_Truth/darpa
+python3.10 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.4.1 torch-geometric numpy==1.26.4 scipy==1.10.1 pandas==2.2.2 gensim==4.3.1 scikit-learn==1.2.0 yacs pyyaml networkx tqdm nltk xxhash psycopg2-binary pyarrow pytest
+gcc -O3 -shared -fPIC -o src/mstc/_stage35_native.so src/mstc/stage35_native.c
+CUDA_VISIBLE_DEVICES="" python -m pytest -q tests/test_phase2b*.py tests/test_stage35_causal.py
+(cd experiments/stage9g/results && sha256sum -c SHA256SUMS.txt)
+```
+
+[数据布局、训练、检测与回放命令](experiments/stage9g/README.md)列出外部输入和分阶段入口。核心模型与流式算子位于 `src/mstc`，训练入口位于 `scripts`，配置位于 `config/experiments`，验证用例位于 `tests`。[封版表](experiments/stage9g/final/)与[原始结果](experiments/stage9g/results/)分开保存。
+
+基线来自原生 ORTHRUS 与 PIDSMaker 系列实现，逐方法覆盖见原始报告。使用 ORTHRUS 请引用下文 Jiang 等人的 USENIX Security 2025 论文。代码采用 [Apache-2.0](LICENSE)，数据与外部依赖遵循各自许可。
+
+---
+
 [![DOI](https://img.shields.io/badge/DOI-10.5281/zenodo.14641605-ed6a2f?style=flat&labelColor=gray)](https://doi.org/10.5281/zenodo.14641605)
 
 

@@ -1,0 +1,2030 @@
+{
+  "protocol_id": "mstc_phase2b_tc6_forward_v1",
+  "protocol_type": "custom_strict_forward_6datasets",
+  "paper_disclosure_required": true,
+  "paper_disclosure_note": "mstc_phase2b_tc6_forward_v1 is a project-defined strict-forward protocol. Papers MUST explicitly state the exact per-dataset splits and MUST NOT claim that all six datasets directly reuse PIDSMaker 6.0.0 default splits.",
+  "generated_at": "2026-12-18T08:09:23.675048+00:00",
+  "timezone": "US/Eastern",
+  "timestamp_unit": "nanoseconds_since_unix_epoch",
+  "dst_verification": {
+    "E3_2018_04": "EDT (UTC-04:00) throughout April 2018 (DST began 2018-03-11, ended 2018-11-04); zero DST transitions in capture dates.",
+    "E5_2019_05": "EDT (UTC-04:00) throughout May 2019 (DST began 2019-03-10, ended 2019-11-03); zero DST transitions in capture dates.",
+    "orthrus_datetime_to_ns_time_US_verified": true
+  },
+  "external_protocol_json_status": {
+    "found": false,
+    "searched_paths": [
+      "./Phase2B_六数据集协议清单.json",
+      "./Phase2B_六数据集协议清单.json",
+      "./Phase2B_六数据集协议清单.json",
+      "experiments/stage9g/Phase2B_六数据集协议清单.json"
+    ],
+    "source_mode": "materialized_from_task_prompt_and_local_git_refs",
+    "note": "Phase2B_六数据集协议清单.json was not present on u4090; canonical mstc_phase2b_tc6_forward_v1 protocol was materialized directly from the formal task specification, with reference_orthrus_e219678 extracted from local git e219678:src/config.py and reference_pidsmaker_6_0_0 extracted from local PIDSMaker-main/pidsmaker/config/config.py."
+  },
+  "runtime_code_support_audit": {
+    "supports_external_protocol_json": false,
+    "run_phase2b_dira_hardcodes_theia_only": true,
+    "semantic_normalization_default_roots_theia_only": true,
+    "orthrus_next_gt_dir_empty": true,
+    "orthrus_gt_dir_populated": true,
+    "src_config_date_alignment": {
+      "THEIA_E3": {
+        "matches_main_protocol": true,
+        "current_src_config": {
+          "train": [
+            "02",
+            "03",
+            "04",
+            "05"
+          ],
+          "val": [
+            "09"
+          ],
+          "test": [
+            "10",
+            "12",
+            "13"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "02",
+            "03",
+            "04",
+            "05"
+          ],
+          "val": [
+            "09"
+          ],
+          "test": [
+            "10",
+            "12",
+            "13"
+          ]
+        }
+      },
+      "THEIA_E5": {
+        "matches_main_protocol": true,
+        "current_src_config": {
+          "train": [
+            "08",
+            "09",
+            "10"
+          ],
+          "val": [
+            "11"
+          ],
+          "test": [
+            "14",
+            "15"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "08",
+            "09",
+            "10"
+          ],
+          "val": [
+            "11"
+          ],
+          "test": [
+            "14",
+            "15"
+          ]
+        }
+      },
+      "CADETS_E3": {
+        "matches_main_protocol": false,
+        "current_src_config": {
+          "train": [
+            "03",
+            "04",
+            "05",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "val": [
+            "02"
+          ],
+          "test": [
+            "06",
+            "11",
+            "12",
+            "13"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "02",
+            "03",
+            "04"
+          ],
+          "val": [
+            "05"
+          ],
+          "test": [
+            "06",
+            "11",
+            "12",
+            "13"
+          ]
+        }
+      },
+      "CADETS_E5": {
+        "matches_main_protocol": true,
+        "current_src_config": {
+          "train": [
+            "08",
+            "09",
+            "11"
+          ],
+          "val": [
+            "12"
+          ],
+          "test": [
+            "16",
+            "17"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "08",
+            "09",
+            "11"
+          ],
+          "val": [
+            "12"
+          ],
+          "test": [
+            "16",
+            "17"
+          ]
+        }
+      },
+      "CLEARSCOPE_E3": {
+        "matches_main_protocol": false,
+        "current_src_config": {
+          "train": [
+            "03",
+            "04",
+            "05",
+            "07",
+            "08",
+            "09",
+            "10"
+          ],
+          "val": [
+            "02"
+          ],
+          "test": [
+            "11",
+            "12"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "02",
+            "03",
+            "04",
+            "05",
+            "07",
+            "08",
+            "09"
+          ],
+          "val": [
+            "10"
+          ],
+          "test": [
+            "11",
+            "12"
+          ]
+        }
+      },
+      "CLEARSCOPE_E5": {
+        "matches_main_protocol": true,
+        "current_src_config": {
+          "train": [
+            "08",
+            "09"
+          ],
+          "val": [
+            "11"
+          ],
+          "test": [
+            "14",
+            "15",
+            "17"
+          ]
+        },
+        "protocol_main": {
+          "train": [
+            "08",
+            "09"
+          ],
+          "val": [
+            "11"
+          ],
+          "test": [
+            "14",
+            "15",
+            "17"
+          ]
+        }
+      }
+    },
+    "notes": [
+      "orthrus-next/src/config.py still carries e219678 non-forward dates for CADETS_E3 (VAL=02, TRAIN=03..05,07..10) and CLEARSCOPE_E3 (VAL=02, TRAIN=03..05,07..10).",
+      "scripts/run_phase2b_dira.py hardcodes THEIA_E3/THEIA_E5 META_DIRS and monkey-patches ROOT_GROUND_TRUTH_DIR to ./Ground_Truth/darpa.",
+      "No existing script accepts Phase2B_六数据集协议清单.json; scripts/resolve_protocol.py provides standalone parsing & config conversion inside the audit directory."
+    ]
+  },
+  "datasets": {
+    "THEIA_E3": {
+      "dataset": "THEIA_E3",
+      "os": "Linux",
+      "engagement": "E3",
+      "role": "reference_existing",
+      "parquet_name": "theia_e3",
+      "main": {
+        "year_month": "2018-04",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "02",
+          "03",
+          "04",
+          "05"
+        ],
+        "val_days": [
+          "09"
+        ],
+        "test_days": [
+          "10",
+          "12",
+          "13"
+        ],
+        "train_dates": [
+          "2018-04-02",
+          "2018-04-03",
+          "2018-04-04",
+          "2018-04-05"
+        ],
+        "val_dates": [
+          "2018-04-09"
+        ],
+        "test_dates": [
+          "2018-04-10",
+          "2018-04-12",
+          "2018-04-13"
+        ],
+        "train_files": [
+          "graph_2",
+          "graph_3",
+          "graph_4",
+          "graph_5"
+        ],
+        "val_files": [
+          "graph_9"
+        ],
+        "test_files": [
+          "graph_10",
+          "graph_12",
+          "graph_13"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2018-04-02",
+              "day": "02",
+              "graph_name": "graph_2",
+              "start_et": "2018-04-02T00:00:00-04:00",
+              "end_et": "2018-04-03T00:00:00-04:00",
+              "start_utc": "2018-04-02T04:00:00+00:00",
+              "end_utc": "2018-04-03T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522641600000000000,
+              "end_ns": 1522728000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522641600000000000 AND timestamp_rec < 1522728000000000000"
+            },
+            {
+              "date": "2018-04-03",
+              "day": "03",
+              "graph_name": "graph_3",
+              "start_et": "2018-04-03T00:00:00-04:00",
+              "end_et": "2018-04-04T00:00:00-04:00",
+              "start_utc": "2018-04-03T04:00:00+00:00",
+              "end_utc": "2018-04-04T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522728000000000000,
+              "end_ns": 1522814400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522728000000000000 AND timestamp_rec < 1522814400000000000"
+            },
+            {
+              "date": "2018-04-04",
+              "day": "04",
+              "graph_name": "graph_4",
+              "start_et": "2018-04-04T00:00:00-04:00",
+              "end_et": "2018-04-05T00:00:00-04:00",
+              "start_utc": "2018-04-04T04:00:00+00:00",
+              "end_utc": "2018-04-05T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522814400000000000,
+              "end_ns": 1522900800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522814400000000000 AND timestamp_rec < 1522900800000000000"
+            },
+            {
+              "date": "2018-04-05",
+              "day": "05",
+              "graph_name": "graph_5",
+              "start_et": "2018-04-05T00:00:00-04:00",
+              "end_et": "2018-04-06T00:00:00-04:00",
+              "start_utc": "2018-04-05T04:00:00+00:00",
+              "end_utc": "2018-04-06T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522900800000000000,
+              "end_ns": 1522987200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522900800000000000 AND timestamp_rec < 1522987200000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2018-04-09",
+              "day": "09",
+              "graph_name": "graph_9",
+              "start_et": "2018-04-09T00:00:00-04:00",
+              "end_et": "2018-04-10T00:00:00-04:00",
+              "start_utc": "2018-04-09T04:00:00+00:00",
+              "end_utc": "2018-04-10T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523246400000000000,
+              "end_ns": 1523332800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523246400000000000 AND timestamp_rec < 1523332800000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2018-04-10",
+              "day": "10",
+              "graph_name": "graph_10",
+              "start_et": "2018-04-10T00:00:00-04:00",
+              "end_et": "2018-04-11T00:00:00-04:00",
+              "start_utc": "2018-04-10T04:00:00+00:00",
+              "end_utc": "2018-04-11T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523332800000000000,
+              "end_ns": 1523419200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523332800000000000 AND timestamp_rec < 1523419200000000000"
+            },
+            {
+              "date": "2018-04-12",
+              "day": "12",
+              "graph_name": "graph_12",
+              "start_et": "2018-04-12T00:00:00-04:00",
+              "end_et": "2018-04-13T00:00:00-04:00",
+              "start_utc": "2018-04-12T04:00:00+00:00",
+              "end_utc": "2018-04-13T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523505600000000000,
+              "end_ns": 1523592000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523505600000000000 AND timestamp_rec < 1523592000000000000"
+            },
+            {
+              "date": "2018-04-13",
+              "day": "13",
+              "graph_name": "graph_13",
+              "start_et": "2018-04-13T00:00:00-04:00",
+              "end_et": "2018-04-14T00:00:00-04:00",
+              "start_utc": "2018-04-13T04:00:00+00:00",
+              "end_utc": "2018-04-14T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523592000000000000,
+              "end_ns": 1523678400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523592000000000000 AND timestamp_rec < 1523678400000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+          "E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+          "./Ground_Truth/darpa/darpa/E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-10 14:30:00",
+            "end_et": "2018-04-10 15:00:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523385000000000000,
+            "end_ns": 1523386800000000000
+          },
+          {
+            "gt_rel": "E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-12 12:40:00",
+            "end_et": "2018-04-12 13:30:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523551200000000000,
+            "end_ns": 1523554200000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/theia_e3",
+        "parquet_event_files_present": [
+          "part-2018-04-03.parquet",
+          "part-2018-04-04.parquet",
+          "part-2018-04-05.parquet",
+          "part-2018-04-09.parquet",
+          "part-2018-04-10.parquet",
+          "part-2018-04-11.parquet",
+          "part-2018-04-12.parquet",
+          "part-2018-04-13.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2018-04-02": false,
+          "2018-04-03": true,
+          "2018-04-04": true,
+          "2018-04-05": true,
+          "2018-04-09": true,
+          "2018-04-10": true,
+          "2018-04-12": true,
+          "2018-04-13": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "02",
+          "03",
+          "04",
+          "05"
+        ],
+        "val": [
+          "09"
+        ],
+        "test": [
+          "10",
+          "12",
+          "13"
+        ],
+        "unused": [
+          "11"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+          "E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "06",
+          "07",
+          "08"
+        ],
+        "val": [
+          "09"
+        ],
+        "test": [
+          "10",
+          "12",
+          "13"
+        ],
+        "unused": [
+          "11"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv",
+          "E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": true,
+      "matches_pidsmaker_6_0_0_splits": false,
+      "matches_pidsmaker_6_0_0_gt": true
+    },
+    "THEIA_E5": {
+      "dataset": "THEIA_E5",
+      "os": "Linux",
+      "engagement": "E5",
+      "role": "reference_existing",
+      "parquet_name": "theia_e5",
+      "main": {
+        "year_month": "2019-05",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "08",
+          "09",
+          "10"
+        ],
+        "val_days": [
+          "11"
+        ],
+        "test_days": [
+          "14",
+          "15"
+        ],
+        "train_dates": [
+          "2019-05-08",
+          "2019-05-09",
+          "2019-05-10"
+        ],
+        "val_dates": [
+          "2019-05-11"
+        ],
+        "test_dates": [
+          "2019-05-14",
+          "2019-05-15"
+        ],
+        "train_files": [
+          "graph_8",
+          "graph_9",
+          "graph_10"
+        ],
+        "val_files": [
+          "graph_11"
+        ],
+        "test_files": [
+          "graph_14",
+          "graph_15"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2019-05-08",
+              "day": "08",
+              "graph_name": "graph_8",
+              "start_et": "2019-05-08T00:00:00-04:00",
+              "end_et": "2019-05-09T00:00:00-04:00",
+              "start_utc": "2019-05-08T04:00:00+00:00",
+              "end_utc": "2019-05-09T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557288000000000000,
+              "end_ns": 1557374400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557288000000000000 AND timestamp_rec < 1557374400000000000"
+            },
+            {
+              "date": "2019-05-09",
+              "day": "09",
+              "graph_name": "graph_9",
+              "start_et": "2019-05-09T00:00:00-04:00",
+              "end_et": "2019-05-10T00:00:00-04:00",
+              "start_utc": "2019-05-09T04:00:00+00:00",
+              "end_utc": "2019-05-10T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557374400000000000,
+              "end_ns": 1557460800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557374400000000000 AND timestamp_rec < 1557460800000000000"
+            },
+            {
+              "date": "2019-05-10",
+              "day": "10",
+              "graph_name": "graph_10",
+              "start_et": "2019-05-10T00:00:00-04:00",
+              "end_et": "2019-05-11T00:00:00-04:00",
+              "start_utc": "2019-05-10T04:00:00+00:00",
+              "end_utc": "2019-05-11T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557460800000000000,
+              "end_ns": 1557547200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557460800000000000 AND timestamp_rec < 1557547200000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2019-05-11",
+              "day": "11",
+              "graph_name": "graph_11",
+              "start_et": "2019-05-11T00:00:00-04:00",
+              "end_et": "2019-05-12T00:00:00-04:00",
+              "start_utc": "2019-05-11T04:00:00+00:00",
+              "end_utc": "2019-05-12T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557547200000000000,
+              "end_ns": 1557633600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557547200000000000 AND timestamp_rec < 1557633600000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2019-05-14",
+              "day": "14",
+              "graph_name": "graph_14",
+              "start_et": "2019-05-14T00:00:00-04:00",
+              "end_et": "2019-05-15T00:00:00-04:00",
+              "start_utc": "2019-05-14T04:00:00+00:00",
+              "end_utc": "2019-05-15T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557806400000000000,
+              "end_ns": 1557892800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557806400000000000 AND timestamp_rec < 1557892800000000000"
+            },
+            {
+              "date": "2019-05-15",
+              "day": "15",
+              "graph_name": "graph_15",
+              "start_et": "2019-05-15T00:00:00-04:00",
+              "end_et": "2019-05-16T00:00:00-04:00",
+              "start_utc": "2019-05-15T04:00:00+00:00",
+              "end_utc": "2019-05-16T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557892800000000000,
+              "end_ns": 1557979200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557892800000000000 AND timestamp_rec < 1557979200000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-15 14:47:00",
+            "end_et": "2019-05-15 15:08:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1557946020000000000,
+            "end_ns": 1557947280000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/theia_e5",
+        "parquet_event_files_present": [
+          "part-2019-05-07.parquet",
+          "part-2019-05-08.parquet",
+          "part-2019-05-09.parquet",
+          "part-2019-05-10.parquet",
+          "part-2019-05-11.parquet",
+          "part-2019-05-12.parquet",
+          "part-2019-05-13.parquet",
+          "part-2019-05-14.parquet",
+          "part-2019-05-15.parquet",
+          "part-2019-05-16.parquet",
+          "part-2019-05-17.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2019-05-08": true,
+          "2019-05-09": true,
+          "2019-05-10": true,
+          "2019-05-11": true,
+          "2019-05-14": true,
+          "2019-05-15": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "08",
+          "09",
+          "10"
+        ],
+        "val": [
+          "11"
+        ],
+        "test": [
+          "14",
+          "15"
+        ],
+        "unused": [
+          "12",
+          "13",
+          "16",
+          "17"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "08",
+          "09",
+          "10"
+        ],
+        "val": [
+          "11"
+        ],
+        "test": [
+          "14",
+          "15"
+        ],
+        "unused": [
+          "12",
+          "13",
+          "16",
+          "17"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-THEIA/node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": true,
+      "matches_pidsmaker_6_0_0_splits": true,
+      "matches_pidsmaker_6_0_0_gt": true
+    },
+    "CADETS_E3": {
+      "dataset": "CADETS_E3",
+      "os": "FreeBSD",
+      "engagement": "E3",
+      "role": "new_onboarding",
+      "parquet_name": "cadets_e3",
+      "main": {
+        "year_month": "2018-04",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "02",
+          "03",
+          "04"
+        ],
+        "val_days": [
+          "05"
+        ],
+        "test_days": [
+          "06",
+          "11",
+          "12",
+          "13"
+        ],
+        "train_dates": [
+          "2018-04-02",
+          "2018-04-03",
+          "2018-04-04"
+        ],
+        "val_dates": [
+          "2018-04-05"
+        ],
+        "test_dates": [
+          "2018-04-06",
+          "2018-04-11",
+          "2018-04-12",
+          "2018-04-13"
+        ],
+        "train_files": [
+          "graph_2",
+          "graph_3",
+          "graph_4"
+        ],
+        "val_files": [
+          "graph_5"
+        ],
+        "test_files": [
+          "graph_6",
+          "graph_11",
+          "graph_12",
+          "graph_13"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2018-04-02",
+              "day": "02",
+              "graph_name": "graph_2",
+              "start_et": "2018-04-02T00:00:00-04:00",
+              "end_et": "2018-04-03T00:00:00-04:00",
+              "start_utc": "2018-04-02T04:00:00+00:00",
+              "end_utc": "2018-04-03T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522641600000000000,
+              "end_ns": 1522728000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522641600000000000 AND timestamp_rec < 1522728000000000000"
+            },
+            {
+              "date": "2018-04-03",
+              "day": "03",
+              "graph_name": "graph_3",
+              "start_et": "2018-04-03T00:00:00-04:00",
+              "end_et": "2018-04-04T00:00:00-04:00",
+              "start_utc": "2018-04-03T04:00:00+00:00",
+              "end_utc": "2018-04-04T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522728000000000000,
+              "end_ns": 1522814400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522728000000000000 AND timestamp_rec < 1522814400000000000"
+            },
+            {
+              "date": "2018-04-04",
+              "day": "04",
+              "graph_name": "graph_4",
+              "start_et": "2018-04-04T00:00:00-04:00",
+              "end_et": "2018-04-05T00:00:00-04:00",
+              "start_utc": "2018-04-04T04:00:00+00:00",
+              "end_utc": "2018-04-05T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522814400000000000,
+              "end_ns": 1522900800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522814400000000000 AND timestamp_rec < 1522900800000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2018-04-05",
+              "day": "05",
+              "graph_name": "graph_5",
+              "start_et": "2018-04-05T00:00:00-04:00",
+              "end_et": "2018-04-06T00:00:00-04:00",
+              "start_utc": "2018-04-05T04:00:00+00:00",
+              "end_utc": "2018-04-06T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522900800000000000,
+              "end_ns": 1522987200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522900800000000000 AND timestamp_rec < 1522987200000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2018-04-06",
+              "day": "06",
+              "graph_name": "graph_6",
+              "start_et": "2018-04-06T00:00:00-04:00",
+              "end_et": "2018-04-07T00:00:00-04:00",
+              "start_utc": "2018-04-06T04:00:00+00:00",
+              "end_utc": "2018-04-07T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522987200000000000,
+              "end_ns": 1523073600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522987200000000000 AND timestamp_rec < 1523073600000000000"
+            },
+            {
+              "date": "2018-04-11",
+              "day": "11",
+              "graph_name": "graph_11",
+              "start_et": "2018-04-11T00:00:00-04:00",
+              "end_et": "2018-04-12T00:00:00-04:00",
+              "start_utc": "2018-04-11T04:00:00+00:00",
+              "end_utc": "2018-04-12T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523419200000000000,
+              "end_ns": 1523505600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523419200000000000 AND timestamp_rec < 1523505600000000000"
+            },
+            {
+              "date": "2018-04-12",
+              "day": "12",
+              "graph_name": "graph_12",
+              "start_et": "2018-04-12T00:00:00-04:00",
+              "end_et": "2018-04-13T00:00:00-04:00",
+              "start_utc": "2018-04-12T04:00:00+00:00",
+              "end_utc": "2018-04-13T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523505600000000000,
+              "end_ns": 1523592000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523505600000000000 AND timestamp_rec < 1523592000000000000"
+            },
+            {
+              "date": "2018-04-13",
+              "day": "13",
+              "graph_name": "graph_13",
+              "start_et": "2018-04-13T00:00:00-04:00",
+              "end_et": "2018-04-14T00:00:00-04:00",
+              "start_utc": "2018-04-13T04:00:00+00:00",
+              "end_utc": "2018-04-14T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523592000000000000,
+              "end_ns": 1523678400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523592000000000000 AND timestamp_rec < 1523678400000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E3-CADETS/node_Nginx_Backdoor_06.csv",
+          "E3-CADETS/node_Nginx_Backdoor_12.csv",
+          "E3-CADETS/node_Nginx_Backdoor_13.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_06.csv",
+          "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_12.csv",
+          "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_13.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E3-CADETS/node_Nginx_Backdoor_06.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_06.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-06 11:20:00",
+            "end_et": "2018-04-06 12:09:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523028000000000000,
+            "end_ns": 1523030940000000000
+          },
+          {
+            "gt_rel": "E3-CADETS/node_Nginx_Backdoor_12.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_12.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-12 13:59:00",
+            "end_et": "2018-04-12 14:39:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523555940000000000,
+            "end_ns": 1523558340000000000
+          },
+          {
+            "gt_rel": "E3-CADETS/node_Nginx_Backdoor_13.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-CADETS/node_Nginx_Backdoor_13.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-13 09:03:00",
+            "end_et": "2018-04-13 09:16:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523624580000000000,
+            "end_ns": 1523625360000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/cadets_e3",
+        "parquet_event_files_present": [
+          "part-2018-04-02.parquet",
+          "part-2018-04-03.parquet",
+          "part-2018-04-04.parquet",
+          "part-2018-04-05.parquet",
+          "part-2018-04-06.parquet",
+          "part-2018-04-07.parquet",
+          "part-2018-04-08.parquet",
+          "part-2018-04-09.parquet",
+          "part-2018-04-10.parquet",
+          "part-2018-04-11.parquet",
+          "part-2018-04-12.parquet",
+          "part-2018-04-13.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2018-04-02": true,
+          "2018-04-03": true,
+          "2018-04-04": true,
+          "2018-04-05": true,
+          "2018-04-06": true,
+          "2018-04-11": true,
+          "2018-04-12": true,
+          "2018-04-13": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "03",
+          "04",
+          "05",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "val": [
+          "02"
+        ],
+        "test": [
+          "06",
+          "11",
+          "12",
+          "13"
+        ],
+        "unused": [],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": false,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": false
+        },
+        "gt_files_rel": [
+          "E3-CADETS/node_Nginx_Backdoor_06.csv",
+          "E3-CADETS/node_Nginx_Backdoor_12.csv",
+          "E3-CADETS/node_Nginx_Backdoor_13.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "07",
+          "08",
+          "09"
+        ],
+        "val": [
+          "10"
+        ],
+        "test": [
+          "06",
+          "11",
+          "12",
+          "13"
+        ],
+        "unused": [],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": false,
+          "strict_forward_by_date": false
+        },
+        "gt_files_rel": [
+          "E3-CADETS/node_Nginx_Backdoor_06.csv",
+          "E3-CADETS/node_Nginx_Backdoor_12.csv",
+          "E3-CADETS/node_Nginx_Backdoor_13.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": false,
+      "matches_pidsmaker_6_0_0_splits": false,
+      "matches_pidsmaker_6_0_0_gt": true
+    },
+    "CADETS_E5": {
+      "dataset": "CADETS_E5",
+      "os": "FreeBSD",
+      "engagement": "E5",
+      "role": "new_onboarding",
+      "parquet_name": "cadets_e5",
+      "main": {
+        "year_month": "2019-05",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "08",
+          "09",
+          "11"
+        ],
+        "val_days": [
+          "12"
+        ],
+        "test_days": [
+          "16",
+          "17"
+        ],
+        "train_dates": [
+          "2019-05-08",
+          "2019-05-09",
+          "2019-05-11"
+        ],
+        "val_dates": [
+          "2019-05-12"
+        ],
+        "test_dates": [
+          "2019-05-16",
+          "2019-05-17"
+        ],
+        "train_files": [
+          "graph_8",
+          "graph_9",
+          "graph_11"
+        ],
+        "val_files": [
+          "graph_12"
+        ],
+        "test_files": [
+          "graph_16",
+          "graph_17"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2019-05-08",
+              "day": "08",
+              "graph_name": "graph_8",
+              "start_et": "2019-05-08T00:00:00-04:00",
+              "end_et": "2019-05-09T00:00:00-04:00",
+              "start_utc": "2019-05-08T04:00:00+00:00",
+              "end_utc": "2019-05-09T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557288000000000000,
+              "end_ns": 1557374400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557288000000000000 AND timestamp_rec < 1557374400000000000"
+            },
+            {
+              "date": "2019-05-09",
+              "day": "09",
+              "graph_name": "graph_9",
+              "start_et": "2019-05-09T00:00:00-04:00",
+              "end_et": "2019-05-10T00:00:00-04:00",
+              "start_utc": "2019-05-09T04:00:00+00:00",
+              "end_utc": "2019-05-10T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557374400000000000,
+              "end_ns": 1557460800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557374400000000000 AND timestamp_rec < 1557460800000000000"
+            },
+            {
+              "date": "2019-05-11",
+              "day": "11",
+              "graph_name": "graph_11",
+              "start_et": "2019-05-11T00:00:00-04:00",
+              "end_et": "2019-05-12T00:00:00-04:00",
+              "start_utc": "2019-05-11T04:00:00+00:00",
+              "end_utc": "2019-05-12T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557547200000000000,
+              "end_ns": 1557633600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557547200000000000 AND timestamp_rec < 1557633600000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2019-05-12",
+              "day": "12",
+              "graph_name": "graph_12",
+              "start_et": "2019-05-12T00:00:00-04:00",
+              "end_et": "2019-05-13T00:00:00-04:00",
+              "start_utc": "2019-05-12T04:00:00+00:00",
+              "end_utc": "2019-05-13T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557633600000000000,
+              "end_ns": 1557720000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557633600000000000 AND timestamp_rec < 1557720000000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2019-05-16",
+              "day": "16",
+              "graph_name": "graph_16",
+              "start_et": "2019-05-16T00:00:00-04:00",
+              "end_et": "2019-05-17T00:00:00-04:00",
+              "start_utc": "2019-05-16T04:00:00+00:00",
+              "end_utc": "2019-05-17T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557979200000000000,
+              "end_ns": 1558065600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557979200000000000 AND timestamp_rec < 1558065600000000000"
+            },
+            {
+              "date": "2019-05-17",
+              "day": "17",
+              "graph_name": "graph_17",
+              "start_et": "2019-05-17T00:00:00-04:00",
+              "end_et": "2019-05-18T00:00:00-04:00",
+              "start_utc": "2019-05-17T04:00:00+00:00",
+              "end_utc": "2019-05-18T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1558065600000000000,
+              "end_ns": 1558152000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1558065600000000000 AND timestamp_rec < 1558152000000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E5-CADETS/node_Nginx_Drakon_APT.csv",
+          "E5-CADETS/node_Nginx_Drakon_APT_17.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E5-CADETS/node_Nginx_Drakon_APT.csv",
+          "./Ground_Truth/darpa/darpa/E5-CADETS/node_Nginx_Drakon_APT_17.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E5-CADETS/node_Nginx_Drakon_APT.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-CADETS/node_Nginx_Drakon_APT.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-16 09:31:00",
+            "end_et": "2019-05-16 10:12:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1558013460000000000,
+            "end_ns": 1558015920000000000
+          },
+          {
+            "gt_rel": "E5-CADETS/node_Nginx_Drakon_APT_17.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-CADETS/node_Nginx_Drakon_APT_17.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-17 10:15:00",
+            "end_et": "2019-05-17 15:33:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1558102500000000000,
+            "end_ns": 1558121580000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/cadets_e5",
+        "parquet_event_files_present": [
+          "part-2019-05-07.parquet",
+          "part-2019-05-08.parquet",
+          "part-2019-05-09.parquet",
+          "part-2019-05-10.parquet",
+          "part-2019-05-11.parquet",
+          "part-2019-05-12.parquet",
+          "part-2019-05-13.parquet",
+          "part-2019-05-14.parquet",
+          "part-2019-05-15.parquet",
+          "part-2019-05-16.parquet",
+          "part-2019-05-17.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2019-05-08": true,
+          "2019-05-09": true,
+          "2019-05-11": true,
+          "2019-05-12": true,
+          "2019-05-16": true,
+          "2019-05-17": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "08",
+          "09",
+          "11"
+        ],
+        "val": [
+          "12"
+        ],
+        "test": [
+          "16",
+          "17"
+        ],
+        "unused": [
+          "15",
+          "10",
+          "13",
+          "14"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-CADETS/node_Nginx_Drakon_APT.csv",
+          "E5-CADETS/node_Nginx_Drakon_APT_17.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "08",
+          "09",
+          "11"
+        ],
+        "val": [
+          "12"
+        ],
+        "test": [
+          "16",
+          "17"
+        ],
+        "unused": [
+          "15",
+          "10",
+          "13",
+          "14"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-CADETS/node_Nginx_Drakon_APT.csv",
+          "E5-CADETS/node_Nginx_Drakon_APT_17.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": true,
+      "matches_pidsmaker_6_0_0_splits": true,
+      "matches_pidsmaker_6_0_0_gt": true
+    },
+    "CLEARSCOPE_E3": {
+      "dataset": "CLEARSCOPE_E3",
+      "os": "Android",
+      "engagement": "E3",
+      "role": "new_onboarding",
+      "parquet_name": "clearscope_e3",
+      "main": {
+        "year_month": "2018-04",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "02",
+          "03",
+          "04",
+          "05",
+          "07",
+          "08",
+          "09"
+        ],
+        "val_days": [
+          "10"
+        ],
+        "test_days": [
+          "11",
+          "12"
+        ],
+        "train_dates": [
+          "2018-04-02",
+          "2018-04-03",
+          "2018-04-04",
+          "2018-04-05",
+          "2018-04-07",
+          "2018-04-08",
+          "2018-04-09"
+        ],
+        "val_dates": [
+          "2018-04-10"
+        ],
+        "test_dates": [
+          "2018-04-11",
+          "2018-04-12"
+        ],
+        "train_files": [
+          "graph_2",
+          "graph_3",
+          "graph_4",
+          "graph_5",
+          "graph_7",
+          "graph_8",
+          "graph_9"
+        ],
+        "val_files": [
+          "graph_10"
+        ],
+        "test_files": [
+          "graph_11",
+          "graph_12"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2018-04-02",
+              "day": "02",
+              "graph_name": "graph_2",
+              "start_et": "2018-04-02T00:00:00-04:00",
+              "end_et": "2018-04-03T00:00:00-04:00",
+              "start_utc": "2018-04-02T04:00:00+00:00",
+              "end_utc": "2018-04-03T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522641600000000000,
+              "end_ns": 1522728000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522641600000000000 AND timestamp_rec < 1522728000000000000"
+            },
+            {
+              "date": "2018-04-03",
+              "day": "03",
+              "graph_name": "graph_3",
+              "start_et": "2018-04-03T00:00:00-04:00",
+              "end_et": "2018-04-04T00:00:00-04:00",
+              "start_utc": "2018-04-03T04:00:00+00:00",
+              "end_utc": "2018-04-04T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522728000000000000,
+              "end_ns": 1522814400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522728000000000000 AND timestamp_rec < 1522814400000000000"
+            },
+            {
+              "date": "2018-04-04",
+              "day": "04",
+              "graph_name": "graph_4",
+              "start_et": "2018-04-04T00:00:00-04:00",
+              "end_et": "2018-04-05T00:00:00-04:00",
+              "start_utc": "2018-04-04T04:00:00+00:00",
+              "end_utc": "2018-04-05T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522814400000000000,
+              "end_ns": 1522900800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522814400000000000 AND timestamp_rec < 1522900800000000000"
+            },
+            {
+              "date": "2018-04-05",
+              "day": "05",
+              "graph_name": "graph_5",
+              "start_et": "2018-04-05T00:00:00-04:00",
+              "end_et": "2018-04-06T00:00:00-04:00",
+              "start_utc": "2018-04-05T04:00:00+00:00",
+              "end_utc": "2018-04-06T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1522900800000000000,
+              "end_ns": 1522987200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1522900800000000000 AND timestamp_rec < 1522987200000000000"
+            },
+            {
+              "date": "2018-04-07",
+              "day": "07",
+              "graph_name": "graph_7",
+              "start_et": "2018-04-07T00:00:00-04:00",
+              "end_et": "2018-04-08T00:00:00-04:00",
+              "start_utc": "2018-04-07T04:00:00+00:00",
+              "end_utc": "2018-04-08T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523073600000000000,
+              "end_ns": 1523160000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523073600000000000 AND timestamp_rec < 1523160000000000000"
+            },
+            {
+              "date": "2018-04-08",
+              "day": "08",
+              "graph_name": "graph_8",
+              "start_et": "2018-04-08T00:00:00-04:00",
+              "end_et": "2018-04-09T00:00:00-04:00",
+              "start_utc": "2018-04-08T04:00:00+00:00",
+              "end_utc": "2018-04-09T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523160000000000000,
+              "end_ns": 1523246400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523160000000000000 AND timestamp_rec < 1523246400000000000"
+            },
+            {
+              "date": "2018-04-09",
+              "day": "09",
+              "graph_name": "graph_9",
+              "start_et": "2018-04-09T00:00:00-04:00",
+              "end_et": "2018-04-10T00:00:00-04:00",
+              "start_utc": "2018-04-09T04:00:00+00:00",
+              "end_utc": "2018-04-10T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523246400000000000,
+              "end_ns": 1523332800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523246400000000000 AND timestamp_rec < 1523332800000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2018-04-10",
+              "day": "10",
+              "graph_name": "graph_10",
+              "start_et": "2018-04-10T00:00:00-04:00",
+              "end_et": "2018-04-11T00:00:00-04:00",
+              "start_utc": "2018-04-10T04:00:00+00:00",
+              "end_utc": "2018-04-11T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523332800000000000,
+              "end_ns": 1523419200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523332800000000000 AND timestamp_rec < 1523419200000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2018-04-11",
+              "day": "11",
+              "graph_name": "graph_11",
+              "start_et": "2018-04-11T00:00:00-04:00",
+              "end_et": "2018-04-12T00:00:00-04:00",
+              "start_utc": "2018-04-11T04:00:00+00:00",
+              "end_utc": "2018-04-12T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523419200000000000,
+              "end_ns": 1523505600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523419200000000000 AND timestamp_rec < 1523505600000000000"
+            },
+            {
+              "date": "2018-04-12",
+              "day": "12",
+              "graph_name": "graph_12",
+              "start_et": "2018-04-12T00:00:00-04:00",
+              "end_et": "2018-04-13T00:00:00-04:00",
+              "start_utc": "2018-04-12T04:00:00+00:00",
+              "end_utc": "2018-04-13T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1523505600000000000,
+              "end_ns": 1523592000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1523505600000000000 AND timestamp_rec < 1523592000000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv",
+            "gt_exists": true,
+            "start_et": "2018-04-11 13:54:00",
+            "end_et": "2018-04-11 14:48:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1523469240000000000,
+            "end_ns": 1523472480000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/clearscope_e3",
+        "parquet_event_files_present": [
+          "part-1970-01-26.parquet",
+          "part-1970-01-27.parquet",
+          "part-1970-02-02.parquet",
+          "part-2018-04-02.parquet",
+          "part-2018-04-03.parquet",
+          "part-2018-04-04.parquet",
+          "part-2018-04-05.parquet",
+          "part-2018-04-06.parquet",
+          "part-2018-04-07.parquet",
+          "part-2018-04-08.parquet",
+          "part-2018-04-09.parquet",
+          "part-2018-04-10.parquet",
+          "part-2018-04-11.parquet",
+          "part-2018-04-12.parquet",
+          "part-2018-04-13.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2018-04-02": true,
+          "2018-04-03": true,
+          "2018-04-04": true,
+          "2018-04-05": true,
+          "2018-04-07": true,
+          "2018-04-08": true,
+          "2018-04-09": true,
+          "2018-04-10": true,
+          "2018-04-11": true,
+          "2018-04-12": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "03",
+          "04",
+          "05",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "val": [
+          "02"
+        ],
+        "test": [
+          "11",
+          "12"
+        ],
+        "unused": [
+          "06",
+          "13"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": false,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": false
+        },
+        "gt_files_rel": [
+          "E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "03",
+          "04",
+          "05",
+          "07",
+          "08",
+          "09",
+          "10"
+        ],
+        "val": [
+          "02"
+        ],
+        "test": [
+          "11",
+          "12"
+        ],
+        "unused": [
+          "06",
+          "13"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": false,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": false
+        },
+        "gt_files_rel": [
+          "E3-CLEARSCOPE/node_clearscope_e3_firefox_0411.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": false,
+      "matches_pidsmaker_6_0_0_splits": false,
+      "matches_pidsmaker_6_0_0_gt": true
+    },
+    "CLEARSCOPE_E5": {
+      "dataset": "CLEARSCOPE_E5",
+      "os": "Android",
+      "engagement": "E5",
+      "role": "new_onboarding",
+      "parquet_name": "clearscope_e5",
+      "main": {
+        "year_month": "2019-05",
+        "timezone": "US/Eastern",
+        "dst_transition_within_protocol_dates": false,
+        "train_days": [
+          "08",
+          "09"
+        ],
+        "val_days": [
+          "11"
+        ],
+        "test_days": [
+          "14",
+          "15",
+          "17"
+        ],
+        "train_dates": [
+          "2019-05-08",
+          "2019-05-09"
+        ],
+        "val_dates": [
+          "2019-05-11"
+        ],
+        "test_dates": [
+          "2019-05-14",
+          "2019-05-15",
+          "2019-05-17"
+        ],
+        "train_files": [
+          "graph_8",
+          "graph_9"
+        ],
+        "val_files": [
+          "graph_11"
+        ],
+        "test_files": [
+          "graph_14",
+          "graph_15",
+          "graph_17"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "day_boundaries_et": {
+          "train": [
+            {
+              "date": "2019-05-08",
+              "day": "08",
+              "graph_name": "graph_8",
+              "start_et": "2019-05-08T00:00:00-04:00",
+              "end_et": "2019-05-09T00:00:00-04:00",
+              "start_utc": "2019-05-08T04:00:00+00:00",
+              "end_utc": "2019-05-09T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557288000000000000,
+              "end_ns": 1557374400000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557288000000000000 AND timestamp_rec < 1557374400000000000"
+            },
+            {
+              "date": "2019-05-09",
+              "day": "09",
+              "graph_name": "graph_9",
+              "start_et": "2019-05-09T00:00:00-04:00",
+              "end_et": "2019-05-10T00:00:00-04:00",
+              "start_utc": "2019-05-09T04:00:00+00:00",
+              "end_utc": "2019-05-10T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557374400000000000,
+              "end_ns": 1557460800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557374400000000000 AND timestamp_rec < 1557460800000000000"
+            }
+          ],
+          "val": [
+            {
+              "date": "2019-05-11",
+              "day": "11",
+              "graph_name": "graph_11",
+              "start_et": "2019-05-11T00:00:00-04:00",
+              "end_et": "2019-05-12T00:00:00-04:00",
+              "start_utc": "2019-05-11T04:00:00+00:00",
+              "end_utc": "2019-05-12T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557547200000000000,
+              "end_ns": 1557633600000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557547200000000000 AND timestamp_rec < 1557633600000000000"
+            }
+          ],
+          "test": [
+            {
+              "date": "2019-05-14",
+              "day": "14",
+              "graph_name": "graph_14",
+              "start_et": "2019-05-14T00:00:00-04:00",
+              "end_et": "2019-05-15T00:00:00-04:00",
+              "start_utc": "2019-05-14T04:00:00+00:00",
+              "end_utc": "2019-05-15T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557806400000000000,
+              "end_ns": 1557892800000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557806400000000000 AND timestamp_rec < 1557892800000000000"
+            },
+            {
+              "date": "2019-05-15",
+              "day": "15",
+              "graph_name": "graph_15",
+              "start_et": "2019-05-15T00:00:00-04:00",
+              "end_et": "2019-05-16T00:00:00-04:00",
+              "start_utc": "2019-05-15T04:00:00+00:00",
+              "end_utc": "2019-05-16T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1557892800000000000,
+              "end_ns": 1557979200000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1557892800000000000 AND timestamp_rec < 1557979200000000000"
+            },
+            {
+              "date": "2019-05-17",
+              "day": "17",
+              "graph_name": "graph_17",
+              "start_et": "2019-05-17T00:00:00-04:00",
+              "end_et": "2019-05-18T00:00:00-04:00",
+              "start_utc": "2019-05-17T04:00:00+00:00",
+              "end_utc": "2019-05-18T04:00:00+00:00",
+              "tz_abbr": "EDT",
+              "dst_transition_within_day": false,
+              "duration_hours": 24.0,
+              "start_ns": 1558065600000000000,
+              "end_ns": 1558152000000000000,
+              "orthrus_sql_strict_bounds": "timestamp_rec > 1558065600000000000 AND timestamp_rec < 1558152000000000000"
+            }
+          ]
+        },
+        "gt_files_rel": [
+          "E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+          "E5-CLEARSCOPE/node_clearscope_e5_lockwatch_0517.csv",
+          "E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv"
+        ],
+        "gt_files_abs": [
+          "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+          "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_lockwatch_0517.csv",
+          "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv"
+        ],
+        "gt_all_exist": true,
+        "attack_windows_et": [
+          {
+            "gt_rel": "E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-15 15:38:00",
+            "end_et": "2019-05-15 16:19:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1557949080000000000,
+            "end_ns": 1557951540000000000
+          },
+          {
+            "gt_rel": "E5-CLEARSCOPE/node_clearscope_e5_lockwatch_0517.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_lockwatch_0517.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-17 15:48:00",
+            "end_et": "2019-05-17 16:01:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1558122480000000000,
+            "end_ns": 1558123260000000000
+          },
+          {
+            "gt_rel": "E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv",
+            "gt_abs": "./Ground_Truth/darpa/darpa/E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv",
+            "gt_exists": true,
+            "start_et": "2019-05-17 16:20:00",
+            "end_et": "2019-05-17 16:28:00",
+            "tz_abbr": "EDT",
+            "utc_offset": "UTC-04:00",
+            "start_ns": 1558124400000000000,
+            "end_ns": 1558124880000000000
+          }
+        ],
+        "parquet_dir": "experiments/stage9g/pidsmaker/datasets/clearscope_e5",
+        "parquet_event_files_present": [
+          "part-2019-05-07.parquet",
+          "part-2019-05-08.parquet",
+          "part-2019-05-09.parquet",
+          "part-2019-05-10.parquet",
+          "part-2019-05-11.parquet",
+          "part-2019-05-12.parquet",
+          "part-2019-05-13.parquet",
+          "part-2019-05-14.parquet",
+          "part-2019-05-15.parquet",
+          "part-2019-05-16.parquet",
+          "part-2019-05-17.parquet",
+          "part-2019-05-18.parquet",
+          "part-2019-05-19.parquet",
+          "part-2019-05-20.parquet"
+        ],
+        "protocol_dates_present_in_parquet": {
+          "2019-05-08": true,
+          "2019-05-09": true,
+          "2019-05-11": true,
+          "2019-05-14": true,
+          "2019-05-15": true,
+          "2019-05-17": true
+        }
+      },
+      "reference_orthrus_e219678": {
+        "train": [
+          "08",
+          "09"
+        ],
+        "val": [
+          "11"
+        ],
+        "test": [
+          "14",
+          "15",
+          "17"
+        ],
+        "unused": [
+          "10",
+          "12",
+          "13",
+          "16"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+          "E5-CLEARSCOPE/node_clearscope_e5_lockwatch_0517.csv",
+          "E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv"
+        ]
+      },
+      "reference_pidsmaker_6_0_0": {
+        "train": [
+          "08",
+          "09",
+          "10",
+          "11",
+          "12"
+        ],
+        "val": [
+          "13"
+        ],
+        "test": [
+          "14",
+          "15",
+          "17"
+        ],
+        "unused": [
+          "16"
+        ],
+        "forward_check": {
+          "disjoint_days": true,
+          "max_train_lt_min_val": true,
+          "max_val_lt_min_test": true,
+          "strict_forward_by_date": true
+        },
+        "gt_files_rel": [
+          "E5-CLEARSCOPE/node_clearscope_e5_appstarter_0515.csv",
+          "E5-CLEARSCOPE/node_clearscope_e5_tester_0517.csv"
+        ]
+      },
+      "matches_orthrus_e219678_splits": true,
+      "matches_pidsmaker_6_0_0_splits": false,
+      "matches_pidsmaker_6_0_0_gt": false
+    }
+  }
+}

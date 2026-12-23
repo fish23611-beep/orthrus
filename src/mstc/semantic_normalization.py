@@ -29,8 +29,8 @@ NODE_TYPE_NAME_TO_ID = {"subject": 0, "file": 1, "netflow": 2}
 NODE_TYPE_ID_TO_NAME = {0: "subject", 1: "file", 2: "netflow"}
 
 DEFAULT_SOURCE_ROOTS = {
-    "THEIA_E3": Path("/mnt/datadisk/yby/mstc/artifacts/u4090_e3"),
-    "THEIA_E5": Path("/mnt/datadisk/yby/mstc/artifacts/u4090_e5"),
+    "THEIA_E3": Path("experiments/stage9g/artifacts/u4090_e3"),
+    "THEIA_E5": Path("experiments/stage9g/artifacts/u4090_e5"),
 }
 
 _UUID_RE = re.compile(

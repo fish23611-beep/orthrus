@@ -414,6 +414,7 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
         triplet_weights=None,
         triplet_weight_on_type: bool = True,
         type_label_smoothing: float = 0.0,
+        static_kl_weight: float = 0.0,
     ) -> None:
         super().__init__()
         self.encoder = encoder
@@ -425,6 +426,10 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
         if not (0.0 <= ls_val < 1.0):
             raise ValueError(f"type_label_smoothing must be in [0, 1), got {type_label_smoothing}")
         self.type_label_smoothing = ls_val
+        kl_w = float(static_kl_weight)
+        if kl_w < 0.0:
+            raise ValueError(f"static_kl_weight must be >= 0.0, got {static_kl_weight}")
+        self.static_kl_weight = kl_w
         weights = (
             torch.ones(90, dtype=torch.float32)
             if triplet_weights is None
@@ -441,12 +446,66 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
             raise ValueError(f"Expected (90,) triplet weights, got {tuple(w.shape)}")
         self.triplet_weights.copy_(w)
 
+    @staticmethod
+    def _module_has_dropout_or_bn(module: nn.Module) -> bool:
+        return any(
+            isinstance(
+                m,
+                (
+                    nn.Dropout,
+                    nn.Dropout1d,
+                    nn.Dropout2d,
+                    nn.Dropout3d,
+                    nn.AlphaDropout,
+                    nn.FeatureAlphaDropout,
+                    nn.modules.batchnorm._BatchNorm,
+                ),
+            )
+            for m in module.modules()
+        )
+
+    def compute_static_kl_loss(
+        self,
+        logits_full: torch.Tensor,
+        cur_src: torch.Tensor,
+        cur_dst: torch.Tensor,
+        asym_mask: torch.Tensor,
+    ) -> torch.Tensor:
+        """Asymmetric Static-KL regularization KL(stopgrad(p_static) || p_full)."""
+        mask = asym_mask.bool()
+        if not bool(mask.any()):
+            return logits_full.new_zeros((), dtype=torch.float32)
+
+        need_eval_switch = self._module_has_dropout_or_bn(self.edge_decoder)
+        saved_modes = None
+        if need_eval_switch:
+            saved_modes = [(m, m.training) for m in self.edge_decoder.modules()]
+            self.edge_decoder.eval()
+        try:
+            with torch.no_grad():
+                if getattr(self.encoder, "residual_ln_align", False):
+                    h_static_src = self.encoder.ln_out(cur_src[mask])
+                    h_static_dst = self.encoder.ln_out(cur_dst[mask])
+                else:
+                    h_static_src = cur_src[mask]
+                    h_static_dst = cur_dst[mask]
+                logits_static = self.edge_decoder.logits(h_static_src, h_static_dst)
+                p_static = torch.nn.functional.softmax(logits_static.float(), dim=-1)
+        finally:
+            if saved_modes is not None:
+                for m, was_training in saved_modes:
+                    m.train(was_training)
+
+        log_p_full = torch.nn.functional.log_softmax(logits_full.float(), dim=-1)
+        return torch.nn.functional.kl_div(log_p_full[mask], p_static, reduction="batchmean")
+
     def forward(
         self,
         batch,
         full_data,
         inference: bool = False,
         update_history: bool = True,
+        return_diagnostics: bool = False,
     ):
         device = next(self.edge_decoder.parameters()).device
         src_d = batch.src.to(device)
@@ -473,7 +532,11 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
             update_history=update_history,
         )
 
-        edge_logits = self.edge_decoder.logits(h_src, h_dst)
+        if return_diagnostics and hasattr(self.edge_decoder, "hidden_and_logits"):
+            z_hid, edge_logits = self.edge_decoder.hidden_and_logits(h_src, h_dst)
+        else:
+            z_hid = None
+            edge_logits = self.edge_decoder.logits(h_src, h_dst)
         # Apply label smoothing strictly during training; keep eval/VAL/TEST exact NLL (-log p).
         type_ls = self.type_label_smoothing if (self.training and not inference) else 0.0
         loss_type_ev = torch.nn.functional.cross_entropy(
@@ -510,14 +573,36 @@ class MSTCPhase2SemanticOrthrus(nn.Module):
             score_phase2_ev = loss_type_ev
             loss = loss_type_ev.mean()
 
+        aux = getattr(self.encoder, "last_static_aux", None)
+        if hasattr(self.encoder, "last_static_aux"):
+            self.encoder.last_static_aux = None
+        if self.training and (not inference) and self.static_kl_weight > 0.0:
+            if aux is None:
+                raise RuntimeError("Static-KL requires encoder.last_static_aux during training")
+            asym_mask = aux["asym_mask"]
+            asym_count = asym_mask.sum()
+            loss_cons = self.compute_static_kl_loss(
+                edge_logits, aux["cur_src"], aux["cur_dst"], asym_mask
+            )
+            loss = loss + self.static_kl_weight * loss_cons
+        else:
+            asym_count = edge_logits.new_zeros((), dtype=torch.long)
+            loss_cons = edge_logits.new_zeros((), dtype=torch.float32)
+
         result = {
             "loss": loss,
             "loss_type": loss_type_ev.mean(),
             "loss_semantic": loss_sem_ev.mean(),
+            "loss_cons": loss_cons,
+            "asym_mask_count": asym_count,
             "loss_fwd": loss_fwd_ev.mean(),
             "loss_bwd": loss_bwd_ev.mean(),
             "score_phase2": score_phase2_ev.mean(),
         }
+        if return_diagnostics:
+            result["edge_logits"] = edge_logits.detach()
+            if z_hid is not None:
+                result["z_hid"] = z_hid.detach()
         if inference:
             if self.semantic_head is not None:
                 fwd_rank = sem["fwd_rank"]

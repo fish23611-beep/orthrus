@@ -1,0 +1,2 @@
+experiments/stage9g/**/*.csv -text whitespace=cr-at-eol
+experiments/stage9g/results/STAGE9G_REPORT_ZH.md -text whitespace=-blank-at-eof

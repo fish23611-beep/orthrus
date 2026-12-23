@@ -34,7 +34,43 @@ class EdgeTypeDecoder(nn.Module):
             raise ValueError(f"Invalid number of layers, found {num_layers}")
         
         self.loss_fn = loss_fn
-        
+
+    def final_linear_layer(self) -> nn.Linear:
+        """Return the biased final classification linear layer nn.Linear(128, C, bias=True)."""
+        layer = self.lin_seq[-1]
+        if not isinstance(layer, nn.Linear) or layer.bias is None:
+            raise RuntimeError("EdgeTypeDecoder final layer must be a biased nn.Linear")
+        return layer
+
+    def has_dropout_or_batchnorm(self) -> bool:
+        """Return True if decoder contains any Dropout or BatchNorm submodule."""
+        return any(
+            isinstance(
+                m,
+                (
+                    nn.Dropout,
+                    nn.Dropout1d,
+                    nn.Dropout2d,
+                    nn.Dropout3d,
+                    nn.AlphaDropout,
+                    nn.FeatureAlphaDropout,
+                    nn.modules.batchnorm._BatchNorm,
+                ),
+            )
+            for m in self.modules()
+        )
+
+    def hidden_and_logits(
+        self, h_src: torch.Tensor, h_dst: torch.Tensor
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Return penultimate activation z (post-ReLU) and edge-type logits."""
+        h = torch.cat([self.lin_src(h_src), self.lin_dst(h_dst)], dim=-1)
+        z = h
+        for layer in self.lin_seq[:-1]:
+            z = layer(z)
+        logits = self.lin_seq[-1](z)
+        return z, logits
+
     def logits(self, h_src: torch.Tensor, h_dst: torch.Tensor) -> torch.Tensor:
         """Return edge-type logits without changing the legacy forward contract."""
         h = torch.cat([self.lin_src(h_src), self.lin_dst(h_dst)], dim=-1)

@@ -25,6 +25,27 @@ def _masked_softmax_with_fallback(logits: Tensor, mask: Tensor) -> Tensor:
     return torch.where(has_scale, weights / normalizer, torch.zeros_like(weights))
 
 
+def compute_static_kl_asym_mask(
+    has_history_src: Tensor,
+    has_history_dst: Tensor,
+    history_drop_src: Optional[Tensor],
+    history_drop_dst: Optional[Tensor],
+    feat_drop_src: Optional[Tensor],
+    feat_drop_dst: Optional[Tensor],
+) -> Tensor:
+    """Compute asymmetric Static-KL mask after history_drop and excluding feat_drop."""
+    has_s = has_history_src.bool()
+    has_d = has_history_dst.bool()
+    hdrop_s = history_drop_src.bool() if history_drop_src is not None else torch.zeros_like(has_s)
+    hdrop_d = history_drop_dst.bool() if history_drop_dst is not None else torch.zeros_like(has_d)
+    fdrop_s = feat_drop_src.bool() if feat_drop_src is not None else torch.zeros_like(has_s)
+    fdrop_d = feat_drop_dst.bool() if feat_drop_dst is not None else torch.zeros_like(has_d)
+    effective_src = has_s & (~hdrop_s)
+    effective_dst = has_d & (~hdrop_d)
+    clean_static = (~fdrop_s) & (~fdrop_d)
+    return (effective_src ^ effective_dst) & clean_static
+
+
 class MultiScaleOrthrusEncoder(nn.Module):
     """Causal three-scale Orthrus encoder with event-wise gated fusion."""
 
@@ -46,6 +67,7 @@ class MultiScaleOrthrusEncoder(nn.Module):
         history_drop_prob: float = 0.0,
         endpoint_independent_gate: bool = False,
         fast_vectorized_history: bool = False,
+        residual_ln_align: bool = False,
     ) -> None:
         super().__init__()
         if shared_graph_encoder is None:
@@ -71,6 +93,7 @@ class MultiScaleOrthrusEncoder(nn.Module):
         self.history_drop_prob = float(history_drop_prob)
         self.endpoint_independent_gate = bool(endpoint_independent_gate)
         self.fast_vectorized_history = bool(fast_vectorized_history)
+        self.residual_ln_align = bool(residual_ln_align)
         if isinstance(edge_features, str):
             edge_features = edge_features.split(",")
         self.edge_features = tuple(feature.strip() for feature in edge_features if feature.strip())
@@ -79,6 +102,11 @@ class MultiScaleOrthrusEncoder(nn.Module):
         self.dst_linear = nn.Linear(self.in_dim, self.temporal_dim)
         self.current_src_out_proj = nn.Linear(self.temporal_dim, self.node_out_dim)
         self.current_dst_out_proj = nn.Linear(self.temporal_dim, self.node_out_dim)
+        if self.residual_ln_align:
+            self.ln_static_src = nn.LayerNorm(self.node_out_dim)
+            self.ln_static_dst = nn.LayerNorm(self.node_out_dim)
+            self.ln_hist = nn.LayerNorm(self.node_out_dim)
+            self.ln_out = nn.LayerNorm(self.node_out_dim)
         if self.endpoint_independent_gate:
             self.gate_mlp = None
             self.src_gate_mlp = nn.Sequential(
@@ -108,6 +136,17 @@ class MultiScaleOrthrusEncoder(nn.Module):
 
         self.last_gate_weights: Optional[Tensor] = None
         self.last_scale_mask: Optional[Tensor] = None
+        self.last_static_aux: Optional[Dict[str, Tensor]] = None
+
+    def encode_static(self, x_src: Tensor, x_dst: Tensor) -> tuple[Tensor, Tensor]:
+        """Compute exact cold-start static endpoint embeddings (no historical GNN)."""
+        cur_src_h = self.src_linear(x_src) if self.use_node_feats_in_gnn else self.src_linear(torch.zeros_like(x_src))
+        cur_dst_h = self.dst_linear(x_dst) if self.use_node_feats_in_gnn else self.dst_linear(torch.zeros_like(x_dst))
+        cur_src_out = self.current_src_out_proj(cur_src_h)
+        cur_dst_out = self.current_dst_out_proj(cur_dst_h)
+        if self.residual_ln_align:
+            return self.ln_out(self.ln_static_src(cur_src_out)), self.ln_out(self.ln_static_dst(cur_dst_out))
+        return cur_src_out, cur_dst_out
 
     def _encode_scale_fast(
         self,
@@ -132,6 +171,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
 
         nz = mask_d.nonzero(as_tuple=False)
         if nz.numel() == 0:
+            if self.residual_ln_align:
+                return torch.zeros_like(current_src_out), torch.zeros_like(current_dst_out), src_has, dst_has
             return current_src_out, current_dst_out, src_has, dst_has
 
         nbr_d = sampled[f"{scale}_neighbor_id"].to(device)
@@ -183,8 +224,15 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 edge_feats = self._edge_features(full_data, valid_eid.cpu(), device)
 
         out_local = self.shared_graph_encoder(x_local, hist_edge_index, edge_feats=edge_feats)
-        enc_src = torch.where(src_has.unsqueeze(-1), out_local[local_q[src_q_idx]], current_src_out)
-        enc_dst = torch.where(dst_has.unsqueeze(-1), out_local[local_q[dst_q_idx]], current_dst_out)
+        if self.residual_ln_align:
+            out_norm = self.ln_hist(out_local)
+            zeros_s = torch.zeros_like(current_src_out)
+            zeros_d = torch.zeros_like(current_dst_out)
+            enc_src = torch.where(src_has.unsqueeze(-1), out_norm[local_q[src_q_idx]], zeros_s)
+            enc_dst = torch.where(dst_has.unsqueeze(-1), out_norm[local_q[dst_q_idx]], zeros_d)
+        else:
+            enc_src = torch.where(src_has.unsqueeze(-1), out_local[local_q[src_q_idx]], current_src_out)
+            enc_dst = torch.where(dst_has.unsqueeze(-1), out_local[local_q[dst_q_idx]], current_dst_out)
         return enc_src, enc_dst, src_has, dst_has
 
     def _forward_phase2(
@@ -235,6 +283,12 @@ class MultiScaleOrthrusEncoder(nn.Module):
         )
         current_src_out = self.current_src_out_proj(current_src_hidden)
         current_dst_out = self.current_dst_out_proj(current_dst_hidden)
+        if self.residual_ln_align:
+            cur_src = self.ln_static_src(current_src_out)
+            cur_dst = self.ln_static_dst(current_dst_out)
+        else:
+            cur_src = current_src_out
+            cur_dst = current_dst_out
 
         sampled = self.neighbor_loader(src, dst, timestamp_ns=t.cpu())
 
@@ -244,8 +298,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
                 es, ed, sm, dm = self._encode_scale_fast(
                     scale_index,
                     sampled,
-                    current_src_out,
-                    current_dst_out,
+                    cur_src,
+                    cur_dst,
                     full_data,
                     device,
                     src_feat_drop=src_feat_drop,
@@ -257,8 +311,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
                     sampled,
                     current_src_hidden,
                     current_dst_hidden,
-                    current_src_out,
-                    current_dst_out,
+                    cur_src,
+                    cur_dst,
                     full_data,
                     device,
                 )
@@ -270,8 +324,12 @@ class MultiScaleOrthrusEncoder(nn.Module):
 
         h_src_stack = torch.stack(scale_src, dim=1)
         h_dst_stack = torch.stack(scale_dst, dim=1)
-        src_scale_mask = torch.stack(src_masks, dim=1)
-        dst_scale_mask = torch.stack(dst_masks, dim=1)
+        raw_src_scale_mask = torch.stack(src_masks, dim=1)
+        raw_dst_scale_mask = torch.stack(dst_masks, dim=1)
+        has_history_src = raw_src_scale_mask.any(dim=-1)
+        has_history_dst = raw_dst_scale_mask.any(dim=-1)
+        src_scale_mask = raw_src_scale_mask
+        dst_scale_mask = raw_dst_scale_mask
         if src_hist_drop is not None:
             src_scale_mask = src_scale_mask & (~src_hist_drop.unsqueeze(-1))
         if dst_hist_drop is not None:
@@ -279,10 +337,10 @@ class MultiScaleOrthrusEncoder(nn.Module):
 
         if self.endpoint_independent_gate and self.fusion == "gated":
             src_gate_in = torch.cat(
-                [h_src_stack[:, 0], h_src_stack[:, 1], h_src_stack[:, 2], current_src_out], dim=-1
+                [h_src_stack[:, 0], h_src_stack[:, 1], h_src_stack[:, 2], cur_src], dim=-1
             )
             dst_gate_in = torch.cat(
-                [h_dst_stack[:, 0], h_dst_stack[:, 1], h_dst_stack[:, 2], current_dst_out], dim=-1
+                [h_dst_stack[:, 0], h_dst_stack[:, 1], h_dst_stack[:, 2], cur_dst], dim=-1
             )
             src_w = _masked_softmax_with_fallback(self.src_gate_mlp(src_gate_in), src_scale_mask)
             dst_w = _masked_softmax_with_fallback(self.dst_gate_mlp(dst_gate_in), dst_scale_mask)
@@ -296,7 +354,7 @@ class MultiScaleOrthrusEncoder(nn.Module):
                     h_src_stack[:, 0], h_dst_stack[:, 0],
                     h_src_stack[:, 1], h_dst_stack[:, 1],
                     h_src_stack[:, 2], h_dst_stack[:, 2],
-                    current_src_out, current_dst_out,
+                    cur_src, cur_dst,
                 ],
                 dim=-1,
             )
@@ -313,8 +371,51 @@ class MultiScaleOrthrusEncoder(nn.Module):
             h_dst = (dst_w.unsqueeze(-1) * h_dst_stack).sum(dim=1)
             self.last_gate_weights = 0.5 * (src_w.detach() + dst_w.detach())
 
-        h_src = torch.where(~src_scale_mask.any(dim=-1, keepdim=True), current_src_out, h_src)
-        h_dst = torch.where(~dst_scale_mask.any(dim=-1, keepdim=True), current_dst_out, h_dst)
+        if self.residual_ln_align:
+            has_any_src = src_scale_mask.any(dim=-1, keepdim=True)
+            has_any_dst = dst_scale_mask.any(dim=-1, keepdim=True)
+            h_hist_src = torch.where(has_any_src, h_src, torch.zeros_like(cur_src))
+            h_hist_dst = torch.where(has_any_dst, h_dst, torch.zeros_like(cur_dst))
+            if src_feat_drop is not None and src_feat_drop.any():
+                cur_src_eff = torch.where(
+                    src_feat_drop.unsqueeze(-1) & has_any_src,
+                    torch.zeros_like(cur_src),
+                    cur_src,
+                )
+            else:
+                cur_src_eff = cur_src
+            if dst_feat_drop is not None and dst_feat_drop.any():
+                cur_dst_eff = torch.where(
+                    dst_feat_drop.unsqueeze(-1) & has_any_dst,
+                    torch.zeros_like(cur_dst),
+                    cur_dst,
+                )
+            else:
+                cur_dst_eff = cur_dst
+            h_src = self.ln_out(cur_src_eff + h_hist_src)
+            h_dst = self.ln_out(cur_dst_eff + h_hist_dst)
+        else:
+            h_src = torch.where(~src_scale_mask.any(dim=-1, keepdim=True), current_src_out, h_src)
+            h_dst = torch.where(~dst_scale_mask.any(dim=-1, keepdim=True), current_dst_out, h_dst)
+
+        if self.training:
+            asym_mask = compute_static_kl_asym_mask(
+                has_history_src,
+                has_history_dst,
+                src_hist_drop,
+                dst_hist_drop,
+                src_feat_drop,
+                dst_feat_drop,
+            )
+            self.last_static_aux = {
+                "cur_src": cur_src.detach(),
+                "cur_dst": cur_dst.detach(),
+                "has_history_src": has_history_src.detach(),
+                "has_history_dst": has_history_dst.detach(),
+                "asym_mask": asym_mask.detach(),
+            }
+        else:
+            self.last_static_aux = None
         self.last_scale_mask = (src_scale_mask | dst_scale_mask).detach().clone()
 
         if update_history:
@@ -600,6 +701,8 @@ class MultiScaleOrthrusEncoder(nn.Module):
         if not records:
             profiler.record_batch_stat(f"{scale}_graph_nodes", 0)
             profiler.record_batch_stat(f"{scale}_graph_edges", 0)
+            if self.residual_ln_align:
+                return torch.zeros_like(current_src_out), torch.zeros_like(current_dst_out), src_has_history | dst_has_history
             return current_src_out, current_dst_out, src_has_history | dst_has_history
 
         with profiler.record_function(f"MSTC::encoder.{scale}.graph_tensor_build"):
@@ -690,8 +793,12 @@ class MultiScaleOrthrusEncoder(nn.Module):
         dst_local = dst_lookup.to(device)
         encoded_src = encoded[src_local]
         encoded_dst = encoded[dst_local]
-        encoded_src = torch.where(src_has_history.unsqueeze(-1), encoded_src, current_src_out)
-        encoded_dst = torch.where(dst_has_history.unsqueeze(-1), encoded_dst, current_dst_out)
+        if self.residual_ln_align:
+            encoded_src = torch.where(src_has_history.unsqueeze(-1), self.ln_hist(encoded_src), torch.zeros_like(current_src_out))
+            encoded_dst = torch.where(dst_has_history.unsqueeze(-1), self.ln_hist(encoded_dst), torch.zeros_like(current_dst_out))
+        else:
+            encoded_src = torch.where(src_has_history.unsqueeze(-1), encoded_src, current_src_out)
+            encoded_dst = torch.where(dst_has_history.unsqueeze(-1), encoded_dst, current_dst_out)
         if result_started is not None:
             profiler.record(
                 f"training.encode_scale.{scale}.result_index",

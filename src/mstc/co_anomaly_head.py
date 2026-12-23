@@ -477,7 +477,13 @@ class CoAnomalyDetector:
         topk: int = 5,
         kmeans_top_K: int = 20,
         kmeans_energy_transform: Literal["raw", "log1p"] = "raw",
-        subgraph_gating_mode: Literal["kmeans", "peak_anchor_asym", "peak_anchor_raw"] = "kmeans",
+        subgraph_gating_mode: Literal[
+            "kmeans",
+            "peak_anchor_asym",
+            "peak_anchor_raw",
+            "val_comp_or_win1h_top2",
+            "val_comp_max_or_win1h_top2",
+        ] = "kmeans",
         peak_anchor_alpha: float = 1.05,
         random_state: int = 0,
     ) -> None:
@@ -491,10 +497,17 @@ class CoAnomalyDetector:
             raise ValueError(
                 f"Unsupported kmeans_energy_transform={kmeans_energy_transform!r}; expected 'raw' or 'log1p'"
             )
-        if subgraph_gating_mode not in ("kmeans", "peak_anchor_asym", "peak_anchor_raw"):
+        if subgraph_gating_mode not in (
+            "kmeans",
+            "peak_anchor_asym",
+            "peak_anchor_raw",
+            "val_comp_or_win1h_top2",
+            "val_comp_max_or_win1h_top2",
+        ):
             raise ValueError(
                 f"Unsupported subgraph_gating_mode={subgraph_gating_mode!r}; "
-                "expected 'kmeans', 'peak_anchor_asym', or 'peak_anchor_raw'"
+                "expected 'kmeans', 'peak_anchor_asym', 'peak_anchor_raw', "
+                "'val_comp_or_win1h_top2', or 'val_comp_max_or_win1h_top2'"
             )
         if not np.isfinite(float(peak_anchor_alpha)) or float(peak_anchor_alpha) <= 0.0:
             raise ValueError(f"peak_anchor_alpha must be finite and > 0, got {peak_anchor_alpha}")
@@ -556,9 +569,13 @@ class CoAnomalyDetector:
         self.topk = int(topk)
         self.kmeans_top_K = int(kmeans_top_K)
         self.kmeans_energy_transform: Literal["raw", "log1p"] = kmeans_energy_transform
-        self.subgraph_gating_mode: Literal["kmeans", "peak_anchor_asym", "peak_anchor_raw"] = (
-            subgraph_gating_mode
-        )
+        self.subgraph_gating_mode: Literal[
+            "kmeans",
+            "peak_anchor_asym",
+            "peak_anchor_raw",
+            "val_comp_or_win1h_top2",
+            "val_comp_max_or_win1h_top2",
+        ] = subgraph_gating_mode
         self.peak_anchor_alpha = float(peak_anchor_alpha)
         self.random_state = int(random_state)
 
@@ -577,6 +594,14 @@ class CoAnomalyDetector:
         self.val_max_node_raw_: float = float("-inf")
         self.val_peak_anchor_threshold_asym_: float = float("-inf")
         self.val_peak_anchor_threshold_raw_: float = float("-inf")
+        self.val_comp_max_peak_asym_: float | None = None
+        self.val_win1h_top1_asym_: float = float("-inf")
+        self.val_win1h_top2_asym_: float = float("-inf")
+        self.val_c1f_fallback_used_: bool = False
+        self.val_c1f_threshold_asym_: float = float("-inf")
+        self.val_c1f_max_ref_asym_: float = float("-inf")
+        self.val_c1f_max_threshold_asym_: float = float("-inf")
+        self.val_c1f_max_floor_used_: bool = False
         self.val_top5_mean_threshold_: float = float("-inf")
         self.val_node_mean_threshold_: float = float("-inf")
         self.val_summary_: dict[str, Any] = {}
@@ -1352,6 +1377,20 @@ class CoAnomalyDetector:
         self.val_top5_mean_threshold_ = float(np.max(val_agg["topk_mean"]))
         self.val_node_mean_threshold_ = float(np.max(val_agg["node_mean"]))
 
+        # C1f / C1f-max: 1-hour temporally declustered benign VAL max order stats
+        val_ev_attr_s = apply_asymmetric_attribution(sc, g_src, decay_positive_only=self.decay_positive_only)
+        val_ev_attr_d = apply_asymmetric_attribution(sc, g_dst, decay_positive_only=self.decay_positive_only)
+        val_ev_attr = np.maximum(val_ev_attr_s, val_ev_attr_d)
+        win1h_ticks = max(1, int(round(3600.0 * float(self.time_scale))))
+        t0_val = int(np.min(t))
+        val_bins = (t - t0_val) // win1h_ticks
+        uniq_b, inv_b = np.unique(val_bins, return_inverse=True)
+        w1h_max = np.full(uniq_b.size, float("-inf"), dtype=np.float64)
+        np.maximum.at(w1h_max, inv_b, val_ev_attr)
+        w1h_desc = np.sort(w1h_max)[::-1]
+        self.val_win1h_top1_asym_ = float(w1h_desc[0])
+        self.val_win1h_top2_asym_ = float(w1h_desc[1]) if w1h_desc.size >= 2 else float(w1h_desc[0])
+
         if self.use_co_subgraph:
             sg_res = self._extract_micro_subgraphs(
                 s,
@@ -1371,6 +1410,21 @@ class CoAnomalyDetector:
             self.val_subgraph_energies_ = energies
             self.val_subgraph_count_ = int(energies.size)
             self.val_max_subgraph_energy_ = float(np.max(energies)) if energies.size > 0 else 0.0
+            if sg_res["subgraphs"]:
+                val_nids = val_agg["node_ids"]
+                val_nmax = val_agg["node_max"]
+                val_sg_peaks = []
+                for vsg in sg_res["subgraphs"]:
+                    act_arr = np.asarray(vsg["active_nodes"], dtype=np.int64)
+                    vpos = np.searchsorted(val_nids, act_arr)
+                    val_sg_peaks.append(float(np.max(val_nmax[vpos])))
+                self.val_comp_max_peak_asym_ = float(max(val_sg_peaks))
+                self.val_c1f_fallback_used_ = False
+                self.val_c1f_threshold_asym_ = float(self.peak_anchor_alpha * self.val_comp_max_peak_asym_)
+            else:
+                self.val_comp_max_peak_asym_ = None
+                self.val_c1f_fallback_used_ = True
+                self.val_c1f_threshold_asym_ = float(self.peak_anchor_alpha * self.val_win1h_top2_asym_)
             n_val_cand_edges = int(sg_res["n_candidate_edges"])
             n_val_raw_comp = int(sg_res["n_raw_components"])
             n_val_hubs = int(sg_res["n_hub_nodes"])
@@ -1381,12 +1435,23 @@ class CoAnomalyDetector:
             self.val_subgraph_energies_ = np.empty(0, dtype=np.float64)
             self.val_subgraph_count_ = 0
             self.val_max_subgraph_energy_ = 0.0
+            self.val_comp_max_peak_asym_ = None
+            self.val_c1f_fallback_used_ = True
+            self.val_c1f_threshold_asym_ = float(self.peak_anchor_alpha * self.val_win1h_top2_asym_)
             n_val_cand_edges = 0
             n_val_raw_comp = 0
             n_val_hubs = 0
             n_val_dir_br = 0
             n_val_cn_br = 0
             n_val_span_rej = 0
+
+        # Monotonic C1f-max: alpha * max(val_comp_max_peak (0.0 if none), val_win1h_top2)
+        val_comp_peak_or_zero = 0.0 if self.val_comp_max_peak_asym_ is None else float(self.val_comp_max_peak_asym_)
+        self.val_c1f_max_ref_asym_ = float(max(val_comp_peak_or_zero, float(self.val_win1h_top2_asym_)))
+        self.val_c1f_max_threshold_asym_ = float(self.peak_anchor_alpha * self.val_c1f_max_ref_asym_)
+        self.val_c1f_max_floor_used_ = bool(
+            self.val_comp_max_peak_asym_ is None or float(self.val_win1h_top2_asym_) > float(self.val_comp_max_peak_asym_)
+        )
 
         self.val_fitted_ = True
         self.val_summary_ = {
@@ -1435,6 +1500,14 @@ class CoAnomalyDetector:
             "val_max_node_raw": self.val_max_node_raw_,
             "val_peak_anchor_threshold_asym": self.val_peak_anchor_threshold_asym_,
             "val_peak_anchor_threshold_raw": self.val_peak_anchor_threshold_raw_,
+            "val_comp_max_peak_asym": self.val_comp_max_peak_asym_,
+            "val_win1h_top1_asym": self.val_win1h_top1_asym_,
+            "val_win1h_top2_asym": self.val_win1h_top2_asym_,
+            "val_c1f_fallback_used": self.val_c1f_fallback_used_,
+            "val_c1f_threshold_asym": self.val_c1f_threshold_asym_,
+            "val_c1f_max_ref_asym": self.val_c1f_max_ref_asym_,
+            "val_c1f_max_threshold_asym": self.val_c1f_max_threshold_asym_,
+            "val_c1f_max_floor_used": self.val_c1f_max_floor_used_,
             "val_top5_mean_threshold": self.val_top5_mean_threshold_,
             "val_node_mean_threshold": self.val_node_mean_threshold_,
         }
@@ -1605,6 +1678,18 @@ class CoAnomalyDetector:
                 anchor_node_scores = asym_max
                 val_max_ref = self.val_max_node_asym_
                 tau_high_pa = self.val_peak_anchor_threshold_asym_
+            elif self.subgraph_gating_mode == "val_comp_or_win1h_top2":
+                anchor_node_scores = asym_max
+                val_max_ref = (
+                    self.val_comp_max_peak_asym_
+                    if (not self.val_c1f_fallback_used_ and self.val_comp_max_peak_asym_ is not None)
+                    else self.val_win1h_top2_asym_
+                )
+                tau_high_pa = self.val_c1f_threshold_asym_
+            elif self.subgraph_gating_mode == "val_comp_max_or_win1h_top2":
+                anchor_node_scores = asym_max
+                val_max_ref = self.val_c1f_max_ref_asym_
+                tau_high_pa = self.val_c1f_max_threshold_asym_
             else:
                 if not self.use_asym_attr:
                     anchor_node_scores = asym_max
@@ -1710,6 +1795,12 @@ class CoAnomalyDetector:
                 "val_max_node_ref": val_max_ref,
                 "val_max_node_asym": self.val_max_node_asym_,
                 "val_max_node_raw": self.val_max_node_raw_,
+                "val_comp_max_peak_asym": self.val_comp_max_peak_asym_,
+                "val_win1h_top1_asym": self.val_win1h_top1_asym_,
+                "val_win1h_top2_asym": self.val_win1h_top2_asym_,
+                "val_c1f_fallback_used": self.val_c1f_fallback_used_,
+                "val_c1f_max_ref_asym": self.val_c1f_max_ref_asym_,
+                "val_c1f_max_floor_used": self.val_c1f_max_floor_used_,
                 "tau_high": tau_high_pa,
                 "val_max": self.val_max_subgraph_energy_,
                 "n_candidate_subgraphs": len(subgraphs),
@@ -1750,6 +1841,12 @@ class CoAnomalyDetector:
                 "peak_anchor_alpha": self.peak_anchor_alpha,
                 "val_max_node_asym": self.val_max_node_asym_,
                 "val_max_node_raw": self.val_max_node_raw_,
+                "val_comp_max_peak_asym": self.val_comp_max_peak_asym_,
+                "val_win1h_top1_asym": self.val_win1h_top1_asym_,
+                "val_win1h_top2_asym": self.val_win1h_top2_asym_,
+                "val_c1f_fallback_used": self.val_c1f_fallback_used_,
+                "val_c1f_max_ref_asym": self.val_c1f_max_ref_asym_,
+                "val_c1f_max_floor_used": self.val_c1f_max_floor_used_,
                 "tau_high": tau_high_pa,
                 "val_max_subgraph_energy": self.val_max_subgraph_energy_,
                 "n_candidate_edges": int(sg_res["n_candidate_edges"]),

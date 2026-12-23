@@ -87,6 +87,7 @@ def model_factory(encoder, decoders, cfg, in_dim, graph_reindexer, device, max_n
                 semantic_weight=sem_weight,
                 triplet_weight_on_type=bool(getattr(p2, "triplet_weight_on_type", True)),
                 type_label_smoothing=float(getattr(p2, "type_label_smoothing", 0.0)),
+                static_kl_weight=float(getattr(p2, "static_kl_weight", 0.0)),
             ).to(device)
         rcd = getattr(cfg, "rcd", None)
         if rcd is not None and rcd.enabled:
@@ -306,12 +307,18 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
                 "context.mode=multiscale requires fitted TimeGapStatistics "
                 "from the training split"
             )
-        # scale_boundaries_seconds are already in seconds; convert to ns
-        tau_short_ns = round(scale_bounds[0] * 1_000_000_000)
-        tau_medium_ns = round(scale_bounds[1] * 1_000_000_000)
-        # tau_extreme_ns (Q99) is stored but NOT used as hard cutoff
-        # Long scale: delta > tau_medium_ns (no upper bound)
-        tau_extreme_ns = round(scale_bounds[2] * 1_000_000_000) if len(scale_bounds) > 2 else None
+        # Prefer exact integer nanosecond boundaries (Qpos) when present; otherwise convert seconds -> ns
+        ns_bounds = getattr(time_gap_statistics, "scale_boundaries_ns", None)
+        if ns_bounds:
+            tau_short_ns = int(ns_bounds[0])
+            tau_medium_ns = int(ns_bounds[1])
+            tau_extreme_ns = int(ns_bounds[2]) if len(ns_bounds) > 2 and ns_bounds[2] is not None else None
+        else:
+            tau_short_ns = round(scale_bounds[0] * 1_000_000_000)
+            tau_medium_ns = round(scale_bounds[1] * 1_000_000_000)
+            # tau_extreme_ns (Q99) is stored but NOT used as hard cutoff
+            # Long scale: delta > tau_medium_ns (no upper bound)
+            tau_extreme_ns = round(scale_bounds[2] * 1_000_000_000) if len(scale_bounds) > 2 else None
 
         history_store = HistoryStore(
             num_nodes=1 if history_node_ids is not None else max_node_num,
@@ -348,6 +355,7 @@ def encoder_factory(cfg, msg_dim, in_dim, edge_dim, graph_reindexer, device, max
             history_drop_prob=float(getattr(p2_cfg, "history_drop_prob", 0.0)) if p2_on else 0.0,
             endpoint_independent_gate=bool(getattr(p2_cfg, "endpoint_independent_gate", False)) if p2_on else False,
             fast_vectorized_history=bool(getattr(p2_cfg, "fast_vectorized_history", False)) if p2_on else False,
+            residual_ln_align=bool(getattr(p2_cfg, "residual_ln_align", False)) if p2_on else False,
         )
 
     elif mode == "single_window":
