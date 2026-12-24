@@ -1,0 +1,23 @@
+{
+  "method": "ORTHRUS",
+  "dataset": "CADETS_E5",
+  "seed": 2,
+  "source": "rerun_default_fallback",
+  "cell_id": "ORTHRUS_CADETS_E5_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 9,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "c0c755f195e28eae4754722e94c47aa8a1fc41cddd657b8096974e6cdcf93e8e",
+    "phase_telemetry.json": "49b0768b27c7f21769e28da932873b116ff84548a6c45704db8fbe847eea0fbb",
+    "node_preds.npz": "a6887e6decc2aaef0ace88d7d283e2e97c978996fd5b68f1b6ee99f5d3fb7da4",
+    "unified_eval.json": "150657e4792f05023c29161729228fafbd15deacf6351413339d78ea4e0acd97",
+    "resources.json": "abc86e5244134fa55e2390c9916306b74e1b6e28d2fe795aa5c30c876049de2b",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "1ce972c7f16c299c7f04687c6b291db722de3791fb5b6b7952d437aba2c46896"
+  }
+}

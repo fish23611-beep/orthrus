@@ -1,0 +1,23 @@
+{
+  "method": "FLASH",
+  "dataset": "THEIA_E3",
+  "seed": 2,
+  "source": "rerun_tuned",
+  "cell_id": "FLASH_THEIA_E3_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "a02f4ca9cd6f16de9d7b289ffebd26937105b71ecdf5125e050352430204d28c",
+    "phase_telemetry.json": "2713ec4c0afef6676741a7842f870639069464af47ebd1309922af8ebc5433ab",
+    "node_preds.npz": "c305978baa255ba09f5d210d66a33fcf956c3e993ab0022166be64b9eadf7a98",
+    "unified_eval.json": "a5a7ced22e66dbf47529fb7f20c0f923f602bf19068035c60ac906f5b8e6f9d7",
+    "resources.json": "ba459aa1d857ed394f6b844802562751e17a39db2ae740eaaffa7e0486625967",
+    "applied_splits.json": "5461ac397116ed885e78c92e08c9941d7c5c5d640381f5d167de2b341bcf9d8f",
+    "config_and_threshold.json": "76b10cd53550a61391abc4b9a847552f7bea14d59c0fa0bf5c512180ccb10d89"
+  }
+}

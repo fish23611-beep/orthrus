@@ -1,0 +1,23 @@
+{
+  "method": "THREATRACE",
+  "dataset": "THEIA_E5",
+  "seed": 2,
+  "source": "rerun_tuned",
+  "cell_id": "THREATRACE_THEIA_E5_S2",
+  "status": "DONE",
+  "selection_mode": "last_epoch",
+  "selected_epoch": 0,
+  "total_epochs": 1,
+  "configured_epochs": 12,
+  "num_submodels": 4,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "94d6db184bfbec9ec440ffd0bb93653c279931d6ba8754e004344ecb00d26b84",
+    "phase_telemetry.json": "b401b75c8379e4edfbe740bd5abdab0052ecb90053affa3f9d9274f397eaadb2",
+    "node_preds.npz": "cebb00df8244c234fd6f8ff2e234d0e4c42c328dc161d528b0ef1adc32681613",
+    "unified_eval.json": "899d718dfaa6e5b7adb42382ff87d63eca2212ebd0d34fc8bf6d9149fad52188",
+    "resources.json": "64a7b55779a1d2539dcaf659c7d8b16884732450ef78349f86ec3affd3294337",
+    "applied_splits.json": "45d145e9425792f98ddfeeca9208581656dfd19a9fe7ef7c31c3095efcd358d3",
+    "config_and_threshold.json": "ab52848ab93d1ee55b7e457a9d65319a71f2a9d49d4a7b20ad886eaef6dbc7a5"
+  }
+}

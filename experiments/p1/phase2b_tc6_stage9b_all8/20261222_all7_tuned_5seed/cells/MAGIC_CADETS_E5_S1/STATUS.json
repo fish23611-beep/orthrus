@@ -1,0 +1,23 @@
+{
+  "method": "MAGIC",
+  "dataset": "CADETS_E5",
+  "seed": 1,
+  "source": "rerun_default_fallback",
+  "cell_id": "MAGIC_CADETS_E5_S1",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "4d0a11efce2069fc65796afd764712cde5bdc4c19bceb3167a8bb5b132beaf5e",
+    "phase_telemetry.json": "fb859940428c10d68c160057bd93d68e70213d7dac5d222f386b1406aafd730d",
+    "node_preds.npz": "8b268c37485233ec12e796e74064fb431c389202104228e529400ca52aa667f0",
+    "unified_eval.json": "4d67e53b53be4e7c6e49f2214774ad93e33cd8766408281eb82163284a00e83c",
+    "resources.json": "00c7548d777523ed8d65bbf0fc84ccfd5b3e9a6a5dcecb7fc01b25cc0648f530",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "068a14c00cf53493465b7985bb5356198c74d678cd905bcb93e470ecab20748a"
+  }
+}

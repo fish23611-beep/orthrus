@@ -1,0 +1,23 @@
+{
+  "method": "NODLINK",
+  "dataset": "THEIA_E5",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "NODLINK_THEIA_E5_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 3,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "11a69ee794b4996d415919d0602586889b5d4eca9106477012c7e18af0fef0d7",
+    "phase_telemetry.json": "3d32c7e5cc7e3277eacae43cce5833163d2748dd2022f5456b524925c430c703",
+    "node_preds.npz": "83eee3464acded54e22748581fdd4f071254a728f997dc1838b0326886fec428",
+    "unified_eval.json": "78e8a885dfb6d6f7d6865e9892fd98c50b25cc60cf7315259e0df97025737eb8",
+    "resources.json": "35d995eccccc5311f78667473235e020747a3173641840aa2f2b2eacbfb2f9b9",
+    "applied_splits.json": "45d145e9425792f98ddfeeca9208581656dfd19a9fe7ef7c31c3095efcd358d3",
+    "config_and_threshold.json": "feec761587630bd4902e9d39193a1d99817cf49bcf9cbd34886401f890b78bec"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "method": "KAIROS",
+  "dataset": "CADETS_E3",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "KAIROS_CADETS_E3_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 3,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null
+}

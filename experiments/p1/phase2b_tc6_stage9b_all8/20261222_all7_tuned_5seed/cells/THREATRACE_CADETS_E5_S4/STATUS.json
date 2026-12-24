@@ -1,0 +1,23 @@
+{
+  "method": "THREATRACE",
+  "dataset": "CADETS_E5",
+  "seed": 4,
+  "source": "rerun_default_fallback",
+  "cell_id": "THREATRACE_CADETS_E5_S4",
+  "status": "DONE",
+  "selection_mode": "last_epoch",
+  "selected_epoch": 0,
+  "total_epochs": 1,
+  "configured_epochs": 12,
+  "num_submodels": 4,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "55f870bd19846ef1212b15011af2a8b18bba3555a1f12bd5dd013c75ead45413",
+    "phase_telemetry.json": "3241003f2cd9d5c710fc783eeb701df64a80091d982476318ab4cdfb7cdafce2",
+    "node_preds.npz": "ace9680af97ec0e441de30f778ff2e85968267b478ddad36a67ff65607552e8e",
+    "unified_eval.json": "cd6118289edb836cc43cdd36f660c01b42a14bcac527dbbd76d454311d727622",
+    "resources.json": "6c72c39a029294263b32c3da88cca3f3764ed0ca82a61616c6f461f99818ab6d",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "9d5ad0fc61b5ee353c4d8b077a57c651ba98734d377c30f55178324be41a285f"
+  }
+}

@@ -1,0 +1,150 @@
+row_type,method,ranking_name,dataset,seed,seed_coverage,adp_pidsmaker,adp_tie_safe,ap_full,oracle_mcc,note
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),THEIA_E3,0,1/5,0.086293,0.065524,0.010058,0.101081,Stage 7/8B S0 only (6/30 cells)
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),CADETS_E3,0,1/5,0.017369,0.017629,0.000818,0.018681,Stage 7/8B S0 only (6/30 cells)
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),CLEARSCOPE_E3,0,1/5,0.006717,0.006484,0.006515,0.078355,Stage 7/8B S0 only (6/30 cells)
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),THEIA_E5,0,1/5,0.055536,0.055536,0.001151,0.02833,Stage 7/8B S0 only (6/30 cells)
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),CADETS_E5,0,1/5,0.00042,0.000384,0.000137,0.009932,Stage 7/8B S0 only (6/30 cells)
+cell,THREATRACE,THREATRACE anomaly_score (PM6 B1),CLEARSCOPE_E5,0,1/5,0.00051,0.000476,0.000447,0.010014,Stage 7/8B S0 only (6/30 cells)
+macro_6ds_s0,THREATRACE,THREATRACE anomaly_score (PM6 B1),MACRO_6DS,0,6/30,0.027807,0.024339,0.003188,,S0 equal-weight 6-ds macro; Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),THEIA_E3,0,1/5,0.000259,0.000259,0.000172,0.004741,Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),CADETS_E3,0,1/5,0.005652,0.005652,0.002446,0.039212,Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),CLEARSCOPE_E3,0,1/5,0.018296,0.018296,0.011571,0.125977,Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),THEIA_E5,0,1/5,0.000867,0.000867,0.000478,0.020448,Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),CADETS_E5,0,1/5,0.577361,0.577361,0.010864,0.090165,Stage 7/8B S0 only (6/30 cells)
+cell,NODLINK,NODLINK anomaly_score (PM6 B1),CLEARSCOPE_E5,0,1/5,0.666747,0.666747,0.039581,0.197997,Stage 7/8B S0 only (6/30 cells)
+macro_6ds_s0,NODLINK,NODLINK anomaly_score (PM6 B1),MACRO_6DS,0,6/30,0.21153,0.21153,0.010852,,S0 equal-weight 6-ds macro; Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),THEIA_E3,0,1/5,0.943368,0.943368,0.110579,0.228832,Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),CADETS_E3,0,1/5,0.490947,0.447925,0.022586,0.144282,Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),CLEARSCOPE_E3,0,1/5,0.001296,0.001296,0.000992,0.03084,Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),THEIA_E5,0,1/5,0.085424,0.085424,0.018285,0.112529,Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),CADETS_E5,0,1/5,0.340642,0.329327,0.014039,0.092881,Stage 7/8B S0 only (6/30 cells)
+cell,MAGIC,MAGIC anomaly_score (PM6 B1),CLEARSCOPE_E5,0,1/5,0.131671,0.12496,0.024852,0.150676,Stage 7/8B S0 only (6/30 cells)
+macro_6ds_s0,MAGIC,MAGIC anomaly_score (PM6 B1),MACRO_6DS,0,6/30,0.332225,0.32205,0.031889,,S0 equal-weight 6-ds macro; Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),THEIA_E3,0,1/5,0.936866,0.936866,0.047853,0.18789,Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),CADETS_E3,0,1/5,0.041587,0.040678,0.002299,0.039196,Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),CLEARSCOPE_E3,0,1/5,0.004218,0.004159,0.002686,0.061124,Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),THEIA_E5,0,1/5,0.00508,0.005057,0.00129,0.034801,Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),CADETS_E5,0,1/5,0.015784,0.015163,0.002824,0.063934,Stage 7/8B S0 only (6/30 cells)
+cell,FLASH,FLASH anomaly_score (PM6 B1),CLEARSCOPE_E5,0,1/5,0.00107,0.001038,0.000568,0.01361,Stage 7/8B S0 only (6/30 cells)
+macro_6ds_s0,FLASH,FLASH anomaly_score (PM6 B1),MACRO_6DS,0,6/30,0.167434,0.16716,0.009587,,S0 equal-weight 6-ds macro; Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),THEIA_E3,0,1/5,0.017184,0.017098,0.0022,0.02919,Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),CADETS_E3,0,1/5,0.06084,0.060377,0.012316,0.097072,Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),CLEARSCOPE_E3,0,1/5,0.001239,0.001239,0.000837,0.023949,Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),THEIA_E5,0,1/5,0.019001,0.019001,0.001591,0.027237,Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),CADETS_E5,0,1/5,0.121932,0.118435,0.005286,0.070388,Stage 7/8B S0 only (6/30 cells)
+cell,KAIROS,KAIROS anomaly_score (PM6 B1),CLEARSCOPE_E5,0,1/5,0.333645,0.166777,0.018254,0.125162,Stage 7/8B S0 only (6/30 cells)
+macro_6ds_s0,KAIROS,KAIROS anomaly_score (PM6 B1),MACRO_6DS,0,6/30,0.092307,0.063821,0.006747,,S0 equal-weight 6-ds macro; Stage 7/8B S0 only (6/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,0,5/5,0.280838,0.280097,0.025034,0.149489,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,1,5/5,0.634234,0.637473,0.05013,0.1841,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,2,5/5,0.776106,0.758303,0.062589,0.190111,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,3,5/5,0.266306,0.266582,0.023419,0.159359,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,4,5/5,0.265352,0.265399,0.021355,0.139968,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E3,n=5/5,5/5,0.444567 ± 0.243205,0.441571 ± 0.237922,0.036505 ± 0.018697,,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,0,5/5,0.258695,0.25644,0.052425,0.258972,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,1,5/5,0.311091,0.299073,0.052463,0.280808,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,2,5/5,0.453257,0.445738,0.078194,0.339558,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,3,5/5,0.999868,0.999868,0.162954,0.333294,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,4,5/5,0.663536,0.655358,0.144981,0.327194,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E3,n=5/5,5/5,0.537289 ± 0.302390,0.531295 ± 0.304854,0.098203 ± 0.052367,,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,0,5/5,0.007549,0.007549,0.00148,0.038267,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,1,5/5,0.009059,0.008977,0.001567,0.039126,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,2,5/5,0.010068,0.009967,0.001816,0.04296,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,3,5/5,0.006383,0.006383,0.00151,0.039233,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,4,5/5,0.005092,0.005092,0.001667,0.042675,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E3,n=5/5,5/5,0.007630 ± 0.001999,0.007594 ± 0.001954,0.001608 ± 0.000136,,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,0,5/5,0.222176,0.222176,0.006936,0.080228,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,1,5/5,0.222176,0.222176,0.006941,0.080228,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,2,5/5,0.095192,0.095192,0.003204,0.052493,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,3,5/5,0.011448,0.011448,0.000812,0.01858,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,4,5/5,0.012857,0.012857,0.000788,0.019204,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),THEIA_E5,n=5/5,5/5,0.112770 ± 0.105472,0.112770 ± 0.105472,0.003736 ± 0.003084,,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,0,5/5,0.101971,0.060591,0.015248,0.125571,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,1,5/5,0.177364,0.121518,0.007526,0.077139,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,2,5/5,0.708317,0.246062,0.014851,0.116564,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,3,5/5,0.152761,0.110764,0.015909,0.128231,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,4,5/5,0.333317,0.179395,0.026687,0.156564,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),CADETS_E5,n=5/5,5/5,0.294746 ± 0.246794,0.143666 ± 0.071127,0.016044 ± 0.006854,,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,0,5/5,0.086973,0.083682,0.016176,0.122566,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,1,5/5,0.1898,0.16202,0.024916,0.148073,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,2,5/5,0.189793,0.162015,0.023703,0.140812,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,3,5/5,0.076482,0.076481,0.017029,0.1273,Native ORTHRUS VMO (30/30 cells)
+cell,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,4,5/5,0.189804,0.162023,0.022679,0.138618,Native ORTHRUS VMO (30/30 cells)
+dataset_mean_std,ORTHRUS,ORTHRUS node_max_score (VMO),CLEARSCOPE_E5,n=5/5,5/5,0.146570 ± 0.059309,0.129244 ± 0.044951,0.020901 ± 0.004014,,Native ORTHRUS VMO (30/30 cells)
+macro_6ds_s0,ORTHRUS,ORTHRUS node_max_score (VMO),MACRO_6DS,0,30/30,0.1597,0.151756,0.01955,,S0 equal-weight 6-ds macro; Native ORTHRUS VMO (30/30 cells)
+macro_6ds_5seed,ORTHRUS,ORTHRUS node_max_score (VMO),MACRO_6DS,n=5/5,30/30,0.257262 ± 0.075643,0.227690 ± 0.049765,0.029500 ± 0.007648,,5-seed equal-weight 6-ds macro; Native ORTHRUS VMO (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,0,5/5,0.461454,0.447798,0.058809,0.277493,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,1,5/5,0.470504,0.450673,0.050244,0.25254,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,2,5/5,0.35286,0.347793,0.034341,0.161556,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,3,5/5,0.599916,0.542327,0.074718,0.302479,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,4,5/5,0.592508,0.531034,0.077736,0.292869,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E3,n=5/5,5/5,0.495448 ± 0.103009,0.463925 ± 0.078379,0.059170 ± 0.017908,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,0,5/5,0.237323,0.231277,0.042902,0.19906,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,1,5/5,0.27211,0.256419,0.045625,0.226027,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,2,5/5,0.195149,0.191383,0.030816,0.19906,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,3,5/5,0.238899,0.227121,0.041784,0.19906,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,4,5/5,0.389193,0.408019,0.073359,0.210779,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E3,n=5/5,5/5,0.266535 ± 0.073806,0.262844 ± 0.084404,0.046897 ± 0.015832,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,0,5/5,0.006434,0.006434,0.000468,0.011839,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,1,5/5,0.007386,0.007386,0.000788,0.020384,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,2,5/5,0.006431,0.006431,0.000837,0.024662,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,3,5/5,0.005728,0.005728,0.00048,0.011092,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,4,5/5,0.006832,0.006832,0.000475,0.012241,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E3,n=5/5,5/5,0.006562 ± 0.000608,0.006562 ± 0.000608,0.000610 ± 0.000186,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,0,5/5,0.00649,0.00649,0.000469,0.014434,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,1,5/5,0.060568,0.060568,0.001955,0.041852,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,2,5/5,0.399954,0.399954,0.01189,0.107657,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,3,5/5,0.033287,0.033287,0.001384,0.031,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,4,5/5,0.18178,0.18178,0.005528,0.072562,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),THEIA_E5,n=5/5,5/5,0.136416 ± 0.161848,0.136416 ± 0.161848,0.004245 ± 0.004685,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,0,5/5,0.017014,0.015644,0.001146,0.032453,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,1,5/5,0.004934,0.004871,0.001839,0.045115,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,2,5/5,0.101386,0.063321,0.001779,0.03187,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,3,5/5,0.003581,0.003577,0.000871,0.028492,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,4,5/5,0.018501,0.018501,0.001112,0.033359,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CADETS_E5,n=5/5,5/5,0.029083 ± 0.040984,0.021183 ± 0.024441,0.001349 ± 0.000433,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,0,5/5,0.174784,0.149915,0.032398,0.166728,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,1,5/5,0.121925,0.1145,0.027125,0.166728,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,2,5/5,0.130783,0.123206,0.028043,0.1747,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,3,5/5,0.141904,0.136857,0.031697,0.181486,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,4,5/5,0.137333,0.137394,0.029252,0.179137,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+dataset_mean_std,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),CLEARSCOPE_E5,n=5/5,5/5,0.141346 ± 0.020145,0.132374 ± 0.013752,0.029703 ± 0.002283,,Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+macro_6ds_s0,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),MACRO_6DS,0,30/30,0.150583,0.142926,0.022699,,S0 equal-weight 6-ds macro; Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+macro_6ds_5seed,VELOX_UNIFIED,VELOX anomaly_score (PM6 unified),MACRO_6DS,n=5/5,30/30,0.179232 ± 0.029643,0.170551 ± 0.029952,0.023662 ± 0.004975,,5-seed equal-weight 6-ds macro; Stage 8B/9B Unified PM6 velox.yml (30/30 cells)
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,0,5/5,0.999916,0.999916,0.115779,0.264406,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,1,5/5,0.999916,0.999916,0.117544,0.24542,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,2,5/5,0.999916,0.999916,0.1014,0.24542,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,3,5/5,0.999916,0.999916,0.113161,0.241667,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,4,5/5,0.999916,0.999916,0.127538,0.240438,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E3,n=5/5,5/5,0.999916 ± 0.000000,0.999916 ± 0.000000,0.115084 ± 0.009389,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,0,5/5,0.53847,0.484307,0.080022,0.24563,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,1,5/5,0.490463,0.500573,0.058883,0.179909,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,2,5/5,0.515981,0.53105,0.071493,0.221053,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,3,5/5,0.486943,0.465229,0.097952,0.303047,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,4,5/5,0.572044,0.596212,0.086946,0.240453,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E3,n=5/5,5/5,0.520780 ± 0.035454,0.515474 ± 0.051184,0.079059 ± 0.014869,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,0,5/5,0.032074,0.032074,0.013421,0.115894,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,1,5/5,0.055372,0.055372,0.01847,0.130111,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,2,5/5,0.032074,0.032074,0.013699,0.125713,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,3,5/5,0.039816,0.039816,0.013316,0.121384,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,4,5/5,0.055372,0.055372,0.018264,0.122555,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E3,n=5/5,5/5,0.042942 ± 0.011779,0.042942 ± 0.011779,0.015434 ± 0.002682,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,0,5/5,0.333287,0.333287,0.008285,0.098272,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,1,5/5,0.399954,0.399954,0.011241,0.107657,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,2,5/5,0.222176,0.222176,0.006303,0.080228,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,3,5/5,0.199954,0.199954,0.005745,0.076108,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,4,5/5,0.285668,0.285668,0.008217,0.090978,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),THEIA_E5,n=5/5,5/5,0.288208 ± 0.081662,0.288208 ± 0.081662,0.007958 ± 0.002156,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,0,5/5,0.67923,0.67923,0.030258,0.112792,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,1,5/5,0.71873,0.71873,0.031266,0.116394,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,2,5/5,0.693731,0.690258,0.042162,0.144253,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,3,5/5,0.732125,0.732125,0.029382,0.109331,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,4,5/5,0.999983,0.999983,0.041851,0.156171,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CADETS_E5,n=5/5,5/5,0.764760 ± 0.133111,0.764065 ± 0.133583,0.034984 ± 0.006446,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,0,5/5,0.449704,0.449915,0.07787,0.233413,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,1,5/5,0.535287,0.535591,0.105917,0.282853,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,2,5/5,0.447894,0.447966,0.070375,0.238668,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,3,5/5,0.628016,0.628282,0.103985,0.252957,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+cell,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,4,5/5,0.447407,0.447227,0.053573,0.166626,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+dataset_mean_std,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),CLEARSCOPE_E5,n=5/5,5/5,0.501662 ± 0.080047,0.501796 ± 0.080168,0.082344 ± 0.022445,,"Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+macro_6ds_s0,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),MACRO_6DS,0,30/30,0.505447,0.496455,0.054273,,"S0 equal-weight 6-ds macro; Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"
+macro_6ds_5seed,MSTC_R_activity05,R_activity05 (shared ranking reused from Stage 9D),MACRO_6DS,n=5/5,30/30,0.519711 ± 0.028409,0.518733 ± 0.031104,0.055811 ± 0.003582,,"5-seed equal-weight 6-ds macro; Shared continuous ranking for \methodMain and \methodLowFP (30/30 cells, reused from 9D adp_ablation30.csv)"

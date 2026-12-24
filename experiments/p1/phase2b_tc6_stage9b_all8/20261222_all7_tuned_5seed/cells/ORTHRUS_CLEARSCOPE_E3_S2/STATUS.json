@@ -1,0 +1,23 @@
+{
+  "method": "ORTHRUS",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 2,
+  "source": "rerun_tuned",
+  "cell_id": "ORTHRUS_CLEARSCOPE_E3_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "59c3ddbf858f245d49c70e9208e5d41241f3affb260447a0c6b3ee9f6eed86d0",
+    "phase_telemetry.json": "ad60736a45445dc9d5ed1a233ed8ff6bd778b5197b9cd10eca063b26a7c8bfdf",
+    "node_preds.npz": "31950b8d1455860db68d0f43e498e76a43f7ec557f6a3f7a58b018965765af5c",
+    "unified_eval.json": "b0849b62d47bbe70b6229e4ddb3a39c589300a0ee56f5551932c0a0fd87ce2e6",
+    "resources.json": "16cbd2beb142c709675042a6060c36e3e0e12d7bb75cc9e2ecc66d294c22111b",
+    "applied_splits.json": "683f1be90b9b387908be35be5f67054df309d68fe5d9d11bcb361f53ab322d81",
+    "config_and_threshold.json": "7be578107b17c8d13689007560bcdc0e5e8ea58cd5b880c3965980a5ac4bb365"
+  }
+}

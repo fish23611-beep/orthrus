@@ -1,0 +1,23 @@
+{
+  "method": "FLASH",
+  "dataset": "CLEARSCOPE_E5",
+  "seed": 3,
+  "source": "rerun_tuned",
+  "cell_id": "FLASH_CLEARSCOPE_E5_S3",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "762c5dffdee0094ed1d4199bc8f0eb5c17ae8ec041d78bb1a3969f8d4a2be3f6",
+    "phase_telemetry.json": "137274154a33c6e06d41d1f97c5a5579dca198b38ed1f9f7c454454df5e541fd",
+    "node_preds.npz": "7d5321b2ad65fc995acf3a7090c7d56c57300143cc827289a5453d27ded128a8",
+    "unified_eval.json": "98de78044cdc1d2369617d8f0e79819a34146de723a67abbf690be610066dc40",
+    "resources.json": "457d2189bafd9be2c9724e67ed3ccdcaf0e88e454cf8f9e4698cd6e5ff178061",
+    "applied_splits.json": "9d35a0fc4ed62fe7cb14c49b0faea5cac51e430aaf298f9b71bf7fd64346d84a",
+    "config_and_threshold.json": "218f45644108293435b24c2cf51db2e8ca33bae3a5dda0186acd5db8e9c3e70d"
+  }
+}

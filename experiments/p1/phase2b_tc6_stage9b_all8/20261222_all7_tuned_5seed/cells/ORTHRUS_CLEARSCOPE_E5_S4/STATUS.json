@@ -1,0 +1,13 @@
+{
+  "method": "ORTHRUS",
+  "dataset": "CLEARSCOPE_E5",
+  "seed": 4,
+  "source": "rerun_tuned",
+  "cell_id": "ORTHRUS_CLEARSCOPE_E5_S4",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null
+}

@@ -1,0 +1,23 @@
+{
+  "method": "VELOX",
+  "dataset": "CADETS_E5",
+  "seed": 0,
+  "source": "rerun_default_fallback",
+  "cell_id": "VELOX_CADETS_E5_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "00b79f5f36d10edf5e559bf82848501cfa8ac702efcc31bf351b919a0ea70b63",
+    "phase_telemetry.json": "044d186f19a32807256701b269026172e16fa8f28f34a0a3f85447848c0ecc86",
+    "node_preds.npz": "c5a78ce3929976f90dba06bfc8c2eef825da3bb7bce39dbc50e27a9f8f5c22a1",
+    "unified_eval.json": "c7fb306aa2144f2ae7d2e362a8af094112fcf205e93a810103a184920234125d",
+    "resources.json": "398c31b34d59ba3423bb10c92bc94e59105c94bf63329493ee49e8fa440d8626",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "253f006ea84c638ce1dcdf654952282138d8d6cd8e099d72a9c4eb151f4098b9"
+  }
+}

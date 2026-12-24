@@ -1,0 +1,23 @@
+{
+  "method": "FLASH",
+  "dataset": "CADETS_E5",
+  "seed": 2,
+  "source": "rerun_default_fallback",
+  "cell_id": "FLASH_CADETS_E5_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "68eb34f4c3599735f7b39a3cdb5d5a785405be7c3d9df5e0d13978ebecf4fb3f",
+    "phase_telemetry.json": "7fa20bc7ba3bd652187055c8f6bab7fe3e2eb327feef05b5209cd1f400b55ab8",
+    "node_preds.npz": "036deac0f0a45f78db49d49d1b6f9a6678fc608e2e8541b5c9ee56ce83ead1b1",
+    "unified_eval.json": "0c4d0f0245734871b380aa191e649475e3e32da7be64e59558a25a4e726c0141",
+    "resources.json": "72d246a4a3425b9fab50495aa84e2c87e36ef90a3246a4e63895d1ddf1321111",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "14470935d02946a139a81f988baf8cf88d888ee37e4c11fc78ca532ca47fbb50"
+  }
+}

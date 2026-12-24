@@ -1,0 +1,23 @@
+{
+  "method": "MAGIC",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 1,
+  "source": "rerun_tuned",
+  "cell_id": "MAGIC_CLEARSCOPE_E3_S1",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "d037c51467d137f71474044a254c2a58b98577dc33406660cf0e08f06fb6087d",
+    "phase_telemetry.json": "fe15d71710d1091654047c4881c4cf681dd70ea9203f76c692e38be51a8ffb70",
+    "node_preds.npz": "088fc71d0c64e4da7a6cebb7a3682d238a45eeac9181c07709abf39583fb5909",
+    "unified_eval.json": "298dc16c427d4c8368372b7838722d57f07228b313b32016f2af9c6d6d8fc8a4",
+    "resources.json": "e719a93ca318202b71fd056ec2775bf05e73c8dc7dbbb17ff6e5af48db6ec712",
+    "applied_splits.json": "683f1be90b9b387908be35be5f67054df309d68fe5d9d11bcb361f53ab322d81",
+    "config_and_threshold.json": "2b79f4dee7b1ed0f20ac47a28eb918c97d5d8da981e690e1942553f4ab9834b1"
+  }
+}

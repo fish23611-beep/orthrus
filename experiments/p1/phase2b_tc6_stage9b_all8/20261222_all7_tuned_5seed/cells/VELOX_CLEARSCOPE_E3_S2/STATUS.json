@@ -1,0 +1,23 @@
+{
+  "method": "VELOX",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 2,
+  "source": "rerun_tuned",
+  "cell_id": "VELOX_CLEARSCOPE_E3_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 9,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "1079f6092c0ff5574caca95f7d7cdfc1263f658158ef38259d48330aa27b1cd6",
+    "phase_telemetry.json": "209d38354f03ce159e37692a99aa42b22b4fd6962e29a91827f6c31ca6c74e31",
+    "node_preds.npz": "1f20ac97c2f9d2f53de8d2cc909ee773534cb4faa10a88a213db35099a3f7e8f",
+    "unified_eval.json": "46d369475a538b62f4167b90c58eee761861d46cbb95b5ea5861e040ffc703ee",
+    "resources.json": "a0964b8bba7e0f79dc44d4b9d11e97e08988dc8e3fc7f938d1c0dc721611b629",
+    "applied_splits.json": "683f1be90b9b387908be35be5f67054df309d68fe5d9d11bcb361f53ab322d81",
+    "config_and_threshold.json": "a5dcc23dbd4960aed7c57b7deb8b2511ae3534fd5e6794102498c79d79d23904"
+  }
+}

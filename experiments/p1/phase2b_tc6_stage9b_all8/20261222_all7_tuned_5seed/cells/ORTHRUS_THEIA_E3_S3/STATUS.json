@@ -1,0 +1,23 @@
+{
+  "method": "ORTHRUS",
+  "dataset": "THEIA_E3",
+  "seed": 3,
+  "source": "rerun_tuned",
+  "cell_id": "ORTHRUS_THEIA_E3_S3",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "9446b7767736a038ff6725caf96ef954f27bf490da8db8fe7e771d3f954a1404",
+    "phase_telemetry.json": "98d51bc351c35164a999193f27f06ad931c6e742a37dd2c9a0077839a2c02714",
+    "node_preds.npz": "1422028e3703f008519720a95c00b3bbc4047a2feb7140c920199400b37ca2fa",
+    "unified_eval.json": "f1ee49be3b30e7452bc6f43e4481bf4f810a3f23aaf8e2e46dc85bd35b85af3e",
+    "resources.json": "ada07de87eb6ef392f82e9351ef85c6de2a456ce32108c43da0dac6d32ca3b53",
+    "applied_splits.json": "5461ac397116ed885e78c92e08c9941d7c5c5d640381f5d167de2b341bcf9d8f",
+    "config_and_threshold.json": "0a421e197fdb4eee8024f8327830fe7d1ec634498fe9914d7310243c3d3b40eb"
+  }
+}

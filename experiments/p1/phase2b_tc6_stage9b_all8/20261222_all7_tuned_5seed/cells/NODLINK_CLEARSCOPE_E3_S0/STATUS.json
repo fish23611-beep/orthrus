@@ -1,0 +1,23 @@
+{
+  "method": "NODLINK",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "NODLINK_CLEARSCOPE_E3_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "6364cb3f7c930b43577133d05334beba7112c768f12407f1ecf4f0e2ab698165",
+    "phase_telemetry.json": "8b19a2a91a9d062428edc6c387164b55b326e651291687a68c171177a74364ff",
+    "node_preds.npz": "714d7d28c10ae143e623bd9fad31de8630a09cb70e674e1c46fe6c288fd39a13",
+    "unified_eval.json": "70d766170a6695455666833e5dfe4f6faf625399582feded5ee64e43cf10a6cf",
+    "resources.json": "7e734f3b824667c6b734803190276b77e27888ffde43b5b512356c73f4702f89",
+    "applied_splits.json": "683f1be90b9b387908be35be5f67054df309d68fe5d9d11bcb361f53ab322d81",
+    "config_and_threshold.json": "50cd711d69e35bcbc4c9c801e47c019b7dba4b44a35b8c5d8dc238dc23207c9b"
+  }
+}

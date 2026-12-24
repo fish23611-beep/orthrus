@@ -1,0 +1,13 @@
+{
+  "method": "VELOX",
+  "dataset": "THEIA_E5",
+  "seed": 2,
+  "source": "rerun_tuned",
+  "cell_id": "VELOX_THEIA_E5_S2",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null
+}

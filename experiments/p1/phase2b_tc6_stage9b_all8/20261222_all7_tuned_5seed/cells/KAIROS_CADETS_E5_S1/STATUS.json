@@ -1,0 +1,23 @@
+{
+  "method": "KAIROS",
+  "dataset": "CADETS_E5",
+  "seed": 1,
+  "source": "reused_b1_identical",
+  "cell_id": "KAIROS_CADETS_E5_S1",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "d24f33de6b0bc3f99eec27ab80746d679ced2784781f854afbea5e455e481f56",
+    "phase_telemetry.json": "70f880c8ba73a5acf042f22392f5a2a222d1e0976458ec5b2ab8cb1fcc611f45",
+    "node_preds.npz": "7c1d46c6d5164c64c713afc5b9b68089efbc0f4388a546cf7950bb086770db31",
+    "unified_eval.json": "0bc3135ac928aa390c5a45b56d986f54cbfa23f8c8472c15c25ecec67c48f950",
+    "resources.json": "92ed5469fb9700e808bc193b1342ab88b73db6a14027c3b45992f85be127efd7",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "938581a6fad4c9f3d60d2c91117239bdd06c951337457255eae68e05fe24c293"
+  }
+}

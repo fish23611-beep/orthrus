@@ -1,0 +1,23 @@
+{
+  "method": "NODLINK",
+  "dataset": "CADETS_E5",
+  "seed": 0,
+  "source": "reused_b1_identical",
+  "cell_id": "NODLINK_CADETS_E5_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 9,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "6e47df22e04ddf19f3a16a4b6a8b212da9a341f9a5b221a5abe58e7dcb180134",
+    "phase_telemetry.json": "ea6e7a443d32e86a41283449ca6c462dcfca827e74e38fce6a787879fba11393",
+    "node_preds.npz": "4ddba7534e5d19e3bcc60ca931f11a4df164841879e93e441ef8b0af94edc218",
+    "unified_eval.json": "3b320cad26753b1feb92e7b4509a5764e2c2138a09de77e9491d4f0ecc086616",
+    "resources.json": "cf1eb66de1cd0d3c72ec791d04fe1c4b7b46cc1f5fddbdf943a4d182b5014a23",
+    "applied_splits.json": "4305fac5229f0207c3d13a962c9040ed0012addd3af78c184119cabdda28c49d",
+    "config_and_threshold.json": "b843ca699e92d0892adb5669243c5493d4b8391cb0c2b2486bb90f7562eb1d23"
+  }
+}

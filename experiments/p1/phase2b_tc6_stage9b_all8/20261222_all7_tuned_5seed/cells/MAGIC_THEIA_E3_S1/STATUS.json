@@ -1,0 +1,23 @@
+{
+  "method": "MAGIC",
+  "dataset": "THEIA_E3",
+  "seed": 1,
+  "source": "rerun_tuned",
+  "cell_id": "MAGIC_THEIA_E3_S1",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "8fb90f880082b6ce8ab9c4efee7f1bf3f23c891d05b2d0550063b3b569ad7647",
+    "phase_telemetry.json": "80349a8367e60cd2747d710172a415dcc6fb512b37ef5f8d7875ce3ead79877d",
+    "node_preds.npz": "70041b5a7aeae765da6dde511a3a2479d9c938be168546e9193db84770223c3b",
+    "unified_eval.json": "c1ee9fb1144717f1725ebd1b85fd7dea96154ccc093560c6bf9779df6896ffa9",
+    "resources.json": "7a92d33f5843605e1283c3c2080daaded879b08cb1dfae4ae35fc986d0455cc5",
+    "applied_splits.json": "5461ac397116ed885e78c92e08c9941d7c5c5d640381f5d167de2b341bcf9d8f",
+    "config_and_threshold.json": "ee164a8164114a65fba96e2374e569c4faf641c05266e162e046ddf6622bc13c"
+  }
+}

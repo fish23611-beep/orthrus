@@ -1,0 +1,23 @@
+{
+  "method": "THREATRACE",
+  "dataset": "CADETS_E3",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "THREATRACE_CADETS_E3_S0",
+  "status": "DONE",
+  "selection_mode": "last_epoch",
+  "selected_epoch": 0,
+  "total_epochs": 1,
+  "configured_epochs": 12,
+  "num_submodels": 4,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "3b4951e14f8deaa8502408be32877d55e21b535b65c359f95e6d6c9ac3362894",
+    "phase_telemetry.json": "a150643e867996f4f6ef8e62dd78eed4412b3885692466a85917fe23a9683abe",
+    "node_preds.npz": "d4506475d3dfc7bb0feba35e568c8e2a2113ddafa57b18349a2137ac82919446",
+    "unified_eval.json": "80b9acf9f29113cba5d80bd2354898a6178c6882a7db41b46c256c80675fdb44",
+    "resources.json": "63b03c1588e45f84eadae783d8f5b351264bf8cc974f16f6cf651c9d2c080ea4",
+    "applied_splits.json": "ee025ab848233919efb82a9d1185c88ded51760f7482f99ceb5fbd82d92f7075",
+    "config_and_threshold.json": "b0385f12dd7f78fdf13558b3577a64876f5ca0a02d40649ebc7c32d2784a1260"
+  }
+}

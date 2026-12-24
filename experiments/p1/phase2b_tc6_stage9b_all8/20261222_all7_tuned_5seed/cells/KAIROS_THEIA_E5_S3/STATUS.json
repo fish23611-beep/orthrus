@@ -1,0 +1,23 @@
+{
+  "method": "KAIROS",
+  "dataset": "THEIA_E5",
+  "seed": 3,
+  "source": "rerun_tuned",
+  "cell_id": "KAIROS_THEIA_E5_S3",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 0,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "5ad22936c7364383eac3ac95d2dc02f91624c6f23283377e6b7eadffa154b891",
+    "phase_telemetry.json": "efdba6a85d9c68973d86d77c04d192c2a5d278784d2cf0609743fb20f79203a4",
+    "node_preds.npz": "4abca2b1eff4ae0a08eadc70d6a2d9a6faf7f4b4e275c64d7ee8b707273f185c",
+    "unified_eval.json": "69ce904d4fb073040fd2a09999e715ff9269870c49fcd7abbf3f88252150339b",
+    "resources.json": "a8c0e4cb6d4bd286daf3ec3e22f04bc74dd112d63a694e69a2948bc395a9ac8a",
+    "applied_splits.json": "45d145e9425792f98ddfeeca9208581656dfd19a9fe7ef7c31c3095efcd358d3",
+    "config_and_threshold.json": "55863de802d6bbb803d7b0c46d26e4f3c1dbe89012461a122e871c98d242d490"
+  }
+}

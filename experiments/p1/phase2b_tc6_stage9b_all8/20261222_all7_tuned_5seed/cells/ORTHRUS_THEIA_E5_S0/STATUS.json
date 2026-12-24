@@ -1,0 +1,23 @@
+{
+  "method": "ORTHRUS",
+  "dataset": "THEIA_E5",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "ORTHRUS_THEIA_E5_S0",
+  "status": "DONE",
+  "selection_mode": "min_val_loss",
+  "selected_epoch": 11,
+  "total_epochs": 12,
+  "configured_epochs": 12,
+  "num_submodels": null,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "be2668ac3c7738b9f4a8cd8296e9ce6edd082f677425b20664b303fe3dbc6843",
+    "phase_telemetry.json": "c050b0004bd476c0777d63b4d8cc994a9a00b92d497dd0a1a8fd2b8b43bfec58",
+    "node_preds.npz": "13fae3494e64e4b259ff6d1894fcb62c306688721dbcce9256996c55197f94c5",
+    "unified_eval.json": "6ea7dd5635351a8ebafd48a722f486ecfc04dc8ffc349c10bf4c319694d23e89",
+    "resources.json": "26e5c64764161b468bd629d0c452cf3ac2b8a63c526d877cbed21b6df592d87b",
+    "applied_splits.json": "45d145e9425792f98ddfeeca9208581656dfd19a9fe7ef7c31c3095efcd358d3",
+    "config_and_threshold.json": "572c88bd26cd4ecd382b9bf65eb99ce7909950ea97e805def9956f7ecbcb3d16"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "method": "THREATRACE",
+  "dataset": "CLEARSCOPE_E5",
+  "seed": 0,
+  "source": "rerun_tuned",
+  "cell_id": "THREATRACE_CLEARSCOPE_E5_S0",
+  "status": "DONE",
+  "selection_mode": "last_epoch",
+  "selected_epoch": 0,
+  "total_epochs": 1,
+  "configured_epochs": 12,
+  "num_submodels": 6,
+  "config_diff": {},
+  "hashes": {
+    "run_config.yml": "d773e76ef8936824056a6b67eeb281ec84bbb6b07ead71b350474c0f5ba0b3ea",
+    "phase_telemetry.json": "c1e941ed869db0b5a0a4fc3b006b7a4cd580973caf532357d4b549b1b524897b",
+    "node_preds.npz": "8e695bc64ff09b1d0588f62f8496d3a5d6afd93a105cc7e18d0f350a578becbe",
+    "unified_eval.json": "6a49c85861ca3c31e99ec3fdb5b2f4174e5bbdecf3f6b71f6250bf2062a2287c",
+    "resources.json": "819d2d8660c68a879f4e85d7f0640e145ce9b212d3d451d4aa4d26494760cbfa",
+    "applied_splits.json": "9d35a0fc4ed62fe7cb14c49b0faea5cac51e430aaf298f9b71bf7fd64346d84a",
+    "config_and_threshold.json": "c14eb4aeb5b765bc0b0c558d3f64893c5db48f63421d8d6cbd1a1a9fe5da7ad8"
+  }
+}
