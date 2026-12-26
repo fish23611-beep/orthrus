@@ -1,0 +1,118 @@
+{
+  "backend_cells_sha256": "e3001b5c6dd05fbc4e38e6c0f476b1763e1a38af601693c529105f8c1124b162",
+  "generated_at": "2026-12-25T11:04:21",
+  "verified": true,
+  "datasets": {
+    "THEIA_E3": {
+      "dataset": "THEIA_E3",
+      "seed": 0,
+      "C": {
+        "TP": 48,
+        "FP": 24,
+        "t1_TP": 48,
+        "t1_FP": 20,
+        "t2_TP": 0,
+        "t2_FP": 4,
+        "thr": 4.7425985007206855,
+        "tau": 5.6042327880859375,
+        "tw": 2.869354724884033,
+        "MCC": 0.520695,
+        "alerts_sha256": "dd5af6158a4d4333d8eb00b6f6942a4f50524620945ed9ba3c523d810fd4e1fc"
+      },
+      "C - H-floor": {
+        "TP": 47,
+        "FP": 22,
+        "t1_TP": 47,
+        "t1_FP": 18,
+        "t2_TP": 0,
+        "t2_FP": 4,
+        "thr": 4.952207651002293,
+        "tau": 6.123805999755859,
+        "tw": 2.869354724884033,
+        "MCC": 0.520814,
+        "alerts_sha256": "ee17f1217b62f255709a006bce1e1dcf8e4e83d6abfb38488debd4a4293c3058"
+      },
+      "n_ben_eval": 699177,
+      "n_mal_eval": 118,
+      "n_ben_pos": 185,
+      "n_mal_pos": 83,
+      "mal_pos_max": 10.715225906863541,
+      "ben_pos_max": 9.367652323194154,
+      "replay_sec": 18.15
+    },
+    "CADETS_E3": {
+      "dataset": "CADETS_E3",
+      "seed": 0,
+      "C": {
+        "TP": 29,
+        "FP": 6,
+        "t1_TP": 29,
+        "t1_FP": 6,
+        "t2_TP": 0,
+        "t2_FP": 0,
+        "thr": 4.253300666809082,
+        "tau": 4.253300666809082,
+        "tw": 2.744631052017212,
+        "MCC": 0.577623,
+        "alerts_sha256": "fbc1459278c7c95930a85156c05c3620e78cc0a262e2611778ac3a31be6d355e"
+      },
+      "C - H-floor": {
+        "TP": 29,
+        "FP": 6,
+        "t1_TP": 29,
+        "t1_FP": 6,
+        "t2_TP": 0,
+        "t2_FP": 0,
+        "thr": 4.253300666809082,
+        "tau": 4.253300666809082,
+        "tw": 2.744631052017212,
+        "MCC": 0.577623,
+        "alerts_sha256": "fbc1459278c7c95930a85156c05c3620e78cc0a262e2611778ac3a31be6d355e"
+      },
+      "n_ben_eval": 273398,
+      "n_mal_eval": 72,
+      "n_ben_pos": 37,
+      "n_mal_pos": 38,
+      "mal_pos_max": 7.750877131880584,
+      "ben_pos_max": 6.751926287151822,
+      "replay_sec": 37.39
+    },
+    "THEIA_E5": {
+      "dataset": "THEIA_E5",
+      "seed": 0,
+      "C": {
+        "TP": 10,
+        "FP": 4,
+        "t1_TP": 10,
+        "t1_FP": 1,
+        "t2_TP": 0,
+        "t2_FP": 3,
+        "thr": 5.30246639251709,
+        "tau": 5.929173946380615,
+        "tw": 2.823702812194824,
+        "MCC": 0.321721,
+        "alerts_sha256": "c054d3dea6a1092313c8469a0fbfd2974a6fd0ef312f1f4d0e1af9a2f67fc1bf"
+      },
+      "C - H-floor": {
+        "TP": 0,
+        "FP": 0,
+        "t1_TP": 0,
+        "t1_FP": 0,
+        "t2_TP": 0,
+        "t2_FP": 0,
+        "thr": 10.659330368041992,
+        "tau": 12.760462760925293,
+        "tw": 2.823702812194824,
+        "MCC": 0.0,
+        "alerts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n_ben_eval": 747383,
+      "n_mal_eval": 69,
+      "n_ben_pos": 3,
+      "n_mal_pos": 11,
+      "mal_pos_max": 9.915940038856121,
+      "ben_pos_max": 6.262258250692031,
+      "replay_sec": 24.32
+    }
+  }
+}

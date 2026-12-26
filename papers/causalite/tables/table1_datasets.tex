@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\renewcommand{\thetable}{I}
+\centering
+\caption{Benchmark datasets and strict forward temporal splits (US/Eastern). Raw non-self-loop audit events under the unified 10-relation schema aggregate into 57.69M / 18.25M / 58.56M 900\,s interval edges across Train / Val / Test, evaluated over the canonical 5,127,532-entity universe with 474 ground-truth nodes across 12 attack scenarios.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llcccrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{OS} & \textbf{Train Dates} & \textbf{Val.\ Date} & \textbf{Test Dates} & \textbf{\#Events (Train / Val / Test)} & \textbf{\#Eval Nodes} & \textbf{\#GT} & \textbf{\#Attacks} \\
+\midrule
+\texttt{E3-THEIA} & Linux & 04-02--05 & 04-09 & 04-10, 12--13 & 14.72M / 699k / 17.14M & 699,295 & 118 & 2 \\
+\texttt{E3-CADETS} & FreeBSD & 04-02--04 & 04-05 & 04-06, 11--13 & 3.29M / 1.69M / 6.59M & 273,470 & 72 & 3 \\
+\texttt{E3-CLEARSCOPE} & Android & 04-02--05, 07--09 & 04-10 & 04-11--12 & 7.65M / 2.49M / 3.24M & 111,394 & 41 & 1 \\
+\texttt{E5-THEIA} & Linux & 05-08--10 & 05-11 & 05-14--15 & 23.33M / 6.59M / 26.24M & 747,452 & 69 & 1 \\
+\texttt{E5-CADETS} & FreeBSD & 05-08--09, 11 & 05-12 & 05-16--17 & 179.88M / 71.72M / 150.71M & 3,145,196 & 123 & 2 \\
+\texttt{E5-CLEARSCOPE} & Android & 05-08--09 & 05-11 & 05-14--15, 17 & 47.61M / 100k / 35.58M & 150,725 & 51 & 3 \\
+\midrule
+\textbf{Total} & 3 OSes & --- & --- & --- & \textbf{276.47M / 83.28M / 239.49M} & \textbf{5,127,532} & \textbf{474} & \textbf{12} \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\renewcommand{\thetable}{VI-B}
+\centering
+\caption{Cross-system end-to-end runtime and memory comparison averaged across all six datasets (tuned baselines across five seeds vs.\ end-to-end \textsc{CausaLite} covering training, validation calibration, and streaming test). Host RSS ($\mathrm{GB} = \mathrm{MiB}/1024$) and end-to-end wall time follow identical definitions across all eight systems. $^\dagger$Baseline VRAM reflects \texttt{nvidia-smi} process memory (including CUDA runtime context), whereas \textsc{CausaLite} reports PyTorch allocated VRAM ($43.4$--$389.7$\,MiB; reserved $52.0$--$428.0$\,MiB).}
+\label{tab:eff_cross}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Mean Wall (s)}$\downarrow$ & \textbf{Max Wall (s)}$\downarrow$ & \textbf{Mean RSS GB (MiB)}$\downarrow$ & \textbf{Peak RSS (GB)}$\downarrow$ & \textbf{Mean VRAM (MiB)} & \textbf{Peak VRAM (MiB)} & \textbf{Macro MCC}$\uparrow$ \\
+\midrule
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & 373.1 & 1,320.9 & 9.19 (9,416) & 23.45 & 773.3 & 992.0 & 0.0063 \\
+\sysbox{sysNodLink}\textsc{NodLink} & 1,120.6 & 5,602.7 & 12.59 (12,891) & 47.11 & 4,742.9 & 18,596.0 & 0.0211 \\
+\sysbox{sysMagic}\textsc{Magic} & 486.5 & 1,808.7 & 11.70 (11,982) & 38.41 & 1,580.1 & 3,212.0 & 0.0199 \\
+\sysbox{sysFlash}\textsc{Flash} & 825.4 & 2,429.9 & 11.00 (11,263) & 29.26 & 802.7 & 970.0 & 0.0000 \\
+\sysbox{sysKairos}\textsc{Kairos} & 2,021.4 & 10,424.7 & 13.52 (13,847) & 46.58 & 6,246.1 & 14,470.0 & 0.0171 \\
+\sysbox{sysOrthrus}\textsc{Orthrus} & 2,219.7 & 8,896.2 & 12.90 (13,212) & 40.88 & 3,678.2 & 9,734.0 & 0.0375 \\
+\sysbox{sysVelox}\textsc{Velox} & 1,379.8 & 4,531.4 & 9.69 (9,923) & 30.95 & 1,590.9 & 4,552.0 & 0.0974 \\
+\midrule
+\sysbox{sysCausaLite}\textbf{\textsc{CausaLite}} & \textbf{98.8} (42.3 test) & \textbf{423.3} & \textbf{5.48} (5,617) & \textbf{19.10} & 226.2$^\dagger$ & 389.7$^\dagger$ & \textbf{0.2786} \\
+\bottomrule
+\end{tabular}
+\end{table*}

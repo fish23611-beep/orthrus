@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\renewcommand{\thetable}{IV}
+\centering
+\caption{Backend and frontend component ablation study across all six datasets and five seeds (30 runs per variant). Bold denotes the full-system reference row. Light blue-to-red heatmap tints highlight micro Precision ($[0\%,100\%]$) and macro-6 MCC ($[0.00,0.35]$). In $2\times 2$ factorial decomposition ($I = M_{11} - M_{10} - M_{01} + M_{00}$), direct and propagated co-source damping exhibit exact orthogonality ($I = 0.0000 \pm 0.0000$ on every dataset and macro-6), while edge and node familiarity show mild sub-additivity ($I = -0.0102 \pm 0.0069$).}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llrrrrrrr@{\hspace{3.5pt}}}
+\toprule
+\textbf{Module} & \textbf{Ablation Variant} & \textbf{TP}$\uparrow$ & \textbf{FP}$\downarrow$ & \textbf{Prec.\ (\%)}$\uparrow$ & \textbf{Rec.\ (\%)}$\uparrow$ & \textbf{F1}$\uparrow$ & \textbf{FPR (\%)}$\downarrow$ & \textbf{MCC (mean$\pm$std)}$\uparrow$ \\
+\midrule
+\textbf{Full} & \textbf{\textsc{CausaLite}} (Full) & \textbf{109.4} & \textbf{115.6} & \cellcolor[HTML]{E9DDE2}\textbf{48.62} & \textbf{23.08} & \textbf{0.3130} & \textbf{0.0023} & \cellcolor[HTML]{EFBEBB}\textbf{0.2786$\pm$0.0171} \\
+\midrule
+\multirow{10}{*}{\textbf{Backend}} & w/o Cross-Stage Corroboration & 64.4 & 373.4 & \cellcolor[HTML]{D2DEED}14.71 & 13.59 & 0.1413 & 0.0073 & \cellcolor[HTML]{E8DEE4}0.1609$\pm$0.0249 \\
+ & w/o Edge \& Node Familiarity & 48.6 & 167.4 & \cellcolor[HTML]{D7DEEB}22.50 & 10.25 & 0.1409 & 0.0033 & \cellcolor[HTML]{EAD9DE}0.1827$\pm$0.0256 \\
+ & w/o Edge Familiarity & 50.2 & 137.2 & \cellcolor[HTML]{DADEEA}26.79 & 10.59 & 0.1518 & 0.0027 & \cellcolor[HTML]{EAD6DA}0.1944$\pm$0.0226 \\
+ & w/o Node Familiarity & 113.8 & 153.8 & \cellcolor[HTML]{E5DEE5}42.53 & 24.01 & 0.3069 & 0.0030 & \cellcolor[HTML]{EFBEBC}0.2771$\pm$0.0166 \\
+ & w/o Deploy-Scale Anchor & 92.8 & 92.0 & \cellcolor[HTML]{E9DBE0}50.22 & 19.58 & 0.2817 & 0.0018 & \cellcolor[HTML]{ECCBCC}0.2307$\pm$0.0126 \\
+ & w/o Dual Co-Source Damping & 104.4 & 252.8 & \cellcolor[HTML]{DCDEE9}29.23 & 22.03 & 0.2512 & 0.0049 & \cellcolor[HTML]{EDC6C6}0.2481$\pm$0.0139 \\
+ & w/o Direct Co-Source Damping & 103.2 & 127.2 & \cellcolor[HTML]{E7DEE5}44.79 & 21.77 & 0.2930 & 0.0025 & \cellcolor[HTML]{EDC6C6}0.2494$\pm$0.0140 \\
+ & w/o Propagated Co-Source Damping & 110.6 & 241.2 & \cellcolor[HTML]{DEDEE8}31.44 & 23.33 & 0.2679 & 0.0047 & \cellcolor[HTML]{EFBEBB}0.2772$\pm$0.0177 \\
+ & w/o Cold-Start Fallback & 95.8 & 99.0 & \cellcolor[HTML]{E9DCE2}49.18 & 20.21 & 0.2865 & 0.0019 & \cellcolor[HTML]{EDC6C5}0.2499$\pm$0.0176 \\
+ & + Auxiliary Passive-Entity kNN Veto & 104.0 & 112.0 & \cellcolor[HTML]{E9DDE3}48.15 & 21.94 & 0.3014 & 0.0022 & \cellcolor[HTML]{EEC0BE}0.2706$\pm$0.0167 \\
+\midrule
+\multirow{6}{*}{\textbf{Frontend}} & w/o Word2Vec Semantics & 27.4 & 201.2 & \cellcolor[HTML]{D0DEEE}11.99 & 5.78 & 0.0780 & 0.0039 & \cellcolor[HTML]{DDDEE9}0.1081$\pm$0.0377 \\
+ & Single-Relation Weighted CE & 89.6 & 95.8 & \cellcolor[HTML]{E9DDE3}48.33 & 18.90 & 0.2718 & 0.0019 & \cellcolor[HTML]{ECCDCF}0.2234$\pm$0.0136 \\
+ & w/o Dynamic Node History & 107.8 & 131.4 & \cellcolor[HTML]{E7DEE4}45.07 & 22.74 & 0.3023 & 0.0026 & \cellcolor[HTML]{EEC3C2}0.2580$\pm$0.0351 \\
+ & w/o Inference Prior Debiasing & 94.2 & 132.4 & \cellcolor[HTML]{E5DEE5}41.57 & 19.87 & 0.2689 & 0.0026 & \cellcolor[HTML]{EEC2C0}0.2635$\pm$0.0203 \\
+ & w/o Relation Class Weighting & 105.0 & 90.0 & \cellcolor[HTML]{EAD8DC}53.85 & 22.15 & 0.3139 & 0.0018 & \cellcolor[HTML]{EFBBB8}0.2859$\pm$0.0320 \\
+ & Single-Scale History (900\,s) & 130.8 & 156.6 & \cellcolor[HTML]{E8DEE4}45.51 & 27.59 & 0.3436 & 0.0031 & \cellcolor[HTML]{F0B8B4}0.2966$\pm$0.0110 \\
+\bottomrule
+\end{tabular}
+\end{table*}

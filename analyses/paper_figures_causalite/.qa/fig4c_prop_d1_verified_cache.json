@@ -1,0 +1,365 @@
+{
+  "backend_cells_sha256": "e3001b5c6dd05fbc4e38e6c0f476b1763e1a38af601693c529105f8c1124b162",
+  "generated_at": "2026-12-25T12:09:06",
+  "verified": true,
+  "metric_definition": "Real-time propagated co-source cluster size m at emission window emit_win (all added FPs are Tier-1 passive files, 100% in propagated candidate pool, thr unchanged across all 10 cells).",
+  "bins": [
+    "1",
+    "2–4",
+    "5–15",
+    "16–50",
+    ">50"
+  ],
+  "total_added_fp": 628,
+  "totals_all": {
+    "1": 0,
+    "2–4": 23,
+    "5–15": 13,
+    "16–50": 0,
+    ">50": 592
+  },
+  "totals_cs3": {
+    "1": 0,
+    "2–4": 3,
+    "5–15": 1,
+    "16–50": 0,
+    ">50": 592
+  },
+  "totals_theia3": {
+    "1": 0,
+    "2–4": 20,
+    "5–15": 12,
+    "16–50": 0,
+    ">50": 0
+  },
+  "per_seed_all": [
+    {
+      "seed": 0,
+      "seed_label": "Seed 0",
+      "counts": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "total": 8
+    },
+    {
+      "seed": 1,
+      "seed_label": "Seed 1",
+      "counts": {
+        "1": 0,
+        "2–4": 2,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 126
+      },
+      "total": 128
+    },
+    {
+      "seed": 2,
+      "seed_label": "Seed 2",
+      "counts": {
+        "1": 0,
+        "2–4": 6,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 155
+      },
+      "total": 164
+    },
+    {
+      "seed": 3,
+      "seed_label": "Seed 3",
+      "counts": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 4,
+        "16–50": 0,
+        ">50": 155
+      },
+      "total": 164
+    },
+    {
+      "seed": 4,
+      "seed_label": "Seed 4",
+      "counts": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 156
+      },
+      "total": 164
+    }
+  ],
+  "by_dataset_seed": {
+    "CLEARSCOPE_E3": {
+      "0": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      },
+      "1": {
+        "1": 0,
+        "2–4": 2,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 126
+      },
+      "2": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 155
+      },
+      "3": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 1,
+        "16–50": 0,
+        ">50": 155
+      },
+      "4": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 156
+      }
+    },
+    "THEIA_E3": {
+      "0": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "1": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      },
+      "2": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "3": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "4": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    }
+  },
+  "cells_verified": {
+    "THEIA_E3_s0": {
+      "dataset": "THEIA_E3",
+      "seed": 0,
+      "C_TP": 48,
+      "C_FP": 24,
+      "C_sha256": "dd5af6158a4d4333d8eb00b6f6942a4f50524620945ed9ba3c523d810fd4e1fc",
+      "noProp_TP": 48,
+      "noProp_FP": 32,
+      "noProp_sha256": "64d23d8b25d7d5e94fb74d0cd7ef166b05eef6cf89c8ac34de318380bb801642",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s1": {
+      "dataset": "THEIA_E3",
+      "seed": 1,
+      "C_TP": 58,
+      "C_FP": 17,
+      "C_sha256": "91252909db69b62557c1c7e6993db06c99bc0479237ab994d32cdf0553a07d80",
+      "noProp_TP": 58,
+      "noProp_FP": 17,
+      "noProp_sha256": "91252909db69b62557c1c7e6993db06c99bc0479237ab994d32cdf0553a07d80",
+      "added_FP": 0,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s2": {
+      "dataset": "THEIA_E3",
+      "seed": 2,
+      "C_TP": 82,
+      "C_FP": 18,
+      "C_sha256": "47a89ee08ef8d50b071cf2a1300d530964f583bf031f8ba857dbf147677574b2",
+      "noProp_TP": 82,
+      "noProp_FP": 26,
+      "noProp_sha256": "3b75f663fdc6ac2c550fc4dc1070eb0b59915150408822cb5dcb99469358a25f",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s3": {
+      "dataset": "THEIA_E3",
+      "seed": 3,
+      "C_TP": 83,
+      "C_FP": 30,
+      "C_sha256": "ad9d3ffeae2a0a2710db5d7d832ca8c654bdb3ff1ed73a9ab2ba7997516e852d",
+      "noProp_TP": 83,
+      "noProp_FP": 38,
+      "noProp_sha256": "9a80ce8cbead6009a5d88449d2eea226999b831e42832c1c428c2a00dd97711b",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s4": {
+      "dataset": "THEIA_E3",
+      "seed": 4,
+      "C_TP": 60,
+      "C_FP": 22,
+      "C_sha256": "836ce8fc80c3b87ed7187b682827f4917623b8648a466a1b5dc271498e9d57ef",
+      "noProp_TP": 60,
+      "noProp_FP": 30,
+      "noProp_sha256": "0bef2750364307881eb08f14394c0ab8ee7791b9ae2be982c4d9d7837d5d8e30",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "CLEARSCOPE_E3_s0": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 0,
+      "C_TP": 0,
+      "C_FP": 8,
+      "C_sha256": "868167694903fba8de49922db65aead8f5615d30177d6102a1361ba8c5e4a5a8",
+      "noProp_TP": 0,
+      "noProp_FP": 8,
+      "noProp_sha256": "868167694903fba8de49922db65aead8f5615d30177d6102a1361ba8c5e4a5a8",
+      "added_FP": 0,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "CLEARSCOPE_E3_s1": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 1,
+      "C_TP": 0,
+      "C_FP": 30,
+      "C_sha256": "6ea4db8172fce0505d07c5ea1a3f76a627284e4089d79b012497d1eb3bb0163e",
+      "noProp_TP": 0,
+      "noProp_FP": 158,
+      "noProp_sha256": "6e7903b9ff7550ab47169e19ef23ab4ba9e82d81bc7aa8d9be2a78df993bf22b",
+      "added_FP": 128,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 2,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 126
+      }
+    },
+    "CLEARSCOPE_E3_s2": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 2,
+      "C_TP": 0,
+      "C_FP": 17,
+      "C_sha256": "0184c57cf0092985d22ba57de6704b5a4c9f8985087075a511f5a7e0adcb0e89",
+      "noProp_TP": 2,
+      "noProp_FP": 173,
+      "noProp_sha256": "5156cbef3e5d6e5fb74deaf133438042722b546c0167ef9f9076b4bd53b77805",
+      "added_FP": 156,
+      "added_TP": 2,
+      "bins": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 155
+      }
+    },
+    "CLEARSCOPE_E3_s3": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 3,
+      "C_TP": 0,
+      "C_FP": 22,
+      "C_sha256": "9c2ae9dfbdfbd847a10783af55a49335084107b17627e79616ef67c26fc784e5",
+      "noProp_TP": 2,
+      "noProp_FP": 178,
+      "noProp_sha256": "0ab1f01be019d91d04ee4114efce58c0756deef9a2b3d8a157f47a102653660c",
+      "added_FP": 156,
+      "added_TP": 2,
+      "bins": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 1,
+        "16–50": 0,
+        ">50": 155
+      }
+    },
+    "CLEARSCOPE_E3_s4": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 4,
+      "C_TP": 0,
+      "C_FP": 36,
+      "C_sha256": "3bc6704607861fcd699405488b2cf15fdf436daa153969b508a467f8d1a5a408",
+      "noProp_TP": 2,
+      "noProp_FP": 192,
+      "noProp_sha256": "ba6083f935292f88d9578dde6e332ea31cbbc856b5705c39b91bcf30cb1b01f2",
+      "added_FP": 156,
+      "added_TP": 2,
+      "bins": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 156
+      }
+    }
+  }
+}

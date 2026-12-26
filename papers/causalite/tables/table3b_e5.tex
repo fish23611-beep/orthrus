@@ -1,0 +1,47 @@
+\begin{table}[t]
+\renewcommand{\thetable}{III-B}
+\centering
+\caption{Per-dataset detection results on DARPA TC Engagement 5 (five seeds; tuned baselines vs.\ \textsc{CausaLite}). Per-seed arithmetic Mean/Min/Best conventions, heatmap range $[0.00, 1.00]$, and zero-alert handling follow Table~\ref{tab:e3_detail}. $^*$Denotes all-zero alerts across all five seeds.}
+\label{tab:e5_detail}
+\scriptsize
+\setlength{\tabcolsep}{2.1pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}l|rrr|c|rrr|rr@{}}
+\toprule
+\textbf{System} & \multicolumn{3}{c|}{\textbf{MCC}} & $\boldsymbol{\sigma}_{\mathbf{MCC}}$ & \multicolumn{3}{c|}{\textbf{Precision}} & \textbf{TP} & \textbf{FP} \\
+ & Mean & Min & Best & & Mean & Min & Best & \multicolumn{2}{c}{Mean} \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{\texttt{E5-CADETS}}} \\
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 89 \\
+\sysbox{sysNodLink}\textsc{NodLink} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{A0C5E8}0.01 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 74 & 731k \\
+\sysbox{sysMagic}\textsc{Magic} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A1C5E7}0.02 & 0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 48 & 275k \\
+\sysbox{sysFlash}\textsc{Flash}$^*$ & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 0 \\
+\sysbox{sysKairos}\textsc{Kairos} & \cellcolor[HTML]{A0C5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A2C5E7}0.02 & 0.01 & \cellcolor[HTML]{A1C5E7}0.02 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A8C5E4}0.08 & 0 & 8 \\
+\sysbox{sysOrthrus}\textsc{Orthrus} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A1C5E7}0.02 & 0.01 & \cellcolor[HTML]{A1C5E7}0.02 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A4C5E6}0.04 & 0 & 18 \\
+\sysbox{sysVelox}\textsc{Velox} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A1C5E7}0.02 & 0.01 & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A3C5E7}0.03 & 0 & 32 \\
+\sysbox{sysCausaLite}\textbf{\textsc{CausaLite}} & \cellcolor[HTML]{A9C5E4}0.08 & \cellcolor[HTML]{A8C5E4}0.08 & \cellcolor[HTML]{AAC5E4}0.09 & 0.00 & \cellcolor[HTML]{B1C5E1}0.14 & \cellcolor[HTML]{AEC5E2}0.12 & \cellcolor[HTML]{B2C5E0}0.16 & 6 & 36 \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{\texttt{E5-CLEARSCOPE}}} \\
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A2C5E7}0.03 & 0.01 & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A4C5E6}0.04 & 0 & 733 \\
+\sysbox{sysNodLink}\textsc{NodLink} & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 2 & 8.1k \\
+\sysbox{sysMagic}\textsc{Magic} & \cellcolor[HTML]{A2C5E7}0.03 & \cellcolor[HTML]{A2C5E7}0.03 & \cellcolor[HTML]{A3C5E6}0.03 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 28 & 14k \\
+\sysbox{sysFlash}\textsc{Flash}$^*$ & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 0 \\
+\sysbox{sysKairos}\textsc{Kairos} & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{A0C5E8}0.01 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 2 & 3.5k \\
+\sysbox{sysOrthrus}\textsc{Orthrus}$^*$ & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 0 \\
+\sysbox{sysVelox}\textsc{Velox} & \cellcolor[HTML]{AFC5E1}0.13 & \cellcolor[HTML]{A7C5E5}0.06 & \cellcolor[HTML]{B8C5DE}0.20 & 0.06 & \cellcolor[HTML]{B3C5E0}0.17 & \cellcolor[HTML]{ACC5E3}0.11 & \cellcolor[HTML]{BFC6DB}0.26 & 6 & 28 \\
+\sysbox{sysCausaLite}\textbf{\textsc{CausaLite}} & \cellcolor[HTML]{B3C5E0}0.16 & \cellcolor[HTML]{B1C5E1}0.15 & \cellcolor[HTML]{B5C5DF}0.18 & 0.01 & \cellcolor[HTML]{BBC5DD}0.23 & \cellcolor[HTML]{B5C5DF}0.18 & \cellcolor[HTML]{C2C6DA}0.29 & 6 & 21 \\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{\texttt{E5-THEIA}}} \\
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 9 \\
+\sysbox{sysNodLink}\textsc{NodLink} & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{A0C5E8}0.01 & \cellcolor[HTML]{A1C5E7}0.01 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 46 & 204k \\
+\sysbox{sysMagic}\textsc{Magic} & \cellcolor[HTML]{A1C5E7}0.02 & \cellcolor[HTML]{A0C5E7}0.01 & \cellcolor[HTML]{A3C5E6}0.03 & 0.01 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 56 & 137k \\
+\sysbox{sysFlash}\textsc{Flash}$^*$ & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 0 \\
+\sysbox{sysKairos}\textsc{Kairos} & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{9FC5E8}0.00 & 0 & 54 \\
+\sysbox{sysOrthrus}\textsc{Orthrus} & \cellcolor[HTML]{A5C5E5}0.05 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{B4C5DF}0.17 & 0.08 & \cellcolor[HTML]{BEC6DB}0.26 & \cellcolor[HTML]{9FC5E8}0.00 & \cellcolor[HTML]{E67C73}1.00 & 1 & 1 \\
+\sysbox{sysVelox}\textsc{Velox} & \cellcolor[HTML]{B4C5DF}0.17 & \cellcolor[HTML]{B4C5DF}0.17 & \cellcolor[HTML]{B4C5DF}0.17 & 0.00 & \cellcolor[HTML]{E67C73}1.00 & \cellcolor[HTML]{E67C73}1.00 & \cellcolor[HTML]{E67C73}1.00 & 2 & 0 \\
+\sysbox{sysCausaLite}\textbf{\textsc{CausaLite}} & \cellcolor[HTML]{C3C6D9}0.30 & \cellcolor[HTML]{B7C5DE}0.20 & \cellcolor[HTML]{C9C6D7}0.34 & 0.06 & \cellcolor[HTML]{DDB1B6}0.60 & \cellcolor[HTML]{BEC6DB}0.25 & \cellcolor[HTML]{E19997}0.73 & 11 & 11 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\renewcommand{\thetable}{V-A}
+\centering
+\caption{Threshold leakage audit comparing strict validation-calibrated thresholds (\textbf{Val-Calib.}) against retrospective test-optimal thresholds (\textbf{Test-Oracle}) across six-dataset Macro MCC and \texttt{E3-CLEARSCOPE}. Validation-calibrated \textsc{CausaLite} ($0.2786$) exceeds every baseline's retrospective test-oracle upper bound ($\le 0.1648$).}
+\label{tab:leakage_all}
+\footnotesize
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multirow{2}{*}{\textbf{Setting}} & \multicolumn{3}{c}{\textbf{Macro-6 MCC}} & \multicolumn{3}{c}{\textbf{\texttt{E3-CLEARSCOPE} MCC}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+ & & Val-Calib. & Test-Oracle & Inflation $\Delta$ & Val-Calib. & Test-Oracle & Inflation $\Delta$ \\
+\midrule
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & Default & 0.0102 & 0.0323 & +0.0220 & $-0.0001$ & 0.0611 & +0.0612 \\
+\sysbox{sysNodLink}\textsc{NodLink} & Default & 0.0166 & 0.0532 & +0.0366 & 0.0591 & 0.1064 & +0.0473 \\
+\sysbox{sysMagic}\textsc{Magic} & Default & 0.0235 & 0.1317 & +0.1082 & 0.0256 & 0.0357 & +0.0101 \\
+\sysbox{sysFlash}\textsc{Flash} & Default & 0.0094 & 0.0470 & +0.0375 & 0.0013 & 0.0589 & +0.0576 \\
+\sysbox{sysKairos}\textsc{Kairos} & Default & 0.0086 & 0.0739 & +0.0653 & $-0.0003$ & 0.0243 & +0.0246 \\
+\sysbox{sysOrthrus}\textsc{Orthrus} & Default & 0.0517 & 0.1366 & +0.0848 & 0.0000 & 0.0405 & +0.0405 \\
+\sysbox{sysVelox}\textsc{Velox} & Default & 0.0370 & 0.1236 & +0.0866 & 0.0000 & 0.0160 & +0.0160 \\
+\midrule
+\sysbox{sysThreaTrace}\textsc{ThreaTrace} & Tuned & 0.0063 & 0.0547 & +0.0484 & $-0.0001$ & 0.1531 & +0.1531 \\
+\sysbox{sysNodLink}\textsc{NodLink} & Tuned & 0.0211 & 0.0505 & +0.0294 & 0.0916 & 0.0978 & +0.0062 \\
+\sysbox{sysMagic}\textsc{Magic} & Tuned & 0.0199 & 0.1272 & +0.1073 & 0.0251 & 0.0704 & +0.0453 \\
+\sysbox{sysFlash}\textsc{Flash} & Tuned & 0.0000 & 0.0439 & +0.0439 & 0.0000 & 0.0525 & +0.0525 \\
+\sysbox{sysKairos}\textsc{Kairos} & Tuned & 0.0171 & 0.0891 & +0.0720 & $-0.0002$ & 0.0231 & +0.0233 \\
+\sysbox{sysOrthrus}\textsc{Orthrus} & Tuned & 0.0375 & 0.1084 & +0.0709 & 0.0013 & 0.0445 & +0.0431 \\
+\sysbox{sysVelox}\textsc{Velox} & Tuned & 0.0974 & 0.1648 & +0.0674 & 0.0067 & 0.0208 & +0.0141 \\
+\midrule
+\sysbox{sysCausaLite}\textbf{\textsc{CausaLite}} & Strict & \textbf{0.2786} & \textbf{0.3442} & \textbf{+0.0657} & $\boldsymbol{-}\mathbf{0.0003}$ & \textbf{0.1463} & \textbf{+0.1466} \\
+\bottomrule
+\end{tabular}
+\end{table*}

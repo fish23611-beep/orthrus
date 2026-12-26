@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\renewcommand{\thetable}{VI-A}
+\centering
+\caption{End-to-end runtime breakdown, streaming throughput, window latency, and memory footprint of \textsc{CausaLite} (seed 0, 63,094 FP32 parameters / 246.5\,KiB). Peak VRAM reports PyTorch \texttt{max\_memory\_allocated} excluding CUDA driver context (reserved VRAM spans $52.0$--$428.0$\,MiB); Peak RSS reports host process high-water mark. In the summary row, $^\dagger$denotes mean P50 / max P95 window latency and mean host RSS across six datasets (5.48\,GB mean, 19.10\,GB max), and $^\ddagger$denotes maximum allocated VRAM.}
+\label{tab:eff_breakdown}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Test Events} & \textbf{Train} & \textbf{Val.\ Cal.} & \textbf{Read+Agg} & \textbf{GPU Inf.} & \textbf{Backend} & \textbf{Test Tot.} & \textbf{Throughput} & \textbf{Lat.\ P50/P95} & \textbf{VRAM} & \textbf{Peak RSS} \\
+ & & (s) & (s) & (s) & (s) & (s) & (s) & (events/s) & (ms) & (MiB) & (MiB) \\
+\midrule
+\texttt{E3-THEIA} & 17,139,005 & 10.64 & 0.76 & 3.97 & 0.42 & 7.92 & 12.31 & 1,392,397 & 40.9 / 72.9 & 253.4 & 2,540.1 \\
+\texttt{E3-CADETS} & 6,594,093 & 6.51 & 3.06 & 2.10 & 0.41 & 15.97 & 18.47 & 356,928 & 69.5 / 91.5 & 186.3 & 2,218.4 \\
+\texttt{E3-CLEARSCOPE} & 3,241,282 & 1.47 & 1.63 & 0.50 & 0.26 & 13.42 & 14.18 & 228,516 & 17.2 / 309.8 & 43.4 & 1,448.1 \\
+\texttt{E5-THEIA} & 26,236,118 & 50.89 & 4.34 & 6.14 & 0.92 & 8.01 & 15.08 & 1,739,631 & 15.9 / 145.9 & 389.7 & 5,912.6 \\
+\texttt{E5-CADETS} & 150,707,015 & 191.98 & 52.93 & 65.05 & 2.07 & 111.22 & 178.35 & 845,026 & 722.1 / 847.7 & 300.4 & 19,563.1 \\
+\texttt{E5-CLEARSCOPE} & 35,575,463 & 14.66 & 0.25 & 7.50 & 0.47 & 7.33 & 15.29 & 2,326,359 & 15.6 / 52.0 & 183.8 & 2,017.5 \\
+\midrule
+\textbf{Total / Agg.} & \textbf{239,492,976} & \textbf{276.16} & \textbf{62.97} & \textbf{85.27} & \textbf{4.56} & \textbf{163.86} & \textbf{253.69} & \textbf{944,047} & \textbf{146.9 / 847.7}$^\dagger$ & \textbf{389.7}$^\ddagger$ & \textbf{5,616.6}$^\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

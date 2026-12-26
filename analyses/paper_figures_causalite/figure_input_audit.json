@@ -1,0 +1,443 @@
+{
+  "generated_at": "2026-12-25T12:10:58",
+  "p1_root": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1",
+  "output_dir": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite",
+  "elapsed_sec": 2.24,
+  "references_studied": [
+    "10_ORTHRUS_USENIXSec2025.pdf (Fig. 1, 4, 5, 6, 7)",
+    "11_VELOX_USENIXSec2025.pdf (Fig. 4, 5, 11)",
+    "14_ProvFusion_SP2026.pdf (Fig. 2, 4, 5)",
+    "15_PIDSMaker_KDD2026.pdf (Fig. 4, 5, 6)",
+    "07_MAGIC_USENIXSec2024.pdf (Fig. 2, 7)",
+    "06_KAIROS_SP2024.pdf (Fig. 2)",
+    "05_FLASH_SP2024.pdf (Fig. 2, 5, 6, 7, 8)",
+    "19_Theseus_NDSS2027_benchmark_protocols.pdf (Fig. 1, 2, 4, 5)"
+  ],
+  "inputs": {
+    "t1_main_overall": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t1_main_overall.csv",
+      "bytes": 1789,
+      "sha256": "6c37fca4e835faf0eac41c5aefe3ef4163002d2d6c39fb3afca3771245ff1270"
+    },
+    "t2_main_by_dataset": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t2_main_by_dataset.csv",
+      "bytes": 6534,
+      "sha256": "4ca834171e4e05afbe3b1d39fe4764093927ae267d8472f6c10290c17ead9dbd"
+    },
+    "t3_tuned_vs_untuned_210": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t3_tuned_vs_untuned_210.csv",
+      "bytes": 690,
+      "sha256": "5b2e0678ae2d67d1ee02d3aad9d090a553cce5767d7ec604168318aec17e274d"
+    },
+    "t4_backend_ablation": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t4_backend_ablation.csv",
+      "bytes": 1143,
+      "sha256": "e161005a41eb842a8c34273137738bd6e834a11054417e8fbee7aa1bee19f5ca"
+    },
+    "t4_interactions": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t4_interactions.csv",
+      "bytes": 381,
+      "sha256": "88581c4e01ee559f67e33c94525e83ae5de9f1e246a275ab83851cc80703086d"
+    },
+    "t5a_frontend_overall": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t5a_frontend_overall.csv",
+      "bytes": 701,
+      "sha256": "fa5ae32259c2dfce954f0aa323fc0d747ef3c1bc907847666e16346b4893c6f6"
+    },
+    "t5b_frontend_by_dataset": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t5b_frontend_by_dataset.csv",
+      "bytes": 2219,
+      "sha256": "d5136c9268a5622c8a55a3a9fffe9312a672fa1c7c77872927c88209f2f642ad"
+    },
+    "t5_seeds": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t5_seeds.csv",
+      "bytes": 540,
+      "sha256": "097ffaba15e879a6dd4ee423730a79144216407119cb5ac483834c3b0f0ea65a"
+    },
+    "t6_leakage_210": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t6_leakage_210.csv",
+      "bytes": 2947,
+      "sha256": "11d0b2f6417a174ae44df74341254e6ab1b1e601e3493530fbd90d433eef0c03"
+    },
+    "t7_efficiency_s0": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t7_efficiency_s0.csv",
+      "bytes": 845,
+      "sha256": "2dabdf5755c651030ea8de0dd799b543b5d302d7aa198390f63eaddffe6a68b3"
+    },
+    "t8_calib_d1_ref": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/t8_calib_d1_ref.csv",
+      "bytes": 979,
+      "sha256": "bfe4c3b158b84f6916ec4a7797ed8be7d058b4eefef63ee0d3a9adaed7e3cfd3"
+    },
+    "tuned_cells_210": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/tuned_cells_210.csv",
+      "bytes": 68496,
+      "sha256": "1ecdf63c817dcf8860d2f878ef8311375a6189859444d0342c79c45d3dea58e4"
+    },
+    "r2c_cells": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round2c_tc6/r2c_cells.csv",
+      "bytes": 118236,
+      "sha256": "5f30da245d920b0c8fb8b3e070f8183718fa9a95b5f15ea27387828e924b6e5f"
+    },
+    "backend_cells": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/backend_cells.csv",
+      "bytes": 76232,
+      "sha256": "e3001b5c6dd05fbc4e38e6c0f476b1763e1a38af601693c529105f8c1124b162"
+    },
+    "frontend_cells": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/frontend_cells.csv",
+      "bytes": 46340,
+      "sha256": "d71abf82f78e18b9afc703b9de23f8c30ad869f9c158b9dfdcd445022378df02"
+    },
+    "efficiency_s0": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/efficiency_s0.csv",
+      "bytes": 2164,
+      "sha256": "1bc9ec7079f5a1084d7d968a6df1210fcceb449f84e64d9f749d10fce82e3805"
+    },
+    "baseline_untuned": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/baseline_untuned.csv",
+      "bytes": 36396,
+      "sha256": "7d70d62c9d99b9ef0414b983829b5505ed053f5536d5b78cdf3a12f9ab363328"
+    },
+    "oracle_cells": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261223_p1_round3_C/outputs/oracle_cells.csv",
+      "bytes": 2989,
+      "sha256": "01397b2eae26a51d25431d38b6457ca0af0e5f3ca94e73fddd6453fac1f90ad8"
+    },
+    "m1b_d1_audit": {
+      "path": "/mnt/datadisk/yby/mstc/phase2b_tc6_p1/20261222_p1_round2a_m1b_d1/m1b_d1_audit.md",
+      "bytes": 16456,
+      "sha256": "b6a5deced2675a7ece04a527f56a9f852ddc8924ed8eed14174ada592ffba237"
+    }
+  },
+  "assertions": [
+    {
+      "assertion": "A1_CausaLite_30cells_complete",
+      "passed": true,
+      "detail": "MCC=0.278558±0.017050, Prec=48.62%, Rec=23.08%, F1=0.3130, TP/FP=547/578 (avg 109.4/115.6), ADP=0.5836±0.0295"
+    },
+    {
+      "assertion": "A2_tuned_210_and_baselines",
+      "passed": true,
+      "detail": "rows=210, non_null=True, T-VELOX=0.097421, D-ORTHRUS=0.051738"
+    },
+    {
+      "assertion": "A3_cosource_orthogonality_zero",
+      "passed": true,
+      "detail": "Direct×Prop 2×2 interaction == 0.000000±0.000000 across all 6 datasets and macro6"
+    },
+    {
+      "assertion": "A4_efficiency_s0_exact",
+      "passed": true,
+      "detail": "events=239492976, wall=253.6874s, agg_tp=944047.5 ev/s, gpu_sum=4.56s, params=63094 (246.5 KiB)"
+    },
+    {
+      "assertion": "A5_leakage_macro6_and_cse3",
+      "passed": true,
+      "detail": "macro6 Val=0.278558 (Prec 48.62%) -> Oracle=0.344217 (Prec 19.18%); CS-E3=-0.000266 -> 0.146328"
+    },
+    {
+      "assertion": "A6_final_prop_damping_628_exact",
+      "passed": true,
+      "detail": "total_added_FP=628 (E3-CLRSCP=596, E3-THEIA=32, other4=0); bins={'1': 0, '2–4': 23, '5–15': 13, '16–50': 0, '>50': 592}; mega_cluster_gt50=592/628 (94.3%)"
+    }
+  ],
+  "purity_gate": {
+    "banned_token_hits": 0,
+    "prose_violations": 0,
+    "passed": true
+  },
+  "figures_qa": {
+    "fig1_arch_orthrus": {
+      "figure": "fig1_arch_orthrus",
+      "is_data_figure": false,
+      "text_items": 31,
+      "minimum_font_pt": 6.2,
+      "min_required_pt": 6.2,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_orthrus.pdf",
+          "bytes": 46551,
+          "width_mm": 182.0,
+          "height_mm": 72.0,
+          "target_mm": [
+            182.0,
+            72.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_orthrus.png",
+          "bytes": 195717,
+          "width_px": 2149,
+          "height_px": 850,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        },
+        "svg": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_orthrus.svg",
+          "bytes": 49913
+        }
+      },
+      "dimension_match": true
+    },
+    "fig1_arch_provfusion": {
+      "figure": "fig1_arch_provfusion",
+      "is_data_figure": false,
+      "text_items": 29,
+      "minimum_font_pt": 6.2,
+      "min_required_pt": 6.2,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_provfusion.pdf",
+          "bytes": 42862,
+          "width_mm": 182.0,
+          "height_mm": 72.0,
+          "target_mm": [
+            182.0,
+            72.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_provfusion.png",
+          "bytes": 227249,
+          "width_px": 2149,
+          "height_px": 850,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        },
+        "svg": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig1_arch_provfusion.svg",
+          "bytes": 41308
+        }
+      },
+      "dimension_match": true
+    },
+    "fig2_main_effectiveness": {
+      "figure": "fig2_main_effectiveness",
+      "is_data_figure": true,
+      "text_items": 51,
+      "minimum_font_pt": 5.8,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig2_main_effectiveness.pdf",
+          "bytes": 25553,
+          "width_mm": 86.0,
+          "height_mm": 68.0,
+          "target_mm": [
+            86.0,
+            68.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig2_main_effectiveness.png",
+          "bytes": 100689,
+          "width_px": 1015,
+          "height_px": 803,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    },
+    "fig3_threshold_leakage": {
+      "figure": "fig3_threshold_leakage",
+      "is_data_figure": true,
+      "text_items": 54,
+      "minimum_font_pt": 5.8,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig3_threshold_leakage.pdf",
+          "bytes": 26660,
+          "width_mm": 86.0,
+          "height_mm": 74.0,
+          "target_mm": [
+            86.0,
+            74.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig3_threshold_leakage.png",
+          "bytes": 122088,
+          "width_px": 1015,
+          "height_px": 874,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    },
+    "fig4_ablation_and_cosource": {
+      "figure": "fig4_ablation_and_cosource",
+      "is_data_figure": true,
+      "text_items": 52,
+      "minimum_font_pt": 5.85,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig4_ablation_and_cosource.pdf",
+          "bytes": 51930,
+          "width_mm": 182.0,
+          "height_mm": 56.0,
+          "target_mm": [
+            182.0,
+            56.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig4_ablation_and_cosource.png",
+          "bytes": 150906,
+          "width_px": 2149,
+          "height_px": 661,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    },
+    "fig5_pareto_efficiency": {
+      "figure": "fig5_pareto_efficiency",
+      "is_data_figure": true,
+      "text_items": 37,
+      "minimum_font_pt": 6.15,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig5_pareto_efficiency.pdf",
+          "bytes": 24205,
+          "width_mm": 182.0,
+          "height_mm": 54.0,
+          "target_mm": [
+            182.0,
+            54.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig5_pareto_efficiency.png",
+          "bytes": 96817,
+          "width_px": 2149,
+          "height_px": 637,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    },
+    "fig6_throughput_breakdown": {
+      "figure": "fig6_throughput_breakdown",
+      "is_data_figure": true,
+      "text_items": 25,
+      "minimum_font_pt": 5.85,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig6_throughput_breakdown.pdf",
+          "bytes": 15100,
+          "width_mm": 86.0,
+          "height_mm": 60.0,
+          "target_mm": [
+            86.0,
+            60.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig6_throughput_breakdown.png",
+          "bytes": 77489,
+          "width_px": 1015,
+          "height_px": 708,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    },
+    "fig7_score_distributions": {
+      "figure": "fig7_score_distributions",
+      "is_data_figure": true,
+      "text_items": 35,
+      "minimum_font_pt": 6.2,
+      "min_required_pt": 5.8,
+      "banned_token_hits": 0,
+      "prose_violations": 0,
+      "outside_canvas": [],
+      "collisions": [],
+      "qa_pass": true,
+      "outputs": {
+        "pdf": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig7_score_distributions.pdf",
+          "bytes": 21416,
+          "width_mm": 86.0,
+          "height_mm": 78.0,
+          "target_mm": [
+            86.0,
+            78.0
+          ]
+        },
+        "png": {
+          "path": "/home/yby/mstc/code/orthrus/analyses/paper_figures_causalite/fig7_score_distributions.png",
+          "bytes": 65991,
+          "width_px": 1015,
+          "height_px": 921,
+          "dpi": [
+            300.0,
+            300.0
+          ]
+        }
+      },
+      "dimension_match": true
+    }
+  },
+  "all_figures_zero_collision": true,
+  "all_figures_dimension_match": true,
+  "source_data_rows": 88
+}

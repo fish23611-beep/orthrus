@@ -1,0 +1,89 @@
+figure,item,value,source,macro_mcc,macro_adp,panel,val_calibrated_mcc,test_oracle_mcc,mcc_std,precision_pct,false_positives,runtime_sec,memory_rss_gb,throughput_events_s,wall_sec,read_agg_sec,gpu_sec,backend_sec,thr_causalite,thr_wo_anchor,causalite_TP,causalite_FP,wo_anchor_TP,wo_anchor_FP,alerts_sha256
+fig1_arch_orthrus,mlp_params,63094.0,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig1_arch_provfusion,mlp_params,63094.0,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,FLASH_Tuned,NA,t1_main_overall.csv,0.0,0.075443,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,FLASH_Default,NA,t1_main_overall.csv,0.009422,0.080761,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,ThreaTrace_Tuned,NA,t1_main_overall.csv,0.006294,0.072424,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,ThreaTrace_Default,NA,t1_main_overall.csv,0.010237,0.022629,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,KAIROS_Tuned,NA,t1_main_overall.csv,0.017078,0.206152,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,KAIROS_Default,NA,t1_main_overall.csv,0.008578,0.170129,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,NODLINK_Tuned,NA,t1_main_overall.csv,0.021099,0.099218,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,NODLINK_Default,NA,t1_main_overall.csv,0.016555,0.098273,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,MAGIC_Tuned,NA,t1_main_overall.csv,0.019906,0.320002,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,MAGIC_Default,NA,t1_main_overall.csv,0.023503,0.322436,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,ORTHRUS_Tuned,NA,t1_main_overall.csv,0.03748,0.299192,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,ORTHRUS_Default,NA,t1_main_overall.csv,0.051738,0.257262,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,VELOX_Tuned,NA,t1_main_overall.csv,0.097421,0.448181,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,VELOX_Default,NA,t1_main_overall.csv,0.037002,0.179232,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig2_main_effectiveness,CausaLite,NA,t1_main_overall.csv + r2c_cells.csv,0.278558,0.5835715,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E3-THEIA,NA,t6_leakage_210.csv,NA,NA,a,0.644132,0.74137,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E3-CADETS,NA,t6_leakage_210.csv,NA,NA,a,0.483829,0.513243,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E3-CLRSCP,NA,t6_leakage_210.csv,NA,NA,a,-0.000266,0.146328,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E5-THEIA,NA,t6_leakage_210.csv,NA,NA,a,0.29722,0.37156,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E5-CADETS,NA,t6_leakage_210.csv,NA,NA,a,0.083569,0.114682,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,E5-CLRSCP,NA,t6_leakage_210.csv,NA,NA,a,0.162863,0.17812,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,FLASH,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.0,0.043854,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,ThreaTrace,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.006294,0.054728,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,KAIROS,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.017078,0.089085,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,NODLINK,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.021099,0.050545,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,MAGIC,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.019906,0.127212,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,ORTHRUS,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.03748,0.108401,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,VELOX,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.097421,0.164778,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig3_threshold_leakage,CausaLite,NA,t6_leakage_210.csv (macro6),NA,NA,b,0.278558,0.344217,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Full,NA,backend_cells.csv,0.2785578666666667,NA,a,NA,NA,0.017050094354740534,48.62,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Corrob.,NA,backend_cells.csv,0.16086316666666667,NA,a,NA,NA,0.02491802934122201,14.71,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Edge,NA,backend_cells.csv,0.1944088333333333,NA,a,NA,NA,0.02259271313726568,26.79,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Node,NA,backend_cells.csv,0.2771220666666666,NA,a,NA,NA,0.016619333190678185,42.53,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Direct,NA,backend_cells.csv,0.24943680000000001,NA,a,NA,NA,0.013985065088634131,44.79,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Prop.,NA,backend_cells.csv,0.27723586666666666,NA,a,NA,NA,0.017718117262423817,31.44,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Anchor,NA,backend_cells.csv,0.230667,NA,a,NA,NA,0.012638691363780085,50.22,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Fallback,NA,backend_cells.csv,0.24991723333333332,NA,a,NA,NA,0.01764905872277613,49.18,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Full,NA,frontend_cells.csv,0.2785578666666667,NA,b,NA,NA,0.017050094354740534,48.62,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-W2V,NA,frontend_cells.csv,0.10806806666666666,NA,b,NA,NA,0.037716788221302144,11.99,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Hist.,NA,frontend_cells.csv,0.25802443333333336,NA,b,NA,NA,0.035135615932056746,45.07,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,1-Scale,NA,frontend_cells.csv,0.2965565,NA,b,NA,NA,0.010963548213537257,45.51,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,CE,NA,frontend_cells.csv,0.22336720000000004,NA,b,NA,NA,0.013579767711664949,48.33,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Weight,NA,frontend_cells.csv,0.2859084,NA,b,NA,NA,0.03198017202124361,53.85,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,-Debias,NA,frontend_cells.csv,0.2635331,NA,b,NA,NA,0.02031233079437217,41.57,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 0_m_1,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 0_m_2–4,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,5.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 0_m_5–15,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,3.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 0_m_16–50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 0_m_>50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 1_m_1,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 1_m_2–4,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,2.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 1_m_5–15,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 1_m_16–50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 1_m_>50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,126.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 2_m_1,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 2_m_2–4,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,6.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 2_m_5–15,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,3.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 2_m_16–50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 2_m_>50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,155.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 3_m_1,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 3_m_2–4,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,5.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 3_m_5–15,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,4.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 3_m_16–50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 3_m_>50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,155.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 4_m_1,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 4_m_2–4,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,5.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 4_m_5–15,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,3.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 4_m_16–50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,0.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig4_ablation_and_cosource,Seed 4_m_>50,NA,readonly_cpu_replay (propagated_damping_ablation) verified vs backend_cells.csv,NA,NA,c,NA,NA,NA,NA,156.0,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,CausaLite,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.278558,NA,NA,NA,NA,NA,NA,NA,98.803,5.485,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,ThreaTrace,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.006294,NA,NA,NA,NA,NA,NA,NA,373.087,9.1948,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,FLASH,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.0,NA,NA,NA,NA,NA,NA,NA,825.411,10.9989,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,KAIROS,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.017078,NA,NA,NA,NA,NA,NA,NA,2021.391,13.5223,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,NODLINK,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.021099,NA,NA,NA,NA,NA,NA,NA,1120.57,12.5884,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,MAGIC,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.019906,NA,NA,NA,NA,NA,NA,NA,486.496,11.7009,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,ORTHRUS,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.03748,NA,NA,NA,NA,NA,NA,NA,2219.729,12.9023,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig5_pareto_efficiency,VELOX,NA,t1_main_overall.csv + tuned_cells_210.csv + efficiency_s0.csv,0.097421,NA,NA,NA,NA,NA,NA,NA,1379.79,9.6901,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E3-THEIA,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1392396.609390248,12.308996506035328,3.9748620209284127,0.4183526486158371,7.915781836491078,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E3-CADETS,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,356927.57558255666,18.474596671992913,2.0972147688735276,0.41170470509678125,15.965677198022604,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E3-CLRSCP,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,228516.10436048475,14.18404190405272,0.499698355095461,0.26413470273837447,13.420208846218884,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E5-THEIA,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1739631.4502374665,15.081423135008663,6.143131700111553,0.9240149543620646,8.014276480535045,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E5-CADETS,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,845025.8629925497,178.34603838785551,65.05396679998375,2.073361083632335,111.21871050423943,NA,NA,NA,NA,NA,NA,NA
+fig6_throughput_breakdown,E5-CLRSCP,NA,efficiency_s0.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,2326358.7215570845,15.292337622027844,7.496484899194911,0.46676416089758277,7.32908856193535,NA,NA,NA,NA,NA,NA,NA
+fig7_score_distributions,E3-THEIA,NA,readonly_cpu_replay verified vs backend_cells.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,4.7425985007206855,4.952207651002293,48.0,24.0,47.0,22.0,dd5af6158a4d4333d8eb00b6f6942a4f50524620945ed9ba3c523d810fd4e1fc
+fig7_score_distributions,E3-CADETS,NA,readonly_cpu_replay verified vs backend_cells.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,4.253300666809082,4.253300666809082,29.0,6.0,29.0,6.0,fbc1459278c7c95930a85156c05c3620e78cc0a262e2611778ac3a31be6d355e
+fig7_score_distributions,E5-THEIA,NA,readonly_cpu_replay verified vs backend_cells.csv,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,5.30246639251709,10.659330368041992,10.0,4.0,0.0,0.0,c054d3dea6a1092313c8469a0fbfd2974a6fd0ef312f1f4d0e1af9a2f67fc1bf
