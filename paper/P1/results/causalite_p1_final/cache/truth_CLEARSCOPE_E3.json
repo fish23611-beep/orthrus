@@ -1,0 +1,21 @@
+{
+  "dataset": "CLEARSCOPE_E3",
+  "eval_universe": 111394,
+  "n_gt_active": 41,
+  "n_scenarios": 1,
+  "scen_names": [
+    "node_clearscope_e3_firefox_0411"
+  ],
+  "scen_sizes": [
+    41
+  ],
+  "scen_nsubject": [
+    1
+  ],
+  "scen_first_event_ns": {
+    "node_clearscope_e3_firefox_0411": 1523465927096000000
+  },
+  "test_start_ns": 1523419200002000000,
+  "n_unmapped_gt": 0,
+  "shared_gt_uuids": []
+}

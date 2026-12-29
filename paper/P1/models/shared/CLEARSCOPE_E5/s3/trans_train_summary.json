@@ -1,0 +1,62 @@
+{
+  "version": "causalite_trans_v1",
+  "dataset": "CLEARSCOPE_E5",
+  "seed": 3,
+  "num_params": 117965,
+  "best_epoch": 2,
+  "best_val_loss": 0.077797,
+  "epochs_log": [
+    {
+      "epoch": 1,
+      "tr_loss": 0.20628,
+      "val_loss": 0.08808,
+      "sec": 20.55
+    },
+    {
+      "epoch": 2,
+      "tr_loss": 0.18225,
+      "val_loss": 0.0778,
+      "sec": 19.48
+    },
+    {
+      "epoch": 3,
+      "tr_loss": 0.18069,
+      "val_loss": 0.08443,
+      "sec": 19.46
+    }
+  ],
+  "use_tail20": {
+    "x1": false,
+    "x2": false,
+    "x3": true,
+    "x4a": false,
+    "x4b": false,
+    "u_fb": false
+  },
+  "ref_counts": {
+    "x1": 100471,
+    "x2": 3851,
+    "x3": 2794186,
+    "x4a": 2901,
+    "x4b": 2901,
+    "u_fb": 100471
+  },
+  "f2_tr_va_sec": 2.349,
+  "train_sec": 59.496,
+  "val_cal_sec": 7.796,
+  "test_inf_sec": 34.816,
+  "total_sec": 105.071,
+  "peak_vram_alloc_mb": 213.3,
+  "peak_vram_res_mb": 278.0,
+  "peak_rss_mb": 5338.3,
+  "val_agg_stats": {
+    "mean": 0.8235,
+    "p99": 2.7102,
+    "max": 10.0976
+  },
+  "test_agg_stats": {
+    "mean": 2.3294,
+    "p99": 4.6654,
+    "max": 11.5176
+  }
+}

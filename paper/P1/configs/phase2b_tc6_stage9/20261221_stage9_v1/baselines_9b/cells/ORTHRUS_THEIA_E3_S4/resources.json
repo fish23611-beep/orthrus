@@ -1,0 +1,12 @@
+{
+  "exit_code": 0,
+  "wall_sec": 434.79,
+  "peak_rss_gib": 2.7345,
+  "peak_vram_mib": 1520,
+  "datadisk_free_gib_after": 50.97,
+  "cell_id": "ORTHRUS_THEIA_E3_S4",
+  "batch": 2,
+  "gpu_idx": 1,
+  "cmd": "taskset -c 8-15,24-31 /home/yby/mstc/envs/mstc-pids/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage9/20261221_stage9_v1/scripts/stage9b_native_orthrus.py --dataset THEIA_E3 --seed 4 --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --out-dir $CAUSALITE_DATA/phase2b_tc6_stage9/20261221_stage9_v1/baselines_9b/cells/ORTHRUS_THEIA_E3_S4",
+  "free_vram_before_mib": 24067
+}

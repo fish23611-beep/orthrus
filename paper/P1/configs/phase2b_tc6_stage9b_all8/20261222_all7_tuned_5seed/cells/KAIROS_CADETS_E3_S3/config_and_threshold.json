@@ -1,0 +1,39 @@
+{
+  "cell_id": "KAIROS_CADETS_E3_S3",
+  "baseline": "KAIROS",
+  "dataset": "CADETS_E3",
+  "seed": 3,
+  "gpu_idx": 0,
+  "best_model_selection": "min_val_loss",
+  "selected_epoch": 9,
+  "threshold_method": "max_val_loss",
+  "threshold_native": 11.141823,
+  "protocol_status": "ALIGNED_SPLIT_NATIVE_REL_PARTIAL_UUID",
+  "protocol_note": "Table B rerun_tuned PM6 ( bms=min_val_loss, strict-forward manifest splits; native DARPA R10 drops EVENT_FORK (4 GT uncovered))",
+  "applied_splits": {
+    "dataset": "CADETS_E3",
+    "train_dates": [
+      "2018-04-02",
+      "2018-04-03",
+      "2018-04-04"
+    ],
+    "val_dates": [
+      "2018-04-05"
+    ],
+    "test_dates": [
+      "2018-04-06",
+      "2018-04-11",
+      "2018-04-12",
+      "2018-04-13"
+    ],
+    "unused_dates": [
+      "2018-04-07",
+      "2018-04-08",
+      "2018-04-09",
+      "2018-04-10",
+      "2018-04-14"
+    ],
+    "manifest_path": "$CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json"
+  },
+  "cmd": "taskset -c 0-7,16-23 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/launch_pm.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CADETS_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/KAIROS_CADETS_E3_S3/applied_splits.json -- kairos CADETS_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/work_art/KAIROS_CADETS_E3_S3/ --num_workers=4 --tuned --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --evaluation.node_evaluation.use_kmeans=False --training.num_epochs=12 --evaluation.node_evaluation.threshold_method=max_val_loss --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/KAIROS_CADETS_E3_S3/pidsmaker_metrics.json"
+}

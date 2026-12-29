@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "wall_sec": 141.76,
+  "peak_rss_gib": 1.8323,
+  "peak_vram_mib": 5222,
+  "datadisk_free_gib_after": 55.38,
+  "cell_id": "ORTHRUS_CADETS_E3_S0",
+  "gpu_idx": 0,
+  "cmd": "taskset -c 0-7,16-23 /home/yby/mstc/envs/mstc-pids/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_native_orthrus.py --dataset CADETS_E3 --seed 0 --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --out-dir $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/cells/ORTHRUS_CADETS_E3_S0",
+  "free_vram_before_mib": 23256
+}

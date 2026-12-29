@@ -1,0 +1,101 @@
+% Table 3(a): Per-dataset five-seed breakdown (E3-CADETS, E3-CLEARSCOPE, E3-THEIA).
+\begin{table*}[t]
+\centering
+\caption{Per-dataset five-seed detection results on DARPA TC Engagement 3 (7 Tuned external baselines, \textsc{Base-C} reference, and \textsc{CausaLite}; Mean/Min/Max/SD computed directly from per-seed raw CSVs, $\mathrm{ddof}=1$). \emph{Empty /5} counts seeds emitting zero alerts. Best values per dataset are \textbf{bold} and second-best are \underline{underlined}; all-empty configurations ($^*$, 5/5) are excluded from Precision and lowest-FP rankings. On \texttt{E3-CADETS} common-mappable 68/72 GT entities (excluding 4 pure \texttt{EVENT\_FORK} entities), \textsc{CausaLite} achieves $0.558$ MCC vs.\ $0.542$ over all 72.}
+\label{tab:per_dataset_e3}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrr|rr|r@{}}
+\toprule
+\textbf{System} & \multicolumn{4}{c|}{\textbf{MCC (5 Seeds)}} & \multicolumn{3}{c|}{\textbf{Precision (\%, 5 Seeds)}} & \textbf{TP} & \textbf{FP} & \textbf{Empty} \\
+ & Mean & Min & Max & SD & Mean & Min & Max & Mean & Mean & /5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-CADETS}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 6.4 & 3/5 \\
+\textsc{NodLink} & 0.025 & 0.023 & 0.030 & 0.003 & 0.1 & 0.1 & 0.1 & \textbf{51.0} & 41k & 0/5 \\
+\textsc{Magic} & 0.024 & 0.023 & 0.025 & 0.001 & 0.1 & 0.1 & 0.1 & \underline{49.8} & 41k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.064 & 0.000 & 0.222 & 0.098 & 15.6 & 0.0 & 44.4 & 2.0 & 9.8 & 0/5 \\
+\textsc{Orthrus} & 0.158 & 0.048 & 0.223 & 0.070 & 41.1 & 16.7 & 71.4 & 4.6 & 7.6 & 0/5 \\
+\textsc{Velox} & 0.170 & 0.000 & 0.355 & 0.164 & 55.7 & 0.0 & 100.0 & 4.0 & \textbf{0.4} & 2/5 \\
+\textsc{Base-C} & \underline{0.484} & 0.236 & 0.578 & 0.142 & \textbf{89.8} & 82.9 & 100.0 & 20.6 & \underline{3.0} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.542} & 0.463 & 0.601 & 0.057 & \underline{87.0} & 83.8 & 90.9 & 24.6 & 3.8 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-CLEARSCOPE}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & \textbf{2.2} & 2/5 \\
+\textsc{NodLink} & \textbf{0.092} & 0.084 & 0.100 & 0.008 & \underline{1.1} & 1.0 & 1.3 & \underline{33.6} & 3.1k & 0/5 \\
+\textsc{Magic} & 0.025 & 0.025 & 0.025 & 0.000 & 0.1 & 0.1 & 0.1 & \textbf{41.0} & 41k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.000 & $-$0.001 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 23.4 & 2/5 \\
+\textsc{Orthrus} & 0.001 & 0.000 & 0.008 & 0.003 & 0.1 & 0.0 & 0.3 & 0.2 & 78.0 & 0/5 \\
+\textsc{Velox} & 0.007 & 0.001 & 0.017 & 0.006 & 0.4 & 0.0 & 1.2 & 1.0 & 942.8 & 0/5 \\
+\textsc{Base-C} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & \underline{22.6} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \underline{0.026} & 0.000 & 0.040 & 0.016 & \textbf{3.6} & 0.0 & 6.7 & 0.8 & 27.0 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-THEIA}}} \\
+\textsc{ThreaTrace} & 0.032 & 0.000 & 0.066 & 0.024 & 4.5 & 0.0 & 12.9 & 3.2 & 102.6 & 0/5 \\
+\textsc{NodLink} & $-$0.004 & $-$0.008 & $-$0.001 & 0.003 & 0.0 & 0.0 & 0.0 & 4.8 & 121k & 0/5 \\
+\textsc{Magic} & 0.016 & 0.009 & 0.022 & 0.006 & 0.1 & 0.0 & 0.1 & \textbf{106.0} & 249k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.031 & 0.000 & 0.055 & 0.020 & 7.8 & 0.0 & 12.0 & 1.6 & \textbf{16.4} & 1/5 \\
+\textsc{Orthrus} & 0.007 & 0.000 & 0.033 & 0.015 & 1.3 & 0.0 & 6.5 & 0.4 & \underline{17.2} & 1/5 \\
+\textsc{Velox} & 0.101 & 0.059 & 0.216 & 0.065 & 8.9 & 2.3 & 30.5 & 18.2 & 436.4 & 0/5 \\
+\textsc{Base-C} & \underline{0.644} & 0.521 & 0.755 & 0.094 & \textbf{74.5} & 66.7 & 82.0 & 66.2 & 22.2 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.676} & 0.636 & 0.730 & 0.045 & \underline{70.6} & 60.6 & 76.6 & \underline{76.6} & 32.6 & 0/5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+% Table 3(b): Per-dataset five-seed breakdown (E5-CADETS, E5-CLEARSCOPE, E5-THEIA).
+\begin{table*}[t]
+\centering
+\caption{Per-dataset five-seed detection results on DARPA TC Engagement 5 (7 Tuned external baselines, \textsc{Base-C} reference, and \textsc{CausaLite}). Per-seed Mean/Min/Max/SD, \emph{Empty /5}, bold/underline, and all-empty ($^*$) conventions follow Table~\ref{tab:per_dataset_e3}.}
+\label{tab:per_dataset_e5}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrr|rr|r@{}}
+\toprule
+\textbf{System} & \multicolumn{4}{c|}{\textbf{MCC (5 Seeds)}} & \multicolumn{3}{c|}{\textbf{Precision (\%, 5 Seeds)}} & \textbf{TP} & \textbf{FP} & \textbf{Empty} \\
+ & Mean & Min & Max & SD & Mean & Min & Max & Mean & Mean & /5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-CADETS}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 88.8 & 1/5 \\
+\textsc{NodLink} & 0.006 & 0.005 & 0.006 & 0.000 & 0.0 & 0.0 & 0.0 & \textbf{74.4} & 731k & 0/5 \\
+\textsc{Magic} & 0.007 & 0.003 & 0.017 & 0.006 & 0.0 & 0.0 & 0.1 & \underline{48.0} & 275k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.005 & 0.000 & 0.025 & 0.011 & 1.5 & 0.0 & 7.7 & 0.2 & \textbf{8.0} & 0/5 \\
+\textsc{Orthrus} & 0.007 & 0.000 & 0.019 & 0.010 & 1.6 & 0.0 & 4.3 & 0.4 & \underline{18.4} & 0/5 \\
+\textsc{Velox} & 0.006 & 0.000 & 0.015 & 0.008 & 1.0 & 0.0 & 2.9 & 0.4 & 32.0 & 0/5 \\
+\textsc{Base-C} & \textbf{0.084} & 0.077 & 0.088 & 0.005 & \textbf{14.4} & 12.2 & 15.8 & 6.0 & 36.2 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \underline{0.083} & 0.077 & 0.088 & 0.004 & \underline{14.3} & 12.2 & 15.8 & 6.0 & 36.4 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-CLEARSCOPE}}} \\
+\textsc{ThreaTrace} & 0.005 & $-$0.001 & 0.028 & 0.012 & 0.8 & 0.0 & 4.0 & 0.4 & 732.8 & 2/5 \\
+\textsc{NodLink} & $-$0.001 & $-$0.004 & 0.001 & 0.002 & 0.0 & 0.0 & 0.0 & 2.0 & 8.1k & 0/5 \\
+\textsc{Magic} & 0.028 & 0.027 & 0.030 & 0.001 & 0.2 & 0.2 & 0.2 & \textbf{27.8} & 14k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.003 & 0.000 & 0.008 & 0.004 & 0.1 & 0.0 & 0.2 & 2.0 & 3.5k & 0/5 \\
+\textsc{Orthrus}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Velox} & 0.131 & 0.064 & 0.201 & 0.058 & 16.6 & 10.5 & 25.8 & 5.6 & \underline{27.8} & 0/5 \\
+\textsc{Base-C} & \underline{0.163} & 0.146 & 0.183 & 0.014 & \underline{22.7} & 18.2 & 28.6 & 6.0 & \textbf{21.0} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.189} & 0.173 & 0.224 & 0.022 & \textbf{23.0} & 19.0 & 32.0 & \underline{8.0} & 28.2 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-THEIA}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 9.0 & 4/5 \\
+\textsc{NodLink} & 0.009 & 0.006 & 0.013 & 0.003 & 0.0 & 0.0 & 0.0 & \underline{45.6} & 204k & 0/5 \\
+\textsc{Magic} & 0.018 & 0.011 & 0.035 & 0.009 & 0.1 & 0.0 & 0.2 & \textbf{56.2} & 137k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 54.2 & 0/5 \\
+\textsc{Orthrus} & 0.052 & 0.000 & 0.170 & 0.077 & 25.7 & 0.0 & 100.0 & 0.8 & \underline{1.0} & 3/5 \\
+\textsc{Velox} & 0.170 & 0.170 & 0.170 & 0.000 & \textbf{100.0} & 100.0 & 100.0 & 2.0 & \textbf{0.0} & 0/5 \\
+\textsc{Base-C} & \underline{0.297} & 0.200 & 0.342 & 0.056 & 59.5 & 25.0 & 73.3 & 10.6 & 10.6 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.301} & 0.200 & 0.342 & 0.058 & \underline{59.9} & 25.0 & 73.3 & 10.8 & 10.6 & 0/5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

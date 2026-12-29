@@ -1,0 +1,1154 @@
+_artifact_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/
+_debug: true
+_exp: ''
+_experiment: none
+_force_restart: ''
+_force_restart_viz: false
+_from_weights: false
+_from_weights_path: $CAUSALITE_DATA/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/weights/threatrace/THEIA_E3
+_ground_truth_dir: $CAUSALITE_DATA/pidsmaker_5baselines_repro/src/PIDSMaker-6.0.0/ground_truth/orthrus/
+_include_yml: null
+_is_hetero: false
+_is_hybrid_loss: false
+_is_node_level: true
+_is_running_mc_dropout: false
+_keep_best_epoch_only: true
+_metrics_file: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/THREATRACE_THEIA_E3_S1/pidsmaker_metrics.json
+_model: threatrace
+_num_workers: 4
+_require_non_reversed_edges: false
+_restart_from_scratch: false
+_save_for_viz: false
+_save_graph_preprocessing: false
+_save_weights: true
+_shared_node_features: true
+_subtasks_should_restart:
+- - construction
+  - false
+- - transformation
+  - false
+- - featurization
+  - false
+- - feat_inference
+  - false
+- - batching
+  - false
+- - training
+  - false
+- - evaluation
+  - false
+- - triage
+  - false
+- - postprocessing
+  - false
+_subtasks_should_restart_with_deps:
+- - construction
+  - false
+- - transformation
+  - false
+- - featurization
+  - false
+- - feat_inference
+  - false
+- - batching
+  - false
+- - training
+  - false
+- - evaluation
+  - false
+- - triage
+  - false
+- - postprocessing
+  - false
+_tasks_set_from_cli:
+- evaluation
+- featurization
+- training
+_test_mode: false
+_tuning_file_path: ''
+_tuning_mode: none
+_use_cpu: false
+batching:
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/batching/batching/438dd680f2a52dd0844a72b348ee9fa018008f1b68d3450ac7d08e599579a0c6/THEIA_E3/logs/
+  _preprocessed_graphs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/batching/batching/438dd680f2a52dd0844a72b348ee9fa018008f1b68d3450ac7d08e599579a0c6/THEIA_E3/preprocessed_graphs/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/batching/batching/438dd680f2a52dd0844a72b348ee9fa018008f1b68d3450ac7d08e599579a0c6/THEIA_E3
+  compact_node_ids: null
+  edge_features: none
+  edges_distribution_scaling: none
+  fix_buggy_graph_reindexer: true
+  global_batching:
+    global_batching_batch_size: null
+    global_batching_batch_size_inference: null
+    used_method: none
+  inter_graph_batching:
+    inter_graph_batch_size: null
+    used_method: none
+  intra_graph_batching:
+    edges:
+      intra_graph_batch_size: null
+    tgn_last_neighbor:
+      directed: null
+      fix_buggy_orthrus_TGN: null
+      fix_tgn_neighbor_loader: null
+      insert_neighbors_before: null
+      negative_destinations: null
+      reset_state_every_day: null
+      tgn_neighbor_n_hop: null
+      tgn_neighbor_size: null
+    used_methods: none
+  multi_dataset_training: null
+  node_features: edges_distribution
+  save_on_disk: false
+construction:
+  _dicts_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/indexid2msg/
+  _graphs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/nx/
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/logs/
+  _magic_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/magic/
+  _magic_graphs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/magic/dgl_graphs/
+  _mimicry_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/mimicry/
+  _node_id_to_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/node_id_to_path/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5
+  _tw_labels: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/construction/THEIA_E3/construction/b536c40184da1ce757f123ce238aac1a0740458d30acc7f92eaf206f56f4abf5/tw_labels/
+  benign_training: null
+  cleaning:
+    dedup_window_edges: {}
+    normalize_labels:
+      collapse_slashes: null
+      collapse_whitespace: null
+      lowercase: null
+      max_length: null
+      strip_path_prefixes: null
+      strip_quotes: null
+    remove_duplicate_events: {}
+    remove_noisy_netflows:
+      ip_categories: null
+    remove_null_attributes: {}
+    remove_self_loops: {}
+    used_methods: none
+  consistent_edge_types: null
+  drop_noise_events: null
+  edge_type: null
+  fuse_edge: true
+  mimicry_edge_num: 0
+  multi_dataset: none
+  node_label_features:
+    file: type, path
+    host: null
+    netflow: type, remote_ip, remote_port
+    subject: type, path, cmd_line
+  null_label_tokens: null
+  operations: null
+  time_window_size: 15.0
+  use_all_files: true
+  use_hashed_label: false
+  used_method: default
+database:
+  datasets_dir: $TC_DATASETS
+dataset:
+  attack_to_time_window:
+  - - E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv
+    - '2018-04-12 12:40:00'
+    - '2018-04-12 13:30:00'
+  - - E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv
+    - '2018-04-10 14:30:00'
+    - '2018-04-10 15:00:00'
+  database: theia_e3
+  database_all_file: theia_e3
+  end_date: '2018-04-14'
+  ground_truth_relative_path:
+  - E3-THEIA/node_Browser_Extension_Drakon_Dropper.csv
+  - E3-THEIA/node_Firefox_Backdoor_Drakon_In_Memory.csv
+  name: THEIA_E3
+  num_edge_types: 10
+  num_node_types: 3
+  raw_dir: ''
+  schema: darpa_tc
+  start_date: '2018-04-02'
+  test_dates:
+  - '2018-04-10'
+  - '2018-04-12'
+  - '2018-04-13'
+  timezone: US/Eastern
+  train_dates:
+  - '2018-04-02'
+  - '2018-04-03'
+  - '2018-04-04'
+  - '2018-04-05'
+  unused_dates:
+  - '2018-04-06'
+  - '2018-04-07'
+  - '2018-04-08'
+  - '2018-04-11'
+  - '2018-04-14'
+  val_dates:
+  - '2018-04-09'
+evaluation:
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/logs/
+  _precision_recall_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/precision_recall_dir/
+  _results_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/results/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3
+  _uncertainty_exp_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/uncertainty_exp/
+  best_model_selection: last_epoch
+  edge_evaluation:
+    malicious_edge_selection: null
+    threshold_method: null
+  evaluate_selected_epoch_only: true
+  ground_truth_version: orthrus
+  host_two_stage_evaluation:
+    alpha: null
+    beta: null
+    root_attack_nodes: null
+    test_end: null
+  node_evaluation:
+    kmeans_top_K: null
+    magic_embedding: null
+    magic_knn_k: null
+    magic_max_reference_size: null
+    max_val_loss:
+      alpha: null
+    ocrapt_contamination: null
+    ocrapt_min_contamination: null
+    threshold_method: threatrace
+    use_dst_node_loss: null
+    use_kmeans: false
+  node_tw_evaluation:
+    kmeans_top_K: null
+    threshold_method: null
+    use_dst_node_loss: null
+    use_kmeans: null
+  queue_evaluation:
+    _kairos_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/kairos_dir/
+    _precision_recall_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/precision_recall_dir/
+    _predicted_queues_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/predicted_queues_dir/
+    _queues_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/evaluation/evaluation/1d41d2015848702ba56e8ed449efed7922cd071468d4b73e52865265b09577ba/THEIA_E3/queues_dir/
+    kairos_idf_queue:
+      include_test_set_in_IDF: null
+    provnet_lof_queue:
+      queue_arg: null
+    queue_threshold: null
+    used_method: null
+  save_figures: false
+  tw_evaluation:
+    threshold_method: null
+  used_method: node_evaluation
+  viz_malicious_nodes: false
+experiment:
+  uncertainty:
+    bagged_ensemble:
+      iterations: null
+      min_num_days: null
+    deep_ensemble:
+      iterations: null
+      method: null
+      restart_from: null
+    hyperparameter:
+      delta: null
+      hyperparameters: null
+      iterations: null
+    mc_dropout:
+      dropout: null
+      iterations: null
+  used_method: none
+feat_inference:
+  _edge_embeds_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/feat_inference/THEIA_E3/feat_inference/c9874c7e906de1a0418a24a82b329537c64b6cedc7eae9de5322435d989735ba/edge_embeds/
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/feat_inference/THEIA_E3/feat_inference/c9874c7e906de1a0418a24a82b329537c64b6cedc7eae9de5322435d989735ba/logs/
+  _model_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/feat_inference/THEIA_E3/feat_inference/c9874c7e906de1a0418a24a82b329537c64b6cedc7eae9de5322435d989735ba/stored_models/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/feat_inference/THEIA_E3/feat_inference/c9874c7e906de1a0418a24a82b329537c64b6cedc7eae9de5322435d989735ba
+  continue_pretrain: null
+  continue_pretrain_epochs: null
+  continue_pretrain_lr_factor: null
+  edge_attributes: null
+  edge_batch_size: null
+  rename_attack:
+    enabled: null
+    entities: null
+    seed: null
+    target_label: null
+    target_node_type: null
+    top_k: null
+  to_remove: true
+featurization:
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/logs/
+  _model_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/stored_models/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75
+  alacarte:
+    _random_walk_corpus_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/random_walks/random_walk_corpus/
+    _random_walk_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/random_walks/
+    _vec_graphs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/vectorized/
+    add_paths: null
+    compute_loss: null
+    context_window_size: null
+    epochs: null
+    min_count: null
+    num_walks: null
+    num_workers: null
+    use_skip_gram: null
+    walk_length: null
+  doc2vec:
+    alpha: null
+    epochs: null
+    include_neighbors: null
+    truncate_process_name: null
+    workers: null
+  emb_dim: null
+  epochs: null
+  fasttext:
+    alpha: null
+    min_count: null
+    negative: null
+    num_workers: null
+    use_pretrained_fb_model: null
+    window_size: null
+  flash:
+    min_count: null
+    workers: null
+  graph2vec:
+    alpha: null
+    infer_epochs: null
+    min_count: null
+    negative: null
+    num_workers: null
+    wl_iterations: null
+  hierarchical_hashing: {}
+  magic: {}
+  multi_dataset_training: null
+  ocrapt_features:
+    use_cumulative_active_time: null
+    use_lifespan: null
+  only_ones: {}
+  only_type: {}
+  pretrain_datasets: null
+  pretrained:
+    behavior_cluster:
+      bce_mode: null
+      bce_weight: null
+      contrastive_target: null
+      contrastive_weight: null
+      filter_noisy_edges: null
+      max_entities_per_class: null
+      min_entities_per_class: null
+      min_signature_size: null
+      proj_dim: null
+      samples_per_class: null
+      strip_entity_type: null
+      temperature: null
+      use_contrastive_head: null
+    deepwalk:
+      epochs: null
+      min_count: null
+      window: null
+      workers: null
+    dgi:
+      epochs: null
+      lr: null
+      neighborhood_max: null
+      neighborhood_min: null
+      num_heads: null
+      num_layers: null
+    gae:
+      epochs: null
+      lr: null
+      neighborhood_max: null
+      neighborhood_min: null
+      num_heads: null
+      num_layers: null
+    gnn_distill:
+      diverse_neighbors: null
+      edge_projection: null
+      ema_momentum: null
+      emb_dim: null
+      filter_noisy_edges: null
+      gnn_loss_weight: null
+      gnn_lr: null
+      hidden_dim: null
+      loss_weight: null
+      n_neighbors_max: null
+      n_neighbors_min: null
+      num_heads: null
+      num_layers: null
+    graph_context_mode: null
+    graphmae:
+      decoder_num_layers: null
+      epochs: null
+      lr: null
+      mask_rate: null
+      neighborhood_max: null
+      neighborhood_min: null
+      num_heads: null
+      num_layers: null
+      replace_rate: null
+    mlm:
+      llama:
+        rope_theta: null
+      logbert:
+        hvm_weight: null
+      mask_edge_type: null
+      mask_rate_fixed: null
+      mask_rate_min: null
+      modernbert:
+        global_attn_every_n_layers: null
+        local_attention_window: null
+      ropebert:
+        rope_theta: null
+    model_size: null
+    model_type: null
+    node2vec:
+      p: null
+      q: null
+    pretrain_datasets: null
+    spider:
+      distill_loss: null
+      distill_weight: null
+      diverse_neighbors: null
+      ema_momentum: null
+      emb_dim: null
+      filter_noisy_edges: null
+      hidden_dim: null
+      max_entities_per_class: null
+      min_entities_per_class: null
+      min_signature_size: null
+      n_neighbors_max: null
+      n_neighbors_min: null
+      num_heads: null
+      proj_dim: null
+      samples_per_class: null
+      strip_entity_type: null
+      student_only_mode: null
+      supcon_weight: null
+      teacher_data: null
+      teacher_loss: null
+      temperature: null
+    training:
+      batch_size: null
+      lr: null
+      pretrain_tokens: null
+      scheduler: null
+      warmup_tokens: null
+    walks:
+      diversity_weight: null
+      half_life: null
+      num_walks: null
+      random_walk_start: null
+      time_weight: null
+      walk_length: null
+    weights_path: null
+  seed: 1
+  temporal_rw:
+    _random_walk_corpus_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/random_walks/random_walk_corpus/
+    _random_walk_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/featurization/THEIA_E3/featurization/d26d5bfaa2c84ead0af20ada8ab6850121d6fb094bbfe67aca93d82458652b75/random_walks/
+    compute_loss: null
+    decline_rate: null
+    epochs: null
+    half_life: null
+    min_count: null
+    negative: null
+    num_walks: null
+    time_weight: null
+    trw_workers: null
+    use_skip_gram: null
+    walk_length: null
+    window_size: null
+    wv_workers: null
+  tokenization:
+    bpe:
+      canonicalize_neighbors: null
+      max_seq_len: null
+      mode: null
+      substitutions: null
+      vocab_size: null
+    hierarchical:
+      substitutions: null
+    huggingface:
+      max_seq_len: null
+      model_name: null
+      substitutions: null
+    nltk:
+      substitutions: null
+      type_aware: null
+    none: {}
+    used_method: none
+    whole_label:
+      substitutions: null
+  training_split: null
+  used_method: only_type
+  word2vec:
+    alpha: null
+    compute_loss: null
+    decline_rate: null
+    epochs: null
+    min_count: null
+    negative: null
+    num_workers: null
+    use_skip_gram: null
+    window_size: null
+postprocessing:
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/postprocessing/postprocessing/cd372fb85148700fa88095e3492d3f9f5beb43e555e5ff26d95f5a6adc36f8e6/THEIA_E3/logs/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/postprocessing/postprocessing/cd372fb85148700fa88095e3492d3f9f5beb43e555e5ff26d95f5a6adc36f8e6/THEIA_E3
+training:
+  _edge_losses_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/training/training/8c7eb537b8ad8bb555e0ce755232c1d9b8db15f68c5d093ecf7c962fd83c3554/THEIA_E3/edge_losses/
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/training/training/8c7eb537b8ad8bb555e0ce755232c1d9b8db15f68c5d093ecf7c962fd83c3554/THEIA_E3/logs/
+  _magic_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/training/training/8c7eb537b8ad8bb555e0ce755232c1d9b8db15f68c5d093ecf7c962fd83c3554/THEIA_E3/magic/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/training/training/8c7eb537b8ad8bb555e0ce755232c1d9b8db15f68c5d093ecf7c962fd83c3554/THEIA_E3
+  _trained_models_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/training/training/8c7eb537b8ad8bb555e0ce755232c1d9b8db15f68c5d093ecf7c962fd83c3554/THEIA_E3/trained_models/
+  decoder:
+    autoencode_edge_embeddings:
+      decoder: null
+      use_edge_feats: null
+    deep_graph_infomax:
+      decoder: null
+      pca_components: null
+    detect_edge_few_shot:
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    few_shot:
+      decoder:
+        autoencode_edge_embeddings:
+          decoder: null
+          use_edge_feats: null
+        deep_graph_infomax:
+          decoder: null
+          pca_components: null
+        detect_edge_few_shot:
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        one_class:
+          beta: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          eps: null
+          inner_product: {}
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+          warmup: null
+        predict_edge_contrastive:
+          ap_margin: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product:
+            dropout: null
+            negate: null
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          neg_ratio: null
+          neg_sampling: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        predict_edge_supervised:
+          attack_edges_path: null
+          attack_patterns: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          max_edges_per_pattern: null
+          mode: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+          pos_weight: null
+          top_n_attacks: null
+        predict_edge_type:
+          AMS:
+            margin: null
+            scale: null
+            version: null
+          balanced_loss: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          edge_type_in_msg: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+          use_triplet_types: null
+        predict_masked_struct:
+          balanced_loss: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          max_samples: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        predict_node_type:
+          balanced_loss: null
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          flash_drop_conf: null
+          flash_snapshots: null
+          inner_product: {}
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        predict_process_tag:
+          balanced_loss: null
+          decoder: null
+          detection: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        predict_snapshot_embedding:
+          decoder: null
+          top_k: null
+        reconstruct_edge_embeddings:
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        reconstruct_masked_features:
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          mask_rate: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        reconstruct_node_embeddings:
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        reconstruct_node_features:
+          decoder: null
+          edge_mlp:
+            architecture_str: null
+            src_dst_projection_coef: null
+          inner_product: {}
+          loss: null
+          magic_gat:
+            activation: null
+            alpha_l: null
+            negative_slope: null
+            num_heads: null
+            num_layers: null
+          node_mlp:
+            architecture_str: null
+          nodlink: {}
+          none: {}
+        used_methods: null
+      freeze_encoder: null
+      include_attacks_in_ssl_training: null
+      lr_few_shot: null
+      num_epochs_few_shot: null
+      patience_few_shot: null
+      weight_decay_few_shot: null
+    one_class:
+      beta: null
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      eps: null
+      inner_product: {}
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+      warmup: null
+    predict_edge_contrastive:
+      ap_margin: null
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product:
+        dropout: null
+        negate: null
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      neg_ratio: null
+      neg_sampling: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    predict_edge_supervised:
+      attack_edges_path: null
+      attack_patterns: null
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      max_edges_per_pattern: null
+      mode: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+      pos_weight: null
+      top_n_attacks: null
+    predict_edge_type:
+      AMS:
+        margin: null
+        scale: null
+        version: null
+      balanced_loss: null
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      edge_type_in_msg: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+      use_triplet_types: null
+    predict_masked_struct:
+      balanced_loss: null
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      max_samples: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    predict_node_type:
+      balanced_loss: false
+      decoder: none
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      flash_drop_conf: null
+      flash_snapshots: null
+      inner_product: {}
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    predict_process_tag:
+      balanced_loss: null
+      decoder: null
+      detection: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    predict_snapshot_embedding:
+      decoder: null
+      top_k: null
+    reconstruct_edge_embeddings:
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    reconstruct_masked_features:
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      mask_rate: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    reconstruct_node_embeddings:
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    reconstruct_node_features:
+      decoder: null
+      edge_mlp:
+        architecture_str: null
+        src_dst_projection_coef: null
+      inner_product: {}
+      loss: null
+      magic_gat:
+        activation: null
+        alpha_l: null
+        negative_slope: null
+        num_heads: null
+        num_layers: null
+      node_mlp:
+        architecture_str: null
+      nodlink: {}
+      none: {}
+    use_few_shot: null
+    used_methods: predict_node_type
+  deterministic: true
+  encoder:
+    argus:
+      num_layers: null
+    custom_mlp:
+      architecture_str: null
+    dropout: 0.5
+    egraphsage:
+      activation: null
+      num_layers: null
+      undirected: null
+    gat:
+      activation: null
+      concat: null
+      flow: null
+      num_heads: null
+      num_layers: null
+    gcn:
+      activation: null
+      num_layers: null
+    gin:
+      activation: null
+      num_layers: null
+    glstm: {}
+    graph_attention:
+      activation: null
+      concat: null
+      final_activation: null
+      flow: null
+      num_heads: null
+      num_layers: null
+    hetero_graph_transformer:
+      activation: null
+      num_heads: null
+      num_layers: null
+    lares:
+      flow: null
+      use_node_features: null
+    magic_gat:
+      activation: null
+      alpha_l: null
+      negative_slope: null
+      num_heads: null
+      num_layers: null
+    node_id_embedding:
+      all_nodes: null
+      dim: null
+    none: {}
+    rcaid_gat:
+      num_heads: null
+      num_layers: null
+    rgcn:
+      activation: null
+      num_layers: null
+    rgcn_per_type:
+      activation: null
+      num_layers: null
+    sage:
+      activation: relu
+      num_layers: 2
+    shadewatcher:
+      hidden_dims: null
+      kg_dim: null
+      kg_margin: null
+      kg_neg_ratio: null
+    snapshot_gru:
+      dropout: null
+      hidden_dim: null
+    sum_aggregation: {}
+    textrcnn:
+      num_layers: null
+      rnn_type: null
+      sequence_length: null
+    tgn:
+      mode: null
+      project_src_dst: null
+      tgn_memory_dim: null
+      tgn_time_dim: null
+      use_memory: null
+      use_node_feats_in_gnn: null
+      use_residual_norm: null
+      use_time_order_encoding: null
+    used_methods: sage
+    x_is_tuple: null
+  fuse_duplicate_edges_training: null
+  grad_accumulation: 1
+  inference_device: null
+  lr: 0.01
+  node_hid_dim: 32
+  node_out_dim: 3
+  num_epochs: 12
+  ocrapt_early_stop:
+    enabled: null
+    max_delta: null
+    min_delta: null
+    patience: null
+  patience: 3
+  pretrained:
+    edge_score_weight: null
+    event_emb:
+      pool_method: null
+    finetune_epochs: null
+    finetune_lr: null
+    finetune_margin: null
+    finetune_mode: null
+    finetune_walk_len: null
+    freeze_backbone: null
+    inference_batch_size: null
+    num_attack_walks: null
+    num_inference_walks: null
+    tgn:
+      anomaly_accumulator: null
+      batch_size: null
+      edge_emb_dim: null
+      memory_dim: null
+      num_heads: null
+      objective: null
+      reset_memory_on_inference: null
+      score_gated_memory: null
+      temporal_decay: null
+      time_dim: null
+      use_entity_emb: null
+      use_event_bert_emb: null
+      use_memory: null
+      use_node_type_emb: null
+      use_time_emb: null
+  seed: 1
+  stable_optim: null
+  threatrace:
+    max_retrain_epochs: 149
+    max_rounds_without_progress: 3
+    max_submodels: 100
+    ratio_threshold: 1.5
+    retrain_loss_threshold: 1.0
+  used_method: threatrace
+  weight_decay: 0.0005
+training_loop:
+  run_evaluation: each_epoch
+transformation:
+  _graphs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/transformation/THEIA_E3/transformation/d30e34bb82af5059e10a5270502e62029781be1faf1a3aa3b22466bc9bdc53fc/nx/
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/transformation/THEIA_E3/transformation/d30e34bb82af5059e10a5270502e62029781be1faf1a3aa3b22466bc9bdc53fc/logs/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/transformation/THEIA_E3/transformation/d30e34bb82af5059e10a5270502e62029781be1faf1a3aa3b22466bc9bdc53fc
+  merge_edges:
+    aggregate_attributes: null
+    per_edge_type: null
+  rcaid_pseudo_graph:
+    keep_original_edges: null
+    max_roots_per_node: null
+    merge_same_label_roots: null
+    prune_threshold: null
+    root_node_types: null
+    use_pruning: null
+  synthetic_attack_naive:
+    num_attacks: null
+    num_malicious_process: null
+    num_unauthorized_file_access: null
+    process_selection_method: null
+  used_methods: none
+triage:
+  _logs_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/triage/triage/6d8947b92e8aec08fd3e4fe7a201f6b332bc7593e9ee570cc6bd97974690e4e1/THEIA_E3/logs/
+  _task_path: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/triage/triage/6d8947b92e8aec08fd3e4fe7a201f6b332bc7593e9ee570cc6bd97974690e4e1/THEIA_E3
+  _tracing_graph_dir: $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/THREATRACE_THEIA_E3_S1/triage/triage/6d8947b92e8aec08fd3e4fe7a201f6b332bc7593e9ee570cc6bd97974690e4e1/THEIA_E3/tracing_graphs
+  depimpact:
+    score_method: null
+    used_method: null
+    visualize: null
+    workers: null
+  ocrapt:
+    abnormality_level: null
+    correlate_anomalous_once: null
+    max_edges: null
+    min_nodes: null
+    num_hops: null
+    remove_duplicated_subgraph: null
+    top_k: null
+  used_method: null

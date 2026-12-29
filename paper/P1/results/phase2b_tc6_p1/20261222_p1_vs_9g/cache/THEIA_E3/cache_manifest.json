@@ -1,0 +1,215 @@
+{
+  "version": "p1_tc6_r10m_full_cache_v1",
+  "dataset": "THEIA_E3",
+  "generated_at_utc": "2026-12-22T07:05:09+00:00",
+  "cache_dir": "$CAUSALITE_DATA/phase2b_tc6_p1/20261222_p1_vs_9g/cache/THEIA_E3",
+  "duckdb_interval": {
+    "version": "p1_tc6_r10m_interval_cache_v1",
+    "dataset": "THEIA_E3",
+    "relation_version": "R10-M",
+    "num_relations": 10,
+    "source_parquet_dir": "$TC_DATASETS/theia_e3",
+    "generated_at_utc": "2026-12-22T07:04:01+00:00",
+    "num_nodes": 1258362,
+    "node_type_counts": {
+      "subject": 278363,
+      "file": 793899,
+      "netflow": 186100
+    },
+    "vocab_sizes": {
+      "unique_templates": 270331,
+      "unique_roles": 167,
+      "unique_peer_categories": 352,
+      "train_seen_templates": 14423
+    },
+    "splits": {
+      "train": {
+        "dates_et": [
+          "2018-04-02",
+          "2018-04-03",
+          "2018-04-04",
+          "2018-04-05"
+        ],
+        "raw_all_ops_events": 18602775,
+        "raw_r10m_events": 14720993,
+        "raw_fork_events_mapped_to_clone": 0,
+        "dropped_self_loops": 0,
+        "self_loop_only_nodes": 0,
+        "kept_r10m_nonloop_events": 14720993,
+        "interval_edges": 2909564,
+        "unique_active_nodes": 413578,
+        "t_first_min": 1522764134348882872,
+        "t_last_max": 1522946509664889089,
+        "span_hours": 50.6598,
+        "rel_distribution": {
+          "EVENT_CONNECT": 192439,
+          "EVENT_EXECUTE": 35754,
+          "EVENT_OPEN": 1196707,
+          "EVENT_READ": 926156,
+          "EVENT_RECVFROM": 155529,
+          "EVENT_RECVMSG": 12020,
+          "EVENT_SENDMSG": 8018,
+          "EVENT_SENDTO": 162194,
+          "EVENT_WRITE": 153009,
+          "EVENT_CLONE": 67738
+        },
+        "build_sec": 3.879
+      },
+      "val": {
+        "dates_et": [
+          "2018-04-09"
+        ],
+        "raw_all_ops_events": 712059,
+        "raw_r10m_events": 698805,
+        "raw_fork_events_mapped_to_clone": 0,
+        "dropped_self_loops": 0,
+        "self_loop_only_nodes": 0,
+        "kept_r10m_nonloop_events": 698805,
+        "interval_edges": 215400,
+        "unique_active_nodes": 34388,
+        "t_first_min": 1523278015004734360,
+        "t_last_max": 1523312112001352445,
+        "span_hours": 9.4714,
+        "rel_distribution": {
+          "EVENT_CONNECT": 903,
+          "EVENT_EXECUTE": 9660,
+          "EVENT_OPEN": 117883,
+          "EVENT_READ": 69283,
+          "EVENT_RECVFROM": 505,
+          "EVENT_RECVMSG": 492,
+          "EVENT_SENDMSG": 99,
+          "EVENT_SENDTO": 1416,
+          "EVENT_WRITE": 1989,
+          "EVENT_CLONE": 13170
+        },
+        "build_sec": 0.283
+      },
+      "test": {
+        "dates_et": [
+          "2018-04-10",
+          "2018-04-12",
+          "2018-04-13"
+        ],
+        "raw_all_ops_events": 17554093,
+        "raw_r10m_events": 17139005,
+        "raw_fork_events_mapped_to_clone": 0,
+        "dropped_self_loops": 0,
+        "self_loop_only_nodes": 0,
+        "kept_r10m_nonloop_events": 17139005,
+        "interval_edges": 3651642,
+        "unique_active_nodes": 700902,
+        "t_first_min": 1523378673449564893,
+        "t_last_max": 1523653470865469444,
+        "span_hours": 76.3326,
+        "rel_distribution": {
+          "EVENT_CONNECT": 211741,
+          "EVENT_EXECUTE": 48984,
+          "EVENT_OPEN": 1736743,
+          "EVENT_READ": 827073,
+          "EVENT_RECVFROM": 188538,
+          "EVENT_RECVMSG": 9784,
+          "EVENT_SENDMSG": 6158,
+          "EVENT_SENDTO": 185279,
+          "EVENT_WRITE": 333770,
+          "EVENT_CLONE": 103572
+        },
+        "build_sec": 4.59
+      }
+    },
+    "node_build_sec": 4.895,
+    "duckdb_total_sec": 52.904
+  },
+  "features_and_views": {
+    "emb_dim": 64,
+    "static_dim": 67,
+    "num_templates": 270331,
+    "train_unique_templates": 14423,
+    "w2v_vocab_size": 20232,
+    "viewc_num_rels": 10,
+    "viewc_dim": 203,
+    "w2v_build_sec": 47.755,
+    "vb_fit_sec": 1.883,
+    "vb_score_sec": 0.144,
+    "vc_fit_sec": 15.063,
+    "total_feat_view_sec": 66.568,
+    "peak_rss_mib": 2481.01
+  },
+  "p3_reconciliation": {
+    "p3_relation_version": "R10-M",
+    "p3_num_nodes": 1258362,
+    "p1_num_nodes": 1258362,
+    "num_nodes_match": true,
+    "splits": {
+      "train": {
+        "p3_strict_raw_events": 18602775,
+        "p1_raw_all_ops_events": 18602775,
+        "raw_all_ops_diff": 0,
+        "p3_r10m_kept_events": 14720993,
+        "p1_raw_r10m_events": 14720993,
+        "r10m_raw_diff": 0,
+        "p3_fork_raw_events": 0,
+        "p1_fork_raw_events": 0,
+        "p3_tail_dropped_raw_events": 135137,
+        "p1_dropped_self_loops": 0,
+        "p1_self_loop_only_nodes": 0,
+        "p3_fused_edges": 4063357,
+        "p1_interval_edges": 2909564,
+        "p3_active_nodes": 410023,
+        "p1_active_nodes": 413578
+      },
+      "val": {
+        "p3_strict_raw_events": 712059,
+        "p1_raw_all_ops_events": 712059,
+        "raw_all_ops_diff": 0,
+        "p3_r10m_kept_events": 698805,
+        "p1_raw_r10m_events": 698805,
+        "r10m_raw_diff": 0,
+        "p3_fork_raw_events": 0,
+        "p1_fork_raw_events": 0,
+        "p3_tail_dropped_raw_events": 1461,
+        "p1_dropped_self_loops": 0,
+        "p1_self_loop_only_nodes": 0,
+        "p3_fused_edges": 257199,
+        "p1_interval_edges": 215400,
+        "p3_active_nodes": 34365,
+        "p1_active_nodes": 34388
+      },
+      "test": {
+        "p3_strict_raw_events": 17554093,
+        "p1_raw_all_ops_events": 17554093,
+        "raw_all_ops_diff": 0,
+        "p3_r10m_kept_events": 17139005,
+        "p1_raw_r10m_events": 17139005,
+        "r10m_raw_diff": 0,
+        "p3_fork_raw_events": 0,
+        "p1_fork_raw_events": 0,
+        "p3_tail_dropped_raw_events": 60733,
+        "p1_dropped_self_loops": 0,
+        "p1_self_loop_only_nodes": 0,
+        "p3_fused_edges": 4977126,
+        "p1_interval_edges": 3651642,
+        "p3_active_nodes": 699295,
+        "p1_active_nodes": 700902
+      }
+    },
+    "test_node_overlap": {
+      "p3_eval_universe_size": 699295,
+      "p1_test_active_nodes": 700902,
+      "in_both": 699295,
+      "only_in_p3_eval_universe": 0,
+      "only_in_p1_t0t1_tail": 1607,
+      "p1_coverage_of_eval_universe": 1.0,
+      "self_loop_only_total": 0,
+      "self_loop_only_in_p3_eval_universe": 0
+    }
+  },
+  "cache_disk_mib": 184.24,
+  "total_cache_sec": 122.088,
+  "sha256": {
+    "events_train.npz": "e94b894dcdedb977667b3037a04c4f62ba3435137e305be2d9e08fd89c4ad1b5",
+    "events_val.npz": "d0e081e3e874981640b07f62ec8107da35c18d3bc557614a2dae5138771e78ca",
+    "events_test.npz": "25aa249598e26f78ce7430a0d45bc2ed63cb6e5331cf4070a661b3b190cfb68d",
+    "node_meta.npz": "eb3cc1449617269139140b690a5f773ef70b3a42311a33f745bd3005025ea92d",
+    "tpl_w2v.npy": "f3458d30c8ba9bf375fc6888a6bac41298f58dfb3643f534fc54584975f6ac27"
+  }
+}

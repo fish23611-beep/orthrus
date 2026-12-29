@@ -1,0 +1,21 @@
+{
+  "dataset": "THEIA_E5",
+  "eval_universe": 747452,
+  "n_gt_active": 69,
+  "n_scenarios": 1,
+  "scen_names": [
+    "node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject"
+  ],
+  "scen_sizes": [
+    69
+  ],
+  "scen_nsubject": [
+    63
+  ],
+  "scen_first_event_ns": {
+    "node_THEIA_1_Firefox_Drakon_APT_BinFmt_Elevate_Inject": 1557806447622880142
+  },
+  "test_start_ns": 1557806400216652068,
+  "n_unmapped_gt": 0,
+  "shared_gt_uuids": []
+}

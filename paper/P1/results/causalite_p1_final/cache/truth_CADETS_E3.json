@@ -1,0 +1,33 @@
+{
+  "dataset": "CADETS_E3",
+  "eval_universe": 273470,
+  "n_gt_active": 72,
+  "n_scenarios": 3,
+  "scen_names": [
+    "node_Nginx_Backdoor_06",
+    "node_Nginx_Backdoor_12",
+    "node_Nginx_Backdoor_13"
+  ],
+  "scen_sizes": [
+    8,
+    43,
+    24
+  ],
+  "scen_nsubject": [
+    2,
+    24,
+    14
+  ],
+  "scen_first_event_ns": {
+    "node_Nginx_Backdoor_06": 1523024949476240738,
+    "node_Nginx_Backdoor_12": 1522987200037092154,
+    "node_Nginx_Backdoor_13": 1522987200037092154
+  },
+  "test_start_ns": 1522987200017083676,
+  "n_unmapped_gt": 0,
+  "shared_gt_uuids": [
+    "48289024-3E7E-11E8-A5CB-3FA3753A265A",
+    "482AD2B6-3E7E-11E8-A5CB-3FA3753A265A",
+    "51110606-D232-9652-B2D2-3A7242968F8A"
+  ]
+}

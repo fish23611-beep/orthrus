@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "wall_sec": 1184.43,
+  "peak_rss_gib": 11.5232,
+  "peak_rss_mib": 11799.8,
+  "peak_vram_mib": 832,
+  "datadisk_free_gib_after": 49.2,
+  "cell_id": "FLASH_THEIA_E5_S0",
+  "baseline": "FLASH",
+  "dataset": "THEIA_E5",
+  "seed": 0,
+  "gpu_idx": 1,
+  "cpu_mask": "8-15,24-31",
+  "best_model_selection": "min_val_loss",
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/launch_pm.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset THEIA_E5 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/FLASH_THEIA_E5_S0/applied_splits.json -- flash THEIA_E5 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/work_art/FLASH_THEIA_E5_S0/ --num_workers=4 --tuned --training.seed=0 --featurization.seed=0 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --evaluation.node_evaluation.use_kmeans=False --training.num_epochs=12 --evaluation.node_evaluation.threshold_method=flash --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/FLASH_THEIA_E5_S0/pidsmaker_metrics.json",
+  "free_vram_before_mib": 24067,
+  "datadisk_free_gib_before": 47.9,
+  "finished_at": "2026-12-22 19:05:02"
+}

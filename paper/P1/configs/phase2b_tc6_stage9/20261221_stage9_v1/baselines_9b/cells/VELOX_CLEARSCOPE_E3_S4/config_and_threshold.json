@@ -1,0 +1,39 @@
+{
+  "cell_id": "VELOX_CLEARSCOPE_E3_S4",
+  "batch": 3,
+  "baseline": "VELOX",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 4,
+  "gpu_idx": 1,
+  "selected_epoch": 7,
+  "threshold_method": "max_val_loss",
+  "threshold_native": 11.288008,
+  "protocol_status": "ALIGNED_EXACT_SPLIT_AND_UUID",
+  "protocol_note": "Stage 9B Unified VELOX via PIDSMaker 6.0.0 Parquet/DuckDB (untuned velox.yml, ep<=8 min_val_loss, train-only 128d W2V, val_max, no K-means; strict-forward manifest splits)",
+  "applied_splits": {
+    "dataset": "CLEARSCOPE_E3",
+    "train_dates": [
+      "2018-04-02",
+      "2018-04-03",
+      "2018-04-04",
+      "2018-04-05",
+      "2018-04-07",
+      "2018-04-08",
+      "2018-04-09"
+    ],
+    "val_dates": [
+      "2018-04-10"
+    ],
+    "test_dates": [
+      "2018-04-11",
+      "2018-04-12"
+    ],
+    "unused_dates": [
+      "2018-04-06",
+      "2018-04-13",
+      "2018-04-14"
+    ],
+    "manifest_path": "$CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json"
+  },
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CLEARSCOPE_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9/20261221_stage9_v1/baselines_9b/cells/VELOX_CLEARSCOPE_E3_S4/applied_splits.json -- velox CLEARSCOPE_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9/20261221_stage9_v1/baselines_9b/work_art/VELOX_CLEARSCOPE_E3_S4/ --num_workers=4 --training.seed=4 --featurization.seed=4 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9/20261221_stage9_v1/baselines_9b/cells/VELOX_CLEARSCOPE_E3_S4/pidsmaker_metrics.json --training.num_epochs=8 --featurization.training_split=train --evaluation.node_evaluation.threshold_method=max_val_loss --evaluation.node_evaluation.use_kmeans=False"
+}

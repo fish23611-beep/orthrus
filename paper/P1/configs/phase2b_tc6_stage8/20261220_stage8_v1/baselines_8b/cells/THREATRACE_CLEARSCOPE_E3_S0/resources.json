@@ -1,0 +1,9 @@
+{
+  "cell_id": "THREATRACE_CLEARSCOPE_E3_S0",
+  "gpu_idx": 1,
+  "exit_code": 0,
+  "wall_sec": 132.1,
+  "peak_rss_gib": 2.331,
+  "peak_vram_mib": 92,
+  "recovered_after_copy2_fix": true
+}

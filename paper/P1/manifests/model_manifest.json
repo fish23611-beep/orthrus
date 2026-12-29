@@ -1,0 +1,602 @@
+[
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "3540c5a1b37bfd1f8f12b58d175da5c6ef8292a67e6c59ff63e3996c8a12b676",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 495695,
+    "sha256": "28462f738c510f068a17ed88cfc4e1343fd5c62136fdafc00118cb0c19feb14d",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "68fbec34995b053c5d670251080463adee47a85a9cc69f4a64de034b8b8f6519",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 495695,
+    "sha256": "277044c6debb6e276613c51962d2135b1ad9a732096bd934eb3bb1792a696a9c",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "cd076a64c0d9cf49f922dd05df3ec91fc6aadd5e80f9798ee6012789d51a878a",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 495695,
+    "sha256": "d2dfb98d284ed52092b5aee677acba825bbaaabc9bf1fb13f212ae8177107ea0",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "dbf22ac9bbc6ac8ae912969c356fda1680e43801e43e5794e50a2bec18e8c65a",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 495695,
+    "sha256": "c25813983e09cb029b34d9f18b189d2570a3efe39c7df2f0eb077821275073c0",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "2dcc1c4f199514067858cfc1668dc37e0b55e5ff11718a10c5d14a0523cdb965",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E3/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 495695,
+    "sha256": "834a7f974e1b4b529deb85735b13c7daebc0cbea9f0e4b9ee3c70f7471f459a3",
+    "origin": "v2.3",
+    "dataset": "CADETS_E3",
+    "seed": 4,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "f5d88a440fb062f5f8f61fc626d2fc982a6ee59c7e475eea27d28a9a425b1f2b",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 526671,
+    "sha256": "4f2db5d77a594534805a09c954e83389495e1cca91c5916b9513827070cec6fa",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "87ebc6364306c84f3d254e15078fbb492a34f74c943db9b80c0f51196548129a",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 526671,
+    "sha256": "ce0ebeb3b8917fb42bd4ff2d3ad5e12fd0a2cebbb09a6d294e08a1d12d759a71",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "5f2c01cbf397f2ae87ebb9bcb729bc2544d95df5bbac385344dfb0d52c5b96ec",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 526671,
+    "sha256": "a3ea1004df10b32f1ec0950134337d6c9a2470836e9c4e484748a696ee5a5400",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "fcf22ec5fb01d19cf5d4534f24116d2e945be33932a0ddb30cc21aea359e7d3a",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 526671,
+    "sha256": "503a6f9ee44c91cafef8771402d4ae6061f5227dbb9b1e1604a3fe0cd6b7328d",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "0fdffa0fea598ec3fb8b7eb6c9cb3d7c1a0169bd9d51fb5a548cc2144b229b0d",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CADETS_E5/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 526671,
+    "sha256": "fc1a3ca231eedf2bad965d1aa51eea377cfa764676345cfa05fb921e151a04ef",
+    "origin": "v2.3",
+    "dataset": "CADETS_E5",
+    "seed": 4,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "0243157da5a83d354235f286dac563c10db3f3a867a6ffdfd654e9b2a41cdfa8",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 249103,
+    "sha256": "d41b8d7b392d8c4206b84b2e2c13f8c5034d6e426e07c58004c11507d0f0af31",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "db12f12f3d5d452447a388d3006708751cd59aa2adaeb1dd177ea02bac522b7f",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 249103,
+    "sha256": "3104e8303fef7290d8e051327ae752000f706ebc01df39f5665cea12bb16d72e",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "04108d6b126448f71446f8870f9594d03304ddeebdb54ea0f8bd2d555b574879",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 249103,
+    "sha256": "b75b014b16a5b882e97bf06fc36ce8ca4639cef446b43e399ebe57ada08e748b",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "975538844d19a307c273c8a24c2a51bef22a2d6abdf372725962948bccc8d34b",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 249103,
+    "sha256": "b66d81a78027ccbf01b6a686aba552fdb5cfd6d482559e6d66f85a0dfab08603",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "24410b809742b0bbbd12a9912594afa6304dfd1009923c746f1ad07c1dfbd2b1",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E3/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 249103,
+    "sha256": "191a7dfacd9a67a6fb0e9143b3c2447f37663a31235d5ec9a8dda3c1b780c6b2",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E3",
+    "seed": 4,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "bdfd2de55c5ba4b83d2c01e11699b28e09c0ecbc8d204c25711ccf3a923564f5",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 492175,
+    "sha256": "dc31fa8da397e791ce527c38b22a4fbbc4bf290c44c8d0049f0483df826f488f",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "e4bdaa1b0670b4e7a562e7e14c858a2777d09459c629143f8e43cd3273a92ae1",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 492175,
+    "sha256": "44cc1bd9730ed038e488e61610d61e294362f666beddac668882d37011052767",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "22a05756a2cd83d465aba5404fc7265dadade710cd34b5c57a31b91c783b7825",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 492175,
+    "sha256": "75221f76514eca2cc38118baa6172624a2b8f66286b72137506531a091e8a52d",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "bfdd8c9e3a86e3678717569045d76a1616f3ad7354ff2ffd28db066699de077a",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 492175,
+    "sha256": "ef7627023b97c711e155ead2d2b4ada7cfd118f33b6952f56a01c198940b90ac",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "e755b283e58b89ff77397155bec4a86bbb8a24e5b199540c391f6118b715c5f9",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/CLEARSCOPE_E5/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 492175,
+    "sha256": "34b9443db51b7e3b435efc9f24c0e2ad1f74549d3df72395efa63b3b935b9e86",
+    "origin": "v2.3",
+    "dataset": "CLEARSCOPE_E5",
+    "seed": 4,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "c4eb3e90bc1f4bb9295b5dfaa0fc56deeb48f703d510b33029c390cbf0803b0c",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 862863,
+    "sha256": "75c204ba0def20c1cfbe1366b215b7bc625d103e4b7dd1eb8b6d6f640b3aa6d3",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "c66db8fddd30a2f8b2e99a060f385cf52b26e8b6ef695a289eb40ab9453125d3",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 862863,
+    "sha256": "61ad51fbb5fe4c6fa388ea6ab14aaf159924511b3fe27a9eb794bf63773be910",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "147ded31aa6a70b28468f232f74c69b9f00392907c2f3dd724e5c3cf8839188e",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 862863,
+    "sha256": "c5538944cb8df8dfbf27ad01b277f1c725d726d500ec53562a51facb4cef0d25",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "c03889f1d3fff17afb87eba36e2c44d742614cf35e5511baa3c54956014b56bf",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 862863,
+    "sha256": "dbfec3dc5e77e2ce076f89efea9b68214d23366208f7950e5b82e60a263fa407",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "5b7cab751f81935d3dda5970038822118d4c22ad0e0feb7f0f6516ba5df5d225",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E3/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 862863,
+    "sha256": "8e11730d03739bb6452e6d109b6066ab366b2ab6226bcb65ed179bd04e6beb57",
+    "origin": "v2.3",
+    "dataset": "THEIA_E3",
+    "seed": 4,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s0/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "85fa7767aaa83feb5c32408d93089511ebbcb8df73f466e80b57575f67497cd1",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 0,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s0/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 1018639,
+    "sha256": "92633bb08ae89916d41df00e85187d067cf8e5c259491fd63360028be63ccfbc",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 0,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s1/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "b757a76aab4e7dafe3c8143b03e0d907ca21508713d01e0edd767d001e64020b",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 1,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s1/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 1018639,
+    "sha256": "8d58e501c06e90d306ad1cf3c62594c3ab590a98aa9e7ded75a86ae3c6281ad6",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 1,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s2/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "2366877c7b870b8267bd1296cf76ebf38d7622e5c39ac1e046f046600252f521",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 2,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s2/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 1018639,
+    "sha256": "d29da4178d5659009543db9be5387e4a61ee2bf94e5f627c9bbdd37e849c1922",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 2,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s3/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "fe16e3e1f5d95d5c2ebc5d83398ef5c1a3fd0f9db1be157d5b3bbf3d21ef9ff5",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 3,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s3/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 1018639,
+    "sha256": "e6ac4780d1f3033d44c5fd893b6ec2223be7b7ad4761dc94e1e489598fcb3606",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 3,
+    "role": "CausaLite context"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s4/best_checkpoint.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 257276,
+    "sha256": "2d3a869dd5654095aeb52717d9ca51ef958dcf186fe2c2b091af419d5e0c1c49",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 4,
+    "role": "shared relation MLP"
+  },
+  {
+    "path": "paper/P1/models/shared/THEIA_E5/s4/best_trans_ckpt.pt",
+    "category": "\u6a21\u578b\u6743\u91cd",
+    "bytes": 1018639,
+    "sha256": "b5b3b10a24157299198db08d7e536dc73aeda16d7886e5d990ec92b2da51db37",
+    "origin": "v2.3",
+    "dataset": "THEIA_E5",
+    "seed": 4,
+    "role": "CausaLite context"
+  }
+]

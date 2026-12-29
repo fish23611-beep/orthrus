@@ -1,0 +1,54 @@
+% Table 4: Refined 3-panel offline alert-queue inspection cost and paired workload comparison.
+\begin{table*}[t]
+\centering
+\caption{Offline alert-queue inspection cost (\texttt{queue\_offline}) across 60 scenario--seed opportunities (6 datasets $\times$ 5 seeds). Panel~A evaluates fixed per-cell budget $K=50$ under exact expected tie breaking; Panel~B reports the exact minimum cap ($K_{80}, K_{90}$) and mean inspected nodes/seed guaranteeing 80\% (48/60) and 90\% (54/60) coverage under conservative worst-case tie breaking (\texttt{guaranteed}; NR = not reachable); Panel~C compares paired workload on identical commonly detected scenario--seed opportunities (\texttt{guaranteed}), reporting the Cost Ratio (Other/CL; $>1\times$ means \textsc{CausaLite} requires fewer inspections, while $<1\times$ reflects higher coverage on shared subsets where the comparator misses additional scenarios). Full 15-comparator pairings appear in Appendix Table~\ref{tab:pair_full}. Best values per column are \textbf{bold} and second-best are \underline{underlined}.}
+\label{tab:review_cost}
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\makebox[0pt][l]{\textbf{Panel A: Fixed Per-Cell Review Cap $K=50$ (Expected Tie Handling)}}} \\
+\midrule
+\textbf{Method} & \textbf{Checked} & \textbf{TP}$\uparrow$ & \textbf{FP}$\downarrow$ & \textbf{P (\%)}$\uparrow$ & \textbf{Coverage (\%)}$\uparrow$ & \textbf{Subject (\%)}$\uparrow$ & \textbf{3+ (\%)}$\uparrow$ \\
+\midrule
+\textbf{\textsc{CausaLite}} & 1,031 & \textbf{455.0} & 576.0 & \underline{44.13} & \textbf{90.0} & \textbf{90.0} & \textbf{70.0} \\
+\textsc{Base-C} & 933 & \underline{437.0} & \underline{496.0} & \textbf{46.84} & \underline{80.0} & \underline{80.0} & \underline{68.3} \\
+U-\textsc{Magic} & 1,500 & 101.0 & 1,399.0 & 6.73 & 78.3 & 63.3 & 30.0 \\
+T-\textsc{Magic} & 1,500 & 105.0 & 1,395.0 & 7.00 & 71.7 & 68.3 & 33.3 \\
+U-\textsc{NodLink} & 1,500 & 15.0 & 1,485.0 & 1.00 & 21.7 & 13.3 & 0.0 \\
+T-\textsc{NodLink} & 1,500 & 14.0 & 1,486.0 & 0.93 & 20.0 & 11.7 & 0.0 \\
+T-\textsc{Velox} & 848 & 141.2 & 706.8 & 16.65 & 51.7 & 48.3 & 31.7 \\
+U-\textsc{Orthrus} & 399 & 75.0 & \textbf{324.0} & 18.80 & 41.7 & 35.0 & 20.0 \\
+\midrule
+\end{tabular*}\\[4pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{Panel B: Minimum Budget \& Mean Nodes/Seed for 80\% and 90\% Coverage (Conservative \texttt{guaranteed} Ties)}}} \\
+\midrule
+\textbf{Method} & $\mathbf{K_{80}}\downarrow$ & \textbf{Nodes@80\%}$\downarrow$ & \textbf{Saving vs.\ CL} & $\mathbf{K_{90}}\downarrow$ & \textbf{Nodes@90\%}$\downarrow$ & \textbf{Saving vs.\ CL} \\
+\midrule
+\textbf{\textsc{CausaLite}} & \textbf{32} & \textbf{166.0} & Ref. & \textbf{40} & \textbf{191.8} & Ref. \\
+\textsc{Base-C} & \underline{40} & \underline{172.8} & 3.94\% & NR & NR & NR \\
+U-\textsc{Magic} & 177 & 1,062.0 & 84.37\% & \underline{1,210} & \underline{7,260.0} & 97.36\% \\
+T-\textsc{Magic} & 685 & 4,110.0 & 95.96\% & 2,010 & 12,060.0 & 98.41\% \\
+U-\textsc{NodLink} & 33,745 & 147,398.0 & 99.89\% & 124,934 & 374,243.0 & 99.95\% \\
+T-\textsc{NodLink} & 44,857 & 183,358.6 & 99.91\% & NR & NR & NR \\
+T-\textsc{Velox} & NR & NR & NR & NR & NR & NR \\
+U-\textsc{Orthrus} & NR & NR & NR & NR & NR & NR \\
+\midrule
+\end{tabular*}\\[4pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{Panel C: Paired Inspection Cost on Identical Shared Scenario--Seed Opportunities (Conservative \texttt{guaranteed} Ties)}}} \\
+\midrule
+\textbf{Comparator} & \textbf{Shared} & \textbf{CL only} & \textbf{Other only} & \textbf{CL cap (nodes)} & \textbf{Other cap (nodes)} & \textbf{Cost Ratio (Other/CL)} \\
+\midrule
+\textsc{Base-C} & 48/48 & 6 & 0 & 40 (191.8) & 40 (172.8) & 0.90$\times$ \\
+U-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 5,453 (32,718.0) & \textbf{170.6$\times$} \\
+T-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 4,618 (27,708.0) & \textbf{144.5$\times$} \\
+U-\textsc{NodLink} & 53/53 & 1 & 2 & 40 (191.8) & 125,716 (375,963.4) & \textbf{1,960.2$\times$} \\
+T-\textsc{NodLink} & 51/51 & 3 & 1 & 40 (191.8) & 136,528 (408,985.6) & \textbf{2,132.4$\times$} \\
+T-\textsc{Velox} & 37/37 & 17 & 1 & 36 (180.0) & 85 (236.4) & \textbf{1.31$\times$} \\
+U-\textsc{Orthrus} & 25/25 & 29 & 0 & 40 (191.8) & 27 (59.0) & 0.31$\times$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}

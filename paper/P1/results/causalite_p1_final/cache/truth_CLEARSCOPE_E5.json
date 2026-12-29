@@ -1,0 +1,29 @@
+{
+  "dataset": "CLEARSCOPE_E5",
+  "eval_universe": 150725,
+  "n_gt_active": 51,
+  "n_scenarios": 3,
+  "scen_names": [
+    "node_clearscope_e5_appstarter_0515",
+    "node_clearscope_e5_lockwatch_0517",
+    "node_clearscope_e5_tester_0517"
+  ],
+  "scen_sizes": [
+    26,
+    17,
+    8
+  ],
+  "scen_nsubject": [
+    11,
+    13,
+    7
+  ],
+  "scen_first_event_ns": {
+    "node_clearscope_e5_appstarter_0515": 1557806950426000000,
+    "node_clearscope_e5_lockwatch_0517": 1557864836561000000,
+    "node_clearscope_e5_tester_0517": 1557881179116000000
+  },
+  "test_start_ns": 1557806400001000000,
+  "n_unmapped_gt": 0,
+  "shared_gt_uuids": []
+}

@@ -1,0 +1,92 @@
+{
+  "export": {
+    "missing_uuid_map": 0,
+    "num_exported_test_nodes": 150964,
+    "num_exported_val_nodes": 3842,
+    "path": "$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/FLASH_CLEARSCOPE_E5_S2/node_preds.npz",
+    "selected_epoch": 11,
+    "threshold_native": 0.53,
+    "val_thresholds": {
+      "val_max": 0.9987109303474426,
+      "val_mean": 0.5733055870307107,
+      "val_p90": 0.998173177242279,
+      "val_p99": 0.9987109303474426,
+      "val_p995": 0.9987109303474426,
+      "val_p999": 0.9987109303474426
+    }
+  },
+  "inference": {
+    "test_selected": {
+      "epoch": 11,
+      "mean_loss": 0.98664475,
+      "peak_vram_alloc_mib": 130.373,
+      "peak_vram_reserved_mib": 214.0,
+      "pure_infer_s": 20.309239,
+      "scorer_prepare_s": 0.0,
+      "wall_s": 21.829263
+    },
+    "val_by_epoch": {
+      "11": {
+        "epoch": 11,
+        "mean_loss": 1.08324564,
+        "peak_vram_alloc_mib": 66.848,
+        "peak_vram_reserved_mib": 214.0,
+        "pure_infer_s": 1.019768,
+        "scorer_prepare_s": 1.4e-05,
+        "wall_s": 1.114611
+      }
+    },
+    "val_last": {
+      "epoch": 11,
+      "mean_loss": 1.08324564,
+      "peak_vram_alloc_mib": 66.848,
+      "peak_vram_reserved_mib": 214.0,
+      "pure_infer_s": 1.019768,
+      "scorer_prepare_s": 1.4e-05,
+      "wall_s": 1.114611
+    }
+  },
+  "postproc": {
+    "evaluation_fn_total_s": 18.7905,
+    "node_agg_thresh_export_s": 17.329695
+  },
+  "task_times_s": {
+    "time_batching": 0.0106,
+    "time_construction": 131.6824,
+    "time_evaluation": 20.5305,
+    "time_feat_inference": 88.1456,
+    "time_featurization": 177.7418,
+    "time_pipeline_total": 482.1145,
+    "time_preprocess_total": 397.5966,
+    "time_training": 63.9737,
+    "time_transformation": 0.0163,
+    "time_triage": 0.0137
+  },
+  "training": {
+    "best_model_selection": "last_epoch",
+    "num_epochs": 12,
+    "peak_train_cpu_gb": 11.706,
+    "peak_train_vram_alloc_mib": 184.467,
+    "peak_train_vram_reserved_mib": 214.0,
+    "selected_epoch": 11,
+    "selected_val_loss": null,
+    "train_epoch_times_s": [
+      6.939981,
+      6.833247,
+      4.167966,
+      1.249271,
+      1.250636,
+      0.420809,
+      0.421131,
+      0.420174,
+      0.002378,
+      0.006325,
+      0.006049,
+      0.005787
+    ],
+    "train_pure_s": 21.723755,
+    "val_loss_history": {},
+    "val_selection_total_pure_s": 1.019768,
+    "val_selection_total_wall_s": 1.114625
+  }
+}

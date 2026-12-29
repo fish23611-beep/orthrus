@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "wall_sec": 1713.24,
+  "peak_rss_gib": 29.0614,
+  "peak_rss_mib": 29758.9,
+  "peak_vram_mib": 970,
+  "datadisk_free_gib_after": 47.83,
+  "cell_id": "FLASH_CADETS_E5_S2",
+  "baseline": "FLASH",
+  "dataset": "CADETS_E5",
+  "seed": 2,
+  "gpu_idx": 0,
+  "cpu_mask": "0-7,16-23",
+  "best_model_selection": "last_epoch",
+  "cmd": "taskset -c 0-7,16-23 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CADETS_E5 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/FLASH_CADETS_E5_S2/applied_splits.json -- flash CADETS_E5 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/FLASH_CADETS_E5_S2/ --num_workers=4 --training.seed=2 --featurization.seed=2 --training.deterministic=True --evaluation.best_model_selection=last_epoch --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/FLASH_CADETS_E5_S2/pidsmaker_metrics.json",
+  "free_vram_before_mib": 24041,
+  "datadisk_free_gib_before": 45.17,
+  "finished_at": "2026-12-21 22:54:31"
+}

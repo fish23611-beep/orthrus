@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "wall_sec": 64.99,
+  "peak_rss_gib": 3.7848,
+  "peak_rss_mib": 3875.6,
+  "peak_vram_mib": 604,
+  "datadisk_free_gib_after": 44.1,
+  "cell_id": "FLASH_CLEARSCOPE_E3_S3",
+  "baseline": "FLASH",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 3,
+  "gpu_idx": 1,
+  "cpu_mask": "8-15,24-31",
+  "best_model_selection": "last_epoch",
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CLEARSCOPE_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/FLASH_CLEARSCOPE_E3_S3/applied_splits.json -- flash CLEARSCOPE_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/FLASH_CLEARSCOPE_E3_S3/ --num_workers=4 --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=last_epoch --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/FLASH_CLEARSCOPE_E3_S3/pidsmaker_metrics.json",
+  "free_vram_before_mib": 24067,
+  "datadisk_free_gib_before": 47.39,
+  "finished_at": "2026-12-21 21:13:35"
+}

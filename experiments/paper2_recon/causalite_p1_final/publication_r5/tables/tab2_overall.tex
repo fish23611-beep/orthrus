@@ -1,0 +1,37 @@
+% Table 2: Overall six-dataset, five-seed detection performance across 16 submission methods.
+\begin{table*}[t]
+\centering
+\caption{Six-dataset, five-seed overall detection performance across 16 submission configurations (7 Default and 7 Tuned PIDS baselines, \textsc{Base-C}, and \textsc{CausaLite}). \emph{Per seed} reports mean TP/FP totals per 6-dataset run; \emph{Pooled} reports micro-averaged Precision, Recall, F1, and FPR across all 30 runs ($25{,}635{,}290$ negative node-runs); \emph{Macro} reports same-seed six-dataset macro averages then five-seed means ($\pm$ sample SD, $\mathrm{ddof}=1$). Best values are \textbf{bold} and second-best are \underline{underlined}. Across the 210 Tuned baseline runs (7 baselines $\times$ 30 runs), 170 used newly tuned parameters, 25 fell back to default parameters on validation failure, and 15 reused identical baseline-1 configurations. $^*$Tuned \textsc{Flash} emits zero alerts across all 30 runs (Precision undefined, excluded from lowest-FP/FPR ranking). $^{\dagger}\mathrm{ADP}_{c}$ evaluates alert-promoted full-universe ranking under a fixed \textsc{Base-C} background for \textsc{CausaLite} (and each baseline's own alert-promoted background), whereas $\mathrm{ADP}_{Q0}$ evaluates the streaming alert queue alone.}
+\label{tab:overall}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rr|rrrr|rrrr|r@{}}
+\toprule
+ & & \multicolumn{2}{c|}{\textbf{Per seed}} & \multicolumn{4}{c|}{\textbf{Pooled (\%)}} & \multicolumn{4}{c|}{\textbf{Macro (6 DS $\times$ 5 Seeds)}} & \textbf{Hits} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+\textbf{Method} & \textbf{Setting} & \textbf{TP}$\uparrow$ & \textbf{FP}$\downarrow$ & \textbf{P}$\uparrow$ & \textbf{R}$\uparrow$ & \textbf{F1}$\uparrow$ & \textbf{FPR}$\downarrow$ & \textbf{F1 (\%)}$\uparrow$ & $\mathbf{ADP}_{Q0}\uparrow$ & $\mathbf{ADP}_{c}^{\dagger}\uparrow$ & \textbf{MCC ($\pm$SD)}$\uparrow$ & \textbf{/60}$\uparrow$ \\
+\midrule
+\textsc{ThreaTrace} & Default & 7.2 & 4.6k & 0.16 & 1.52 & 0.28 & 0.0904 & 0.83 & --- & 0.0226 & 0.0102$\pm$0.0067 & 14/60 \\
+\textsc{NodLink} & Default & 198.0 & 1,011k & 0.02 & 41.77 & 0.04 & 19.7128 & 0.30 & --- & 0.0983 & 0.0166$\pm$0.0087 & \underline{55/60} \\
+\textsc{Magic} & Default & \textbf{355.0} & 646k & 0.05 & \textbf{74.89} & 0.11 & 12.6079 & 0.22 & --- & 0.3224 & 0.0235$\pm$0.0026 & \textbf{60/60} \\
+\textsc{Flash} & Default & 60.0 & 153k & 0.04 & 12.66 & 0.08 & 2.9783 & 0.37 & --- & 0.0808 & 0.0094$\pm$0.0063 & 46/60 \\
+\textsc{Kairos} & Default & 5.2 & 8.6k & 0.06 & 1.10 & 0.11 & 0.1674 & 0.42 & --- & 0.1701 & 0.0086$\pm$0.0116 & 11/60 \\
+\textsc{Orthrus} & Default & 15.2 & \textbf{71.2} & 17.59 & 3.21 & 5.42 & \textbf{0.0014} & 4.09 & --- & 0.2573 & 0.0517$\pm$0.0188 & 25/60 \\
+\textsc{Velox} & Default & 16.8 & \underline{80.6} & 17.25 & 3.54 & 5.88 & \underline{0.0016} & 3.33 & --- & 0.1792 & 0.0370$\pm$0.0068 & 14/60 \\
+\midrule
+\textsc{ThreaTrace} & Tuned & 3.6 & 941.8 & 0.38 & 0.76 & 0.51 & 0.0184 & 0.58 & --- & 0.0724 & 0.0063$\pm$0.0050 & 10/60 \\
+\textsc{NodLink} & Tuned & 211.4 & 1,108k & 0.02 & 44.60 & 0.04 & 21.6187 & 0.42 & --- & 0.0992 & 0.0211$\pm$0.0023 & 52/60 \\
+\textsc{Magic} & Tuned & \underline{328.8} & 757k & 0.04 & \underline{69.37} & 0.09 & 14.7608 & 0.18 & --- & 0.3200 & 0.0199$\pm$0.0015 & \textbf{60/60} \\
+\textsc{Flash}$^*$ & Tuned & 0.0 & 0.0$^*$ & --- & 0.00 & 0.00 & 0.0000$^*$ & 0.00 & --- & 0.0754 & 0.0000$\pm$0.0000 & 0/60 \\
+\textsc{Kairos} & Tuned & 5.8 & 3.6k & 0.16 & 1.22 & 0.28 & 0.0707 & 1.21 & --- & 0.2062 & 0.0171$\pm$0.0138 & 14/60 \\
+\textsc{Orthrus} & Tuned & 6.4 & 122.2 & 4.98 & 1.35 & 2.12 & 0.0024 & 2.35 & --- & 0.2992 & 0.0375$\pm$0.0243 & 16/60 \\
+\textsc{Velox} & Tuned & 31.2 & 1.4k & 2.12 & 6.58 & 3.21 & 0.0281 & 6.28 & --- & 0.4482 & 0.0974$\pm$0.0180 & 38/60 \\
+\midrule
+\textsc{Base-C} & Base & 109.4 & 115.6 & \textbf{48.62} & 23.08 & \underline{31.30} & 0.0023 & \underline{25.23} & \underline{0.3681} & \underline{0.5836} & \underline{0.2786$\pm$0.0171} & 48/60 \\
+\textbf{\textsc{CausaLite}} & Full & 126.8 & 138.6 & \underline{47.78} & 26.75 & \textbf{34.30} & 0.0027 & \textbf{28.06} & \textbf{0.4477} & \textbf{0.6513} & \textbf{0.3028$\pm$0.0085} & 54/60 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,14 @@
+{
+  "cell_id": "ORTHRUS_CLEARSCOPE_E5_S0",
+  "baseline": "ORTHRUS",
+  "dataset": "CLEARSCOPE_E5",
+  "seed": 0,
+  "gpu_idx": 0,
+  "selected_epoch": 6,
+  "threshold_method": "val_max",
+  "threshold_native": 13.293929,
+  "protocol_status": "ALIGNED_EXACT_SPLIT_AND_UUID",
+  "protocol_note": "Stage 8B Native ORTHRUS VMO (P3 compact cache R10-M, train-only 128d raw NLTK W2V, ep<=6 min_val_ce, val_max, no K-means, zero-drift local-assoc VRAM fix)",
+  "applied_splits": null,
+  "cmd": "taskset -c 0-7,16-23 /home/yby/mstc/envs/mstc-pids/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_native_orthrus.py --dataset CLEARSCOPE_E5 --seed 0 --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --out-dir $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/cells/ORTHRUS_CLEARSCOPE_E5_S0"
+}

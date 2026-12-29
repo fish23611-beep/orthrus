@@ -1,0 +1,369 @@
+% Standalone Final Publication Tables Bundle for CausaLite Paper 1 (8 tables, 1 table per page).
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.55in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
+\pagestyle{empty}
+\begin{document}
+
+% --- Table 2 ---
+\setcounter{table}{1}
+\renewcommand{\thetable}{\arabic{table}}
+% Table 2: Overall six-dataset, five-seed detection performance across 16 submission methods.
+\begin{table*}[t]
+\centering
+\caption{Six-dataset, five-seed overall detection performance across 16 submission configurations (7 Default and 7 Tuned PIDS baselines, \textsc{Base-C}, and \textsc{CausaLite}). \emph{Per seed} reports mean TP/FP totals per 6-dataset run; \emph{Pooled} reports micro-averaged Precision, Recall, F1, and FPR across all 30 runs ($25{,}635{,}290$ negative node-runs); \emph{Macro} reports same-seed six-dataset macro averages then five-seed means ($\pm$ sample SD, $\mathrm{ddof}=1$). Best values are \textbf{bold} and second-best are \underline{underlined}. Across the 210 Tuned baseline runs (7 baselines $\times$ 30 runs), 170 used newly tuned parameters, 25 fell back to default parameters on validation failure, and 15 reused identical baseline-1 configurations. $^*$Tuned \textsc{Flash} emits zero alerts across all 30 runs (Precision undefined, excluded from lowest-FP/FPR ranking). $^{\dagger}\mathrm{ADP}_{c}$ evaluates alert-promoted full-universe ranking under a fixed \textsc{Base-C} background for \textsc{CausaLite} (and each baseline's own alert-promoted background), whereas $\mathrm{ADP}_{Q0}$ evaluates the streaming alert queue alone.}
+\label{tab:overall}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.08}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rr|rrrr|rrrr|r@{}}
+\toprule
+ & & \multicolumn{2}{c|}{\textbf{Per seed}} & \multicolumn{4}{c|}{\textbf{Pooled (\%)}} & \multicolumn{4}{c|}{\textbf{Macro (6 DS $\times$ 5 Seeds)}} & \textbf{Hits} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+\textbf{Method} & \textbf{Setting} & \textbf{TP}$\uparrow$ & \textbf{FP}$\downarrow$ & \textbf{P}$\uparrow$ & \textbf{R}$\uparrow$ & \textbf{F1}$\uparrow$ & \textbf{FPR}$\downarrow$ & \textbf{F1 (\%)}$\uparrow$ & $\mathbf{ADP}_{Q0}\uparrow$ & $\mathbf{ADP}_{c}^{\dagger}\uparrow$ & \textbf{MCC ($\pm$SD)}$\uparrow$ & \textbf{/60}$\uparrow$ \\
+\midrule
+\textsc{ThreaTrace} & Default & 7.2 & 4.6k & 0.16 & 1.52 & 0.28 & 0.0904 & 0.83 & --- & 0.0226 & 0.0102$\pm$0.0067 & 14/60 \\
+\textsc{NodLink} & Default & 198.0 & 1,011k & 0.02 & 41.77 & 0.04 & 19.7128 & 0.30 & --- & 0.0983 & 0.0166$\pm$0.0087 & \underline{55/60} \\
+\textsc{Magic} & Default & \textbf{355.0} & 646k & 0.05 & \textbf{74.89} & 0.11 & 12.6079 & 0.22 & --- & 0.3224 & 0.0235$\pm$0.0026 & \textbf{60/60} \\
+\textsc{Flash} & Default & 60.0 & 153k & 0.04 & 12.66 & 0.08 & 2.9783 & 0.37 & --- & 0.0808 & 0.0094$\pm$0.0063 & 46/60 \\
+\textsc{Kairos} & Default & 5.2 & 8.6k & 0.06 & 1.10 & 0.11 & 0.1674 & 0.42 & --- & 0.1701 & 0.0086$\pm$0.0116 & 11/60 \\
+\textsc{Orthrus} & Default & 15.2 & \textbf{71.2} & 17.59 & 3.21 & 5.42 & \textbf{0.0014} & 4.09 & --- & 0.2573 & 0.0517$\pm$0.0188 & 25/60 \\
+\textsc{Velox} & Default & 16.8 & \underline{80.6} & 17.25 & 3.54 & 5.88 & \underline{0.0016} & 3.33 & --- & 0.1792 & 0.0370$\pm$0.0068 & 14/60 \\
+\midrule
+\textsc{ThreaTrace} & Tuned & 3.6 & 941.8 & 0.38 & 0.76 & 0.51 & 0.0184 & 0.58 & --- & 0.0724 & 0.0063$\pm$0.0050 & 10/60 \\
+\textsc{NodLink} & Tuned & 211.4 & 1,108k & 0.02 & 44.60 & 0.04 & 21.6187 & 0.42 & --- & 0.0992 & 0.0211$\pm$0.0023 & 52/60 \\
+\textsc{Magic} & Tuned & \underline{328.8} & 757k & 0.04 & \underline{69.37} & 0.09 & 14.7608 & 0.18 & --- & 0.3200 & 0.0199$\pm$0.0015 & \textbf{60/60} \\
+\textsc{Flash}$^*$ & Tuned & 0.0 & 0.0$^*$ & --- & 0.00 & 0.00 & 0.0000$^*$ & 0.00 & --- & 0.0754 & 0.0000$\pm$0.0000 & 0/60 \\
+\textsc{Kairos} & Tuned & 5.8 & 3.6k & 0.16 & 1.22 & 0.28 & 0.0707 & 1.21 & --- & 0.2062 & 0.0171$\pm$0.0138 & 14/60 \\
+\textsc{Orthrus} & Tuned & 6.4 & 122.2 & 4.98 & 1.35 & 2.12 & 0.0024 & 2.35 & --- & 0.2992 & 0.0375$\pm$0.0243 & 16/60 \\
+\textsc{Velox} & Tuned & 31.2 & 1.4k & 2.12 & 6.58 & 3.21 & 0.0281 & 6.28 & --- & 0.4482 & 0.0974$\pm$0.0180 & 38/60 \\
+\midrule
+\textsc{Base-C} & Base & 109.4 & 115.6 & \textbf{48.62} & 23.08 & \underline{31.30} & 0.0023 & \underline{25.23} & \underline{0.3681} & \underline{0.5836} & \underline{0.2786$\pm$0.0171} & 48/60 \\
+\textbf{\textsc{CausaLite}} & Full & 126.8 & 138.6 & \underline{47.78} & 26.75 & \textbf{34.30} & 0.0027 & \textbf{28.06} & \textbf{0.4477} & \textbf{0.6513} & \textbf{0.3028$\pm$0.0085} & 54/60 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Table 3(a) ---
+\renewcommand{\thetable}{\arabic{table}(a)}
+% Table 3(a): Per-dataset five-seed breakdown (E3-CADETS, E3-CLEARSCOPE, E3-THEIA).
+\begin{table*}[t]
+\centering
+\caption{Per-dataset five-seed detection results on DARPA TC Engagement 3 (7 Tuned external baselines, \textsc{Base-C} reference, and \textsc{CausaLite}; Mean/Min/Max/SD computed directly from per-seed raw CSVs, $\mathrm{ddof}=1$). \emph{Empty /5} counts seeds emitting zero alerts. Best values per dataset are \textbf{bold} and second-best are \underline{underlined}; all-empty configurations ($^*$, 5/5) are excluded from Precision and lowest-FP rankings. On \texttt{E3-CADETS} common-mappable 68/72 GT entities (excluding 4 pure \texttt{EVENT\_FORK} entities), \textsc{CausaLite} achieves $0.558$ MCC vs.\ $0.542$ over all 72.}
+\label{tab:per_dataset_e3}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrr|rr|r@{}}
+\toprule
+\textbf{System} & \multicolumn{4}{c|}{\textbf{MCC (5 Seeds)}} & \multicolumn{3}{c|}{\textbf{Precision (\%, 5 Seeds)}} & \textbf{TP} & \textbf{FP} & \textbf{Empty} \\
+ & Mean & Min & Max & SD & Mean & Min & Max & Mean & Mean & /5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-CADETS}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 6.4 & 3/5 \\
+\textsc{NodLink} & 0.025 & 0.023 & 0.030 & 0.003 & 0.1 & 0.1 & 0.1 & \textbf{51.0} & 41k & 0/5 \\
+\textsc{Magic} & 0.024 & 0.023 & 0.025 & 0.001 & 0.1 & 0.1 & 0.1 & \underline{49.8} & 41k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.064 & 0.000 & 0.222 & 0.098 & 15.6 & 0.0 & 44.4 & 2.0 & 9.8 & 0/5 \\
+\textsc{Orthrus} & 0.158 & 0.048 & 0.223 & 0.070 & 41.1 & 16.7 & 71.4 & 4.6 & 7.6 & 0/5 \\
+\textsc{Velox} & 0.170 & 0.000 & 0.355 & 0.164 & 55.7 & 0.0 & 100.0 & 4.0 & \textbf{0.4} & 2/5 \\
+\textsc{Base-C} & \underline{0.484} & 0.236 & 0.578 & 0.142 & \textbf{89.8} & 82.9 & 100.0 & 20.6 & \underline{3.0} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.542} & 0.463 & 0.601 & 0.057 & \underline{87.0} & 83.8 & 90.9 & 24.6 & 3.8 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-CLEARSCOPE}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & \textbf{2.2} & 2/5 \\
+\textsc{NodLink} & \textbf{0.092} & 0.084 & 0.100 & 0.008 & \underline{1.1} & 1.0 & 1.3 & \underline{33.6} & 3.1k & 0/5 \\
+\textsc{Magic} & 0.025 & 0.025 & 0.025 & 0.000 & 0.1 & 0.1 & 0.1 & \textbf{41.0} & 41k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.000 & $-$0.001 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 23.4 & 2/5 \\
+\textsc{Orthrus} & 0.001 & 0.000 & 0.008 & 0.003 & 0.1 & 0.0 & 0.3 & 0.2 & 78.0 & 0/5 \\
+\textsc{Velox} & 0.007 & 0.001 & 0.017 & 0.006 & 0.4 & 0.0 & 1.2 & 1.0 & 942.8 & 0/5 \\
+\textsc{Base-C} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & \underline{22.6} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \underline{0.026} & 0.000 & 0.040 & 0.016 & \textbf{3.6} & 0.0 & 6.7 & 0.8 & 27.0 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E3-THEIA}}} \\
+\textsc{ThreaTrace} & 0.032 & 0.000 & 0.066 & 0.024 & 4.5 & 0.0 & 12.9 & 3.2 & 102.6 & 0/5 \\
+\textsc{NodLink} & $-$0.004 & $-$0.008 & $-$0.001 & 0.003 & 0.0 & 0.0 & 0.0 & 4.8 & 121k & 0/5 \\
+\textsc{Magic} & 0.016 & 0.009 & 0.022 & 0.006 & 0.1 & 0.0 & 0.1 & \textbf{106.0} & 249k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.031 & 0.000 & 0.055 & 0.020 & 7.8 & 0.0 & 12.0 & 1.6 & \textbf{16.4} & 1/5 \\
+\textsc{Orthrus} & 0.007 & 0.000 & 0.033 & 0.015 & 1.3 & 0.0 & 6.5 & 0.4 & \underline{17.2} & 1/5 \\
+\textsc{Velox} & 0.101 & 0.059 & 0.216 & 0.065 & 8.9 & 2.3 & 30.5 & 18.2 & 436.4 & 0/5 \\
+\textsc{Base-C} & \underline{0.644} & 0.521 & 0.755 & 0.094 & \textbf{74.5} & 66.7 & 82.0 & 66.2 & 22.2 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.676} & 0.636 & 0.730 & 0.045 & \underline{70.6} & 60.6 & 76.6 & \underline{76.6} & 32.6 & 0/5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Table 3(b) ---
+\addtocounter{table}{-1}
+\renewcommand{\thetable}{\arabic{table}(b)}
+% Table 3(b): Per-dataset five-seed breakdown (E5-CADETS, E5-CLEARSCOPE, E5-THEIA).
+\begin{table*}[t]
+\centering
+\caption{Per-dataset five-seed detection results on DARPA TC Engagement 5 (7 Tuned external baselines, \textsc{Base-C} reference, and \textsc{CausaLite}). Per-seed Mean/Min/Max/SD, \emph{Empty /5}, bold/underline, and all-empty ($^*$) conventions follow Table~\ref{tab:per_dataset_e3}.}
+\label{tab:per_dataset_e5}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrr|rr|r@{}}
+\toprule
+\textbf{System} & \multicolumn{4}{c|}{\textbf{MCC (5 Seeds)}} & \multicolumn{3}{c|}{\textbf{Precision (\%, 5 Seeds)}} & \textbf{TP} & \textbf{FP} & \textbf{Empty} \\
+ & Mean & Min & Max & SD & Mean & Min & Max & Mean & Mean & /5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-CADETS}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 88.8 & 1/5 \\
+\textsc{NodLink} & 0.006 & 0.005 & 0.006 & 0.000 & 0.0 & 0.0 & 0.0 & \textbf{74.4} & 731k & 0/5 \\
+\textsc{Magic} & 0.007 & 0.003 & 0.017 & 0.006 & 0.0 & 0.0 & 0.1 & \underline{48.0} & 275k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.005 & 0.000 & 0.025 & 0.011 & 1.5 & 0.0 & 7.7 & 0.2 & \textbf{8.0} & 0/5 \\
+\textsc{Orthrus} & 0.007 & 0.000 & 0.019 & 0.010 & 1.6 & 0.0 & 4.3 & 0.4 & \underline{18.4} & 0/5 \\
+\textsc{Velox} & 0.006 & 0.000 & 0.015 & 0.008 & 1.0 & 0.0 & 2.9 & 0.4 & 32.0 & 0/5 \\
+\textsc{Base-C} & \textbf{0.084} & 0.077 & 0.088 & 0.005 & \textbf{14.4} & 12.2 & 15.8 & 6.0 & 36.2 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \underline{0.083} & 0.077 & 0.088 & 0.004 & \underline{14.3} & 12.2 & 15.8 & 6.0 & 36.4 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-CLEARSCOPE}}} \\
+\textsc{ThreaTrace} & 0.005 & $-$0.001 & 0.028 & 0.012 & 0.8 & 0.0 & 4.0 & 0.4 & 732.8 & 2/5 \\
+\textsc{NodLink} & $-$0.001 & $-$0.004 & 0.001 & 0.002 & 0.0 & 0.0 & 0.0 & 2.0 & 8.1k & 0/5 \\
+\textsc{Magic} & 0.028 & 0.027 & 0.030 & 0.001 & 0.2 & 0.2 & 0.2 & \textbf{27.8} & 14k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.003 & 0.000 & 0.008 & 0.004 & 0.1 & 0.0 & 0.2 & 2.0 & 3.5k & 0/5 \\
+\textsc{Orthrus}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Velox} & 0.131 & 0.064 & 0.201 & 0.058 & 16.6 & 10.5 & 25.8 & 5.6 & \underline{27.8} & 0/5 \\
+\textsc{Base-C} & \underline{0.163} & 0.146 & 0.183 & 0.014 & \underline{22.7} & 18.2 & 28.6 & 6.0 & \textbf{21.0} & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.189} & 0.173 & 0.224 & 0.022 & \textbf{23.0} & 19.0 & 32.0 & \underline{8.0} & 28.2 & 0/5 \\
+\midrule
+\multicolumn{11}{@{}l}{\textbf{\texttt{E5-THEIA}}} \\
+\textsc{ThreaTrace} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 9.0 & 4/5 \\
+\textsc{NodLink} & 0.009 & 0.006 & 0.013 & 0.003 & 0.0 & 0.0 & 0.0 & \underline{45.6} & 204k & 0/5 \\
+\textsc{Magic} & 0.018 & 0.011 & 0.035 & 0.009 & 0.1 & 0.0 & 0.2 & \textbf{56.2} & 137k & 0/5 \\
+\textsc{Flash}$^*$ & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 5/5 \\
+\textsc{Kairos} & 0.000 & 0.000 & 0.000 & 0.000 & 0.0 & 0.0 & 0.0 & 0.0 & 54.2 & 0/5 \\
+\textsc{Orthrus} & 0.052 & 0.000 & 0.170 & 0.077 & 25.7 & 0.0 & 100.0 & 0.8 & \underline{1.0} & 3/5 \\
+\textsc{Velox} & 0.170 & 0.170 & 0.170 & 0.000 & \textbf{100.0} & 100.0 & 100.0 & 2.0 & \textbf{0.0} & 0/5 \\
+\textsc{Base-C} & \underline{0.297} & 0.200 & 0.342 & 0.056 & 59.5 & 25.0 & 73.3 & 10.6 & 10.6 & 0/5 \\
+\textbf{\textsc{CausaLite}} & \textbf{0.301} & 0.200 & 0.342 & 0.058 & \underline{59.9} & 25.0 & 73.3 & 10.8 & 10.6 & 0/5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Table 4 ---
+\renewcommand{\thetable}{\arabic{table}}
+% Table 4: Refined 3-panel offline alert-queue inspection cost and paired workload comparison.
+\begin{table*}[t]
+\centering
+\caption{Offline alert-queue inspection cost (\texttt{queue\_offline}) across 60 scenario--seed opportunities (6 datasets $\times$ 5 seeds). Panel~A evaluates fixed per-cell budget $K=50$ under exact expected tie breaking; Panel~B reports the exact minimum cap ($K_{80}, K_{90}$) and mean inspected nodes/seed guaranteeing 80\% (48/60) and 90\% (54/60) coverage under conservative worst-case tie breaking (\texttt{guaranteed}; NR = not reachable); Panel~C compares paired workload on identical commonly detected scenario--seed opportunities (\texttt{guaranteed}), reporting the Cost Ratio (Other/CL; $>1\times$ means \textsc{CausaLite} requires fewer inspections, while $<1\times$ reflects higher coverage on shared subsets where the comparator misses additional scenarios). Full 15-comparator pairings appear in Appendix Table~\ref{tab:pair_full}. Best values per column are \textbf{bold} and second-best are \underline{underlined}.}
+\label{tab:review_cost}
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\makebox[0pt][l]{\textbf{Panel A: Fixed Per-Cell Review Cap $K=50$ (Expected Tie Handling)}}} \\
+\midrule
+\textbf{Method} & \textbf{Checked} & \textbf{TP}$\uparrow$ & \textbf{FP}$\downarrow$ & \textbf{P (\%)}$\uparrow$ & \textbf{Coverage (\%)}$\uparrow$ & \textbf{Subject (\%)}$\uparrow$ & \textbf{3+ (\%)}$\uparrow$ \\
+\midrule
+\textbf{\textsc{CausaLite}} & 1,031 & \textbf{455.0} & 576.0 & \underline{44.13} & \textbf{90.0} & \textbf{90.0} & \textbf{70.0} \\
+\textsc{Base-C} & 933 & \underline{437.0} & \underline{496.0} & \textbf{46.84} & \underline{80.0} & \underline{80.0} & \underline{68.3} \\
+U-\textsc{Magic} & 1,500 & 101.0 & 1,399.0 & 6.73 & 78.3 & 63.3 & 30.0 \\
+T-\textsc{Magic} & 1,500 & 105.0 & 1,395.0 & 7.00 & 71.7 & 68.3 & 33.3 \\
+U-\textsc{NodLink} & 1,500 & 15.0 & 1,485.0 & 1.00 & 21.7 & 13.3 & 0.0 \\
+T-\textsc{NodLink} & 1,500 & 14.0 & 1,486.0 & 0.93 & 20.0 & 11.7 & 0.0 \\
+T-\textsc{Velox} & 848 & 141.2 & 706.8 & 16.65 & 51.7 & 48.3 & 31.7 \\
+U-\textsc{Orthrus} & 399 & 75.0 & \textbf{324.0} & 18.80 & 41.7 & 35.0 & 20.0 \\
+\midrule
+\end{tabular*}\\[4pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{Panel B: Minimum Budget \& Mean Nodes/Seed for 80\% and 90\% Coverage (Conservative \texttt{guaranteed} Ties)}}} \\
+\midrule
+\textbf{Method} & $\mathbf{K_{80}}\downarrow$ & \textbf{Nodes@80\%}$\downarrow$ & \textbf{Saving vs.\ CL} & $\mathbf{K_{90}}\downarrow$ & \textbf{Nodes@90\%}$\downarrow$ & \textbf{Saving vs.\ CL} \\
+\midrule
+\textbf{\textsc{CausaLite}} & \textbf{32} & \textbf{166.0} & Ref. & \textbf{40} & \textbf{191.8} & Ref. \\
+\textsc{Base-C} & \underline{40} & \underline{172.8} & 3.94\% & NR & NR & NR \\
+U-\textsc{Magic} & 177 & 1,062.0 & 84.37\% & \underline{1,210} & \underline{7,260.0} & 97.36\% \\
+T-\textsc{Magic} & 685 & 4,110.0 & 95.96\% & 2,010 & 12,060.0 & 98.41\% \\
+U-\textsc{NodLink} & 33,745 & 147,398.0 & 99.89\% & 124,934 & 374,243.0 & 99.95\% \\
+T-\textsc{NodLink} & 44,857 & 183,358.6 & 99.91\% & NR & NR & NR \\
+T-\textsc{Velox} & NR & NR & NR & NR & NR & NR \\
+U-\textsc{Orthrus} & NR & NR & NR & NR & NR & NR \\
+\midrule
+\end{tabular*}\\[4pt]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\multicolumn{7}{@{}l}{\makebox[0pt][l]{\textbf{Panel C: Paired Inspection Cost on Identical Shared Scenario--Seed Opportunities (Conservative \texttt{guaranteed} Ties)}}} \\
+\midrule
+\textbf{Comparator} & \textbf{Shared} & \textbf{CL only} & \textbf{Other only} & \textbf{CL cap (nodes)} & \textbf{Other cap (nodes)} & \textbf{Cost Ratio (Other/CL)} \\
+\midrule
+\textsc{Base-C} & 48/48 & 6 & 0 & 40 (191.8) & 40 (172.8) & 0.90$\times$ \\
+U-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 5,453 (32,718.0) & \textbf{170.6$\times$} \\
+T-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 4,618 (27,708.0) & \textbf{144.5$\times$} \\
+U-\textsc{NodLink} & 53/53 & 1 & 2 & 40 (191.8) & 125,716 (375,963.4) & \textbf{1,960.2$\times$} \\
+T-\textsc{NodLink} & 51/51 & 3 & 1 & 40 (191.8) & 136,528 (408,985.6) & \textbf{2,132.4$\times$} \\
+T-\textsc{Velox} & 37/37 & 17 & 1 & 36 (180.0) & 85 (236.4) & \textbf{1.31$\times$} \\
+U-\textsc{Orthrus} & 25/25 & 29 & 0 & 40 (191.8) & 27 (59.0) & 0.31$\times$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+\clearpage
+
+% --- Table 5(a) ---
+\renewcommand{\thetable}{\arabic{table}(a)}
+% Table 5(a): Isolated single-process Seed-0 inference breakdown of CausaLite across six DARPA TC datasets.
+\begin{table*}[t]
+\centering
+\caption{Isolated single-process Seed-0 test-time inference breakdown, streaming throughput, and memory footprint of \textsc{CausaLite} across all six DARPA TC datasets (single GPU, zero contention, CUDA-synchronized; frozen weights and thresholds, excluding offline training, 2-fold validation OOF threshold search, and ground-truth evaluation). Throughput reports raw audit events divided by streaming inference time excluding Cold+Load ($115{,}612$\,ev/s aggregate; including the $40.19$\,s Cold+Load overhead yields $113{,}412$\,ev/s across all $239{,}492{,}976$ raw events). Memory is reported in binary $\mathrm{MiB}$ ($1024^2$ bytes): Peak VRAM is PyTorch \texttt{max\_memory\_allocated} (excluding CUDA driver context) and Peak RSS is peak Linux \texttt{VmHWM} across sequential history-scan and GPU+streaming workers. $^{\dagger}$Six-dataset maximum (mean Peak RSS: $11{,}614.1$\,MiB).}
+\label{tab:eff_breakdown}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.07}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Test Events} & \textbf{Params} & \textbf{Cold+Load} & \textbf{Hist Scan} & \textbf{Base+Ctx GPU} & \textbf{Res+POT+Conf.} & \textbf{Total E2E} & \textbf{Throughput} & \textbf{Peak VRAM} & \textbf{Peak RSS} \\
+ & (raw) & (Base+Ctx) & (s) & (s) & (s) & (s) & (s) & (raw ev/s) & (MiB) & (MiB) \\
+\midrule
+\texttt{E3-THEIA} & 17,139,005 & 273,675 (63k+211k) & 1.62 & 37.92 & 11.35 & 22.39 & \textbf{73.28} & 239,170 & 270.9 & 5,132.2 \\
+\texttt{E3-CADETS} & 6,594,093 & 181,927 (63k+119k) & 1.64 & 16.81 & 5.60 & 44.93 & \textbf{68.98} & 97,916 & 208.5 & 3,103.9 \\
+\texttt{E3-CLEARSCOPE} & 3,241,282 & 120,250 (63k+57k) & 1.14 & 13.30 & 4.69 & 82.52 & \textbf{101.64} & 32,250 & 204.2 & 1,863.2 \\
+\texttt{E5-THEIA} & 26,236,118 & 312,627 (63k+250k) & 3.80 & 74.54 & 35.08 & 24.42 & \textbf{137.83} & 195,739 & 407.7 & 10,739.8 \\
+\texttt{E5-CADETS} & 150,707,015 & 189,637 (63k+127k) & 30.47 & 452.79 & 294.04 & 815.46 & \textbf{1,592.76} & 96,466 & 319.4 & 41,876.0 \\
+\texttt{E5-CLEARSCOPE} & 35,575,463 & 181,059 (63k+118k) & 1.53 & 84.74 & 22.09 & 28.85 & \textbf{137.22} & 262,193 & 205.0 & 6,969.3 \\
+\midrule
+\textbf{Total / Agg.} & \textbf{239,492,976} & \textbf{120k--313k} & \textbf{40.20} & \textbf{680.10} & \textbf{372.85} & \textbf{1,018.57} & \textbf{2,111.71} & \textbf{115,612} & \textbf{407.7}$^\dagger$ & \textbf{41,876.0}$^\dagger$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Table 5(b) ---
+\addtocounter{table}{-1}
+\renewcommand{\thetable}{\arabic{table}(b)}
+% Table 5(b): Protocol-separated cross-system runtime, memory, and effectiveness comparison.
+\begin{table*}[t]
+\centering
+\caption{Cross-system runtime, memory footprint, and detection effectiveness across all six DARPA TC datasets, grouped strictly by measurement protocol. The top block reports isolated single-process Seed-0 test-time inference with frozen weights and thresholds ($^{\dagger}$PyTorch \texttt{max\_memory\_allocated} VRAM excluding CUDA context; \texttt{VmHWM} RSS). The bottom block reports historical five-seed mean end-to-end wall time including data preparation, training, validation, test inference, and score export (1\,Hz process-tree \texttt{nvidia-smi} VRAM including CUDA context; \texttt{VmRSS} RSS). $^*$U-\textsc{Orthrus} and U-\textsc{Velox} reflect historical five-seed summaries consolidated from the separate 30-run baseline aggregation batch. All memory values are in binary $\mathrm{MiB}$ ($1024^2$ bytes). Best values within each protocol group are \textbf{bold} and second-best are \underline{underlined}.}
+\label{tab:eff_cross}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.07}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Params} & \textbf{Total (s)}$\downarrow$ & \textbf{Mean (s)}$\downarrow$ & \textbf{Max (s)}$\downarrow$ & \textbf{VRAM (MiB)}$\downarrow$ & \textbf{RSS (MiB)}$\downarrow$ & \textbf{MCC}$\uparrow$ & \textbf{Hits/60}$\uparrow$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Seed 0, test-time inference pipeline (frozen weights \& thresholds)}} \\
+\midrule
+\textsc{Base-C} & 63k & \textbf{252.6} & \textbf{42.1} & \textbf{169.8} & \textbf{389.8}$^\dagger$ & \textbf{20,628.5} & \underline{0.2786} & \underline{48/60} \\
+\textbf{\textsc{CausaLite}} & 120k--313k & \underline{2,111.7} & \underline{352.0} & \underline{1,592.8} & \underline{407.7}$^\dagger$ & \underline{41,876.0} & \textbf{0.3028} & \textbf{54/60} \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Historical five-seed means (incl.\ training \& export)}} \\
+\midrule
+T-\textsc{ThreaTrace} & --- & \textbf{2,238.5} & \textbf{373.1} & \underline{1,249.7} & \underline{992.0} & \underline{24,011.5} & 0.0063 & 10/60 \\
+T-\textsc{NodLink} & --- & 6,723.4 & 1,120.6 & 3,634.6 & 18,596.0 & 48,240.6 & 0.0211 & 52/60 \\
+T-\textsc{Magic} & --- & 2,919.0 & 486.5 & 1,757.0 & 3,212.0 & 39,336.7 & 0.0199 & \textbf{60/60} \\
+T-\textsc{Flash} & --- & 4,952.5 & 825.4 & 1,934.6 & \textbf{970.0} & 29,960.5 & 0.0000 & 0/60 \\
+T-\textsc{Kairos} & --- & 12,128.3 & 2,021.4 & 6,919.5 & 14,470.0 & 47,693.0 & 0.0171 & 14/60 \\
+T-\textsc{Orthrus} & --- & 13,318.4 & 2,219.7 & 7,097.5 & 9,734.0 & 41,859.8 & 0.0375 & 16/60 \\
+T-\textsc{Velox} & --- & 8,278.7 & 1,379.8 & 4,286.7 & 4,552.0 & 31,695.2 & \textbf{0.0974} & 38/60 \\
+\midrule
+U-\textsc{ThreaTrace} & --- & 2,610.0 & 435.0 & \textbf{1,207.8} & 1,200.0 & 24,549.4 & 0.0102 & 14/60 \\
+U-\textsc{NodLink} & --- & 6,573.4 & 1,095.6 & 3,634.6 & 18,596.0 & 48,240.6 & 0.0166 & \underline{55/60} \\
+U-\textsc{Magic} & --- & \underline{2,470.0} & \underline{411.7} & 1,442.8 & 13,250.0 & 37,680.8 & 0.0235 & \textbf{60/60} \\
+U-\textsc{Flash} & --- & 4,433.0 & 738.8 & 1,792.4 & 1,368.0 & 29,894.6 & 0.0094 & 46/60 \\
+U-\textsc{Kairos} & --- & 11,223.3 & 1,870.5 & 6,919.5 & 14,470.0 & 47,693.0 & 0.0086 & 11/60 \\
+U-\textsc{Orthrus}$^*$ & --- & 6,502.5 & 1,083.8 & 3,111.0 & 14,796.0 & \textbf{10,063.9} & \underline{0.0517} & 25/60 \\
+U-\textsc{Velox}$^*$ & --- & 7,130.9 & 1,188.5 & 4,523.6 & 4,568.0 & 31,698.5 & 0.0370 & 14/60 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Table 6 ---
+\renewcommand{\thetable}{\arabic{table}}
+% Table 6: Incremental module ablation and complete width-16 2x2 factorial interaction study.
+\begin{table*}[t]
+\centering
+\caption{Incremental module ablation and complete width-16 $2\times 2$ factorial interaction study of \textsc{CausaLite} across six DARPA TC datasets $\times$ five seeds (zero Relation-MLP retraining). Top rows evaluate single-module controls; middle rows cross residual shrinkage ($n_0=1000$, recalibrated VAL thresholds) against cross-window active confirmation ($\Delta\mathrm{Native\ Events}\ge 1$) at width 16, yielding a synergistic false-positive interaction $I_{\mathrm{FP}} = 741 - 877 - 910 + 1033 = -13$\,FP; narrowing candidate width from 16 to 8 removes an additional $-48$\,FP ($741 \to 693$) at zero TP loss ($634 \to 634$). \textsc{Base-C} Macro MCC SD is $0.0171$ ($\mathrm{ddof}=1$), consistent with Table~\ref{tab:overall}. $^{\dagger}\mathrm{ADP}_{c}$ uses alert-promoted fixed \textsc{Base-C} background scoring. Earlier co-source damping, familiarity, and POT ablations belong to the \textsc{Base-C} foundation. Best values are \textbf{bold} and second-best are \underline{underlined}.}
+\label{tab:ablation_incremental}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.07}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Ablation Variant} & \textbf{Cum TP} & \textbf{Cum FP}$\downarrow$ & \textbf{Pooled P/R (\%)} & \textbf{Pooled F1 (\%)}$\uparrow$ & \textbf{Pooled MCC}$\uparrow$ & \textbf{Macro F1 (\%)}$\uparrow$ & \textbf{Macro MCC ($\pm$SD)}$\uparrow$ & $\mathbf{ADP}_{Q0}\uparrow$ & $\mathbf{ADP}_{c}^{\dagger}\uparrow$ & \textbf{Hits (/60)} \\
+\midrule
+\textsc{Base-C} ($C$) & 547 & \textbf{578} & 48.6 / 23.1 & 31.30 & 0.3350 & 25.23$\pm$1.85 & 0.2786$\pm$0.0171 & 0.3681 & 0.5836 & 48/60 \\
+$S_{\mathrm{sh}} = C \cup C_{\mathrm{res,sh}}$ & 620 & 654 & 48.7 / 26.2 & \underline{34.03} & \underline{0.3568} & 27.06$\pm$0.45 & 0.2930$\pm$0.0075 & 0.3849 & 0.5956 & 50/60 \\
+$C \cup J_{\mathrm{act}}$ (Top-8) & 561 & \underline{617} & 47.6 / 23.7 & 31.62 & 0.3357 & 26.25$\pm$1.75 & 0.2886$\pm$0.0163 & 0.4304 & 0.6376 & 52/60 \\
+$S \cup J_{\mathrm{act}}$ (Top-8, unshrunk) & 639 & 831 & 43.5 / 27.0 & 33.28 & 0.3423 & \underline{28.02$\pm$0.41} & \underline{0.3018$\pm$0.0071} & 0.4445 & 0.6485 & 54/60 \\
+$S_{\mathrm{sh}} \cup J_2$ (Top-8, no $\Delta$Native) & 636 & 750 & 45.9 / 26.8 & 33.87 & 0.3509 & 27.97$\pm$0.44 & 0.3013$\pm$0.0067 & \textbf{0.4500} & \textbf{0.6515} & 55/60 \\
+\midrule
+$(0,0)$: $S \cup J_2$ (Width 16) & 641 & 1,033 & 38.3 / 27.0 & 31.70 & 0.3218 & 27.55$\pm$0.57 & 0.2965$\pm$0.0061 & 0.4155 & 0.6162 & 55/60 \\
+$(0,1)$: $S \cup J_{\mathrm{act}}$ (Width 16) & 639 & 877 & 42.2 / 27.0 & 32.89 & 0.3371 & 27.83$\pm$0.43 & 0.2996$\pm$0.0068 & 0.4272 & 0.6311 & 54/60 \\
+$(1,0)$: $S_{\mathrm{sh}} \cup J_2$ (Width 16) & 636 & 910 & 41.1 / 26.8 & 32.48 & 0.3322 & 27.54$\pm$0.46 & 0.2968$\pm$0.0062 & 0.4179 & 0.6176 & 55/60 \\
+$(1,1)$: $S_{\mathrm{sh}} \cup J_{\mathrm{act}}$ (Width 16) & 634 & 741 & 46.1 / 26.8 & 33.86 & 0.3512 & 27.87$\pm$0.44 & 0.3004$\pm$0.0079 & 0.4306 & 0.6340 & 54/60 \\
+\midrule
+\textbf{\textsc{CausaLite}} ($S_{\mathrm{sh}} \cup J_{\mathrm{act}}$, Width 8) & 634 & 693 & 47.8 / 26.8 & \textbf{34.30} & \textbf{0.3575} & \textbf{28.06$\pm$0.47} & \textbf{0.3028$\pm$0.0085} & \underline{0.4477} & \underline{0.6513} & 54/60 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+% --- Appendix Table A1 ---
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+% Appendix Table A1: Full 15-comparator paired inspection cost on identical shared scenario--seed opportunities.
+\begin{table*}[t]
+\centering
+\caption{Complete 15-comparator paired offline alert-queue inspection cost (\texttt{queue\_offline}, conservative \texttt{guaranteed} tie handling) supplementing Table~\ref{tab:review_cost} Panel~C. Each row evaluates \textsc{CausaLite} (CL) and the comparator on the exact intersection of commonly detected scenario--seed opportunities (\emph{Shared}), while reporting scenarios detected exclusively by \textsc{CausaLite} (\emph{CL only}) or the comparator (\emph{Other only}). Cost Ratio (Other/CL) $>1\times$ (\textbf{bold}) indicates \textsc{CausaLite} inspects fewer nodes/seed on the shared set; ratios $<1\times$ occur only on smaller shared subsets where the comparator misses 6--43 opportunities detected by \textsc{CausaLite}.}
+\label{tab:pair_full}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.07}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Comparator} & \textbf{Shared} & \textbf{CL only} & \textbf{Other only} & \textbf{CL cap (nodes)} & \textbf{Other cap (nodes)} & \textbf{Cost Ratio (Other/CL)} \\
+\midrule
+\textsc{Base-C} & 48/48 & 6 & 0 & 40 (191.8) & 40 (172.8) & 0.90$\times$ \\
+\midrule
+T-\textsc{ThreaTrace} & 10/10 & 44 & 0 & 4 (24.0) & 101 (183.8) & \textbf{7.66$\times$} \\
+T-\textsc{NodLink} & 51/51 & 3 & 1 & 40 (191.8) & 136,528 (408,985.6) & \textbf{2,132.4$\times$} \\
+T-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 4,618 (27,708.0) & \textbf{144.5$\times$} \\
+T-\textsc{Flash} & 0/0 & 54 & 0 & --- & --- & --- \\
+T-\textsc{Kairos} & 14/14 & 40 & 0 & 32 (166.0) & 7 (34.8) & 0.21$\times$ \\
+T-\textsc{Orthrus} & 16/16 & 38 & 0 & 38 (186.4) & 30 (65.6) & 0.35$\times$ \\
+T-\textsc{Velox} & 37/37 & 17 & 1 & 36 (180.0) & 85 (236.4) & \textbf{1.31$\times$} \\
+\midrule
+U-\textsc{ThreaTrace} & 14/14 & 40 & 0 & 6 (36.0) & 210 (403.2) & \textbf{11.2$\times$} \\
+U-\textsc{NodLink} & 53/53 & 1 & 2 & 40 (191.8) & 125,716 (375,963.4) & \textbf{1,960.2$\times$} \\
+U-\textsc{Magic} & 54/54 & 0 & 6 & 40 (191.8) & 5,453 (32,718.0) & \textbf{170.6$\times$} \\
+U-\textsc{Flash} & 43/43 & 11 & 3 & 40 (191.8) & 199,779 (151,396.6) & \textbf{789.3$\times$} \\
+U-\textsc{Kairos} & 11/11 & 43 & 0 & 32 (166.0) & 21 (58.4) & 0.35$\times$ \\
+U-\textsc{Orthrus} & 25/25 & 29 & 0 & 40 (191.8) & 27 (59.0) & 0.31$\times$ \\
+U-\textsc{Velox} & 14/14 & 40 & 0 & 34 (173.2) & 54 (88.4) & 0.51$\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+\clearpage
+
+\end{document}

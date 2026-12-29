@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "wall_sec": 85.88,
+  "peak_rss_gib": 3.6584,
+  "peak_rss_mib": 3746.2,
+  "peak_vram_mib": 908,
+  "datadisk_free_gib_after": 47.73,
+  "cell_id": "NODLINK_CLEARSCOPE_E3_S3",
+  "baseline": "NODLINK",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 3,
+  "gpu_idx": 1,
+  "cpu_mask": "8-15,24-31",
+  "best_model_selection": "min_val_loss",
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CLEARSCOPE_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/NODLINK_CLEARSCOPE_E3_S3/applied_splits.json -- nodlink CLEARSCOPE_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/NODLINK_CLEARSCOPE_E3_S3/ --num_workers=4 --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/NODLINK_CLEARSCOPE_E3_S3/pidsmaker_metrics.json",
+  "free_vram_before_mib": 24067,
+  "datadisk_free_gib_before": 47.93,
+  "finished_at": "2026-12-21 23:57:39"
+}

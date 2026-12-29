@@ -1,0 +1,39 @@
+{
+  "cell_id": "MAGIC_THEIA_E3_S3",
+  "baseline": "MAGIC",
+  "dataset": "THEIA_E3",
+  "seed": 3,
+  "gpu_idx": 1,
+  "best_model_selection": "last_epoch",
+  "selected_epoch": 11,
+  "threshold_method": "magic",
+  "threshold_native": 21.584423,
+  "protocol_status": "ALIGNED_EXACT_SPLIT_AND_UUID",
+  "protocol_note": "All8-5Seed PIDSMaker 6.0.0 no-leak B1 (no --tuned, bms=last_epoch, strict-forward manifest splits)",
+  "applied_splits": {
+    "dataset": "THEIA_E3",
+    "train_dates": [
+      "2018-04-02",
+      "2018-04-03",
+      "2018-04-04",
+      "2018-04-05"
+    ],
+    "val_dates": [
+      "2018-04-09"
+    ],
+    "test_dates": [
+      "2018-04-10",
+      "2018-04-12",
+      "2018-04-13"
+    ],
+    "unused_dates": [
+      "2018-04-06",
+      "2018-04-07",
+      "2018-04-08",
+      "2018-04-11",
+      "2018-04-14"
+    ],
+    "manifest_path": "$CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json"
+  },
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset THEIA_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/MAGIC_THEIA_E3_S3/applied_splits.json -- magic THEIA_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/work_art/MAGIC_THEIA_E3_S3/ --num_workers=4 --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=last_epoch --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/cells/MAGIC_THEIA_E3_S3/pidsmaker_metrics.json"
+}

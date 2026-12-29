@@ -1,0 +1,37 @@
+{
+  "cell_id": "MAGIC_CLEARSCOPE_E3_S0",
+  "baseline": "MAGIC",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 0,
+  "gpu_idx": 0,
+  "selected_epoch": 11,
+  "threshold_method": "magic",
+  "threshold_native": 2.265938,
+  "protocol_status": "ALIGNED_EXACT_SPLIT_AND_UUID",
+  "protocol_note": "Stage 8B PIDSMaker 6.0.0 no-leak B1 (no --tuned, bms=last_epoch, strict-forward manifest splits)",
+  "applied_splits": {
+    "dataset": "CLEARSCOPE_E3",
+    "train_dates": [
+      "2018-04-02",
+      "2018-04-03",
+      "2018-04-04",
+      "2018-04-05",
+      "2018-04-07",
+      "2018-04-08",
+      "2018-04-09"
+    ],
+    "val_dates": [
+      "2018-04-10"
+    ],
+    "test_dates": [
+      "2018-04-11",
+      "2018-04-12"
+    ],
+    "unused_dates": [
+      "2018-04-06",
+      "2018-04-13",
+      "2018-04-14"
+    ],
+    "manifest_path": "$CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "wall_sec": 2102.1,
+  "peak_rss_gib": 2.5654,
+  "peak_vram_mib": 4322,
+  "datadisk_free_gib_after": 54.54,
+  "cell_id": "ORTHRUS_CLEARSCOPE_E5_S0",
+  "gpu_idx": 0,
+  "cmd": "taskset -c 0-7,16-23 /home/yby/mstc/envs/mstc-pids/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_native_orthrus.py --dataset CLEARSCOPE_E5 --seed 0 --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --out-dir $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/cells/ORTHRUS_CLEARSCOPE_E5_S0",
+  "free_vram_before_mib": 23164
+}

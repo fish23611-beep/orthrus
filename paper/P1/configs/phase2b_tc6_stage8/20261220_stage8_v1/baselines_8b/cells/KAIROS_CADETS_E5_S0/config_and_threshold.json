@@ -1,0 +1,36 @@
+{
+  "cell_id": "KAIROS_CADETS_E5_S0",
+  "baseline": "KAIROS",
+  "dataset": "CADETS_E5",
+  "seed": 0,
+  "gpu_idx": 1,
+  "selected_epoch": 9,
+  "threshold_method": "max_val_loss",
+  "threshold_native": 16.283165,
+  "protocol_status": "ALIGNED_SPLIT_NATIVE_REL_PARTIAL_UUID",
+  "protocol_note": "Stage 8B PIDSMaker 6.0.0 no-leak B1 (no --tuned, bms=min_val_loss, strict-forward manifest splits)",
+  "applied_splits": {
+    "dataset": "CADETS_E5",
+    "train_dates": [
+      "2019-05-08",
+      "2019-05-09",
+      "2019-05-11"
+    ],
+    "val_dates": [
+      "2019-05-12"
+    ],
+    "test_dates": [
+      "2019-05-16",
+      "2019-05-17"
+    ],
+    "unused_dates": [
+      "2019-05-10",
+      "2019-05-13",
+      "2019-05-14",
+      "2019-05-15",
+      "2019-05-18"
+    ],
+    "manifest_path": "$CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json"
+  },
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CADETS_E5 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/cells/KAIROS_CADETS_E5_S0/applied_splits.json -- kairos CADETS_E5 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/work_art/KAIROS_CADETS_E5_S0/ --num_workers=4 --training.seed=0 --featurization.seed=0 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage8/20261220_stage8_v1/baselines_8b/cells/KAIROS_CADETS_E5_S0/pidsmaker_metrics.json"
+}

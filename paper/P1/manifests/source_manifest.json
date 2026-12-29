@@ -1,0 +1,1622 @@
+{
+  "analyses/paper2_stage6_e5_closed_book/stage6_e5_config.py": {
+    "sha256": "dea55a33255d0f238fd10772060a62c7f37214e576647e0b56bde120af7642f1",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "hashlib",
+      "json",
+      "os",
+      "paper2.schema",
+      "pathlib",
+      "shutil",
+      "stat",
+      "subprocess",
+      "sys",
+      "typing"
+    ]
+  },
+  "analyses/paper2_stage7b5_debias_and_subj_veto/stage7b5_core.py": {
+    "sha256": "7e86052bf92a7d3434c03e93c9b1ff316ae78a39fe4c466eec2e4bace66311a2",
+    "imports": [
+      "__future__",
+      "ctypes",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "paper2.streaming_model",
+      "pathlib",
+      "sklearn.cluster",
+      "stage6_e5_config",
+      "subprocess",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_cpu_ablation/scripts/compile_opt_reports.py": {
+    "sha256": "a9bdf0dd8416eb636a17d3aacdadbf89a1ac24aeb7713928c9e93f6319cd835a",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_cpu_ablation/scripts/run_cpu_ablation.py": {
+    "sha256": "0da9158e98bff0ddd95d46c6b8192d1f96dcf15b5d1b79c10c4581e768c7d73e",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "compile_opt_reports",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "pathlib",
+      "pickle",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_round2a_m1b_d1/scripts/compile_r2a_reports.py": {
+    "sha256": "9ebaf19895d82a7b9fa8193522e6222b7c645119afe536c62a23751642a2df4f",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_round2a_m1b_d1/scripts/prepare.py": {
+    "sha256": "838754312fe7d0959a6c7e35bb1ac7ef4ba4aa16f2d9c32b9a26291c0f5331d4",
+    "imports": [
+      "__future__",
+      "csv",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_round2a_m1b_d1/scripts/run_round2a.py": {
+    "sha256": "dc40e188baeec6c7bf6cea80d98ce4dad63fbc93f19e688f7c32f466e0c5a179",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "compile_r2a_reports",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "pathlib",
+      "pickle",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_round2b_backend/scripts/compile_r2b_reports.py": {
+    "sha256": "719f0d8f6235e9568e57a83911183f279b04796fef86dc195e9aee41f57ee031",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_round2b_backend/scripts/run_round2b.py": {
+    "sha256": "2c07143922e13e8bbb0fe41ebe59c94bbcd12502e17cd9a870ee4a7781a91803",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "compile_r2b_reports",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "pickle",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/build_tc6_p1_cache.py": {
+    "sha256": "b1e964d5f3b1d3913cf87ee6232c97d9093ebcd4f5c5f19d4504ec8e73b13e49",
+    "imports": [
+      "__future__",
+      "argparse",
+      "common_p1_tc6",
+      "datetime",
+      "gc",
+      "gensim.models",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "paper2.schema",
+      "pathlib",
+      "pickle",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/common_p1_tc6.py": {
+    "sha256": "9c7ac1f3c27f2bdc6ff14d434671625d749a8a3b876a1dcde7b108e91749fb30",
+    "imports": [
+      "__future__",
+      "csv",
+      "ctypes",
+      "datetime",
+      "fcntl",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "resource",
+      "shutil",
+      "stage7b5_core",
+      "subprocess",
+      "sys",
+      "time",
+      "torch",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/compile_reports.py": {
+    "sha256": "afc3bc0ac743f079c335c88ee1d67d5f59700c920b63778c766e1259146cd4c8",
+    "imports": [
+      "__future__",
+      "argparse",
+      "common_p1_tc6",
+      "csv",
+      "datetime",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/eval_stream_cell.py": {
+    "sha256": "c74b8d2c753ed7e5c7433d1bff21e4d2e591ecd6b76ce38805d5fd371f07fb14",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "copy",
+      "datetime",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "pickle",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/run_p1_tc6_queue.py": {
+    "sha256": "8ef8c45ce5f8651810ea368b8dc304fbd11fe060bdc5f17b2ee9d6eab3634d89",
+    "imports": [
+      "__future__",
+      "common_p1_tc6",
+      "datetime",
+      "os",
+      "pathlib",
+      "subprocess",
+      "sys",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/scripts/train_f2_cell.py": {
+    "sha256": "15436509506675c7491c730afd4ac992b48d058b9bcdcc1f5e383c0cc18eb05f",
+    "imports": [
+      "__future__",
+      "argparse",
+      "common_p1_tc6",
+      "ctypes",
+      "datetime",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round2c_tc6/scripts/build_netflow_meta_cache.py": {
+    "sha256": "49fdc377164250ab83e10b6285d9c5d561dcd98fc6e69f7289e4a73514acc2ac",
+    "imports": [
+      "__future__",
+      "collections",
+      "datetime",
+      "duckdb",
+      "ipaddress",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "shutil",
+      "sys",
+      "time"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round2c_tc6/scripts/compile_r2c_reports.py": {
+    "sha256": "9afcc23d5b7a3a4310ff88cfe318ce4db8167ed00b7b10fb99aaa30ae3591307",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round2c_tc6/scripts/round2c_v2.py": {
+    "sha256": "2eb494e60a65c42e6d82af6c22c0c0223b0505729a5e36999036157a7f9ede99",
+    "imports": [
+      "math",
+      "numpy"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round2c_tc6/scripts/run_round2c.py": {
+    "sha256": "aa5183a6c98687cd93e5c12cb4c25bc4ffdd4cae78467c8a3b444d3a916cc10b",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "compile_r2c_reports",
+      "csv",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "round2c_v2",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/final_paper_tables/paper.py": {
+    "sha256": "5ecc45524308a6c285229d1c074ef0cf89d27e985bedcbe3387c3248d00e5ad7",
+    "imports": [
+      "importlib.util",
+      "json",
+      "numpy",
+      "pandas",
+      "pathlib"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/back.py": {
+    "sha256": "7b946dd2edef9d604ffa5bb13884fa9a16f079eac9bedb44d9e33ecaddee0211",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "csv",
+      "ctypes",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "round2c_v2",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/bench.py": {
+    "sha256": "dc4e6972a77933dd2b172b9abb77674a5e7bc64301ce042a6eaa475ac9eff8db",
+    "imports": [
+      "back",
+      "csv",
+      "ctypes",
+      "duckdb",
+      "front",
+      "inspect",
+      "json",
+      "numpy",
+      "os",
+      "paper2.schema",
+      "pathlib",
+      "resource",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time",
+      "torch"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/front.py": {
+    "sha256": "713b8a3706ae97a8dcc680eb311754979263f1325e6d0918ce0e1503e7a924b4",
+    "imports": [
+      "__future__",
+      "argparse",
+      "common_p1_tc6",
+      "ctypes",
+      "datetime",
+      "gc",
+      "json",
+      "masks",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/masks.py": {
+    "sha256": "5c41e4e7a96a5498be707fd05633a27c4000ebe435636e12d9b073f9a3049ce6",
+    "imports": [
+      "torch",
+      "torch.nn"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/report.py": {
+    "sha256": "8e4c3ea5e9480767b1f59b9614d55ff6ff264ac06c7f276e5d4a49700e810048",
+    "imports": [
+      "collections",
+      "csv",
+      "json",
+      "math",
+      "pathlib",
+      "statistics",
+      "sys"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/round2c_v2.py": {
+    "sha256": "2eb494e60a65c42e6d82af6c22c0c0223b0505729a5e36999036157a7f9ede99",
+    "imports": [
+      "math",
+      "numpy"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_p1/20261223_p1_round3_C/scripts/run_r3.py": {
+    "sha256": "fbd763147775573604530c97ca66aea172631fd6c93ded642b3b96b01a1cce14",
+    "imports": [
+      "back",
+      "csv",
+      "front",
+      "gc",
+      "json",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage8/20261220_stage8_v1/scripts/stage8b_pm6_launcher.py": {
+    "sha256": "93fd4c969a5a1a5e1438bbc98e2c1635fe76a7d976dd8210c3e59eb58e71c474",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "pathlib",
+      "pidsmaker.config.config",
+      "pidsmaker.config.pipeline",
+      "pidsmaker.detection.magic_knn",
+      "pidsmaker.detection.training_methods.training_loop",
+      "pidsmaker.main",
+      "sys",
+      "time",
+      "torch"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/queue_all8.py": {
+    "sha256": "66759c3ced814a3287299b3e85625c09db68985f577b9a9ac0f84d27f981d1c9",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "fcntl",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tarfile",
+      "threading",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261221_5baselines_s1_s4/summarize_all8_5seed.py": {
+    "sha256": "e0d4e077ce5440a2566a1d41ae56d7a828f841f50f8d6e100d2dcec169c5a1a1",
+    "imports": [
+      "__future__",
+      "csv",
+      "datetime",
+      "fcntl",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/core.py": {
+    "sha256": "9f548ba440ebdfef8c4d707283d7983fb23496906ee933fc82281a9f2fce13cf",
+    "imports": [
+      "argparse",
+      "datetime",
+      "fcntl",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tarfile",
+      "threading",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/evaluate.py": {
+    "sha256": "6c307dc5415b5967f5bb3cb656e1153427139c251a06b1989d508016702a3703",
+    "imports": [
+      "csv",
+      "numpy",
+      "protocol",
+      "stage9b_eval_and_adp"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/frozen.py": {
+    "sha256": "717647869269c1944913ae744a8e02cc68b3342e0fb27d50ab5784b33f46d677",
+    "imports": [
+      "csv",
+      "evaluate",
+      "run_9d"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/launch_pm.py": {
+    "sha256": "65a5a013a0d664707626dfd40272d5af4a381948f4dfba687e7c327ce24b3e9c",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "fcntl",
+      "json",
+      "os",
+      "pathlib",
+      "pidsmaker.config.config",
+      "pidsmaker.config.pipeline",
+      "pidsmaker.detection.magic_knn",
+      "pidsmaker.detection.training_methods.training_loop",
+      "pidsmaker.main",
+      "sys",
+      "time",
+      "torch"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/protocol.py": {
+    "sha256": "1a90844f8970e3a33cd8fb7ac75a144cb4e4f4381d520d3fe7c0b46d00c79154",
+    "imports": [
+      "collections",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "traceback",
+      "yaml",
+      "zipfile"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/simple_runner.py": {
+    "sha256": "a0f14758b84d13aa28afff011a9368059f378c65bc40bad8adb8781cce95fd0f",
+    "imports": [
+      "core",
+      "fcntl",
+      "json",
+      "os",
+      "protocol",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time",
+      "traceback"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/summarize_all8_tuned_5seed.py": {
+    "sha256": "e2fde3f615d0b6a84d20c548de393c8a219c3dfc435f4664ea493279246904b6",
+    "imports": [
+      "csv",
+      "datetime",
+      "fcntl",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "protocol",
+      "statistics",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/p1/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/worker.py": {
+    "sha256": "5983ad01658dc460803aa55a78770367b422246a291a2312a9f29762774aa154",
+    "imports": [
+      "os",
+      "pathlib",
+      "sys"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/check_k50.py": {
+    "sha256": "56bc19428d2c327fdc36c159464bd4ef23284aa4a8d21c2bcd4158e22280f9fa",
+    "imports": [
+      "argparse",
+      "csv",
+      "math",
+      "pathlib"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_build_c_bg_and_ablation.py": {
+    "sha256": "22aa6f620f5030b17fc28dd51921f7059ec62a1c472e506b1366c0e5f1f390e9",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "ch3_union_adp_v22",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "review_tc6",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_common.py": {
+    "sha256": "507cd1b177a9d59d797494ae76d5e7cb877b5632cf758e16c1e6ab7aa7ebdcf9",
+    "imports": [
+      "__future__",
+      "csv",
+      "gzip",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "pickle",
+      "statistics",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_compile_stage2.py": {
+    "sha256": "878ce744ed9429514f857263271bca9c5cf0754c7c6dd2b6885664e2daa4fb57",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "csv",
+      "duckdb",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_efficiency_s0.py": {
+    "sha256": "967d928b73ccc037dd63b0a45520021c26c2b90d4036f9ced33511267878e97d",
+    "imports": [
+      "__future__",
+      "argparse",
+      "causalite_trans_model",
+      "ch3_trans_backend",
+      "common_p1_tc6",
+      "ctypes",
+      "gc",
+      "hashlib",
+      "inv_kernels",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "paper2.backend_v2",
+      "paper2.streaming_model",
+      "pathlib",
+      "recover_frozen_scores",
+      "recover_frozen_scores_v22b",
+      "resource",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn.functional",
+      "train_f2_cell",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_extract_reviews.py": {
+    "sha256": "7302be34585ae6afa874709d47cb8e027bd1133037291ea195fcc82f6be4953b",
+    "imports": [
+      "__future__",
+      "argparse",
+      "csv",
+      "duckdb",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "review_tc6",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/p1_final_report.py": {
+    "sha256": "6fa8693ef7862ecade71e26a28a8e5860f05089f69e534d7365a50f15d90a38a",
+    "imports": [
+      "__future__",
+      "collections",
+      "json",
+      "os",
+      "p1_common",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/plot_p1_figs.py": {
+    "sha256": "fd7868df70061e3caf89053bf113315a7f8b6ba32040cb25e3c695eb29a917d5",
+    "imports": [
+      "__future__",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.font_manager",
+      "matplotlib.pyplot",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/replay_11k8.py": {
+    "sha256": "3dd3db3c98705b6284776dee09f80ba35951a59e10739084c2aa4509446e40e6",
+    "imports": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "p1_common",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/code/review_tc6.py": {
+    "sha256": "b4e580b48319fa21c4aa96541a472b9ee151159a1a776c883a504d23f5a306eb",
+    "imports": [
+      "argparse",
+      "collections",
+      "csv",
+      "fractions",
+      "itertools",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "tempfile"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/audit_r5_micro.py": {
+    "sha256": "139a19968f917695d4ddf0f91d02a313ae933a2a1e7e3fb53cbfdc8b0f3e6228",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "duckdb",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "review_tc6",
+      "statistics",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/export_clean_figs.py": {
+    "sha256": "f9b728d0f3ae4da18c73aa75f67b8548427f3fb7120a1a0d4b51539a49bad39a",
+    "imports": [
+      "__future__",
+      "csv",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.cm",
+      "matplotlib.colors",
+      "matplotlib.font_manager",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "mpl_toolkits.axes_grid1",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/export_final_tables.py": {
+    "sha256": "24290164a4c6947b3cff1f7f6485b5dbb22b601223f01efdcfed3039524f3dd9",
+    "imports": [
+      "PIL",
+      "__future__",
+      "collections",
+      "csv",
+      "decimal",
+      "math",
+      "os",
+      "pathlib",
+      "shutil",
+      "statistics",
+      "subprocess",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/plot_p1_arch.py": {
+    "sha256": "c56fe014c28cbb5b2801708a1ad08bc23fb04d23d13b2862bc6b00a500396a04",
+    "imports": [
+      "__future__",
+      "matplotlib",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "os",
+      "pathlib",
+      "sys"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/plot_review_cost_r5.py": {
+    "sha256": "c482d3a8ae2f9a97de6a3cf6b424b69bd654942f367278d2b31b27566fcc451c",
+    "imports": [
+      "__future__",
+      "csv",
+      "matplotlib",
+      "matplotlib.font_manager",
+      "matplotlib.lines",
+      "matplotlib.pyplot",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/publication_r5/code/verify_r5.py": {
+    "sha256": "fb32a96efb6688218ff8ea1b9c2c7a9aacf3e3f7160933257d01f320b0db2e69",
+    "imports": [
+      "PIL",
+      "__future__",
+      "fitz",
+      "json",
+      "os",
+      "pathlib",
+      "re",
+      "shutil",
+      "subprocess",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/causalite_p1_final/run_p1_final.py": {
+    "sha256": "f513c7790f56d944241551ae7a467810606f76beadd16dc9987a6bb2b807eec2",
+    "imports": [
+      "__future__",
+      "argparse",
+      "os",
+      "pathlib",
+      "subprocess",
+      "sys"
+    ]
+  },
+  "experiments/paper2_recon/stage3c_tc6/s2_score_provider.py": {
+    "sha256": "dfd801919fe6841ee3addcd342893583dc91e8f58d1435b1dddd5c7d3ebd1db6",
+    "imports": [
+      "__future__",
+      "collections",
+      "dataclasses",
+      "gc",
+      "numpy",
+      "pathlib",
+      "src.recon.contracts",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/stage4_tc6/stage4_poi.py": {
+    "sha256": "20cb0de8970eaba8d83356fc85c25ab9512b7ff4a4a634977f93041f68a5c50d",
+    "imports": [
+      "__future__",
+      "collections",
+      "dataclasses",
+      "hashlib",
+      "json",
+      "numpy",
+      "pathlib",
+      "src.recon.contracts",
+      "stage9b_eval_and_adp",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_clear_trans_run/build_struct_history.py": {
+    "sha256": "ccf3553b7e3d5920fd9c33188e51ea1248ac31b95e15a4cb641b68a2528b096a",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "ctypes",
+      "duckdb",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "random",
+      "src.recon.data_loader",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_clear_trans_run/causalite_trans_model.py": {
+    "sha256": "d380ccb212fc06ce6dbb29dc83023b0199e6ba81c52b78147b2d7f29a8a6f668",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ctypes",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "resource",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_clear_trans_run/ch3_trans_backend.py": {
+    "sha256": "58f464531b0dfc682ec995e18ad9c567fd67c13afbab4f52c57f260514a722e3",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "ctypes",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "resource",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_inv_v2/inv_data.py": {
+    "sha256": "c9953cafd9fc6d3ba2ffc96b0f31861d1d2fadf82a3bd04cdf49dedc78c46c32",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "dataclasses",
+      "duckdb",
+      "gc",
+      "hashlib",
+      "inv_kernels",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "s2_score_provider",
+      "src.recon.contracts",
+      "src.recon.data_loader",
+      "sys",
+      "time",
+      "types",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_inv_v2/inv_kernels.py": {
+    "sha256": "87f2041f6bce1002156f9d3093c41406bb6fbb1737be185441f41d8d21cdc5fc",
+    "imports": [
+      "__future__",
+      "collections",
+      "ctypes",
+      "hashlib",
+      "inv_core",
+      "numpy",
+      "pathlib",
+      "random",
+      "subprocess",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_inv_v2/inv_readout.py": {
+    "sha256": "43ad623039b80a17ea914c6e182c984d08a1df2906b9136329cf02d307adf0b9",
+    "imports": [
+      "__future__",
+      "bisect",
+      "collections",
+      "dataclasses",
+      "inv_data",
+      "math",
+      "numpy",
+      "src.recon.contracts",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_21/ch3_cres_replay.py": {
+    "sha256": "3ce5f4b3ce4f5fdf4ae87a6070a81638291c0fe2cfd6d7d453890c2abada7a78",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "csv",
+      "gc",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_21/recover_frozen_scores.py": {
+    "sha256": "1239743e05253daa3160d4d2a108cc71693ecfa8378120e3bd14c8e89c4e8a84",
+    "imports": [
+      "__future__",
+      "argparse",
+      "build_struct_history",
+      "causalite_trans_model",
+      "ctypes",
+      "duckdb",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "shutil",
+      "src.recon.data_loader",
+      "sys",
+      "time",
+      "torch",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_22/ch3_union_adp_v22.py": {
+    "sha256": "0e83a03dfcd9c748c8e5a0d3bba853004355ead363706de27aa2f2e9bb308111",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "csv",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend_v2",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_22b/recover_frozen_scores_v22b.py": {
+    "sha256": "363370f698a771fdb8a62eaf023780a3da257841411511d224666072169a74f9",
+    "imports": [
+      "__future__",
+      "argparse",
+      "build_struct_history",
+      "causalite_trans_model",
+      "ctypes",
+      "duckdb",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "shutil",
+      "src.recon.data_loader",
+      "sys",
+      "time",
+      "torch",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_23/recover_frozen_scores_v23.py": {
+    "sha256": "0a320f506ed912ac01c8024dfcb9bdba9ff5362f41093f434299bfd0a7f42d22",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "os",
+      "pathlib",
+      "recover_frozen_scores_v22b",
+      "shutil",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_23/v23_ch3_modules.py": {
+    "sha256": "3a1c9e322c4e84db54de6b241773a181d3b6fd234df27579b3ce365527cb77d4",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "ch3_union_adp_v22",
+      "collections",
+      "csv",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend_v2",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/paper2_recon/thesis_trans_23/v23_stage1_audit.py": {
+    "sha256": "11ee625b4f2ca1215b6e160305f85e6114e2b941ec107c97a656b6d75cf1cb71",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "csv",
+      "gc",
+      "inv_data",
+      "inv_readout",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "stage4_poi",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/stage9g/mstc_stage7_probe.py": {
+    "sha256": "aeb0f7f39a4f5bf5d244c6453062341a04023e365bf9ca86154253683beabb59",
+    "imports": [
+      "numpy"
+    ]
+  },
+  "experiments/stage9g/phase2b_tc6_stage9/20261221_stage9_v1/scripts/stage9b_eval_and_adp.py": {
+    "sha256": "06e5dcb844196cc56974f734163507671aa2c9fbcbd38873d362fa9957ccbd99",
+    "imports": [
+      "__future__",
+      "argparse",
+      "csv",
+      "gzip",
+      "hashlib",
+      "importlib.util",
+      "json",
+      "math",
+      "mstc_stage7_probe",
+      "numpy",
+      "os",
+      "pathlib",
+      "pickle",
+      "pidsmaker.detection.evaluation_methods.evaluation_utils",
+      "sys",
+      "typing"
+    ]
+  },
+  "paper/P1/scripts/check_models.py": {
+    "sha256": "e8f7bdc4bf8bcc16d39158463a6226e3b6d6235baba179dc950ece46d581d13c",
+    "imports": [
+      "causalite_trans_model",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "sys",
+      "tempfile",
+      "torch"
+    ]
+  },
+  "paper/P1/scripts/check_ranks.py": {
+    "sha256": "58c980854217b8b058c66dd9de5913c5c30a3da4dfd275004a14907c621bb201",
+    "imports": [
+      "csv",
+      "duckdb",
+      "hashlib",
+      "json",
+      "pathlib",
+      "sys"
+    ]
+  },
+  "paper/P1/scripts/evaluate.py": {
+    "sha256": "08ad6d40d8e9d6b0a8d8fcfb29fb675e18bd781cab8147f30a627f990c5fb6d4",
+    "imports": [
+      "ch3_union_adp_v22",
+      "collections",
+      "csv",
+      "json",
+      "os",
+      "p1_common",
+      "pathlib",
+      "statistics",
+      "sys"
+    ]
+  },
+  "paper/P1/scripts/forward_f2.py": {
+    "sha256": "b2f1912bc8630e6a839c1d7b26867dda1cdcfac9baec369f38ea6ed9c8c84c67",
+    "imports": [
+      "common_p1_tc6",
+      "numpy",
+      "pathlib",
+      "sys",
+      "torch",
+      "train_f2_cell"
+    ]
+  },
+  "paper1_archive/baseline_reproduction/pidsmaker_5baselines_repro/src/patches/build_final_9methods_table.py": {
+    "sha256": "f75521ec12d5050445c1abd964b8a87a035bd9aee216d8218bc3f28ef2097ff8",
+    "imports": [
+      "__future__",
+      "csv",
+      "json",
+      "pathlib",
+      "typing"
+    ]
+  },
+  "paper1_archive/baseline_reproduction/pidsmaker_5baselines_repro/src/patches/evaluate_pidsmaker_unified.py": {
+    "sha256": "831dab9a913e7f5451371c282c4d2e94fd4ce23bb0809bf570f1a91bfbe96a39",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "math",
+      "numpy",
+      "pathlib",
+      "pickle",
+      "sklearn.metrics",
+      "typing"
+    ]
+  },
+  "paper1_archive/baseline_reproduction/pidsmaker_5baselines_repro/src/patches/run_baseline_measured.py": {
+    "sha256": "a01cc7b6b13e49078c71c5495b7e68af5285bc68acf84b33a951a6ed4a0f5157",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "os",
+      "pathlib",
+      "re",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tarfile",
+      "threading",
+      "time"
+    ]
+  },
+  "scripts/build_tc6_p3_caches.py": {
+    "sha256": "2a014332a4f5f9cc0cbc71689cf218988c4ae102924037997627401bd71131c0",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "ctypes",
+      "datetime",
+      "gc",
+      "gzip",
+      "hashlib",
+      "ipaddress",
+      "json",
+      "mstc.norm_trial",
+      "mstc.phase2_semantic",
+      "mstc.semantic_normalization",
+      "mstc.stage35_native_loader",
+      "mstc.tc6_protocol",
+      "mstc.time_gap",
+      "mstc.time_gap_stage35",
+      "numpy",
+      "os",
+      "pathlib",
+      "pyarrow",
+      "pyarrow.compute",
+      "pyarrow.parquet",
+      "re",
+      "resource",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "src/create_database.py": {
+    "sha256": "be52f4e54036b5d32fcb602708016ca6fbec83adf047dcc3e581ffde005cf7ae",
+    "imports": [
+      "config",
+      "create_database",
+      "provnet_utils"
+    ]
+  },
+  "src/create_database/__init__.py": {
+    "sha256": "8010896bf3d2fa7cccd33458e965c32a13942f92f49369b51f5f605b1a6b56e8",
+    "imports": [
+      ""
+    ]
+  },
+  "src/create_database/cadets_e3.py": {
+    "sha256": "36e6b9d531a4bb6291dea88258866aefed99a18fb0a929003bf7c60de53cd63c",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/create_database/cadets_e5.py": {
+    "sha256": "f6c2043a39c623822173851219aff388fe340298fad3b42f5802bbe2a6d03844",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/create_database/clearscope_e3.py": {
+    "sha256": "ca560a4dd72b3e78adfa9ab1cffbbd1b275ba6d37ccf8811e3fb21860d3f125b",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/create_database/clearscope_e5.py": {
+    "sha256": "73632964286dd1355675f2d12ebe7d00fd903046aab43ce61f2aa89c4b21276c",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/create_database/theia_e3.py": {
+    "sha256": "adbb0c93dcb5016d479845346b3cf83ff9dde5109d68fa546d0809133cbdeb38",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/create_database/theia_e5.py": {
+    "sha256": "64d3eba02c0d933138cd05c94b9309c4847252e6c8c275f60287e99da63e6559",
+    "imports": [
+      "config",
+      "hashlib",
+      "os",
+      "provnet_utils",
+      "re",
+      "torch",
+      "tqdm"
+    ]
+  },
+  "src/mstc/tc6_protocol.py": {
+    "sha256": "feba0a1e2119899942e4947841ad1dc0f0562428d64641d33eef6449c8127b4d",
+    "imports": [
+      "__future__",
+      "gensim",
+      "gensim.models",
+      "gzip",
+      "hashlib",
+      "json",
+      "mstc.norm_trial",
+      "mstc.semantic_normalization",
+      "numpy",
+      "pathlib",
+      "time",
+      "typing"
+    ]
+  },
+  "src/paper2/__init__.py": {
+    "sha256": "9ff7052362ab297f2d7c114f7b6b4eff052f9d521f39a1b982c8c8075b78142e",
+    "imports": [
+      "__future__"
+    ]
+  },
+  "src/paper2/backend.py": {
+    "sha256": "a3137cc9282c530ebdf3fd3719127791719faed31e0dbe9f9e8b7c4da265b55a",
+    "imports": [
+      "__future__",
+      "bisect",
+      "collections",
+      "heapq",
+      "json",
+      "math",
+      "numpy",
+      "paper2.schema",
+      "pathlib",
+      "sklearn.metrics",
+      "time",
+      "typing"
+    ]
+  },
+  "src/paper2/backend_v2.py": {
+    "sha256": "a2474c73b54843547a381b069fef577e0f9b4e3df11aab502c0ea17ebd2b7caf",
+    "imports": [
+      "__future__",
+      "bisect",
+      "collections",
+      "heapq",
+      "math",
+      "numpy",
+      "paper2.backend",
+      "time",
+      "typing"
+    ]
+  },
+  "src/paper2/schema.py": {
+    "sha256": "f6f3d0f9b8673fdeb22d296058259bbf48149bc5b75cd42b1bad0cacde15bb4e",
+    "imports": [
+      "__future__",
+      "dataclasses",
+      "datetime",
+      "numpy",
+      "pytz",
+      "re",
+      "typing"
+    ]
+  },
+  "src/paper2/streaming_model.py": {
+    "sha256": "19d68c8a69eac7a084c8a007ca437e48a87eea91381ce8255118cf066fcfc604",
+    "imports": [
+      "__future__",
+      "ctypes",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.schema",
+      "pathlib",
+      "resource",
+      "subprocess",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "src/recon/contracts.py": {
+    "sha256": "d52e030c01513335e1fc633c7284945a38c88572f7a448f0533e78239addf4a1",
+    "imports": [
+      "__future__",
+      "csv",
+      "dataclasses",
+      "math",
+      "numpy",
+      "pathlib",
+      "typing"
+    ]
+  },
+  "src/recon/data_loader.py": {
+    "sha256": "2f472aa95c435a431fb813f21ba1246942b518adf942d9e14be02752c698078b",
+    "imports": [
+      "__future__",
+      "contracts",
+      "duckdb",
+      "gc",
+      "json",
+      "numpy",
+      "paper2.schema",
+      "pathlib",
+      "sys",
+      "time",
+      "typing"
+    ]
+  }
+}

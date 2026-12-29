@@ -1,0 +1,28 @@
+{
+  "dataset": "CADETS_E5",
+  "eval_universe": 3145196,
+  "n_gt_active": 123,
+  "n_scenarios": 2,
+  "scen_names": [
+    "node_Nginx_Drakon_APT",
+    "node_Nginx_Drakon_APT_17"
+  ],
+  "scen_sizes": [
+    18,
+    107
+  ],
+  "scen_nsubject": [
+    9,
+    96
+  ],
+  "scen_first_event_ns": {
+    "node_Nginx_Drakon_APT": 1557979200014304910,
+    "node_Nginx_Drakon_APT_17": 1557979200014304910
+  },
+  "test_start_ns": 1557979200014304910,
+  "n_unmapped_gt": 0,
+  "shared_gt_uuids": [
+    "908C1871-9556-355C-9695-1D084C35A52A",
+    "EDAD853A-31D9-ED54-9931-889CC4ED15B6"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "paper": "CausaLite",
+  "locked_model_id": "11_k8",
+  "locked_model_display": "CausaLite",
+  "formula": "11_k8 = S_sh U J_act_k8",
+  "base_model_id": "Base-C",
+  "git_commit": "1f756361cfde8b65f386d35788864b8b8f2f1d40",
+  "zero_f2_retrain": true,
+  "historical_dirs_read_only": true,
+  "components": {
+    "F2_backbone": {
+      "architecture": "RelationMLPFrontend (static_dim=3+w2v, 10 relations, state_proj=32, hidden=128->64)",
+      "unique_params": 63094,
+      "checkpoint_pattern": "paper/P1/models/shared/{dataset}/s{seed}/best_checkpoint.pt"
+    },
+    "Trans_4head": {
+      "architecture": "CausaLiteTransHeads (head1..head4 context surprise + empirical tail calibration)",
+      "checkpoint_pattern": "paper/P1/models/shared/{dataset}/s{seed}/best_trans_ckpt.pt",
+      "unique_params_by_dataset": {
+        "THEIA_E3": 210581,
+        "CADETS_E3": 118833,
+        "CLEARSCOPE_E3": 57156,
+        "THEIA_E5": 249533,
+        "CADETS_E5": 126543,
+        "CLEARSCOPE_E5": 117965
+      }
+    },
+    "residual_shrinkage": {
+      "variant": "A_sh",
+      "half_weight_n0": 1000,
+      "scale_alpha": 0.5,
+      "threshold_mode": "T (VAL 2-fold OOF recalibrated)",
+      "core_set": "S_sh = C U C_res_sh"
+    },
+    "active_confirmation": {
+      "variant": "J_act_k8",
+      "per_window_top_k": 8,
+      "confirmation_rule": "2nd qualifying closed window with >=1 native raw event in confirmation window w (no silent confirmation, no backfill)"
+    }
+  },
+  "evaluation_space": {
+    "datasets": [
+      "THEIA_E3",
+      "CADETS_E3",
+      "CLEARSCOPE_E3",
+      "THEIA_E5",
+      "CADETS_E5",
+      "CLEARSCOPE_E5"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "single_seed_eval_nodes": 5127532,
+    "unique_gt_nodes": 474,
+    "scenario_memberships": 480,
+    "scenarios_per_seed": 12,
+    "total_scenario_opportunities": 60,
+    "paper1_main_methods_count": 16,
+    "internal_only_methods_excluded_from_main": [
+      "MSTC_Main",
+      "MSTC_LowFP"
+    ]
+  },
+  "replay_entrypoint": "paper/P1/scripts/evaluate.py",
+  "orchestrator": "experiments/paper2_recon/causalite_p1_final/run_p1_final.py"
+}

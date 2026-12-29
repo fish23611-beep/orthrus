@@ -1,0 +1,19 @@
+{
+  "exit_code": 0,
+  "wall_sec": 160.5,
+  "peak_rss_gib": 3.7531,
+  "peak_rss_mib": 3843.1,
+  "peak_vram_mib": 750,
+  "datadisk_free_gib_after": 343.54,
+  "cell_id": "VELOX_CLEARSCOPE_E3_S3",
+  "baseline": "VELOX",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 3,
+  "gpu_idx": 1,
+  "cpu_mask": "8-15,24-31",
+  "best_model_selection": "min_val_loss",
+  "cmd": "taskset -c 8-15,24-31 $CAUSALITE_DATA/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/launch_pm.py --manifest $CAUSALITE_DATA/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CLEARSCOPE_E3 --split-record-json $CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/VELOX_CLEARSCOPE_E3_S3/applied_splits.json -- velox CLEARSCOPE_E3 --datasets_dir=$TC_DATASETS --artifact_dir=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/work_art/VELOX_CLEARSCOPE_E3_S3/ --num_workers=4 --tuned --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --evaluation.node_evaluation.use_kmeans=False --training.num_epochs=12 --evaluation.node_evaluation.threshold_method=max_val_loss --save_weights --keep_best_epoch_only --metrics_file=$CAUSALITE_DATA/phase2b_tc6_stage9b_all8/20261222_all7_tuned_5seed/cells/VELOX_CLEARSCOPE_E3_S3/pidsmaker_metrics.json",
+  "free_vram_before_mib": 6618,
+  "datadisk_free_gib_before": 345.34,
+  "finished_at": "2026-12-23 17:30:39"
+}
