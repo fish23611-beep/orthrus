@@ -13,7 +13,7 @@
   "num_relations": 10,
   "num_params": 63094,
   "best_epoch": 12,
-  "best_val_loss": 0.166403,
+  "best_val_loss": 0.11513,
   "w_pos_train_only": [
     4.2909,
     1.0,
@@ -50,28 +50,28 @@
     50448,
     0
   ],
-  "pair_hist_tr_va_sec": 0.1666,
-  "train_wall_sec": 0.806,
-  "val_infer_sec": 0.0046,
-  "test_infer_sec": 0.1397,
+  "pair_hist_tr_va_sec": 0.2258,
+  "train_wall_sec": 0.834,
+  "val_infer_sec": 0.0047,
+  "test_infer_sec": 0.1594,
   "n_train_pairs": 209297,
   "n_val_pairs": 61244,
   "n_val_events": 70158,
   "n_test_pairs": 376668,
   "n_test_events": 501533,
   "test_s2_stats": {
-    "min": 0.08207766711711884,
-    "median": 0.2747456431388855,
-    "p99": 2.6689586639404297,
-    "max": 6.509787559509277
+    "min": 0.050011903047561646,
+    "median": 0.26580873131752014,
+    "p99": 2.7793400287628174,
+    "max": 6.162637233734131
   },
-  "train_peak_vram_alloc_mib": 194.14,
+  "train_peak_vram_alloc_mib": 194.17,
   "train_peak_vram_res_mib": 250.0,
   "infer_peak_vram_alloc_mib": 225.21,
   "infer_peak_vram_res_mib": 256.0,
-  "train_peak_rss_mib": 1417.77,
+  "train_peak_rss_mib": 1418.9,
   "measurement_scope": "single_process_isolated_gpu_subproc",
-  "val_scores_sha256": "f134872f9515d1b32645a20a0870e58cd60d9b490f6617586e181e3ad22ead35",
-  "test_scores_sha256": "fc23ad8814586e4a73e96c74b86c6c5f924d6842323edf88b27d8cbb00e6f75a",
-  "completed_at_utc": "2026-12-22T07:52:46+00:00"
+  "val_scores_sha256": "35bcb2c317be0f93f730047b1a0fd2d9f40fe52ba63bc426b2450ab99255ce1e",
+  "test_scores_sha256": "a55683ce8d2867a0322f6f0c5720abe74c5e89f6675fc79d266262c1bef9efc4",
+  "completed_at_utc": "2026-12-31T03:08:18+00:00"
 }

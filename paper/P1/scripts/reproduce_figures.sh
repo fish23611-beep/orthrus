@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -eu
-cd "$(dirname "$0")/../../.."
-export MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1 CAUSALITE_DATA="$PWD/paper/P1/results"
-p=experiments/paper2_recon/causalite_p1_final/publication_r5/code
-for script in export_clean_figs plot_p1_arch plot_review_cost_r5; do python "$p/$script.py"; done
+source "$(dirname "$0")/env.sh"
+v2=experiments/v2_netflow_ab
+out=${P1_OUT:-$CAUSALITE_DATA/v2_replay}
+mkdir -p "$out/$v2/batch1_causalite_full"
+cp -r "$v2/batch1_causalite_full/tables" "$out/$v2/batch1_causalite_full/"
+h=$v2/v18_posthoc
+mkdir -p "$out/$h/figures"
+cp -r "$h"/*.py "$h"/*.csv "$h"/*.tsv "$h/cache" "$h/final_check" "$out/$h/"
+MPLBACKEND=Agg python "$out/$h/plot_v18_figures.py"

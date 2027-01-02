@@ -576,7 +576,7 @@ def _compile_inspection_cost_and_full_ranking(all_cells: list[dict[str, Any]], a
 
 def _compile_ablation_and_fp_audit() -> dict[str, Any]:
     # 1. Load v2.3 ch3_ablation.csv + 4 extra ablation rows from cbg_abl_<DS>_s<sd>.json
-    v23_rows = pc.read_csv(pc.V23_DIR / "ch3_ablation.csv")
+    v23_rows = pc.read_csv(pc.REPO / "experiments/v2_netflow_ab/batch1_causalite_full/tables/ch3_ablation_v2.csv")
     extra_rows = []
     for ds in pc.ALL_DATASETS:
         for sd in pc.SEEDS:

@@ -1,0 +1,26 @@
+{
+  "dataset": "CLEARSCOPE_E3",
+  "train_dates": [
+    "2018-04-02",
+    "2018-04-03",
+    "2018-04-04",
+    "2018-04-05",
+    "2018-04-07",
+    "2018-04-08",
+    "2018-04-09"
+  ],
+  "val_dates": [
+    "2018-04-10"
+  ],
+  "test_dates": [
+    "2018-04-11",
+    "2018-04-12"
+  ],
+  "unused_dates": [
+    "2018-04-06",
+    "2018-04-13",
+    "2018-04-14"
+  ],
+  "manifest_path": "experiments/p1/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json",
+  "datasets_dir_v2": "experiments/v2_netflow_ab/datasets_v2"
+}

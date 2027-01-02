@@ -1,0 +1,44 @@
+{
+  "methods": {
+    "C": {
+      "TP": 6,
+      "FP": 31,
+      "alerts_sha256": "39ea7083af3bc0dfbaae782053a6338d94725b7ffebb67dad431db996db17cc5",
+      "MCC": 0.137875,
+      "adp_online_queue_q0": 0.33926,
+      "adp_fixed_bg_pidsmaker": 0.391535
+    },
+    "C_res_sh_T": {
+      "TP": 6,
+      "FP": 35,
+      "alerts_sha256": "e293791268a3528d8d311ea0b41941236d914f8aa36581f5545e4d8117c496ce",
+      "MCC": 0.130949,
+      "adp_online_queue_q0": 0.341371,
+      "adp_fixed_bg_pidsmaker": 0.388898
+    },
+    "S_sh": {
+      "TP": 6,
+      "FP": 35,
+      "alerts_sha256": "e293791268a3528d8d311ea0b41941236d914f8aa36581f5545e4d8117c496ce",
+      "MCC": 0.130949,
+      "adp_online_queue_q0": 0.341371,
+      "adp_fixed_bg_pidsmaker": 0.388898
+    },
+    "11_sh": {
+      "TP": 8,
+      "FP": 51,
+      "alerts_sha256": "05cad00c6cb91a834478e6576b3b5112c08eee2fc3ff3553f969f3e657420677",
+      "MCC": 0.14553,
+      "adp_online_queue_q0": 0.464815,
+      "adp_fixed_bg_pidsmaker": 0.486728
+    },
+    "11_k8": {
+      "TP": 8,
+      "FP": 40,
+      "alerts_sha256": "f8cfac162b9b8a03127e23a69086a65a7f4b48ab5deb1e79c25422e28b2036de",
+      "MCC": 0.161415,
+      "adp_online_queue_q0": 0.460078,
+      "adp_fixed_bg_pidsmaker": 0.48673
+    }
+  }
+}

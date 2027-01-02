@@ -1,0 +1,52 @@
+{
+  "cell_id": "NODLINK_CLEARSCOPE_E3_S3",
+  "baseline": "NODLINK",
+  "dataset": "CLEARSCOPE_E3",
+  "seed": 3,
+  "gpu_idx": 0,
+  "use_tuned": true,
+  "overrides": {
+    "training.seed": 3,
+    "featurization.seed": 3,
+    "training.deterministic": true,
+    "evaluation.best_model_selection": "min_val_loss",
+    "evaluation.evaluate_selected_epoch_only": true,
+    "evaluation.save_figures": false,
+    "evaluation.node_evaluation.use_kmeans": false,
+    "training.num_epochs": 12,
+    "evaluation.node_evaluation.threshold_method": "nodlink"
+  },
+  "threshold_policy": "nodlink",
+  "datasets_dir_v2": "experiments/v2_netflow_ab/datasets_v2",
+  "applied_splits": {
+    "dataset": "CLEARSCOPE_E3",
+    "train_dates": [
+      "2018-04-02",
+      "2018-04-03",
+      "2018-04-04",
+      "2018-04-05",
+      "2018-04-07",
+      "2018-04-08",
+      "2018-04-09"
+    ],
+    "val_dates": [
+      "2018-04-10"
+    ],
+    "test_dates": [
+      "2018-04-11",
+      "2018-04-12"
+    ],
+    "unused_dates": [
+      "2018-04-06",
+      "2018-04-13",
+      "2018-04-14"
+    ],
+    "manifest_path": "experiments/p1/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json",
+    "datasets_dir_v2": "experiments/v2_netflow_ab/datasets_v2"
+  },
+  "cmd": "taskset -c 0-7 ${MSTC_ROOT}/pidsmaker_5baselines_repro/envs/pidsmaker6/bin/python -u experiments/v2_netflow_ab/batch2_baselines_tuned/scripts/launch_pm_v2.py --manifest experiments/p1/phase2b_tc6_stage7/20261220_stage7_v1/benchmark_manifest.json --dataset CLEARSCOPE_E3 --split-record-json experiments/v2_netflow_ab/batch2_baselines_tuned/cells/NODLINK_CLEARSCOPE_E3_S3/applied_splits.json -- nodlink CLEARSCOPE_E3 --datasets_dir=experiments/v2_netflow_ab/datasets_v2 --artifact_dir=experiments/v2_netflow_ab/batch2_baselines_tuned/work_art/NODLINK_CLEARSCOPE_E3_S3/ --num_workers=4 --tuned --training.seed=3 --featurization.seed=3 --training.deterministic=True --evaluation.best_model_selection=min_val_loss --evaluation.evaluate_selected_epoch_only=True --evaluation.save_figures=False --evaluation.node_evaluation.use_kmeans=False --training.num_epochs=12 --evaluation.node_evaluation.threshold_method=nodlink --save_weights --keep_best_epoch_only --metrics_file=experiments/v2_netflow_ab/batch2_baselines_tuned/cells/NODLINK_CLEARSCOPE_E3_S3/pidsmaker_metrics.json",
+  "selected_epoch": 11,
+  "threshold_method": "nodlink",
+  "threshold_native": 4.73389,
+  "protocol_status": "ALIGNED_EXACT_SPLIT_AND_UUID"
+}

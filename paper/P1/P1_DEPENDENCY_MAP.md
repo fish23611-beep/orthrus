@@ -1,4 +1,7 @@
-# P1 依赖图
+# P1 DEPENDENCY MAP
+
+[Run guide](REPRODUCIBILITY.md) · [Implementation map](docs/methodology.md) · [Data](DATA_AVAILABILITY.md) · [Files and hashes](manifests/asset_manifest.csv) · [Source dependencies](manifests/source_manifest.json) · [Model inventory](manifests/model_manifest.json)
+# 历史 P1 依赖图
 
 仓库基座为 MSTC Stage 9G 的 2973bd33656a79f729119b6931c31356ec1f5e4a。以下路径均相对仓库根。实验目录为 experiments/p1/phase2b_tc6_p1。
 

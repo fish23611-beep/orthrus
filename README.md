@@ -1,101 +1,57 @@
-# CausaLite
+# CausaLite V2
 
-[English](paper/P1/README.md) · [中文](paper/P1/README_ZH.md) · [Release](https://github.com/fish23611-beep/orthrus/releases/tag/causalite-v2.3)
+[English](paper/P1/README.md) · [中文](paper/P1/README_ZH.md) · [Historical release](https://github.com/fish23611-beep/orthrus/releases/tag/causalite-v2.3)
 
-CausaLite locates anomalous processes, files and network endpoints in large host audit streams. A rare event can implicate many benign neighbors. The detector assigns evidence to individual nodes and checks whether context-supported subjects remain active before adding alerts. The aim is to discover more attack scenarios with a small review budget. A compact model also reduces inference memory.
-![Detection architecture](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_arch.png)
+CausaLite detects suspicious entities in provenance streams. It combines relation scores with context residuals and confirms newly active subjects across closed windows. V2 uses the corrected remote address and port for CLEARSCOPE E3 and E5.
 
-Detection architecture · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_arch.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_arch.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_arch_path.svg)
-The relation MLP combines static Word2Vec features with multiscale node history in 900-second windows. Multi-hot BCE and relation weighting handle concurrent relations. Inference removes the learned prior. Base-C combines familiarity weighting, POT edge calibration, direct and propagated evidence, three-hop corroboration, region merging and co-source damping.
+![Architecture](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_arch.png)
 
-CausaLite fits context residuals in five temporal validation blocks. Validity masks and hierarchical references control which observations contribute. Shrinkage gives a reference of 1,000 observations half weight. The residual branch recalibrates POT and node thresholds with two diurnal folds. Each window nominates up to eight subjects. A second qualifying window needs native activity. The union preserves the first emission and ranks each node once.
+## Detection on six DARPA TC datasets
 
-## Detection results
+Each row averages five seeds. TP, FP and scenario hits are six-dataset totals per seed. MCC, ADP and F1 are macro averages. The seven external methods use the tuned protocol.
 
-DARPA TC E3/E5, six datasets, seeds 0–4. Counts are pooled over 30 runs. Macro scores weight cells equally. Hits count 12 scenarios across five seeds.
+|System|TP|FP|Hits / 12|MCC|ADP|F1|
+|---|---:|---:|---:|---:|---:|---:|
+|CausaLite|127.0|157.2|11.0|0.3009|0.7427|27.92%|
+|T-VELOX|34.2|2,048.4|7.6|0.1042|0.4493|7.05%|
+|T-ORTHRUS|6.6|59.4|3.4|0.0393|0.2990|2.53%|
+|T-MAGIC|328.8|756,792.6|12.0|0.0199|0.3200|0.18%|
+|T-KAIROS|5.8|5,256.2|2.8|0.0168|0.2146|1.20%|
+|T-NODLINK|201.4|1,103,752.6|10.2|0.0160|0.1319|0.29%|
+|T-FLASH|0.0|0.0|0.0|0.0000|0.0748|0.00%|
+|T-THREATRACE|3.6|941.8|2.0|0.0063|0.0724|0.58%|
 
-|Model|TP|FP|Precision|Recall|F1|MCC|Macro F1|Macro MCC|Hits|
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|Base-C|547|578|48.62%|23.08%|31.30%|0.3350|25.23%|0.2786|48/60|
-|CausaLite|634|693|47.78%|26.75%|34.30%|0.3575|28.06%|0.3028|54/60|
+Across 30 CausaLite runs, 635 TP, 786 FP and 1,735 FN give pooled precision 44.69% and pooled F1 33.50%. At each run’s FP cap the retrospective best external method obtains 37.4 TP against 127.0 for CausaLite (22 wins, 7 ties, 1 loss). Excluding THEIA E3 gives 23.6 vs 50.4. Oracle selection uses TEST labels and is excluded from the 240 runs.
 
-|Dataset|TP|FP|F1|MCC|Hits|
-|---|---:|---:|---:|---:|---:|
-|THEIA_E3|383|163|0.6742|0.6758|10/10|
-|CADETS_E3|123|19|0.4859|0.5418|15/15|
-|CLEARSCOPE_E3|4|135|0.0247|0.0258|4/5|
-|THEIA_E5|54|53|0.2419|0.3013|5/5|
-|CADETS_E5|30|182|0.0726|0.0833|10/10|
-|CLEARSCOPE_E5|40|141|0.1846|0.1886|10/15|
+Seed 0 took 1,212.2 s across six datasets. Streaming inference processed 1.29 million raw events/s. Peak RSS was 14.04 GiB, GPU usage 904 MiB in nvidia-smi and peak framework allocation 407.4 MiB.
 
-CausaLite adds 87 true positives and 115 false positives. Recall improves while pooled precision falls by 0.85 percentage points. Dataset F1 and MCC are means across seeds.
+[240 cells + 30 retrospective rows](experiments/v2_netflow_ab/v18_posthoc/per_cell_v2.tsv) · [Main table](experiments/v2_netflow_ab/final_v2_tables/table2_main_tuned_v2.csv) · [Ablations](experiments/v2_netflow_ab/batch1_causalite_full/tables/) · [PDF / PNG](experiments/v2_netflow_ab/v18_posthoc/figures/)
 
-## Review cost
-
-K caps each dataset–seed queue. Expected coverage averages over tied scores. At 80%, CausaLite needs K=32 and 166.0 reviews per seed, versus K=40 and 172.8 for Base-C. At 90%, CausaLite needs K=40 and 191.8 reviews. Base-C never reaches 90%. At K=50 reviewers inspect 1,031 nodes across all runs, including 455 TP and 576 FP. Queue ADP is 0.4477 and combined ranking ADP is 0.6513. Paired costs restrict the comparison to scenarios both systems hit.
-
-![Review cost · untuned](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_untuned.png)
-
-Review cost · untuned · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_untuned.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_untuned.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_untuned_path.svg)
-
-
-![Review cost · tuned](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_tuned.png)
-
-Review cost · tuned · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_tuned.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_tuned.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_review_cost_tuned_path.svg)
-
-
-![Dataset comparison · untuned](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_untuned.png)
-
-Dataset comparison · untuned · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_untuned.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_untuned.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_untuned_path.svg)
-
-
-![Dataset comparison · tuned](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_tuned.png)
-
-Dataset comparison · tuned · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_tuned.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_tuned.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_datasets_tuned_path.svg)
-
-
-![Changes from Base-C](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_basec_delta.png)
-
-Changes from Base-C · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_basec_delta.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_basec_delta.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_basec_delta_path.svg)
-
-
-![Full ranking](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_full_ranking.png)
-
-Full ranking · [PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_full_ranking.pdf) · [SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_full_ranking.svg) · [Path SVG](experiments/paper2_recon/causalite_p1_final/publication_r5/figs/fig_p1_full_ranking_path.svg)
-
-## Ablations and efficiency
-
-Macro MCC reaches 0.2930 with the shrunk residual branch alone and 0.2886 with active confirmation alone. The combined system reaches 0.3028. The six seed-0 tests cover 239,492,976 events with 120,250–312,627 parameters. Total time is 2,111.711 s. Throughput is 113,412 events/s including loading and 115,612 in the streaming interval. Peak allocated VRAM is 407.65 MiB. Baseline wall times use separate protocols.
-
-[PDF](experiments/paper2_recon/causalite_p1_final/publication_r5/tables/CausaLite_Tables_Final.pdf) · [LaTeX](experiments/paper2_recon/causalite_p1_final/publication_r5/tables/tab_CausaLite_final.tex) · [CSV](experiments/paper2_recon/causalite_p1_final/tables) · [450 dpi](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs)
-
-[table2](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table2_overall.png) · [table3a](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table3a_per_dataset_e3.png) · [table3b](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table3b_per_dataset_e5.png) · [table4](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table4_review_cost.png) · [table5a](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table5a_eff_breakdown.png) · [table5b](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table5b_eff_cross.png) · [table6](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/table6_ablation.png) · [tableA1](experiments/paper2_recon/causalite_p1_final/publication_r5/table_pngs/tableA1_pair_full.png)
-
-## Replication
-
-Linux, Python 3.10, PyTorch 2.4.1, CUDA 12.4 and RTX 4090 for training. Level 1 uses CPU, TeX Live, Poppler and Liberation Sans. Start at repository root.
+## CPU reproduction from the repository root
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -r paper/P1/requirements.txt
-python paper/P1/scripts/check_models.py
+# Linux, Python 3.10, Poppler (pdfimages, pdftotext)
+python -m pip install numpy pandas matplotlib pillow
+sha256sum --quiet -c paper/P1/manifests/SHA256SUMS
 bash paper/P1/scripts/reproduce_all.sh 1
 ```
 
-Level 1 rebuilds frozen alert queues and R5 exhibits. For Levels 2 and 3 prepare the external PIDSMaker partitions and ground truth first. Choose one of the last two commands in a fresh writable clone. Level 2 loads checkpoints. Level 3 trains both components. Both fit thresholds on validation and evaluate test alerts. These GPU paths have not been rerun for the release. The research code depends on historical parity references and is sensitive to data drift.
+Level 1 recomputes summaries from frozen cells and checks emitted queues. Full-score ADP and baseline operating points require regenerated node scores for independent recomputation.
 
-```bash
-git submodule update --init Ground_Truth/darpa
-export TC_DATASETS=/absolute/path/to/pidsmaker/datasets
-bash paper/P1/scripts/reproduce_all.sh 2
-bash paper/P1/scripts/reproduce_all.sh 3
-```
+[Run guide](paper/P1/REPRODUCIBILITY.md) · [Method](paper/P1/docs/methodology.md) · [Data and models](paper/P1/DATA_AVAILABILITY.md)
 
-The individual steps are [prepare](paper/P1/scripts/prepare_data.sh) · [train](paper/P1/scripts/train.sh) · [inference](paper/P1/scripts/inference.sh) · [calibration](paper/P1/scripts/calibrate.sh) · [evaluation](paper/P1/scripts/evaluate.py).
+[DARPA TC](https://github.com/darpa-i2o/Transparent-Computing) · [PIDSMaker 6.0.0](https://github.com/ubc-provenance/PIDSMaker/tree/6.0.0) · [V2 data](https://huggingface.co/datasets/pidsmaker/datasets/tree/v2) · [Ground truth](https://github.com/ProvenanceAnalytics/ground-truth)
 
-[Models](paper/P1/models/shared) · [Configs](paper/P1/configs) · [Results](paper/P1/results) · [Baselines](experiments/p1/phase2b_tc6_stage9b_all8) · [Code](experiments/paper2_recon) · [Implementation](paper/P1/docs/methodology.md) · [Protocol](paper/P1/REPRODUCIBILITY.md) · [Data](paper/P1/DATA_AVAILABILITY.md) · [Manifest](paper/P1/manifests/asset_manifest.csv)
+![fig3_macro_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig3_macro_v2.png)
 
-We thank DARPA TC, PIDSMaker, and the authors of THREATRACE, NODLINK, MAGIC, FLASH, KAIROS, ORTHRUS and VELOX. The tuned set includes 170 tuned reruns, 25 default fallbacks and 15 identical configurations reused. [DARPA](https://github.com/darpa-i2o/Transparent-Computing) · [PIDSMaker](https://github.com/ubc-provenance/PIDSMaker/tree/6.0.0)
+![fig4_heatmap_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig4_heatmap_v2.png)
 
-[Earlier branch overview](https://github.com/fish23611-beep/orthrus/blob/9a603fda03de2f2f9fc4b220dcceaa3fc15915d1/README.md)
+![fig5_pr_tradeoff_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig5_pr_tradeoff_v2.png)
+
+![fig6_overhead_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig6_overhead_v2.png)
+
+![fig7_ablation_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig7_ablation_v2.png)
+
+![fig8a_oracle_and_budget_v2](experiments/v2_netflow_ab/v18_posthoc/figures/fig8a_oracle_and_budget_v2.png)
+
+![fig8b_score_distributions](experiments/v2_netflow_ab/v18_posthoc/figures/fig8b_score_distributions.png)

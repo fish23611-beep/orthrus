@@ -394,7 +394,7 @@ def build_manifest_inputs() -> list[dict[str, Any]]:
     unt_rows = {(r["method"], r["dataset"], int(r["seed"])): r for r in read_csv(STAGE9B_UNTUNED_DIR / "all8_5seed_cells.csv")}
     tun_rows = {(r["method"], r["dataset"], int(r["seed"])): r for r in read_csv(STAGE9B_TUNED_DIR / "all8_tuned_5seed_cells.csv")}
     r3_rows = {(r["dataset"], int(r["seed"])): r for r in read_csv(R3_C_DIR / "backend_cells.csv") if r["config"] == "C"}
-    v23_rows = {(r["method"], r["dataset"], int(r["seed"])): r for r in read_csv(V23_DIR / "ch3_ablation.csv")}
+    v23_rows = {(r["method"], r["dataset"], int(r["seed"])): r for r in read_csv(REPO / "experiments/v2_netflow_ab/batch1_causalite_full/tables/ch3_ablation_v2.csv")}
 
     manifest_rows: list[dict[str, Any]] = []
 

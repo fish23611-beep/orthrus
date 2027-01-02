@@ -1,3 +1,5 @@
-# CausaLite v2.3
+# V2
 
-Based on 9a603fd, following the original P1 publication bcf23ab. The previous C system is Base-C. The final detector adds a four-head context model, residual recalibration and active subject confirmation. R5 replaces the earlier presentation for this paper. The older P1 reports, scripts and directories are retained for provenance. The checksums in this directory now refer to v2.3.
+Corrected CLEARSCOPE network endpoints, refreshed the detector pairs and 50 baseline cells, and migrated CPU replication to the [V2 tables](README.md).
+
+See the [historical release](https://github.com/fish23611-beep/orthrus/releases/tag/causalite-v2.3) for the preceding results.

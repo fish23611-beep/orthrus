@@ -1,0 +1,13 @@
+{
+  "task_times_s": {
+    "time_training": 27.2788
+  },
+  "training": {
+    "val_selection_total_wall_s": 9.088337
+  },
+  "inference": {
+    "test_selected": {
+      "wall_s": 4.951505
+    }
+  }
+}

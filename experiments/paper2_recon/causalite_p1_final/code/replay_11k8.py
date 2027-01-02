@@ -51,7 +51,7 @@ def replay_11k8(ds: str, seed: int, *, verify: bool = True) -> dict[str, Any]:
     if verify:
         assert sha == tr["alert_hashes"][str(seed)]
         v23_r = next(
-            r for r in pc.read_csv(pc.V23_DIR / "ch3_ablation.csv")
+            r for r in pc.read_csv(pc.REPO / "experiments/v2_netflow_ab/batch1_causalite_full/tables/ch3_ablation_v2.csv")
             if r["method"] == "11_k8" and r["dataset"] == ds_u and int(r["seed"]) == int(seed)
         )
         assert len(records) == int(v23_r["TP"]) + int(v23_r["FP"]), (

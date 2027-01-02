@@ -1,15 +1,15 @@
 {
   "version": "p1_tc6_r10m_full_cache_v1",
   "dataset": "CLEARSCOPE_E3",
-  "generated_at_utc": "2026-12-22T07:01:50+00:00",
-  "cache_dir": "$CAUSALITE_DATA/phase2b_tc6_p1/20261222_p1_vs_9g/cache/CLEARSCOPE_E3",
+  "generated_at_utc": "2026-12-31T02:44:48+00:00",
+  "cache_dir": "experiments/p1/phase2b_tc6_p1/20261222_p1_vs_9g/cache/CLEARSCOPE_E3",
   "duckdb_interval": {
     "version": "p1_tc6_r10m_interval_cache_v1",
     "dataset": "CLEARSCOPE_E3",
     "relation_version": "R10-M",
     "num_relations": 10,
-    "source_parquet_dir": "$TC_DATASETS/clearscope_e3",
-    "generated_at_utc": "2026-12-22T07:01:47+00:00",
+    "source_parquet_dir": "experiments/stage9g/pidsmaker/datasets/clearscope_e3",
+    "generated_at_utc": "2026-12-31T02:44:44+00:00",
     "num_nodes": 369101,
     "node_type_counts": {
       "subject": 12469,
@@ -17,10 +17,10 @@
       "netflow": 279694
     },
     "vocab_sizes": {
-      "unique_templates": 16558,
+      "unique_templates": 16686,
       "unique_roles": 45,
-      "unique_peer_categories": 249,
-      "train_seen_templates": 8153
+      "unique_peer_categories": 257,
+      "train_seen_templates": 8276
     },
     "splits": {
       "train": {
@@ -54,7 +54,7 @@
           "EVENT_SENDTO": 14778,
           "EVENT_WRITE": 50448
         },
-        "build_sec": 2.011
+        "build_sec": 0.843
       },
       "val": {
         "dates_et": [
@@ -81,7 +81,7 @@
           "EVENT_SENDTO": 1952,
           "EVENT_WRITE": 17309
         },
-        "build_sec": 0.336
+        "build_sec": 0.278
       },
       "test": {
         "dates_et": [
@@ -109,26 +109,26 @@
           "EVENT_SENDTO": 18623,
           "EVENT_WRITE": 55913
         },
-        "build_sec": 0.906
+        "build_sec": 0.913
       }
     },
-    "node_build_sec": 0.791,
-    "duckdb_total_sec": 11.536
+    "node_build_sec": 1.373,
+    "duckdb_total_sec": 9.905
   },
   "features_and_views": {
     "emb_dim": 64,
     "static_dim": 67,
-    "num_templates": 16558,
-    "train_unique_templates": 8153,
-    "w2v_vocab_size": 14672,
+    "num_templates": 16686,
+    "train_unique_templates": 8276,
+    "w2v_vocab_size": 14923,
     "viewc_num_rels": 10,
     "viewc_dim": 203,
     "w2v_build_sec": 1.061,
-    "vb_fit_sec": 0.662,
-    "vb_score_sec": 0.044,
-    "vc_fit_sec": 0.604,
-    "total_feat_view_sec": 2.753,
-    "peak_rss_mib": 1047.77
+    "vb_fit_sec": 0.971,
+    "vb_score_sec": 0.047,
+    "vc_fit_sec": 0.596,
+    "total_feat_view_sec": 2.966,
+    "peak_rss_mib": 1046.09
   },
   "p3_reconciliation": {
     "p3_relation_version": "R10-M",
@@ -199,13 +199,13 @@
       "self_loop_only_in_p3_eval_universe": 2
     }
   },
-  "cache_disk_mib": 27.79,
-  "total_cache_sec": 16.428,
+  "cache_disk_mib": 28.05,
+  "total_cache_sec": 13.859,
   "sha256": {
-    "events_train.npz": "83ad9ebfefe1e28d0245a70d27dda2a2ee6a8d989ad0c7d9625018f7893c652c",
-    "events_val.npz": "ce35785891848d30f8fbb298d1fbfd804ecedf42d18d4f7eae9becb7dfb7832b",
-    "events_test.npz": "4c72104dcbab7db8fdee417174970bcd9380b795beec5b9c53cd338753d43d4a",
-    "node_meta.npz": "260e83079c7124e209717eb6cc831f4e5e7f6d816d4bf8552a497593c1d211bb",
-    "tpl_w2v.npy": "80402552c4dbc7ad3d45d0c255dfc9cc7e6f19f64816290f1fcc4b1b1beecca1"
+    "events_train.npz": "0262aa3ded49f2e837d97563416491371f0b32ba8560a7c2bb6560aee89f3d2d",
+    "events_val.npz": "9052882b8900019145e0197d4b04de47e43f3ae4e2ebcf2ad4f36673c31d6579",
+    "events_test.npz": "2d2fc66a5d47408449577a5520b6a1a490faf4b0cecb4a315bfed53ef450e0b1",
+    "node_meta.npz": "69c73f1112dd3a4d9df8728d343635f00ac5638b7e18e18bcfa45e78c6be2415",
+    "tpl_w2v.npy": "defbd9693ddde2450867fc66f507fa6cb242bef46b42d2bd2aaae18a23c124d4"
   }
 }

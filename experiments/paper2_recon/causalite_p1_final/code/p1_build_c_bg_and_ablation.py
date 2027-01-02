@@ -142,7 +142,7 @@ def run_c_bg_and_ablation(ds: str, *, seeds: list[int] | None = None, force: boo
     j_traj_ds = json.loads((pc.D23 / f"cells/j_traj_{ds_u}.json").read_text(encoding="utf-8"))
     v23_abl = {
         (r["method"], int(r["seed"])): r
-        for r in pc.read_csv(pc.V23_DIR / "ch3_ablation.csv")
+        for r in pc.read_csv(pc.REPO / "experiments/v2_netflow_ab/batch1_causalite_full/tables/ch3_ablation_v2.csv")
         if r["dataset"] == ds_u
     }
 

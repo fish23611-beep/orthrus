@@ -2,27 +2,27 @@
   "version": "causalite_trans_v1",
   "dataset": "CLEARSCOPE_E5",
   "seed": 2,
-  "num_params": 117965,
-  "best_epoch": 1,
-  "best_val_loss": 0.078995,
+  "num_params": 117973,
+  "best_epoch": 2,
+  "best_val_loss": 0.0859,
   "epochs_log": [
     {
       "epoch": 1,
-      "tr_loss": 0.20766,
-      "val_loss": 0.07899,
-      "sec": 59.66
+      "tr_loss": 0.20764,
+      "val_loss": 0.08711,
+      "sec": 21.21
     },
     {
       "epoch": 2,
-      "tr_loss": 0.18361,
-      "val_loss": 0.08318,
-      "sec": 27.79
+      "tr_loss": 0.18146,
+      "val_loss": 0.0859,
+      "sec": 19.63
     },
     {
       "epoch": 3,
-      "tr_loss": 0.18236,
-      "val_loss": 0.11233,
-      "sec": 20.38
+      "tr_loss": 0.18045,
+      "val_loss": 0.09461,
+      "sec": 18.62
     }
   ],
   "use_tail20": {
@@ -41,22 +41,22 @@
     "x4b": 2901,
     "u_fb": 100471
   },
-  "f2_tr_va_sec": 2.758,
-  "train_sec": 107.822,
-  "val_cal_sec": 7.757,
-  "test_inf_sec": 35.103,
-  "total_sec": 154.142,
-  "peak_vram_alloc_mb": 213.3,
+  "f2_tr_va_sec": 2.579,
+  "train_sec": 59.465,
+  "val_cal_sec": 8.64,
+  "test_inf_sec": 34.91,
+  "total_sec": 106.193,
+  "peak_vram_alloc_mb": 213.6,
   "peak_vram_res_mb": 278.0,
-  "peak_rss_mb": 5323.5,
+  "peak_rss_mb": 5330.0,
   "val_agg_stats": {
-    "mean": 0.8302,
-    "p99": 2.7119,
-    "max": 10.1959
+    "mean": 0.823,
+    "p99": 2.7377,
+    "max": 9.6851
   },
   "test_agg_stats": {
-    "mean": 2.3022,
-    "p99": 4.6664,
+    "mean": 2.2413,
+    "p99": 4.6922,
     "max": 11.5176
   }
 }

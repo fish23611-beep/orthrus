@@ -1,0 +1,391 @@
+{
+  "generated_at": "2027-01-01T19:52:30",
+  "elapsed_sec": 640.65,
+  "verified": true,
+  "bins": [
+    "1",
+    "2–4",
+    "5–15",
+    "16–50",
+    ">50"
+  ],
+  "total_added_fp": 1183,
+  "total_net_fp_delta": 1166,
+  "gt50_share_pct": 85.97,
+  "totals_all": {
+    "1": 0,
+    "2–4": 41,
+    "5–15": 42,
+    "16–50": 83,
+    ">50": 1017
+  },
+  "totals_cs3": {
+    "1": 0,
+    "2–4": 21,
+    "5–15": 30,
+    "16–50": 83,
+    ">50": 1017
+  },
+  "totals_theia3": {
+    "1": 0,
+    "2–4": 20,
+    "5–15": 12,
+    "16–50": 0,
+    ">50": 0
+  },
+  "per_seed_all": [
+    {
+      "seed": 0,
+      "seed_label": "Seed 0",
+      "counts": {
+        "1": 0,
+        "2–4": 13,
+        "5–15": 12,
+        "16–50": 0,
+        ">50": 372
+      },
+      "total": 397
+    },
+    {
+      "seed": 1,
+      "seed_label": "Seed 1",
+      "counts": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 150
+      },
+      "total": 151
+    },
+    {
+      "seed": 2,
+      "seed_label": "Seed 2",
+      "counts": {
+        "1": 0,
+        "2–4": 13,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 129
+      },
+      "total": 145
+    },
+    {
+      "seed": 3,
+      "seed_label": "Seed 3",
+      "counts": {
+        "1": 0,
+        "2–4": 8,
+        "5–15": 13,
+        "16–50": 67,
+        ">50": 248
+      },
+      "total": 336
+    },
+    {
+      "seed": 4,
+      "seed_label": "Seed 4",
+      "counts": {
+        "1": 0,
+        "2–4": 6,
+        "5–15": 14,
+        "16–50": 16,
+        ">50": 118
+      },
+      "total": 154
+    }
+  ],
+  "by_dataset_seed": {
+    "CLEARSCOPE_E3": {
+      "0": {
+        "1": 0,
+        "2–4": 8,
+        "5–15": 9,
+        "16–50": 0,
+        ">50": 372
+      },
+      "1": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 150
+      },
+      "2": {
+        "1": 0,
+        "2–4": 8,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 129
+      },
+      "3": {
+        "1": 0,
+        "2–4": 3,
+        "5–15": 10,
+        "16–50": 67,
+        ">50": 248
+      },
+      "4": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 11,
+        "16–50": 16,
+        ">50": 118
+      }
+    },
+    "THEIA_E3": {
+      "0": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "1": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      },
+      "2": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "3": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      },
+      "4": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    }
+  },
+  "cells_verified": {
+    "THEIA_E3_s0": {
+      "dataset": "THEIA_E3",
+      "seed": 0,
+      "C_TP": 48,
+      "C_FP": 24,
+      "C_sha256": "dd5af6158a4d4333d8eb00b6f6942a4f50524620945ed9ba3c523d810fd4e1fc",
+      "noProp_TP": 48,
+      "noProp_FP": 32,
+      "noProp_sha256": "64d23d8b25d7d5e94fb74d0cd7ef166b05eef6cf89c8ac34de318380bb801642",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s1": {
+      "dataset": "THEIA_E3",
+      "seed": 1,
+      "C_TP": 58,
+      "C_FP": 17,
+      "C_sha256": "91252909db69b62557c1c7e6993db06c99bc0479237ab994d32cdf0553a07d80",
+      "noProp_TP": 58,
+      "noProp_FP": 17,
+      "noProp_sha256": "91252909db69b62557c1c7e6993db06c99bc0479237ab994d32cdf0553a07d80",
+      "added_FP": 0,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 0,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s2": {
+      "dataset": "THEIA_E3",
+      "seed": 2,
+      "C_TP": 82,
+      "C_FP": 18,
+      "C_sha256": "47a89ee08ef8d50b071cf2a1300d530964f583bf031f8ba857dbf147677574b2",
+      "noProp_TP": 82,
+      "noProp_FP": 26,
+      "noProp_sha256": "3b75f663fdc6ac2c550fc4dc1070eb0b59915150408822cb5dcb99469358a25f",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s3": {
+      "dataset": "THEIA_E3",
+      "seed": 3,
+      "C_TP": 83,
+      "C_FP": 30,
+      "C_sha256": "ad9d3ffeae2a0a2710db5d7d832ca8c654bdb3ff1ed73a9ab2ba7997516e852d",
+      "noProp_TP": 83,
+      "noProp_FP": 38,
+      "noProp_sha256": "9a80ce8cbead6009a5d88449d2eea226999b831e42832c1c428c2a00dd97711b",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "THEIA_E3_s4": {
+      "dataset": "THEIA_E3",
+      "seed": 4,
+      "C_TP": 60,
+      "C_FP": 22,
+      "C_sha256": "836ce8fc80c3b87ed7187b682827f4917623b8648a466a1b5dc271498e9d57ef",
+      "noProp_TP": 60,
+      "noProp_FP": 30,
+      "noProp_sha256": "0bef2750364307881eb08f14394c0ab8ee7791b9ae2be982c4d9d7837d5d8e30",
+      "added_FP": 8,
+      "added_TP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 5,
+        "5–15": 3,
+        "16–50": 0,
+        ">50": 0
+      }
+    },
+    "CLEARSCOPE_E3_s0": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 0,
+      "C_TP": 1,
+      "C_FP": 39,
+      "C_thr": 3.787163,
+      "C_sha256": "872b35e1256e29d352d013513f1b435a23aa8324010fa8aeaf2792ca9dc0cafc",
+      "noProp_TP": 25,
+      "noProp_FP": 428,
+      "noProp_thr": 3.787163,
+      "noProp_sha256": "02fc5c59d086a611e450a9cc9b03d2744e2b52f032d8dfeba09596cc97e00bbb",
+      "net_FP_delta": 389,
+      "added_FP": 389,
+      "removed_FP": 0,
+      "added_TP": 24,
+      "non_prop_added_FP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 8,
+        "5–15": 9,
+        "16–50": 0,
+        ">50": 372
+      }
+    },
+    "CLEARSCOPE_E3_s1": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 1,
+      "C_TP": 1,
+      "C_FP": 36,
+      "C_thr": 3.945262,
+      "C_sha256": "507387afa697e6a5cb994673852bdc9d409dcc982325a89c130fa878e3564bfb",
+      "noProp_TP": 1,
+      "noProp_FP": 170,
+      "noProp_thr": 4.46481,
+      "noProp_sha256": "6735b179679e8e08a8531b3a58ca0e154dcb4f2de1cc2b2596e10dba9e3f386a",
+      "net_FP_delta": 134,
+      "added_FP": 151,
+      "removed_FP": 17,
+      "added_TP": 0,
+      "non_prop_added_FP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 150
+      }
+    },
+    "CLEARSCOPE_E3_s2": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 2,
+      "C_TP": 1,
+      "C_FP": 20,
+      "C_thr": 3.798967,
+      "C_sha256": "25b348a86921510c88871d85a409cbd4c750c640a62a7bc551cc2a3b400e5b5b",
+      "noProp_TP": 3,
+      "noProp_FP": 157,
+      "noProp_thr": 3.798967,
+      "noProp_sha256": "eb930f0c4f9e130540928ff0486e27e0f5274657cc2eaadd4ee4802d3d67ca0d",
+      "net_FP_delta": 137,
+      "added_FP": 137,
+      "removed_FP": 0,
+      "added_TP": 2,
+      "non_prop_added_FP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 8,
+        "5–15": 0,
+        "16–50": 0,
+        ">50": 129
+      }
+    },
+    "CLEARSCOPE_E3_s3": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 3,
+      "C_TP": 1,
+      "C_FP": 33,
+      "C_thr": 3.721806,
+      "C_sha256": "b53e3e10a74791e28020710ac73199c095b99820adbf0cc0f43d40fb7a7cd007",
+      "noProp_TP": 10,
+      "noProp_FP": 361,
+      "noProp_thr": 3.721806,
+      "noProp_sha256": "67e874c9ee2a1a910ba2b5500f790c2bfa3bfe6bb0ef70412fb5502320c6660c",
+      "net_FP_delta": 328,
+      "added_FP": 328,
+      "removed_FP": 0,
+      "added_TP": 9,
+      "non_prop_added_FP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 3,
+        "5–15": 10,
+        "16–50": 67,
+        ">50": 248
+      }
+    },
+    "CLEARSCOPE_E3_s4": {
+      "dataset": "CLEARSCOPE_E3",
+      "seed": 4,
+      "C_TP": 1,
+      "C_FP": 47,
+      "C_thr": 3.692159,
+      "C_sha256": "53abe595d15a06ab37ed572e6b6af15186e8de461adba915ab1a9a0bb557c8c2",
+      "noProp_TP": 10,
+      "noProp_FP": 193,
+      "noProp_thr": 3.692159,
+      "noProp_sha256": "a88cf07da8336e516dcb7ca179204b755f97c8dccd396295523dcd10192fd08c",
+      "net_FP_delta": 146,
+      "added_FP": 146,
+      "removed_FP": 0,
+      "added_TP": 9,
+      "non_prop_added_FP": 0,
+      "bins": {
+        "1": 0,
+        "2–4": 1,
+        "5–15": 11,
+        "16–50": 16,
+        ">50": 118
+      }
+    }
+  }
+}

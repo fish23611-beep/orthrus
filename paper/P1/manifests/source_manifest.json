@@ -691,7 +691,7 @@
     ]
   },
   "experiments/paper2_recon/causalite_p1_final/code/p1_build_c_bg_and_ablation.py": {
-    "sha256": "22aa6f620f5030b17fc28dd51921f7059ec62a1c472e506b1366c0e5f1f390e9",
+    "sha256": "7838d9dfa05ddbb548aabcebd1aa738d654d1ca3a390ab770d9588de791b3e33",
     "imports": [
       "__future__",
       "argparse",
@@ -711,7 +711,7 @@
     ]
   },
   "experiments/paper2_recon/causalite_p1_final/code/p1_common.py": {
-    "sha256": "507cd1b177a9d59d797494ae76d5e7cb877b5632cf758e16c1e6ab7aa7ebdcf9",
+    "sha256": "7e8fb898e2265872ef7b33a9447a27cfe590a8b7c52211d8578465abcb57613c",
     "imports": [
       "__future__",
       "csv",
@@ -729,7 +729,7 @@
     ]
   },
   "experiments/paper2_recon/causalite_p1_final/code/p1_compile_stage2.py": {
-    "sha256": "878ce744ed9429514f857263271bca9c5cf0754c7c6dd2b6885664e2daa4fb57",
+    "sha256": "a19919182a1b5251c73f5a3bb3ce26728c93fc316f5a9978fed3c4f98c62703d",
     "imports": [
       "__future__",
       "argparse",
@@ -833,7 +833,7 @@
     ]
   },
   "experiments/paper2_recon/causalite_p1_final/code/replay_11k8.py": {
-    "sha256": "3dd3db3c98705b6284776dee09f80ba35951a59e10739084c2aa4509446e40e6",
+    "sha256": "2e9acb09051349fe9b3cf5aa2cb9ae43950b4923eb55c8d2f5057f4c5c17bc27",
     "imports": [
       "__future__",
       "argparse",
@@ -1298,6 +1298,683 @@
       "typing"
     ]
   },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/compile_batch1_tables_and_report.py": {
+    "sha256": "876f1b91824807ee8b11fb098c5d39eaf302490f6cf741e860406e578fdb72b5",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "decimal",
+      "json",
+      "math",
+      "os",
+      "p1_common",
+      "pathlib",
+      "statistics",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/eval_v2_ch3_all_variants.py": {
+    "sha256": "5f6aea0306e1e36ac33cd4ff5e0e01bb21f43eac6ec95f524f958c0cd60f5b47",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "ch3_union_adp_v22",
+      "eval_v2_ch3_part1",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend_v2",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "subprocess",
+      "sys",
+      "time",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/r3_v2/back.py": {
+    "sha256": "7af291694efdd247e7c070a848a28a8fda1f2207f95d65927229bf83abd87f4b",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "common_p1_tc6",
+      "csv",
+      "ctypes",
+      "datetime",
+      "eval_stream_cell",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.schema",
+      "pathlib",
+      "round2c_v2",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/r3_v2/front.py": {
+    "sha256": "5fda0d2564ab3ec8a0b1efb1cbb33772ea3b0a1d4a07ce2a82c39949fe36e992",
+    "imports": [
+      "__future__",
+      "argparse",
+      "common_p1_tc6",
+      "ctypes",
+      "datetime",
+      "gc",
+      "json",
+      "masks",
+      "numpy",
+      "os",
+      "paper2.streaming_model",
+      "pathlib",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/r3_v2/masks.py": {
+    "sha256": "5c41e4e7a96a5498be707fd05633a27c4000ebe435636e12d9b073f9a3049ce6",
+    "imports": [
+      "torch",
+      "torch.nn"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/r3_v2/round2c_v2.py": {
+    "sha256": "2eb494e60a65c42e6d82af6c22c0c0223b0505729a5e36999036157a7f9ede99",
+    "imports": [
+      "math",
+      "numpy"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/run_v2_core_ablations.py": {
+    "sha256": "33e7e24ab7c30d7b95ec1a176d7e904c469ef9e2917419b6a3c01d3b0319c33d",
+    "imports": [
+      "__future__",
+      "argparse",
+      "back",
+      "common_p1_tc6",
+      "ctypes",
+      "eval_stream_cell",
+      "front",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "pathlib",
+      "pickle",
+      "shutil",
+      "stage9b_eval_and_adp",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/run_v2_efficiency_s0.py": {
+    "sha256": "1358cbe04092e2f6dcb0737673ccd885017e0d35e101fa9d18f1ebd9b1a93112",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "ch3_union_adp_v22",
+      "common_p1_tc6",
+      "gc",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "paper2.backend_v2",
+      "paper2.streaming_model",
+      "pathlib",
+      "resource",
+      "stage9b_eval_and_adp",
+      "subprocess",
+      "sys",
+      "time",
+      "torch",
+      "train_f2_cell",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/setup_v2_data_view.py": {
+    "sha256": "313ba24b800ae60858febeaef1c3a8a0562c8139415bdcc9422150220e4a325c",
+    "imports": [
+      "__future__",
+      "json",
+      "os",
+      "pathlib"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/build_deploy_snapshot.py": {
+    "sha256": "470e5df65d2d45a9683cdb97378fb5e10f871d3aae613d4ca016fb67d2e7bfa9",
+    "imports": [
+      "__future__",
+      "argparse",
+      "causalite_trans_model",
+      "ch3_trans_backend",
+      "ctypes",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "p1_stream_common",
+      "p1_struct_hist_fast",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.streaming_model",
+      "pathlib",
+      "recover_frozen_scores",
+      "struct",
+      "subprocess",
+      "sys",
+      "time",
+      "torch",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/export_speed_tables_and_fig6.py": {
+    "sha256": "1fb825b3d373fb592aa013c3c027d8bb9dd339589b5f607f251d4f78544b3214",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "csv",
+      "decimal",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "re",
+      "shutil",
+      "struct",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_backend_fast.py": {
+    "sha256": "392f6083a922f2192f153efe6861d64cc5f2e7ec3eb9e177e69dc33fd2c23e16",
+    "imports": [
+      "__future__",
+      "collections",
+      "ctypes",
+      "hashlib",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "subprocess",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_hist_stream_worker.py": {
+    "sha256": "0d32954ff386567fda52b416bb547326118d8a2b5a3a4db2b0aaedb616508fb0",
+    "imports": [
+      "__future__",
+      "argparse",
+      "build_struct_history",
+      "ctypes",
+      "fcntl",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "p1_stream_common",
+      "p1_struct_hist_fast",
+      "pathlib",
+      "src.recon.data_loader",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_shared_windows.py": {
+    "sha256": "ef51394d64a19a2469a5f4d3b21e432f17fafacc1c2a3c1e01503abbe1a4c74c",
+    "imports": [
+      "__future__",
+      "collections",
+      "numpy",
+      "p1_backend_fast",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_stream_common.py": {
+    "sha256": "36e9239497376e23a3a98e1c7acfa72e3acf46ffc57af251805f77b4d3264c8e",
+    "imports": [
+      "__future__",
+      "ctypes",
+      "gc",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "p1_backend_fast",
+      "p1_trans_fast",
+      "paper2.backend_v2",
+      "pathlib",
+      "resource",
+      "struct",
+      "sys",
+      "time",
+      "torch",
+      "torch.nn.functional",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_struct_hist_fast.py": {
+    "sha256": "a1670976357ed81bb3baa1e4922c71ddc9e674726286349e77999ab2c0d9b2d0",
+    "imports": [
+      "__future__",
+      "concurrent.futures",
+      "ctypes",
+      "hashlib",
+      "numpy",
+      "os",
+      "pathlib",
+      "pyarrow",
+      "pyarrow.compute",
+      "pyarrow.parquet",
+      "subprocess",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/p1_trans_fast.py": {
+    "sha256": "c75376b4215f4abb475825a880deabde39310a8523dddd69e77d32f006e8eed2",
+    "imports": [
+      "__future__",
+      "ctypes",
+      "hashlib",
+      "numpy",
+      "os",
+      "pathlib",
+      "subprocess",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/run_deploy_infer.py": {
+    "sha256": "d3c1713f72c05c11f72d2646f6e6ebad5b46ac87217e8091e02ffccc944e90ea",
+    "imports": [
+      "__future__",
+      "argparse",
+      "causalite_trans_model",
+      "ch3_trans_backend",
+      "ctypes",
+      "gc",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "p1_backend_fast",
+      "p1_common",
+      "p1_shared_windows",
+      "p1_stream_common",
+      "p1_struct_hist_fast",
+      "p1_trans_fast",
+      "paper2.backend_v2",
+      "paper2.streaming_model",
+      "pathlib",
+      "recover_frozen_scores",
+      "struct",
+      "subprocess",
+      "sys",
+      "threading",
+      "time",
+      "torch",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/run_fast_infer.py": {
+    "sha256": "8be5f6452bacac5bac79827b97cc137d7bdd491658eb84d0dd709fb98a586a67",
+    "imports": [
+      "__future__",
+      "argparse",
+      "causalite_trans_model",
+      "ch3_trans_backend",
+      "ctypes",
+      "gc",
+      "json",
+      "numpy",
+      "os",
+      "p1_backend_fast",
+      "p1_common",
+      "p1_shared_windows",
+      "p1_stream_common",
+      "p1_struct_hist_fast",
+      "p1_trans_fast",
+      "paper2.backend",
+      "paper2.backend_v2",
+      "paper2.streaming_model",
+      "pathlib",
+      "recover_frozen_scores",
+      "run_deploy_infer",
+      "shutil",
+      "struct",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "torch",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/run_official_bench.py": {
+    "sha256": "a85eba54a79ffe011ae624cc833be7a86eeee88827ffa98e8697a3730b62bfa7",
+    "imports": [
+      "__future__",
+      "argparse",
+      "csv",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/speed_v1_v2/verify_speed_parity.py": {
+    "sha256": "ff44dc1a34507cc818289a56b6b54744ada094c770cd84e1f58b23429b9f04ab",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_union_adp_v22",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "p1_common",
+      "p1_stream_common",
+      "pathlib",
+      "review_tc6",
+      "stage9b_eval_and_adp",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch1_causalite_full/scripts/train_v2_seed.py": {
+    "sha256": "bdf404f5efd897b1a313dbe287f9b55cb70274841a25277ad6f878eb4cc68859",
+    "imports": [
+      "__future__",
+      "argparse",
+      "json",
+      "os",
+      "pathlib",
+      "subprocess",
+      "sys",
+      "time"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch2_baselines_tuned/scripts/batch2_scheduler.py": {
+    "sha256": "3164724d471457bb1133001b4117f62ca0c8a289442c136186929341f73354f0",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "csv",
+      "datetime",
+      "fcntl",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "tarfile",
+      "threading",
+      "time",
+      "traceback",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch2_baselines_tuned/scripts/compile_final_v2_tables.py": {
+    "sha256": "79c86814dfd0c6f79bb82df2c93030d8d1e70a4216acad7d7fccd8a73622a194",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "decimal",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "pathlib",
+      "statistics",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch2_baselines_tuned/scripts/eval_cell_v2.py": {
+    "sha256": "c4c65583ea299be452f3aeeeb017e80ab0c3ca43a3b612452e275fd5a2267411",
+    "imports": [
+      "__future__",
+      "argparse",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "yaml",
+      "zipfile"
+    ]
+  },
+  "experiments/v2_netflow_ab/batch2_baselines_tuned/scripts/launch_pm_v2.py": {
+    "sha256": "1a8c2dca43a7a556457c9df811c1972d9f363264acfb1bb48722b873cb4cc1fc",
+    "imports": [
+      "__future__",
+      "argparse",
+      "datetime",
+      "json",
+      "os",
+      "pathlib",
+      "pidsmaker.config.config",
+      "pidsmaker.config.pipeline",
+      "pidsmaker.main",
+      "sys"
+    ]
+  },
+  "experiments/v2_netflow_ab/prepare_netflow.py": {
+    "sha256": "c14f391aa324f3b6e68174f04937610ff78385d41629af39e0995b938bfc36ae",
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "shutil",
+      "subprocess",
+      "sys",
+      "zipfile"
+    ]
+  },
+  "experiments/v2_netflow_ab/scripts/eval_v2_11k8_part3.py": {
+    "sha256": "0386cb5ca70dc7b1589d1ba2abbc8da0cbdbb438732ddd233b1d639e53362fb1",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "ch3_union_adp_v22",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/v2_netflow_ab/scripts/eval_v2_ch3_part1.py": {
+    "sha256": "dc92554586e55cc9e4dec8ef93d30981f9ea715303a411051b4a76582345e8ef",
+    "imports": [
+      "__future__",
+      "argparse",
+      "ch3_trans_backend",
+      "gc",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "paper2.backend_v2",
+      "pathlib",
+      "stage9b_eval_and_adp",
+      "sys",
+      "time",
+      "typing",
+      "v23_ch3_modules"
+    ]
+  },
+  "experiments/v2_netflow_ab/scripts/eval_v2_jtraj_part2.py": {
+    "sha256": "ee8c2508cb0c65c7e9f9e6e6b673ff8d6d57c26a78868f5147bee1d3a04b0e8c",
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "gc",
+      "inv_data",
+      "inv_readout",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "time",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/v18_posthoc/extract_v2_prop_d1_clusters.py": {
+    "sha256": "075875a620728d631aba60efd84b896f97abce72835fc5dd1c282275cbb514be",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "datetime",
+      "hashlib",
+      "json",
+      "numpy",
+      "os",
+      "pathlib",
+      "sys",
+      "tempfile",
+      "time",
+      "types",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/v18_posthoc/final_check/render_fig8a_final_check.py": {
+    "sha256": "7056d41e36313805a8dcdd247f38b3dffb1916330d74e343301057f3d59d98b7",
+    "imports": [
+      "__future__",
+      "json",
+      "matplotlib",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "plot_v18_figures",
+      "subprocess",
+      "sys"
+    ]
+  },
+  "experiments/v2_netflow_ab/v18_posthoc/plot_v18_figures.py": {
+    "sha256": "d4351563587a8bfc33be659e58c58f091326147036adb4e6019df5c41bc6f7cf",
+    "imports": [
+      "__future__",
+      "csv",
+      "final_check.render_fig8a_final_check",
+      "json",
+      "math",
+      "matplotlib",
+      "matplotlib.colors",
+      "matplotlib.lines",
+      "matplotlib.patches",
+      "matplotlib.pyplot",
+      "matplotlib.ticker",
+      "mpl_toolkits.axes_grid1",
+      "numpy",
+      "os",
+      "pandas",
+      "pathlib",
+      "struct",
+      "subprocess",
+      "sys",
+      "typing"
+    ]
+  },
+  "experiments/v2_netflow_ab/v18_posthoc/run_v18_posthoc.py": {
+    "sha256": "edb659ce623a6b2ab05deee6167520419837d7b0c68051ed0420db75be7fe4ab",
+    "imports": [
+      "__future__",
+      "collections",
+      "csv",
+      "gc",
+      "gzip",
+      "hashlib",
+      "json",
+      "math",
+      "numpy",
+      "os",
+      "p1_common",
+      "pathlib",
+      "review_tc6",
+      "statistics",
+      "sys",
+      "time",
+      "typing",
+      "v18core"
+    ]
+  },
+  "experiments/v2_netflow_ab/v18_posthoc/v18core.py": {
+    "sha256": "7837c6e18f90b094cb72b29069654923c6d4b7287a32602846910bc404a07c11",
+    "imports": [
+      "numpy"
+    ]
+  },
   "paper/P1/scripts/check_models.py": {
     "sha256": "e8f7bdc4bf8bcc16d39158463a6226e3b6d6235baba179dc950ece46d581d13c",
     "imports": [
@@ -1311,28 +1988,22 @@
     ]
   },
   "paper/P1/scripts/check_ranks.py": {
-    "sha256": "58c980854217b8b058c66dd9de5913c5c30a3da4dfd275004a14907c621bb201",
+    "sha256": "cd5a7f945b7ce2edd17852f2d9d0bdc9808f3381fbfb803b2bd2ddb2e3e684c0",
     "imports": [
-      "csv",
-      "duckdb",
-      "hashlib",
       "json",
+      "pandas",
       "pathlib",
-      "sys"
+      "sys",
+      "v18core"
     ]
   },
   "paper/P1/scripts/evaluate.py": {
-    "sha256": "08ad6d40d8e9d6b0a8d8fcfb29fb675e18bd781cab8147f30a627f990c5fb6d4",
+    "sha256": "144a1aeb2bceaa14e5d58ee71eec5856787f786e79efe661ef644ffc178b914a",
     "imports": [
-      "ch3_union_adp_v22",
-      "collections",
-      "csv",
-      "json",
+      "numpy",
       "os",
-      "p1_common",
-      "pathlib",
-      "statistics",
-      "sys"
+      "pandas",
+      "pathlib"
     ]
   },
   "paper/P1/scripts/forward_f2.py": {

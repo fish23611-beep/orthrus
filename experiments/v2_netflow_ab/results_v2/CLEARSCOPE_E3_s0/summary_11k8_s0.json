@@ -1,0 +1,44 @@
+{
+  "methods": {
+    "C": {
+      "TP": 1,
+      "FP": 39,
+      "alerts_sha256": "872b35e1256e29d352d013513f1b435a23aa8324010fa8aeaf2792ca9dc0cafc",
+      "MCC": 0.024339,
+      "adp_online_queue_q0": 0.9875,
+      "adp_fixed_bg_pidsmaker": 0.999816
+    },
+    "C_res_sh_T": {
+      "TP": 1,
+      "FP": 37,
+      "alerts_sha256": "274287f2afc96300d2b746ab4b3d43603d817f5524f39a2bcbfe4a917887e83a",
+      "MCC": 0.024989,
+      "adp_online_queue_q0": 0.986842,
+      "adp_fixed_bg_pidsmaker": 0.999816
+    },
+    "S_sh": {
+      "TP": 1,
+      "FP": 41,
+      "alerts_sha256": "2eb79c34b4051b21db914e6cd7adb0c72b54356a95a9ae21f14c0dc22ea84799",
+      "MCC": 0.023734,
+      "adp_online_queue_q0": 0.988095,
+      "adp_fixed_bg_pidsmaker": 0.999816
+    },
+    "11_sh": {
+      "TP": 1,
+      "FP": 49,
+      "alerts_sha256": "51f185bff7ee2d712e0f9d0fb2ac1e2ae1cd1d335244c98ff394126ff8d5abaf",
+      "MCC": 0.021689,
+      "adp_online_queue_q0": 0.99,
+      "adp_fixed_bg_pidsmaker": 0.999816
+    },
+    "11_k8": {
+      "TP": 1,
+      "FP": 44,
+      "alerts_sha256": "1042a000f117f0c65f8c8ed876359cd08e1e784c41d997bd76f58e88384bcde5",
+      "MCC": 0.022904,
+      "adp_online_queue_q0": 0.988889,
+      "adp_fixed_bg_pidsmaker": 0.999816
+    }
+  }
+}

@@ -4,8 +4,6 @@
   "locked_model_display": "CausaLite",
   "formula": "11_k8 = S_sh U J_act_k8",
   "base_model_id": "Base-C",
-  "git_commit": "1f756361cfde8b65f386d35788864b8b8f2f1d40",
-  "zero_f2_retrain": true,
   "historical_dirs_read_only": true,
   "components": {
     "F2_backbone": {
@@ -19,10 +17,10 @@
       "unique_params_by_dataset": {
         "THEIA_E3": 210581,
         "CADETS_E3": 118833,
-        "CLEARSCOPE_E3": 57156,
+        "CLEARSCOPE_E3": 57220,
         "THEIA_E5": 249533,
         "CADETS_E5": 126543,
-        "CLEARSCOPE_E5": 117965
+        "CLEARSCOPE_E5": 117973
       }
     },
     "residual_shrinkage": {
@@ -59,12 +57,12 @@
     "scenario_memberships": 480,
     "scenarios_per_seed": 12,
     "total_scenario_opportunities": 60,
-    "paper1_main_methods_count": 16,
+    "paper1_main_methods_count": 8,
     "internal_only_methods_excluded_from_main": [
       "MSTC_Main",
       "MSTC_LowFP"
     ]
   },
   "replay_entrypoint": "paper/P1/scripts/evaluate.py",
-  "orchestrator": "experiments/paper2_recon/causalite_p1_final/run_p1_final.py"
+  "orchestrator": "paper/P1/scripts/reproduce_all.sh"
 }
